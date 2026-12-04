@@ -1,0 +1,15 @@
+# gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wgtpre/pint -func ClaimPint -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 wgt-owner
+Enter password.
+("enjoy your pint" string)
+
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   2885300
+HEIGHT:     29
+STORAGE DELTA:  15 bytes
+STORAGE FEE:    1500ugnot
+TOTAL TX COST:  31500ugnot
+EVENTS:     [{"bytes_delta":10,"fee_delta":{"denom":"ugnot","amount":1000},"pkg_path":"gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wgtpre/pint"},{"bytes_delta":5,"fee_delta":{"denom":"ugnot","amount":500},"pkg_path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpre/target"}]
+INFO:       
+TX HASH:    F8SKXhP4v5KwDDLl/p0PU4uY+la7bT2XyWBYTuJqOlM=

@@ -1,0 +1,3 @@
+gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpre/target "status":"live" after 0s
+gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wgtpre/hop "status":"live" after 0s
+gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wgtpre/pint "status":"live" after 0s

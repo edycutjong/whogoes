@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/precheck/realms/hop -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wgtpre/hop -gas-fee 100000ugnot -gas-wanted 100000000 -chainid dev -remote http://127.0.0.1:36657 wgt-hopper
+Enter password.
+
+OK!
+GAS WANTED: 100000000
+GAS USED:   3704738
+HEIGHT:     5
+STORAGE DELTA:  4465 bytes
+STORAGE FEE:    446500ugnot
+TOTAL TX COST:  546500ugnot
+EVENTS:     [{"bytes_delta":4465,"fee_delta":{"denom":"ugnot","amount":446500},"pkg_path":"gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wgtpre/hop"}]
+INFO:       
+TX HASH:    E0RYtN55FiYPwT5CT0ob6K1AQ8ClonU4mSfVuk8/XRw=
+PKGPATH:    gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wgtpre/hop

@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/precheck/realms/pint -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wgtpre/pint -gas-fee 100000ugnot -gas-wanted 100000000 -chainid dev -remote http://127.0.0.1:36657 wgt-attacker
+Enter password.
+
+OK!
+GAS WANTED: 100000000
+GAS USED:   4454332
+HEIGHT:     7
+STORAGE DELTA:  4931 bytes
+STORAGE FEE:    493100ugnot
+TOTAL TX COST:  593100ugnot
+EVENTS:     [{"bytes_delta":4931,"fee_delta":{"denom":"ugnot","amount":493100},"pkg_path":"gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wgtpre/pint"}]
+INFO:       
+TX HASH:    1I8fj7Cbhu6ylBIU2LVX3+lKbU2znS0jbd5k5MWSLtk=
+PKGPATH:    gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wgtpre/pint

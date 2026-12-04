@@ -1,0 +1,15 @@
+step	key	msg	expect	got	height	gas_used	tx_hash	note
+addpkg-target	wgt-deployer	addpkg	ok	ok	3	5367496	CgOLgLU587+50VOEzF78esJR261VWJZPEmm4TBMv6Xc=	
+addpkg-hop	wgt-hopper	addpkg	ok	ok	5	3704738	E0RYtN55FiYPwT5CT0ob6K1AQ8ClonU4mSfVuk8/XRw=	
+addpkg-pint	wgt-attacker	addpkg	ok	ok	7	4454332	1I8fj7Cbhu6ylBIU2LVX3+lKbU2znS0jbd5k5MWSLtk=	
+p5-owner-direct-whoami	wgt-owner	call	ok	ok	9	2018884	orkIIFsNNd3+jcVdXb3Gw4hp6YsR7T13aDPtyHwv0BU=	("prev=realm{:g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug} addr=g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug isUserCall=true isUserRun=false isCode=false origin=g1dq0t
+p1-stranger-call-whoami	wgt-stranger	call	ok	ok	11	2117885	M3k0Saoi04N+pbs8eaBtXzVtQREOAYaKoq3o9aOddhM=	("prev=realm{:g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd} addr=g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd isUserCall=true isUserRun=false isCode=false origin=g1lgzh
+p1-stranger-call-setadminO	wgt-stranger	call	fail	fail	13	1126397	zc548gXNTJIEpySLaDD1by7leefBX/0KaYuK3GoCrZs=	--= Error =--
+p1-stranger-call-setadminP	wgt-stranger	call	fail	fail	15	1086442	VdqkOaUw2UTV+v4tvjT/U+TmP8o3+1EmxrAgScbEaTg=	--= Error =--
+p2-stranger-run-whoami	wgt-runner	run	ok	ok	17	2460013	RhUoQezuPVNP54oQXQd4wPYy8HmWAJelzVM9ByBlLwo=	
+p3-stranger-hop-whoami	wgt-stranger	call	ok	ok	19	2500219	5lhdyzeVYXj4i/DRXFK7FLglFx5vEWW18Ru8zbiZw9g=	("prev=realm{gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wgtpre/hop:g10er5jxuu9q94me20lyze80qx9t75qxeqmaqpc0} addr=g10er5jxuu9q94me20lyze80qx9t75qxeqmaq
+p3-stranger-hop-setadminP	wgt-stranger	call	fail	fail	21	1444617	sfB76Xwo5c3aMkafJgX7J8r4VStZSfJ+tnMtM1nNwvg=	--= Error =--
+p3-owner-hop-setadminP	wgt-owner	call	fail	fail	23	1444617	YVtFyJZtoV6hQ2OiB/ljtW6IvdaJtRVaMm8Gv5457Gg=	--= Error =--
+p4-owner-lured-whoami	wgt-owner	call	ok	ok	25	2517223	A5s8qd8Ii5nQAZWxMZ3LDf6Ovfmu5JcPRGvEBtyJuBM=	("prev=realm{gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wgtpre/pint:g1nh4zxl4h59qv6rge23m6mc354at5xntf2wd92j} addr=g1nh4zxl4h59qv6rge23m6mc354at5xntf2w
+p4-owner-lured-pint-prev	wgt-owner	call	fail	fail	27	1512527	v72DK6mIUMa6FH5PKxTIq2QleR/oUr2NQp2nudnjB3w=	--= Error =--
+p4-owner-lured-pint-origin	wgt-owner	call	ok	ok	29	2885300	F8SKXhP4v5KwDDLl/p0PU4uY+la7bT2XyWBYTuJqOlM=	("enjoy your pint" string)

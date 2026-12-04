@@ -1,0 +1,30 @@
+# gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wgtpre/pint -func ClaimPintPrev -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 wgt-owner
+Enter password.
+GAS WANTED: 30000000
+GAS USED:   1512527
+HEIGHT:     27
+EVENTS:     []
+INFO:       vm.version=develop
+TX HASH:    v72DK6mIUMa6FH5PKxTIq2QleR/oUr2NQp2nudnjB3w=
+--= Error =--
+Data: unauthorized (previous)
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"unauthorized (previous)", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: unauthorized (previous)
+Stacktrace:
+panic: unauthorized (previous)
+SetAdminPrev at gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpre/target/target.gno:50
+ClaimPintPrev at gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wgtpre/pint/pint.gno:22
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+    4  toolchain/runtime/panic.go:783
+... 27 more lines elided,events:[]
+--= /Error =--
+

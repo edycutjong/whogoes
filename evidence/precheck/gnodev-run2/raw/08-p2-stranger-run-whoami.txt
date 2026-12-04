@@ -1,0 +1,14 @@
+# gnokey maketx run -gas-fee 30000ugnot -gas-wanted 30000000 /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/precheck/realms/run/run.gno -chainid dev -remote http://127.0.0.1:36657 wgt-runner
+Enter password.
+prev=realm{gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run:g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv} addr=g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv isUserCall=false isUserRun=true isCode=true origin=g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   2460013
+HEIGHT:     17
+STORAGE DELTA:  312 bytes
+STORAGE FEE:    31200ugnot
+TOTAL TX COST:  61200ugnot
+EVENTS:     [{"bytes_delta":312,"fee_delta":{"denom":"ugnot","amount":31200},"pkg_path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpre/target"}]
+INFO:       
+TX HASH:    RhUoQezuPVNP54oQXQd4wPYy8HmWAJelzVM9ByBlLwo=

@@ -1,0 +1,18 @@
+height: 0
+data: # precheck target
+
+adminO (OriginCaller-guarded): g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys
+
+adminP (Previous-guarded): g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug
+
+## seen
+
+prev=realm{:g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug} addr=g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug isUserCall=true isUserRun=false isCode=false origin=g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug
+
+prev=realm{:g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd} addr=g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd isUserCall=true isUserRun=false isCode=false origin=g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd
+
+prev=realm{gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run:g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv} addr=g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv isUserCall=false isUserRun=true isCode=true origin=g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv
+
+prev=realm{gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wgtpre/hop:g10er5jxuu9q94me20lyze80qx9t75qxeqmaqpc0} addr=g10er5jxuu9q94me20lyze80qx9t75qxeqmaqpc0 isUserCall=false isUserRun=false isCode=true origin=g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd
+
+prev=realm{gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wgtpre/pint:g1nh4zxl4h59qv6rge23m6mc354at5xntf2wd92j} addr=g1nh4zxl4h59qv6rge23m6mc354at5xntf2wd92j isUserCall=false isUserRun=false isCode=true origin=g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug

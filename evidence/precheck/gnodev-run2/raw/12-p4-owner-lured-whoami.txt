@@ -1,0 +1,15 @@
+# gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wgtpre/pint -func Whoami -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 wgt-owner
+Enter password.
+("prev=realm{gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wgtpre/pint:g1nh4zxl4h59qv6rge23m6mc354at5xntf2wd92j} addr=g1nh4zxl4h59qv6rge23m6mc354at5xntf2wd92j isUserCall=false isUserRun=false isCode=true origin=g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug" string)
+
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   2517223
+HEIGHT:     25
+STORAGE DELTA:  321 bytes
+STORAGE FEE:    32100ugnot
+TOTAL TX COST:  62100ugnot
+EVENTS:     [{"bytes_delta":321,"fee_delta":{"denom":"ugnot","amount":32100},"pkg_path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpre/target"}]
+INFO:       
+TX HASH:    A5s8qd8Ii5nQAZWxMZ3LDf6Ovfmu5JcPRGvEBtyJuBM=

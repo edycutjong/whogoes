@@ -1,0 +1,3 @@
+AdminO: data: ("g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys" .uverse.address)
+AdminP: data: ("g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug" .uverse.address)
+expect AdminO=g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys AdminP=g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug
