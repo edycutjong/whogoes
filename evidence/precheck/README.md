@@ -18,7 +18,9 @@ Three deployers on purpose: each realm lives in a different user's namespace, li
 
 ## Results (gnodev at the Onyx commit, `gnodev/results.tsv`, raw receipts in `gnodev/raw/`)
 
-Every row is a transaction included in a block (`-simulate skip`, so refusals get a hash too).
+Every row is a transaction included in a block (`-simulate skip`, so refusals get a hash too). "Refused" = the tx landed
+and the VM returned the realm's panic (`results.tsv` column `got` = `fail`). The `qfuncs-*.json` files are the `data:` payload of
+`gnokey query vm/qfuncs`, re-indented.
 
 | Persona | Call | Expected | Got | Height | Tx hash |
 |---|---|---|---|---|---|

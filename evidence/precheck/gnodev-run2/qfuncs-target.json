@@ -1,2 +1,90 @@
-height: 0
-data: [{"FuncName":"Whoami","Params":[{"Name":"cur","Type":"interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}","Value":""}],"Results":[{"Name":".res.0","Type":"string","Value":""}]},{"FuncName":"SetAdminOrigin","Params":[{"Name":"cur","Type":"interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}","Value":""},{"Name":"a","Type":"string","Value":""}],"Results":null},{"FuncName":"SetAdminPrev","Params":[{"Name":"cur","Type":"interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}","Value":""},{"Name":"a","Type":"string","Value":""}],"Results":null},{"FuncName":"AdminO","Params":null,"Results":[{"Name":".res.0","Type":"string","Value":""}]},{"FuncName":"AdminP","Params":null,"Results":[{"Name":".res.0","Type":"string","Value":""}]},{"FuncName":"Render","Params":[{"Name":"path","Type":"string","Value":""}],"Results":[{"Name":".res.0","Type":"string","Value":""}]}]
+[
+ {
+  "FuncName": "Whoami",
+  "Params": [
+   {
+    "Name": "cur",
+    "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+    "Value": ""
+   }
+  ],
+  "Results": [
+   {
+    "Name": ".res.0",
+    "Type": "string",
+    "Value": ""
+   }
+  ]
+ },
+ {
+  "FuncName": "SetAdminOrigin",
+  "Params": [
+   {
+    "Name": "cur",
+    "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+    "Value": ""
+   },
+   {
+    "Name": "a",
+    "Type": "string",
+    "Value": ""
+   }
+  ],
+  "Results": null
+ },
+ {
+  "FuncName": "SetAdminPrev",
+  "Params": [
+   {
+    "Name": "cur",
+    "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+    "Value": ""
+   },
+   {
+    "Name": "a",
+    "Type": "string",
+    "Value": ""
+   }
+  ],
+  "Results": null
+ },
+ {
+  "FuncName": "AdminO",
+  "Params": null,
+  "Results": [
+   {
+    "Name": ".res.0",
+    "Type": "string",
+    "Value": ""
+   }
+  ]
+ },
+ {
+  "FuncName": "AdminP",
+  "Params": null,
+  "Results": [
+   {
+    "Name": ".res.0",
+    "Type": "string",
+    "Value": ""
+   }
+  ]
+ },
+ {
+  "FuncName": "Render",
+  "Params": [
+   {
+    "Name": "path",
+    "Type": "string",
+    "Value": ""
+   }
+  ],
+  "Results": [
+   {
+    "Name": ".res.0",
+    "Type": "string",
+    "Value": ""
+   }
+  ]
+ }
+]

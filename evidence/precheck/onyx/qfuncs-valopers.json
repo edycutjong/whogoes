@@ -1,2 +1,274 @@
-height: 0
-data: [{"FuncName":"Auth","Params":null,"Results":[{"Name":".res.0","Type":"string","Value":""}]},{"FuncName":"NewInstructionsProposalRequest","Params":[{"Name":"cur","Type":"interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}","Value":""},{"Name":"newInstructions","Type":"string","Value":""}],"Results":[{"Name":".res.0","Type":"struct{title string; description string; executor gno.land/r/gov/dao.Executor; filter gno.land/r/gov/dao.Filter}","Value":""}]},{"FuncName":"NewAuthorityRotationProposalRequest","Params":[{"Name":"cur","Type":"interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}","Value":""},{"Name":"newContractPath","Type":"string","Value":""}],"Results":[{"Name":".res.0","Type":"struct{title string; description string; executor gno.land/r/gov/dao.Executor; filter gno.land/r/gov/dao.Filter}","Value":""}]},{"FuncName":"AddToAuthList","Params":[{"Name":"cur","Type":"interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}","Value":""},{"Name":"addr","Type":"string","Value":""},{"Name":"member","Type":"string","Value":""}],"Results":null},{"FuncName":"DeleteFromAuthList","Params":[{"Name":"cur","Type":"interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}","Value":""},{"Name":"addr","Type":"string","Value":""},{"Name":"member","Type":"string","Value":""}],"Results":null},{"FuncName":"Register","Params":[{"Name":"cur","Type":"interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}","Value":""},{"Name":"moniker","Type":"string","Value":""},{"Name":"description","Type":"string","Value":""},{"Name":"serverType","Type":"string","Value":""},{"Name":"addr","Type":"string","Value":""},{"Name":"pubKey","Type":"string","Value":""}],"Results":null},{"FuncName":"UpdateMoniker","Params":[{"Name":"cur","Type":"interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}","Value":""},{"Name":"addr","Type":"string","Value":""},{"Name":"moniker","Type":"string","Value":""}],"Results":null},{"FuncName":"UpdateDescription","Params":[{"Name":"cur","Type":"interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}","Value":""},{"Name":"addr","Type":"string","Value":""},{"Name":"description","Type":"string","Value":""}],"Results":null},{"FuncName":"UpdateKeepRunning","Params":[{"Name":"cur","Type":"interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}","Value":""},{"Name":"addr","Type":"string","Value":""},{"Name":"keepRunning","Type":"bool","Value":""}],"Results":null},{"FuncName":"UpdateServerType","Params":[{"Name":"cur","Type":"interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}","Value":""},{"Name":"addr","Type":"string","Value":""},{"Name":"serverType","Type":"string","Value":""}],"Results":null},{"FuncName":"UpdateSigningKey","Params":[{"Name":"cur","Type":"interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}","Value":""},{"Name":"addr","Type":"string","Value":""},{"Name":"newPubKey","Type":"string","Value":""}],"Results":null},{"FuncName":"GetByAddr","Params":[{"Name":"addr","Type":"string","Value":""}],"Results":[{"Name":".res.0","Type":"struct{Moniker string; Description string; ServerType string; OperatorAddress .uverse.address; SigningPubKey string; SigningAddress .uverse.address; LastRotationHeight int64; KeepRunning bool; auth *gno.land/p/nt/ownable/exts/authorizable/v0.Authorizable}","Value":""}]},{"FuncName":"Render","Params":[{"Name":"fullPath","Type":"string","Value":""}],"Results":[{"Name":".res.0","Type":"string","Value":""}]}]
+[
+ {
+  "FuncName": "Auth",
+  "Params": null,
+  "Results": [
+   {
+    "Name": ".res.0",
+    "Type": "string",
+    "Value": ""
+   }
+  ]
+ },
+ {
+  "FuncName": "NewInstructionsProposalRequest",
+  "Params": [
+   {
+    "Name": "cur",
+    "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+    "Value": ""
+   },
+   {
+    "Name": "newInstructions",
+    "Type": "string",
+    "Value": ""
+   }
+  ],
+  "Results": [
+   {
+    "Name": ".res.0",
+    "Type": "struct{title string; description string; executor gno.land/r/gov/dao.Executor; filter gno.land/r/gov/dao.Filter}",
+    "Value": ""
+   }
+  ]
+ },
+ {
+  "FuncName": "NewAuthorityRotationProposalRequest",
+  "Params": [
+   {
+    "Name": "cur",
+    "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+    "Value": ""
+   },
+   {
+    "Name": "newContractPath",
+    "Type": "string",
+    "Value": ""
+   }
+  ],
+  "Results": [
+   {
+    "Name": ".res.0",
+    "Type": "struct{title string; description string; executor gno.land/r/gov/dao.Executor; filter gno.land/r/gov/dao.Filter}",
+    "Value": ""
+   }
+  ]
+ },
+ {
+  "FuncName": "AddToAuthList",
+  "Params": [
+   {
+    "Name": "cur",
+    "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+    "Value": ""
+   },
+   {
+    "Name": "addr",
+    "Type": "string",
+    "Value": ""
+   },
+   {
+    "Name": "member",
+    "Type": "string",
+    "Value": ""
+   }
+  ],
+  "Results": null
+ },
+ {
+  "FuncName": "DeleteFromAuthList",
+  "Params": [
+   {
+    "Name": "cur",
+    "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+    "Value": ""
+   },
+   {
+    "Name": "addr",
+    "Type": "string",
+    "Value": ""
+   },
+   {
+    "Name": "member",
+    "Type": "string",
+    "Value": ""
+   }
+  ],
+  "Results": null
+ },
+ {
+  "FuncName": "Register",
+  "Params": [
+   {
+    "Name": "cur",
+    "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+    "Value": ""
+   },
+   {
+    "Name": "moniker",
+    "Type": "string",
+    "Value": ""
+   },
+   {
+    "Name": "description",
+    "Type": "string",
+    "Value": ""
+   },
+   {
+    "Name": "serverType",
+    "Type": "string",
+    "Value": ""
+   },
+   {
+    "Name": "addr",
+    "Type": "string",
+    "Value": ""
+   },
+   {
+    "Name": "pubKey",
+    "Type": "string",
+    "Value": ""
+   }
+  ],
+  "Results": null
+ },
+ {
+  "FuncName": "UpdateMoniker",
+  "Params": [
+   {
+    "Name": "cur",
+    "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+    "Value": ""
+   },
+   {
+    "Name": "addr",
+    "Type": "string",
+    "Value": ""
+   },
+   {
+    "Name": "moniker",
+    "Type": "string",
+    "Value": ""
+   }
+  ],
+  "Results": null
+ },
+ {
+  "FuncName": "UpdateDescription",
+  "Params": [
+   {
+    "Name": "cur",
+    "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+    "Value": ""
+   },
+   {
+    "Name": "addr",
+    "Type": "string",
+    "Value": ""
+   },
+   {
+    "Name": "description",
+    "Type": "string",
+    "Value": ""
+   }
+  ],
+  "Results": null
+ },
+ {
+  "FuncName": "UpdateKeepRunning",
+  "Params": [
+   {
+    "Name": "cur",
+    "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+    "Value": ""
+   },
+   {
+    "Name": "addr",
+    "Type": "string",
+    "Value": ""
+   },
+   {
+    "Name": "keepRunning",
+    "Type": "bool",
+    "Value": ""
+   }
+  ],
+  "Results": null
+ },
+ {
+  "FuncName": "UpdateServerType",
+  "Params": [
+   {
+    "Name": "cur",
+    "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+    "Value": ""
+   },
+   {
+    "Name": "addr",
+    "Type": "string",
+    "Value": ""
+   },
+   {
+    "Name": "serverType",
+    "Type": "string",
+    "Value": ""
+   }
+  ],
+  "Results": null
+ },
+ {
+  "FuncName": "UpdateSigningKey",
+  "Params": [
+   {
+    "Name": "cur",
+    "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+    "Value": ""
+   },
+   {
+    "Name": "addr",
+    "Type": "string",
+    "Value": ""
+   },
+   {
+    "Name": "newPubKey",
+    "Type": "string",
+    "Value": ""
+   }
+  ],
+  "Results": null
+ },
+ {
+  "FuncName": "GetByAddr",
+  "Params": [
+   {
+    "Name": "addr",
+    "Type": "string",
+    "Value": ""
+   }
+  ],
+  "Results": [
+   {
+    "Name": ".res.0",
+    "Type": "struct{Moniker string; Description string; ServerType string; OperatorAddress .uverse.address; SigningPubKey string; SigningAddress .uverse.address; LastRotationHeight int64; KeepRunning bool; auth *gno.land/p/nt/ownable/exts/authorizable/v0.Authorizable}",
+    "Value": ""
+   }
+  ]
+ },
+ {
+  "FuncName": "Render",
+  "Params": [
+   {
+    "Name": "fullPath",
+    "Type": "string",
+    "Value": ""
+   }
+  ],
+  "Results": [
+   {
+    "Name": ".res.0",
+    "Type": "string",
+    "Value": ""
+   }
+  ]
+ }
+]
