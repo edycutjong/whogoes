@@ -1,6 +1,9 @@
 package main
 
 import (
+	"encoding/json"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -47,5 +50,23 @@ func TestWithheldCells(t *testing.T) {
 	m := map[string]classify.Cell{classify.P5: {State: classify.Red}}
 	if bad := withheldCells(&RunRecord{Rows: []RowRec{rowWith("Set", m)}}); len(bad) != 0 {
 		t.Errorf("P5 counted: %v", bad)
+	}
+}
+
+// A run recorded on another chain (same lane name, e.g. before a testnet
+// reset) is refused before any payload is written or any tx is sent.
+func TestFileRefusesChainMismatch(t *testing.T) {
+	dir := t.TempDir()
+	rec := RunRecord{Lane: "local", ChainID: "dev-before-reset", Target: RegistryPath, Status: "complete"}
+	b, _ := json.Marshal(rec)
+	if err := os.WriteFile(filepath.Join(dir, "run.json"), b, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	err := cmdFile([]string{dir, "--lane", "local"})
+	if err == nil || !strings.Contains(err.Error(), "re-audit on dev") {
+		t.Fatalf("want a chain-mismatch refusal, got %v", err)
+	}
+	if _, serr := os.Stat(filepath.Join(dir, "payload.wgt1")); serr == nil {
+		t.Fatal("payload written despite the chain mismatch")
 	}
 }

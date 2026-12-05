@@ -278,6 +278,12 @@ func cmdFile(args []string) error {
 	if rec.Lane != l.Name {
 		return fmt.Errorf("run lane %s ≠ --lane %s: a hash is only ever filed on its own lane", rec.Lane, l.Name)
 	}
+	// The payload's lane field is rec.ChainID and the registry panics unless it
+	// equals runtime.ChainID(): a run recorded before a testnet reset (same lane
+	// name, new chain id) is refused here instead of on chain.
+	if rec.ChainID != l.ChainID {
+		return fmt.Errorf("run chain %q ≠ lane %s chain %q: re-audit on %s; the registry rejects a payload from another chain", rec.ChainID, l.Name, l.ChainID, l.ChainID)
+	}
 	k := *kind
 	if k == "" {
 		switch {
@@ -332,7 +338,12 @@ func cmdFile(args []string) error {
 	// (2.0 KB → 61M, 6.6 KB → 178M); the fee is charged on gas-wanted, so size it
 	// to the payload with 1.5× headroom instead of a flat ceiling
 	gas := int64(len(payload))*40_000 + 20_000_000
-	r, err := c.Call(key, RegistryPath, "FileAudit", gas, payload)
+	// simulated first: a payload the registry would reject is never broadcast
+	// (no failed public tx, no fee), and no filed-<lane> receipt is written
+	r, err := c.CallChecked(key, RegistryPath, "FileAudit", gas, payload)
+	if err != nil && r.Hash == "" {
+		return fmt.Errorf("FileAudit refused in simulation, nothing broadcast: %v", err)
+	}
 	fr := FileRecord{Schema: "wgt.file/1", Registry: RegistryPath, Lane: l.Name, ChainID: l.ChainID, Kind: k,
 		Bytes: len(payload), Receipt: &r, At: time.Now().UTC().Format(time.RFC3339)}
 	if m := uintData.FindStringSubmatch(r.Raw); m != nil {
