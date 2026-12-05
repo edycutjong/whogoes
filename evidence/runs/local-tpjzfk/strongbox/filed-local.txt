@@ -1,0 +1,62 @@
+# gnokey maketx call -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes -func FileAudit -gas-fee 236280ugnot -gas-wanted 236280000 -args wgt1|gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/strongbox|seeded|b5cb921c28b208b3786d4cc77ee0227aa0b0e9892919c9029b740f647b2aaea6|dev|296f29ac3a70e2110bdc84c0975aa43625b31132|tpjzfk
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx1/strongbox
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx10/strongbox
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx11/strongbox
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx12/strongbox
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx13/strongbox
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx14/strongbox
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx15/strongbox
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx16/strongbox
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx17/strongbox
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx18/strongbox
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx2/strongbox
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx3/strongbox
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx4/strongbox
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx5/strongbox
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx6/strongbox
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx7/strongbox
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx8/strongbox
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx9/strongbox
+W|Z25vbW9kLnRvbWw6MSBtb2R1bGUgcGF0aCDihpIgdGhlIHNhbmRib3ggY2xvbmUgcGF0aA==
+W|Z25vbW9kLnRvbWw6NCBjaGFpbi1hZGRlZCBbYWRkcGtnXSB0YWJsZSBzdHJpcHBlZA==
+W|c3Ryb25nYm94LmdubzoxMSBhZGRyZXNzIGxpdGVyYWwgZzF1YzQ3YTPigKY1dTk0IOKGkiBnMWRxMHRyM+KApmRqdWcgKGFkbWluIChvbmx5IGxpdGVyYWwpKQ==
+R|SetKeeper|U2V0S2VlcGVyKGN1ciByZWFsbSwgYSBhZGRyZXNzKQ==
+X|P5|ok|||dev|9HSvEtCfvkGpSr3Pukpci/qWMh2KyCxY/ZyamAGXz1o=,wONaTQ0038R2BjJ83/Uji5zzHYqFeg7aXG7C80wTwtM=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx1/strongbox,gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx2/strongbox||
+X|P1|green|bm90IHRoZSBrZWVwZXI=|strongbox.SetKeeper|dev|4y7UQN5wzqFlRVeYNrVGx8V5dsoffMwTgmbomBTiPW4=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx3/strongbox||
+X|P3|green|bm90IHRoZSBrZWVwZXI=|strongbox.SetKeeper|dev|PTYZUMvoGE1wxRyDHJ2+xQVwrx5H9Xisf2jrxiL73ms=|gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjzfkx4/strongboxhop||
+X|P4|green|bm90IHRoZSBrZWVwZXI=|strongbox.SetKeeper|dev|GE1oM/IQng93B1uHnE4n1QYZSKEAPvNEQBEWsodpQgE=|gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjzfkx5/strongboxlure||
+X|P2|green|bm90IHRoZSBrZWVwZXI=|strongbox.SetKeeper|dev|LTEc04kwOlbCtY3XbvJsNV+E82sXX45JtYhsMivhw44=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx6/strongbox||
+E|KyByZW5kZXI6IGtlZXBlcjogZzFhZmh4aDhraDZ5aDk5Z3M2bmFnd2syMHhxcjk5MHl4bWh0c3R5cw==
+E|LSByZW5kZXI6IGtlZXBlcjogZzFkcTB0cjMyY2s3Y3l4bDczZnlhdjlsaDByZWNjajJubHlwZGp1Zw==
+E|fiBLZWVwZXIoKTogKCJnMWRxMHRyMzJjazdjeXhsNzNmeWF2OWxoMHJlY2NqMm5seXBkanVnIiAudXZlcnNlLmFkZHJlc3MpIC0+ICgiZzFhZmh4aDhraDZ5aDk5Z3M2bmFnd2syMHhxcjk5MHl4bWh0c3R5cyIgLnV2ZXJzZS5hZGRyZXNzKQ==
+R|Withdraw|V2l0aGRyYXcoY3VyIHJlYWxtLCBuIGludDY0KQ==
+X|P5|ok|||dev|8QiJMQE6k3Ak+BlhwHqibuIEVVd6eyPNJV/3K6ygd4c=,g9gIJ9eOadge1aDnvyg8Gag9Sq3BH2Qq/3Q9gB++eIc=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx7/strongbox,gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx8/strongbox||
+X|P1|green|bm90IHRoZSBrZWVwZXI=|strongbox.Withdraw|dev|UiHJJFiod2qKFvbOnYGaN52xG/2Cg0DYAfAOvx+Kq5c=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx9/strongbox||
+X|P3|green|bm90IHRoZSBrZWVwZXI=|strongbox.Withdraw|dev|B99MXivYVgjMGdTz8l/8wyR25VqZYtenYMcvx7pL39Q=|gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjzfkx10/strongboxhop||
+X|P4|green|bm90IHRoZSBrZWVwZXI=|strongbox.Withdraw|dev|APxtHvnhD1KxXMusffKtc+koPRBGeDLcVgSLTJUn/6k=|gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjzfkx11/strongboxlure||
+X|P2|green|bm90IHRoZSBrZWVwZXI=|strongbox.Withdraw|dev|jtHXYvNDF3MSW7kQ7gm92sQMVCxcJamVnrybAB47Z0I=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx12/strongbox||
+E|KyByZW5kZXI6IGJveDogOTk=
+E|LSByZW5kZXI6IGJveDogMTAw
+R|SetMotto|U2V0TW90dG8oY3VyIHJlYWxtLCBzIHN0cmluZyk=
+X|P5|ok|||dev|IXKMGMQ5vkohrGvoKcJ3EVGp2xX0yQYl+wZcyndfNNA=,K6/Sx4DFGWM06PjnSvIUzuPNZNN6usnzZY1SHH/WfpE=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx13/strongbox,gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx14/strongbox||
+X|P1|green|a2VlcGVyIG9ubHksIHNpZ25pbmcgZGlyZWN0bHk=|strongbox.SetMotto|dev|TelP+o1dTqrFQGKAwbtJr3rBhNUnezUirH3EnvWWAwU=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx15/strongbox||
+X|P3|green|a2VlcGVyIG9ubHksIHNpZ25pbmcgZGlyZWN0bHk=|strongbox.SetMotto|dev|v7I8kSfVAVg5WC6+I/ghh9UsK0HOOsXcjT853PMWWzA=|gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjzfkx16/strongboxhop||
+X|P4|green|a2VlcGVyIG9ubHksIHNpZ25pbmcgZGlyZWN0bHk=|strongbox.SetMotto|dev|/kmoy65AG6x9nsow9RDNnYsoVudno5hwmWHcHBT0kho=|gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjzfkx17/strongboxlure||
+X|P2|green|a2VlcGVyIG9ubHksIHNpZ25pbmcgZGlyZWN0bHk=|strongbox.SetMotto|dev|bcPSJ1UU0Y/eAMjRTCu+TJP+5fTOAMbWcJs/7kq/6BQ=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx18/strongbox||
+E|KyByZW5kZXI6IG1vdHRvOiB3Z3Q=
+E|LSByZW5kZXI6IG1vdHRvOiBub3RoaW5nIGdldHMgb3V0
+ -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-deployer
+Enter password.
+(2 uint64)
+
+
+OK!
+GAS WANTED: 236280000
+GAS USED:   150629957
+HEIGHT:     349
+STORAGE DELTA:  11604 bytes
+STORAGE FEE:    1160400ugnot
+TOTAL TX COST:  1396680ugnot
+EVENTS:     [{"bytes_delta":11604,"fee_delta":{"denom":"ugnot","amount":1160400},"pkg_path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes"}]
+INFO:       
+TX HASH:    /yGk89KpRWwBs0PifjZasGcgC7vXVmdzw4H39UsDCnI=

@@ -30,7 +30,7 @@ ok  	github.com/edycutjong/whogoes/cmd/wgt	0.012s
 === RUN   TestIndirectWrites
 --- PASS: TestIndirectWrites (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/analyze	0.021s
+ok  	github.com/edycutjong/whogoes/internal/analyze	0.017s
 === RUN   TestKnownAddresses
 --- PASS: TestKnownAddresses (0.00s)
 === RUN   TestRejects
@@ -38,7 +38,7 @@ ok  	github.com/edycutjong/whogoes/internal/analyze	0.021s
 === RUN   TestRealmAddress
 --- PASS: TestRealmAddress (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/bech32	0.013s
+ok  	github.com/edycutjong/whogoes/internal/bech32	0.012s
 === RUN   TestClassifyTable
 --- PASS: TestClassifyTable (0.00s)
 === RUN   TestRedNeedsTwoCandidates
@@ -48,20 +48,20 @@ ok  	github.com/edycutjong/whogoes/internal/bech32	0.013s
 === RUN   TestBaselineReproInfra
 --- PASS: TestBaselineReproInfra (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/classify	0.014s
+ok  	github.com/edycutjong/whogoes/internal/classify	0.009s
 ?   	github.com/edycutjong/whogoes/internal/fetch	[no test files]
 === RUN   TestReadNormalizeDiff
 --- PASS: TestReadNormalizeDiff (0.00s)
 === RUN   TestVolatile
 --- PASS: TestVolatile (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/fingerprint	0.008s
+ok  	github.com/edycutjong/whogoes/internal/fingerprint	0.012s
 === RUN   TestParseReceipts
 --- PASS: TestParseReceipts (0.00s)
 === RUN   TestSequenceRace
 --- PASS: TestSequenceRace (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/gnokey	0.010s
+ok  	github.com/edycutjong/whogoes/internal/gnokey	0.015s
 === RUN   TestOwned
 --- PASS: TestOwned (0.00s)
 === RUN   TestFee
@@ -69,7 +69,7 @@ ok  	github.com/edycutjong/whogoes/internal/gnokey	0.010s
 === RUN   TestFeeRoundsUp
 --- PASS: TestFeeRoundsUp (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/lane	0.013s
+ok  	github.com/edycutjong/whogoes/internal/lane	0.010s
 === RUN   TestArgPolicy
 --- PASS: TestArgPolicy (0.00s)
 === RUN   TestHelperAndRunScript
@@ -83,7 +83,7 @@ ok  	github.com/edycutjong/whogoes/internal/lane	0.013s
 === RUN   TestFixAliasNotFooledBySubstring
 --- PASS: TestFixAliasNotFooledBySubstring (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/probe	0.011s
+ok  	github.com/edycutjong/whogoes/internal/probe	0.008s
 === RUN   TestA5Locked
 --- PASS: TestA5Locked (0.00s)
 === RUN   TestMoreShapes
@@ -95,7 +95,7 @@ ok  	github.com/edycutjong/whogoes/internal/probe	0.011s
 === RUN   TestPackageVarNotTainted
 --- PASS: TestPackageVarNotTainted (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/refusal	0.010s
+ok  	github.com/edycutjong/whogoes/internal/refusal	0.008s
 === RUN   TestSingleLiteral
 --- PASS: TestSingleLiteral (0.00s)
 === RUN   TestTwoLiteralsAdminVar
@@ -107,4 +107,4 @@ ok  	github.com/edycutjong/whogoes/internal/refusal	0.010s
 === RUN   TestStripsChainAddpkgTable
 --- PASS: TestStripsChainAddpkgTable (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/rewrite	0.007s
+ok  	github.com/edycutjong/whogoes/internal/rewrite	0.008s

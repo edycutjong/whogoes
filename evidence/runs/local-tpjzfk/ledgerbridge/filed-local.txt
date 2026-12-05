@@ -1,0 +1,39 @@
+# gnokey maketx call -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes -func FileAudit -gas-fee 109080ugnot -gas-wanted 109080000 -args wgt1|gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/ledgerbridge|seeded|26e80383dc8ea4265c3984250d94ed1e8c0c3aa62d78251799728d28a74b0049|dev|296f29ac3a70e2110bdc84c0975aa43625b31132|tpjzfk
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx1/ledgerbridge
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx2/ledgerbridge
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx3/ledgerbridge
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx4/ledgerbridge
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx5/ledgerbridge
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx6/ledgerbridge
+W|Z25vbW9kLnRvbWw6MSBtb2R1bGUgcGF0aCDihpIgdGhlIHNhbmRib3ggY2xvbmUgcGF0aA==
+W|Z25vbW9kLnRvbWw6NCBjaGFpbi1hZGRlZCBbYWRkcGtnXSB0YWJsZSBzdHJpcHBlZA==
+W|bGVkZ2VyYnJpZGdlLmdubzoxMiBhZGRyZXNzIGxpdGVyYWwgZzF1YzQ3YTPigKY1dTk0IOKGkiBnMWRxMHRyM+KApmRqdWcgKGFkbWluIChvbmx5IGxpdGVyYWwpKQ==
+R|Settle|U2V0dGxlKGN1ciByZWFsbSwgbiBpbnQ2NCk=
+X|P5|grey|ZXh0ZXJuYWwtcmVhbG0=||||||
+X|P1|grey|ZXh0ZXJuYWwtcmVhbG0=||||||
+X|P3|grey|ZXh0ZXJuYWwtcmVhbG0=||||||
+X|P4|grey|ZXh0ZXJuYWwtcmVhbG0=||||||
+X|P2|grey|ZXh0ZXJuYWwtcmVhbG0=||||||
+R|SetFee|U2V0RmVlKGN1ciByZWFsbSwgbiBpbnQ2NCk=
+X|P5|ok|||dev|cFIUQBEwGFUlGBg2mn8VZaxeltZ+hEp5SnXUzFzhqbc=,/PeYue7z3TiAWr3di+aOXlBikJiulvXWcfuPKDXlRlE=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx1/ledgerbridge,gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx2/ledgerbridge||
+X|P1|green|dW5hdXRob3JpemVk|ledgerbridge.SetFee|dev|1Cdc3GzPu/fNjKvoz9Z3KKb3AV5UvlCeke7m28vHZNg=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx3/ledgerbridge||
+X|P3|green|dW5hdXRob3JpemVk|ledgerbridge.SetFee|dev|5NKgImjaLxCIcabt4H51QYB1bKeEXbyh7nWSyMmuOSA=|gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjzfkx4/ledgerbridgehop||
+X|P4|green|dW5hdXRob3JpemVk|ledgerbridge.SetFee|dev|4UADOqd8AZegxgUiSaBZNsosPo62EpwUtd0I7leJSiM=|gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjzfkx5/ledgerbridgelure||
+X|P2|green|dW5hdXRob3JpemVk|ledgerbridge.SetFee|dev|E0SH+nsgr0SSXUC8k71njEyXDJMDirdveoUJge7s/rk=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjzfkx6/ledgerbridge||
+E|KyByZW5kZXI6IGZlZTogMQ==
+E|LSByZW5kZXI6IGZlZTogMw==
+ -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-deployer
+Enter password.
+(5 uint64)
+
+
+OK!
+GAS WANTED: 109080000
+GAS USED:   69224226
+HEIGHT:     355
+STORAGE DELTA:  8448 bytes
+STORAGE FEE:    844800ugnot
+TOTAL TX COST:  953880ugnot
+EVENTS:     [{"bytes_delta":8448,"fee_delta":{"denom":"ugnot","amount":844800},"pkg_path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes"}]
+INFO:       
+TX HASH:    Ecrj8o1aExPuc64L5W38iBxz4B4j90yz+B5j8S+Wjx0=

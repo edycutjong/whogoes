@@ -1,5 +1,12 @@
 # Evidence
 
+## Start here (canonical evidence, one line each)
+- **The matrix:** `runs/local-tpjzfk/` — five sample audits, 12/12 rows vs `samples/expected.tsv`, 60 cells, 0 false red, 0 false green (`wgt expect`). Re-derivable from a clean chain with `scripts/registry-local.sh` (≈ 2.5 min).
+- **The headline demo:** `demo/local-20261205T034015Z/` (free pint) and `screens/local-20261205T034037Z/` (22 gnoweb screenshots).
+- **Tests:** `tests/summary.txt` (go 44, gno 30, lint 0).
+- Every other `runs/` and `deploy/` folder below is an earlier step of the same pipeline (clone fidelity, two-clean-chain comparison, the cell planner, the mirror lane); the table says which claim each one backs.
+- **Lane honesty:** every transaction here is on a local gnodev chain at the Onyx commit, or its mirror. None is on onyx-1 yet.
+
 Every number Who Goes There states comes from a file here. Hashes are tagged by lane and never mixed:
 **local** = gnodev built from the Onyx commit `296f29ac3` (fresh chain per run, the six testnet keys premined);
 **mirror** = a second local gnodev at the same commit (port 46657) standing in for Onyx in tests; **onyx** = the `onyx-1`
@@ -24,10 +31,10 @@ here claims an Onyx deploy. `scripts/onyx-p1a.sh` then `scripts/onyx-audit.sh` r
 Everything below was produced by one command from a clean gnodev chain at the Onyx commit:
 `scripts/registry-local.sh` (clean chain → deploy p/whogoes + 5 samples + the registry → audit → file → A14 audit → self-audit → coverage → demo → stress).
 **Local-lane hashes, not Onyx.** The Onyx registry runs the same order with `scripts/registry-onyx.sh` once the deploy keys are funded.
-- `runs/local-tpjym1/` — the five sample audits (12/12 vs expected.tsv, 0 false red, 0 false green) and, per target, `payload.wgt1` (what was filed) + `filed-local.json`/`.txt` (the FileAudit receipt and the audit id).
-- `runs/local-tpjym1-a14/oracle/` — the one non-sample realm audited publicly (A14: its local matrix has only turned-away and not-reproducible cells; listed in `a14-cleared.txt`, and `wgt file` re-checks the run's cells before filing). Source read from onyx-1 with vm/qfile only; every tx went to the local clone.
-- `runs/local-tpjym1-self/whogoes/` — the registry audited by its own tool on the local lane (not filed): 4 rows, every cell grey (`baseline-refused` or `no-visible-effect`). The audit cannot tell yet whether the registry's curator gates hold, and says so instead of guessing. Each registry clone used ≈ 84M gas, so this run is local only.
-- `runs/local-tpjym1/coverage/` — the RecordCoverage tx; `coverage/coverage.txt` — A15 counts over 60 sampled live onyx-1 user realms (counts only, no realm path). Real-realm matrices: 17 live onyx-1 realms scanned as local-lane clones, all complete; one (the oracle above) is public here, the other 16 stay in the private scan log until their authors are told. The five seeded samples are fixtures, not real realms.
-- `runs/local-tpjym1/stress/` — a 32-row, 57 KB synthetic audit filed by a non-curator key (lands on community/ only) and every page that re-reads it rendering under the 3B query gas cap.
-- `demo/local-20261205T032228Z/` — the free pint: admin before/after, the stranger's ClaimPint refused by the token ("unauthorized (origin)"), the owner's ClaimPint hijack, RecordDemo, and `h1-lt-h2.txt` (the audit was filed before the lure was signed).
-- `screens/local-20261205T032238Z/` — gnoweb screenshots of 11 pages at 1280 px and 390 px (@2x) + `report.json` (HTTP status, horizontal overflow, inline SVG count per page): 22/22 HTTP 200, 0 horizontal overflow, 0 broken images.
+- `runs/local-tpjzfk/` — the five sample audits (12/12 vs expected.tsv, 0 false red, 0 false green) and, per target, `payload.wgt1` (what was filed) + `filed-local.json`/`.txt` (the FileAudit receipt and the audit id).
+- `runs/local-tpjzfk-a14/oracle/` — the one non-sample realm audited publicly (A14: its local matrix has only turned-away and not-reproducible cells; listed in `a14-cleared.txt`, and `wgt file` re-checks the run's cells before filing). Source read from onyx-1 with vm/qfile only; every tx went to the local clone.
+- `runs/local-tpjzfk-self/whogoes/` — the registry audited by its own tool on the local lane (not filed): 4 rows, every cell grey (`baseline-refused` or `no-visible-effect`). The audit cannot tell yet whether the registry's curator gates hold, and says so instead of guessing. Each registry clone used ≈ 84M gas, so this run is local only.
+- `runs/local-tpjzfk/coverage/` — the RecordCoverage tx; `coverage/coverage.txt` — A15 counts over 60 sampled live onyx-1 user realms (counts only, no realm path). Real-realm matrices: 17 live onyx-1 realms scanned as local-lane clones, all complete; one (the oracle above) is public here, the other 16 stay in the private scan log until their authors are told. The five seeded samples are fixtures, not real realms.
+- `runs/local-tpjzfk/stress/` — a 32-row, 57 KB synthetic audit filed by a non-curator key (lands on community/ only) and every page that re-reads it rendering under the 3B query gas cap.
+- `demo/local-20261205T034015Z/` — the free pint: admin before/after, the stranger's ClaimPint refused by the token ("unauthorized (origin)"), the owner's ClaimPint hijack, RecordDemo, and `h1-lt-h2.txt` (the audit was filed before the lure was signed).
+- `screens/local-20261205T034037Z/` — gnoweb screenshots of 11 pages at 1280 px and 390 px (@2x) + `report.json` (HTTP status, horizontal overflow, inline SVG count per page): 22/22 HTTP 200, 0 horizontal overflow, 0 broken images.

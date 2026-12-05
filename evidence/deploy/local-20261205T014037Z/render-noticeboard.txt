@@ -1,6 +1,0 @@
-height: 0
-data: # Notice board
-
-notice: welcome
-
-

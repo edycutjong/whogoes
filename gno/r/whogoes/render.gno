@@ -259,7 +259,7 @@ func auditByStr(s string) *Audit {
 
 func laneNote(a *Audit) string {
 	if a.Lane == "dev" {
-		return "> **Local lane.** These hashes are from gnodev at the Onyx commit, not from Onyx; the same audit is re-run on onyx-1 for the judged registry.\n\n"
+		return "> **Local lane.** These hashes are from gnodev at the Onyx commit, not from Onyx; it is not an onyx-1 audit. An onyx-1 audit is filed as its own entry (lane onyx-1) once the registry is live there.\n\n"
 	}
 	return ""
 }
@@ -462,7 +462,7 @@ func featured() (*Audit, *Row) {
 func home() string {
 	var b strings.Builder
 	b.WriteString("# Who goes there?\n\n*" + tagline + "*\n\n")
-	b.WriteString("Every exported function of a realm, called on sandbox clones — never on the original — by impostors: a stranger, a stranger through a hop realm, the owner lured through a hostile realm (and, on the local lane, a stranger's MsgRun script), each compared with the owner's own call. A cell is red only when the impostor reproduced the owner's effect on two fresh clones, with both tx hashes.\n\n")
+	b.WriteString("Every exported crossing function of a realm (and every exported function that writes realm state without crossing, marked open to any realm), called on sandbox clones — never on the original — by impostors: a stranger, a stranger through a hop realm, the owner lured through a hostile realm (and, on the local lane, a stranger's MsgRun script), each compared with the owner's own call. A cell is red only when the impostor reproduced the owner's effect on two fresh clones, with both tx hashes.\n\n")
 	a, r := featured()
 	if a != nil {
 		ids := strconv.FormatUint(a.ID, 10)
@@ -561,7 +561,7 @@ func community() string {
 
 func rules() string {
 	return "# How a cell is decided\n\n" +
-		"Each exported function runs on fresh sandbox clones of the realm, never on the original. `D_owner` = what the owner's own call changes.\n\n" +
+		"Each audited row (an exported crossing function, or an exported state writer that does not cross) runs on fresh sandbox clones of the realm, never on the original. `D_owner` = what the owner's own call changes.\n\n" +
 		"| | State | Rule |\n|---|---|---|\n" +
 		"| ▲ | **LET IN** (red) | the owner's call works, a stranger's direct call is refused by the clone, **and** the impostor's tx succeeded with exactly `D_owner` — on **two fresh clones**, both hashes shown |\n" +
 		"| ■ | **TURNED AWAY** (green) | the impostor's tx failed with a panic **attributed** to the clone (or a `p/` guard it calls) **and** the branch to that panic is decided by who the caller is |\n" +
