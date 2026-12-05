@@ -165,11 +165,11 @@ func Encode(rec *RunRecord, kind, commit string) (string, error) {
 			}
 			var paths []string
 			for _, h := range c.Hashes {
-				p := called[h]
-				if p == "" {
+				path := called[h]
+				if path == "" {
 					return "", fmt.Errorf("%s %s: hash %s not in the run's txs", res.Func, p, h)
 				}
-				paths = append(paths, p)
+				paths = append(paths, path)
 			}
 			lanef := ""
 			if len(c.Hashes) > 0 {
