@@ -35,7 +35,7 @@ hop realm as the wanted caller: 8 0 0 g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug
 --- PASS: ./gno/p/whogoes/z15_empty_realm_path_filetest.gno (gas: 596990)
 === RUN   ./gno/p/whogoes/z16_realm_address_caller_filetest.gno
 --- PASS: ./gno/p/whogoes/z16_realm_address_caller_filetest.gno (gas: 707012, storage: gno.land/r/wgttest/guarded:+10b)
-ok      ./gno/p/whogoes 	0.78s
+ok      ./gno/p/whogoes 	0.77s
 1 1 1
 red green
 true true false
@@ -51,22 +51,25 @@ true true
 true true
 === RUN   TestWallTallies
 --- PASS: TestWallTallies (0.17s)
---- GAS:  1052786135
+--- GAS:  1053071584
 === RUN   TestWallCap
 --- PASS: TestWallCap (0.45s)
---- GAS:  2708340852
+--- GAS:  2706686275
 === RUN   TestHomeSections
---- PASS: TestHomeSections (0.37s)
---- GAS:  2573589070
+--- PASS: TestHomeSections (0.59s)
+--- GAS:  4241174613
 === RUN   TestFindLookup
 --- PASS: TestFindLookup (0.10s)
---- GAS:  602479009
+--- GAS:  602812811
 === RUN   TestGasProbeSeedOnly
 --- PASS: TestGasProbeSeedOnly (0.15s)
 --- GAS:  922633320
 === RUN   TestGasProbeSeedAndHome
---- PASS: TestGasProbeSeedAndHome (0.31s)
---- GAS:  1901387845
+--- PASS: TestGasProbeSeedAndHome (0.34s)
+--- GAS:  1975008797
+=== RUN   TestFixFlip
+--- PASS: TestFixFlip (0.11s)
+--- GAS:  831077340
 === RUN   TestParseRealPayloads
 --- PASS: TestParseRealPayloads (0.14s)
 --- GAS:  858741243
@@ -74,7 +77,7 @@ true true
 --- PASS: TestFreeTextRoundTrip (0.00s)
 --- GAS:  12192021
 === RUN   TestParseRejects
---- PASS: TestParseRejects (0.61s)
+--- PASS: TestParseRejects (0.59s)
 --- GAS:  4170188101
 === RUN   TestStampsOnlyCuratedRedGreen
 --- PASS: TestStampsOnlyCuratedRedGreen (0.08s)
@@ -83,7 +86,7 @@ true true
 --- PASS: TestVerdictLine (0.05s)
 --- GAS:  354511601
 === RUN   TestThirtyTwoRows
---- PASS: TestThirtyTwoRows (0.59s)
+--- PASS: TestThirtyTwoRows (0.68s)
 --- GAS:  3754977137
 === RUN   TestReasonIsNotMarkdown
 --- PASS: TestReasonIsNotMarkdown (0.04s)
@@ -98,17 +101,17 @@ true true
 --- PASS: TestDemoLaneAndHeight (0.00s)
 --- GAS:  7297285
 === RUN   ./gno/r/whogoes/z01_curated_filing_filetest.gno
---- PASS: ./gno/r/whogoes/z01_curated_filing_filetest.gno (gas: 1234870387, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+7476b)
+--- PASS: ./gno/r/whogoes/z01_curated_filing_filetest.gno (gas: 1405802583, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+7483b)
 === RUN   ./gno/r/whogoes/z02_community_filing_filetest.gno
---- PASS: ./gno/r/whogoes/z02_community_filing_filetest.gno (gas: 365862460, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+5166b)
+--- PASS: ./gno/r/whogoes/z02_community_filing_filetest.gno (gas: 370519888, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+5166b)
 === RUN   ./gno/r/whogoes/z03_addcurator_stranger_filetest.gno
---- PASS: ./gno/r/whogoes/z03_addcurator_stranger_filetest.gno (gas: 721354)
+--- PASS: ./gno/r/whogoes/z03_addcurator_stranger_filetest.gno (gas: 724594)
 === RUN   ./gno/r/whogoes/z04_recorddemo_stranger_filetest.gno
---- PASS: ./gno/r/whogoes/z04_recorddemo_stranger_filetest.gno (gas: 805593)
+--- PASS: ./gno/r/whogoes/z04_recorddemo_stranger_filetest.gno (gas: 808833)
 === RUN   ./gno/r/whogoes/z05_curator_added_demo_filetest.gno
---- PASS: ./gno/r/whogoes/z05_curator_added_demo_filetest.gno (gas: 547617978, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+10952b)
+--- PASS: ./gno/r/whogoes/z05_curator_added_demo_filetest.gno (gas: 1062395884, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+10952b)
 === RUN   ./gno/r/whogoes/z06_lane_mismatch_filetest.gno
---- PASS: ./gno/r/whogoes/z06_lane_mismatch_filetest.gno (gas: 21021109)
+--- PASS: ./gno/r/whogoes/z06_lane_mismatch_filetest.gno (gas: 21024349)
 === RUN   ./gno/r/whogoes/z07_note_community_filetest.gno
---- PASS: ./gno/r/whogoes/z07_note_community_filetest.gno (gas: 54496404)
-ok      ./gno/r/whogoes 	4.94s
+--- PASS: ./gno/r/whogoes/z07_note_community_filetest.gno (gas: 54499644)
+ok      ./gno/r/whogoes 	5.55s

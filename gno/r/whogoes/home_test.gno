@@ -87,9 +87,9 @@ func TestWallCap(t *testing.T) {
 
 func TestHomeSections(t *testing.T) {
 	seedLedger(allSamples...)
-	coverage = "Of 60 sampled live onyx-1 user realms: 17 cloneable"
+	coverage, covHead = "Of 60 sampled live onyx-1 user realms: 17 cloneable", "Of 60 sampled live onyx-1 user realms, 17 could be cloned"
 	h := Render("")
-	coverage = ""
+	coverage, covHead = "", ""
 	for _, s := range []string{
 		"## The gate let this one in", "## Who knocks", "## The ledger", "## Keep them out",
 		"<gno-columns>", "<gno-columns-sep>", "<gno-details", "</gno-details>",
@@ -99,6 +99,8 @@ func TestHomeSections(t *testing.T) {
 		"▲ **2** let in",  // owner, lured: tabtoken.SetAdmin + taproom
 		"◐ **1** latent",  // MsgRun: never red, leads with latent
 		"5 of them our own seeded samples",
+		"**Real realms.** Of 60 sampled", // the live-realm result is visible, not only in the details
+		"Filed: 5 seeded samples.",        // zero buckets are left out
 	} {
 		if !strings.Contains(h, s) {
 			t.Errorf("home has no %q", s)
@@ -113,8 +115,15 @@ func TestHomeSections(t *testing.T) {
 	if n := strings.Count(h, "<gno-frame>"); n != 4 || n != strings.Count(h, "</gno-frame>") {
 		t.Errorf("home has %d impostor cards (want 4, closed)", n)
 	}
-	if o, c := strings.Count(h, "<gno-columns>"), strings.Count(h, "</gno-columns>"); o != 2 || c != 2 {
-		t.Errorf("home has %d/%d column grids (want two rows of two cards)", o, c)
+	grids := 2 // two rows of two cards, plus the fix flip's pair when the featured row has one
+	if strings.Contains(h, "#### One edit turns this attack away") {
+		grids = 3
+	}
+	if o, c := strings.Count(h, "<gno-columns>"), strings.Count(h, "</gno-columns>"); o != grids || c != grids {
+		t.Errorf("home has %d/%d column grids (want %d)", o, c, grids)
+	}
+	if strings.Contains(h, "0 self-audit") || strings.Contains(h, "Filed here") {
+		t.Errorf("home still prints zero filing buckets")
 	}
 	// the featured red row still leads the page (A13)
 	if strings.Index(h, "## The gate let this one in") > strings.Index(h, "## Who knocks") {
@@ -134,7 +143,7 @@ func TestFindLookup(t *testing.T) {
 		t.Errorf("/r/ shorthand not normalised")
 	}
 	off := Render("find?target=" + url.QueryEscape("gno.land/r/alice/token"))
-	if !strings.Contains(off, "No curated audit of `gno.land/r/alice/token`") || !strings.Contains(off, "wgt audit gno.land/r/alice/token --lane local --source onyx --out ~/wgt-runs/token") {
+	if !strings.Contains(off, "No curated audit of `gno.land/r/alice/token`") || !strings.Contains(off, "wgt audit gno.land/r/alice/token \\\n  --lane local --source onyx \\\n  --out ~/wgt-runs/token") {
 		t.Errorf("unfiled realm:\n%s", off)
 	}
 	for _, bad := range []string{
@@ -172,7 +181,7 @@ func TestGasProbeSeedAndHome(t *testing.T) {
 }
 
 // The fix flip shows the featured red cell as deployed (LET IN) and on the
-// fixed clone (TURNED AWAY), with the class's one-line edit; never for a
+// fixed clone (TURNED AWAY), with the class's edit; never for a
 // community filing or a row without a verified fix.
 func TestFixFlip(t *testing.T) {
 	a := parse(payload_tabtoken, "dev")
@@ -181,21 +190,40 @@ func TestFixFlip(t *testing.T) {
 	if r.FixProof == "" {
 		t.Fatalf("tabtoken SetAdmin has no fix proof in the test payload")
 	}
-	f := fixFlip(a, r)
-	if strings.Count(f, `<use href="#li"`) != 1 || strings.Count(f, `<use href="#ta"`) != 1 {
-		t.Errorf("fix flip stamps: %d LET IN, %d TURNED AWAY", strings.Count(f, `<use href="#li"`), strings.Count(f, `<use href="#ta"`))
+	before, after := fixFlip(a, r)
+	if strings.Count(before, `<use href="#li"`) != 1 || strings.Count(after, `<use href="#ta"`) != 1 ||
+		strings.Contains(before, `<use href="#ta"`) || strings.Contains(after, `<use href="#li"`) {
+		t.Errorf("fix flip: LET IN belongs on the as-deployed panel, TURNED AWAY on the fixed one")
 	}
-	for _, w := range []string{"unsafe.OriginCaller()", "cur.Previous().Address()", "owner, lured through a hostile realm", "fixed clone, same attack", "two fresh clones"} {
-		if !strings.Contains(f, w) {
-			t.Errorf("fix flip has no %q", w)
+	for _, w := range []string{"AS DEPLOYED · SetAdmin", "unsafe.OriginCaller()", "owner, lured through a hostile realm", "two fresh clones"} {
+		if !strings.Contains(before, w) {
+			t.Errorf("as-deployed panel has no %q", w)
 		}
 	}
+	for _, w := range []string{"FIXED CLONE · SAME ATTACK", "cur.Previous().Address()", "refused · " + trunc(r.FixProof, 11)} {
+		if !strings.Contains(after, w) {
+			t.Errorf("fixed-clone panel has no %q", w)
+		}
+	}
+	if (r.FixBaseline != "") != strings.Contains(after, "owner's own call still works") {
+		t.Errorf("fixed-clone panel claims the owner's call without a B| hash, or omits it with one")
+	}
+	if strings.Contains(before+after, "ONE LINE") || strings.Contains(before+after, "one line") {
+		t.Errorf("the fix check may change more than one line (every site, plus an unused import)")
+	}
 	a.Curated = false
-	if fixFlip(a, r) != "" {
+	if x, _ := fixFlip(a, r); x != "" {
 		t.Errorf("community filing got a fix flip")
 	}
 	a.Curated = true
-	if fixFlip(a, a.Rows[2]) != "" { // Transfer: no red, no fix
+	if x, _ := fixFlip(a, a.Rows[2]); x != "" { // Transfer: no red, no fix
 		t.Errorf("row without a verified fix got a fix flip")
+	}
+	tp := parse(payload_taproom, "dev")
+	tp.Curated = true
+	for _, row := range tp.Rows {
+		if x, _ := fixFlip(tp, row); x != "" && row.Cells[2].State == "red" && row.Cells[3].State == "red" {
+			t.Errorf("%s: red in two columns, but the single F| hash got a flip", row.Func)
+		}
 	}
 }

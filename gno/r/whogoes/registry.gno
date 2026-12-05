@@ -85,6 +85,7 @@ var (
 	nCurated int
 	demo     *Demo
 	coverage string // A15 coverage line, built from validated counts
+	covHead  string // its headline, shown above the collapsed full line on home
 )
 
 func init() { curators.Set(string(admin), true) }
@@ -177,6 +178,8 @@ func RecordCoverage(cur realm, payload string) {
 		coverage += " (" + top + ")"
 	}
 	coverage += " · " + n[4] + " let-in (red) cells · " + n[5] + " open cells — realm names withheld until their authors are told"
+	covHead = "Of " + n[0] + " sampled live onyx-1 user realms, " + n[1] + " could be cloned and " + n[2] + " had a row a sandbox can decide: " +
+		n[4] + " let-in (red) cells, " + n[5] + " open cells."
 }
 
 // IsCurator reports whether a may file curated audits and record the demo.

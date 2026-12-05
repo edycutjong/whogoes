@@ -8,7 +8,7 @@ import (
 
 // Version is the registry release. scripts/freeze.sh deploys only a clean
 // tree whose HEAD carries the git tag v<Version>.
-const Version = "1.0.0"
+const Version = "1.0.1"
 
 // maxWall caps the curated audits drawn on the home wall: each one is a
 // payload parse, and Render runs under the 3B query gas cap.
@@ -205,7 +205,7 @@ func wallAlt(rows []wallRow, drawn string) string {
 	if len(parts) > 0 {
 		alt += ": " + strings.Join(parts, "; ")
 	}
-	return alt + "; every other cell turned away, blocked or not reproducible"
+	return alt + "; every other judged cell turned away, blocked or not reproducible (cells a persona did not try are dashes)"
 }
 
 // tallyLine is one impostor column's count on the drawn ledger: its lead
@@ -251,15 +251,27 @@ func findForm() string {
 func home() string {
 	var b strings.Builder
 	b.WriteString("# Who goes there?\n\n*" + tagline + "*\n\n")
-	b.WriteString("**Point it at a realm. It clones the realm into a sandbox, calls its state-changing functions as the owner, then sends impostors after the same effect. An impostor who gets it through a hop realm or by luring the owner is stamped LET IN, with the two tx hashes that prove it.**\n\n")
-	b.WriteString("A stranger knocks first: a function that lets the stranger in is marked open, never red, and one that turns the stranger away is tried three more ways round its guard. A function that reaches another realm is grey, because a sandbox cannot reproduce it; one that writes state without crossing has no owner call to copy and is knocked on by impostors only. The originals are read, never called.\n\n")
+	b.WriteString("**Point it at a realm. It clones the realm into a sandbox, calls its crossing state-changing functions as the owner, then sends impostors after the same effect. An impostor who gets the owner's effect through a hop realm or by luring the owner, on two fresh clones, is stamped LET IN, with the two tx hashes that prove it.**\n\n")
+	b.WriteString("A stranger knocks first and is never stamped: a function that hands the stranger the owner's effect is marked open; one whose own code keeps the effect from the stranger is tried three more ways round its guard. A function that reaches another realm is grey: a sandbox cannot reproduce it. A non-crossing writer has no owner call to copy, so only impostors knock, and one a hop realm can write is open to any realm, never LET IN. The originals are read, never called.\n\n")
 
 	a, r := featured()
 	if a != nil && r != nil {
 		ids := strconv.FormatUint(a.ID, 10)
 		b.WriteString("## The gate let this one in\n\n")
-		b.WriteString(laneNote(a))
+		note := laneNote(a)
+		if a.Kind == "seeded" { // said before the proof, so nobody reads a fixture as a find
+			if note != "" {
+				note = strings.TrimSuffix(note, "\n\n") + "\n>\n"
+			}
+			note += "> **One of our own seeded samples.** We wrote `" + shortName(a.Target) + "` with this flaw on purpose, to test the method against a known answer. What a scan of live realms found is under The ledger.\n\n"
+		}
+		b.WriteString(note)
 		b.WriteString("![gate ledger: " + r.Func + "](" + dataURI(ledger(a, r)) + ")\n\n")
+		if before, after := fixFlip(a, r); before != "" {
+			b.WriteString("#### One edit turns this attack away\n\n")
+			b.WriteString("<gno-columns>\n\n![" + r.Func + " as deployed: LET IN on two fresh clones](" + dataURI(before) + ")\n\n<gno-columns-sep>\n\n")
+			b.WriteString("![" + r.Func + " on a fixed clone: the same attack TURNED AWAY, the owner's own call still works](" + dataURI(after) + ")\n\n</gno-columns>\n\n")
+		}
 		for _, ci := range cellCols(a)[1:] {
 			c := r.Cells[ci]
 			if c.State == "red" {
@@ -268,7 +280,11 @@ func home() string {
 			}
 		}
 		if r.FixProof != "" {
-			b.WriteString("- fix verified: the same attack is refused on a fixed clone, " + hashLink(a.Lane, r.FixProof) + "\n")
+			b.WriteString("- fix verified on a fixed clone: the same attack is refused, " + hashLink(a.Lane, r.FixProof))
+			if r.FixBaseline != "" {
+				b.WriteString("; the owner's own call still works, " + hashLink(a.Lane, r.FixBaseline))
+			}
+			b.WriteString("\n")
 		}
 		b.WriteString("- filed at height **" + strconv.FormatInt(a.Height, 10) + "**")
 		if demo != nil && demo.Token == a.Target {
@@ -278,9 +294,6 @@ func home() string {
 			}
 		}
 		b.WriteString("\n\n")
-		if f := fixFlip(a, r); f != "" {
-			b.WriteString("![" + r.Func + " before and after its verified fix: LET IN as deployed, TURNED AWAY with one line changed](" + dataURI(f) + ")\n\n")
-		}
 		b.WriteString("<gno-button href=\"" + link("a/"+ids) + "\" label=\"The whole matrix\" /> <gno-button href=\"" + link("a/"+ids+"/f/"+r.Func) + "\" label=\"Every hash for " + r.Func + "\" variant=\"outline\" />\n\n")
 	}
 	b.WriteString("<gno-button href=\"" + link("find") + "\" label=\"Look a realm up\" variant=\"outline\" /> <gno-button href=\"#keep-them-out\" label=\"Audit yours, guard yours\" variant=\"outline\" />\n\n")
@@ -297,7 +310,7 @@ func home() string {
 	if nCurated > len(rows) {
 		over = "the " + strconv.Itoa(len(rows)) + " newest of " + strconv.Itoa(nCurated) + " curated audits below"
 	}
-	b.WriteString("Each crossing function is called on fresh clones: first by the owner, directly, which sets the effect to beat; then by a stranger and, if the stranger is turned away, by up to three more impostors. Tallies count cells over " + over + " (" + strconv.Itoa(nSeeded) + " of them our own seeded samples, written with a known expected matrix).\n\n")
+	b.WriteString("Each crossing function is called on fresh clones: first by the owner, directly, which sets the effect to beat; then by a stranger and, if the stranger does not get that effect and no refusal came from outside the clone, by up to three more impostors. Tallies count cells over " + over + " (" + strconv.Itoa(nSeeded) + " of them our own seeded samples, written with a known expected matrix).\n\n")
 	b.WriteString("<gno-columns>\n")
 	b.WriteString(knockCard("user", "Stranger, direct",
 		"A MsgCall from a key that owns nothing.",
@@ -309,7 +322,7 @@ func home() string {
 	b.WriteString("</gno-columns>\n\n<gno-columns>\n") // two rows of two: four cards never fit one row of the content column
 	b.WriteString(knockCard("warning-triangle", "Owner, lured through a hostile realm",
 		"**The headline.** The owner signs one tx on a stranger's page; that realm calls the clone with the attacker's arguments. The tx origin is still the owner.",
-		"Does a guard trust unsafe.OriginCaller()?", tallyLine(tally[3], leadState[3])))
+		"Does a guard trust the signer, or any realm, while the owner signs?", tallyLine(tally[3], leadState[3])))
 	b.WriteString("<gno-columns-sep>\n")
 	msgRun := "Local lane only: onyx-1 does not accept MsgRun from strangers, so this column runs on gnodev."
 	if dev {
@@ -350,7 +363,20 @@ func home() string {
 		}
 		b.WriteString("![" + wallAlt(rows, drawn) + "](" + dataURI(wallSVG(rows, tally, dev)) + ")\n\n")
 	}
-	b.WriteString("Filed here: " + strconv.Itoa(seeded) + " seeded fixtures · " + strconv.Itoa(self) + " self-audit · " + strconv.Itoa(third) + " third-party\n\n")
+	// non-zero buckets only, and the community filings beside them, so the
+	// line adds up to the footer's Count()
+	var kinds []string
+	for _, k := range []struct {
+		n    int
+		word string
+	}{{seeded, "seeded samples"}, {self, "self-audit"}, {third, "third-party"}, {Count() - nCurated, "community (unverified)"}} {
+		if k.n > 0 {
+			kinds = append(kinds, strconv.Itoa(k.n)+" "+k.word)
+		}
+	}
+	if len(kinds) > 0 {
+		b.WriteString("Filed: " + strings.Join(kinds, " · ") + ".\n\n")
+	}
 	// a list, not a table: one line per audit reads at 390 px too
 	curated.ReverseIterate("", "", func(_ string, v any) bool {
 		b.WriteString("- " + entryLine(v.(*Audit)) + "\n")
@@ -358,7 +384,10 @@ func home() string {
 	})
 	b.WriteString("\n*▲ let in · ■ turned away · □ blocked · ◇ open · ◐ latent (local lane) · ○ not reproducible. Lane and heights on each audit page.*\n\n")
 	if coverage != "" {
-		b.WriteString("<gno-details summary=\"Real realms: what a scan of live onyx-1 realms found\">\n\n" + coverage + "\n\n</gno-details>\n\n")
+		if covHead != "" {
+			b.WriteString("**Real realms.** " + covHead + " Names withheld until their authors are told.\n\n")
+		}
+		b.WriteString("<gno-details summary=\"The full scan of live onyx-1 realms\">\n\n" + coverage + "\n\n</gno-details>\n\n")
 	}
 
 	b.WriteString("## Keep them out\n\n")
@@ -366,7 +395,7 @@ func home() string {
 	b.WriteString("```go\nimport \"gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes\"\n\nfunc SetAdmin(cur realm, a address) {\n\twhogoes.MustBeCaller(admin, cur) // the direct caller, never the tx origin\n\tadmin = a\n}\n```\n\n")
 	b.WriteString("Three guards, each checking `rlm.IsCurrent()` first. This registry's own `AddCurator` uses one.\n\n")
 	b.WriteString("#### <gno-icon name=\"terminal\" /> Audit your realm\n\n")
-	b.WriteString("```bash\nwgt audit gno.land/r/you/realm --lane local --source onyx --out ~/wgt-runs/realm\n```\n\n")
+	b.WriteString("```bash\nwgt audit gno.land/r/you/realm \\\n  --lane local --source onyx \\\n  --out ~/wgt-runs/realm\n```\n\n")
 	b.WriteString("Reads the source on onyx-1, probes clones on a local gnodev chain at the Onyx commit and writes the matrix (run.json + every raw receipt) to the `--out` directory, outside the repo; the original is never called. Setup (gno at the Onyx commit, six local keys) is in the repo's README. Filing here is the curator's: `wgt file` publishes our own realms and third-party runs cleared by the disclosure rule. Any address can still call `FileAudit`; such a filing is listed, unverified, under community filings.\n\n")
 
 	b.WriteString("<gno-button href=\"" + link("guards") + "\" label=\"Guard package\" /> <gno-button href=\"" + link("rules") + "\" label=\"How a cell is decided\" variant=\"outline\" /> <gno-button href=\"" + link("community") + "\" label=\"Community filings\" variant=\"outline\" />\n\n")
@@ -398,7 +427,7 @@ func find(q string) string {
 			b.WriteString("<gno-button href=\"" + link("a/"+strconv.FormatUint(id, 10)) + "\" label=\"Open the matrix\" />\n\n")
 		} else {
 			b.WriteString("No curated audit of `" + t + "` on this ledger yet. The curator files its own runs only; a third-party realm's red is published only after its author has been told.\n\n")
-			b.WriteString("Audit it yourself (only a clone is ever called):\n\n```bash\nwgt audit " + t + " --lane local --source onyx --out ~/wgt-runs/" + shortName(strings.TrimSuffix(t, "/")) + "\n```\n\n")
+			b.WriteString("Audit it yourself (the original is never called):\n\n```bash\nwgt audit " + t + " \\\n  --lane local --source onyx \\\n  --out ~/wgt-runs/" + shortName(strings.TrimSuffix(t, "/")) + "\n```\n\n")
 			b.WriteString("Filings by other addresses are listed, unverified, under [community filings](" + link("community") + ").\n\n")
 		}
 	}

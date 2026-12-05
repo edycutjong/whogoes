@@ -1,4 +1,4 @@
-# tests · 2026-12-05T07:26:14Z · go go1.25.6 · gno 296f29a
+# tests · 2026-12-05T08:09:45Z · go go1.25.6 · gno 296f29a
 go test functions passed: 62  failed: 0
-gno tests (p/ + r/ whogoes, unit + filetests) passed: 39  failed: 0
+gno tests (p/ + r/ whogoes, unit + filetests) passed: 40  failed: 0
 gno lint exit: 0

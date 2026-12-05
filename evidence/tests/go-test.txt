@@ -23,7 +23,7 @@
 === RUN   TestResumeRerunsUnjudgedRows
 --- PASS: TestResumeRerunsUnjudgedRows (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/cmd/wgt	0.019s
+ok  	github.com/edycutjong/whogoes/cmd/wgt	0.016s
 === RUN   TestSamples
 --- PASS: TestSamples (0.00s)
 === RUN   TestTransitiveExternal
@@ -38,7 +38,7 @@ ok  	github.com/edycutjong/whogoes/cmd/wgt	0.019s
 === RUN   TestDotImportedRealmIsOpaque
 --- PASS: TestDotImportedRealmIsOpaque (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/analyze	0.024s
+ok  	github.com/edycutjong/whogoes/internal/analyze	0.017s
 === RUN   TestKnownAddresses
 --- PASS: TestKnownAddresses (0.00s)
 === RUN   TestRejects
@@ -46,7 +46,7 @@ ok  	github.com/edycutjong/whogoes/internal/analyze	0.024s
 === RUN   TestRealmAddress
 --- PASS: TestRealmAddress (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/bech32	0.008s
+ok  	github.com/edycutjong/whogoes/internal/bech32	0.009s
 === RUN   TestClassifyTable
 --- PASS: TestClassifyTable (0.00s)
 === RUN   TestRedNeedsTwoCandidates
@@ -75,7 +75,7 @@ ok  	github.com/edycutjong/whogoes/internal/classify	0.012s
 === RUN   TestAsCallerBoundaries
 --- PASS: TestAsCallerBoundaries (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/fingerprint	0.009s
+ok  	github.com/edycutjong/whogoes/internal/fingerprint	0.011s
 === RUN   TestParseReceipts
 --- PASS: TestParseReceipts (0.00s)
 === RUN   TestParseSimulationRefusal
@@ -85,11 +85,11 @@ ok  	github.com/edycutjong/whogoes/internal/fingerprint	0.009s
 === RUN   TestPanicTextCannotForgeLanded
 --- PASS: TestPanicTextCannotForgeLanded (0.00s)
 === RUN   TestWaitAbove
---- PASS: TestWaitAbove (1.62s)
+--- PASS: TestWaitAbove (1.61s)
 === RUN   TestSequenceRace
 --- PASS: TestSequenceRace (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/gnokey	1.628s
+ok  	github.com/edycutjong/whogoes/internal/gnokey	1.619s
 === RUN   TestOwned
 --- PASS: TestOwned (0.00s)
 === RUN   TestFee
@@ -97,7 +97,7 @@ ok  	github.com/edycutjong/whogoes/internal/gnokey	1.628s
 === RUN   TestFeeRoundsUp
 --- PASS: TestFeeRoundsUp (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/lane	0.010s
+ok  	github.com/edycutjong/whogoes/internal/lane	0.008s
 === RUN   TestArgPolicy
 --- PASS: TestArgPolicy (0.00s)
 === RUN   TestHelperAndRunScript
@@ -115,7 +115,7 @@ ok  	github.com/edycutjong/whogoes/internal/lane	0.010s
 === RUN   TestFixRealmTrustAcrossFilesAndLoneSink
 --- PASS: TestFixRealmTrustAcrossFilesAndLoneSink (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/probe	0.009s
+ok  	github.com/edycutjong/whogoes/internal/probe	0.012s
 === RUN   TestA5Locked
 --- PASS: TestA5Locked (0.00s)
 === RUN   TestMoreShapes
@@ -131,7 +131,7 @@ ok  	github.com/edycutjong/whogoes/internal/probe	0.009s
 === RUN   TestEarlyReturnGuard
 --- PASS: TestEarlyReturnGuard (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/refusal	0.010s
+ok  	github.com/edycutjong/whogoes/internal/refusal	0.011s
 === RUN   TestSingleLiteral
 --- PASS: TestSingleLiteral (0.00s)
 === RUN   TestTwoLiteralsAdminVar
