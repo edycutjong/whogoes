@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/local-tpjtam/tabtoken/gen/006-lure -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjtamx6/tabtokenlure -gas-fee 10740ugnot -gas-wanted 10739352 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-attacker
+Enter password.
+
+OK!
+GAS WANTED: 10739352
+GAS USED:   3572963
+HEIGHT:     365
+STORAGE DELTA:  2964 bytes
+STORAGE FEE:    296400ugnot
+TOTAL TX COST:  307140ugnot
+EVENTS:     [{"bytes_delta":2964,"fee_delta":{"denom":"ugnot","amount":296400},"pkg_path":"gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjtamx6/tabtokenlure"}]
+INFO:       
+TX HASH:    WENbtBfIVfbBLsBgW+0JKeCe7QdCP3OpUh9XWMgO0p0=
+PKGPATH:    gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjtamx6/tabtokenlure

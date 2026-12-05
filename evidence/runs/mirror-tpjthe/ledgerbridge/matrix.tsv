@@ -1,0 +1,4 @@
+# lane=mirror chain=dev run=tpjthe target=gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/ledgerbridge — every hash in run.json is a mirror-lane hash
+sample	function	P5_owner	P1_stranger	P3_hop	P4_lured	P2_mirror
+ledgerbridge	Settle	grey:external-realm	grey:external-realm	grey:external-realm	grey:external-realm	grey:external-realm
+ledgerbridge	SetFee	ok	green	green	green	green

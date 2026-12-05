@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/local-tpjtam/taproom/gen/017-hop -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjtamx17/taproomhop -gas-fee 10874ugnot -gas-wanted 10873254 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-hopper
+Enter password.
+
+OK!
+GAS WANTED: 10873254
+GAS USED:   3624463
+HEIGHT:     557
+STORAGE DELTA:  2945 bytes
+STORAGE FEE:    294500ugnot
+TOTAL TX COST:  305374ugnot
+EVENTS:     [{"bytes_delta":2945,"fee_delta":{"denom":"ugnot","amount":294500},"pkg_path":"gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjtamx17/taproomhop"}]
+INFO:       
+TX HASH:    XCrgU/n7AgPdIrXdeqcHYAYLvfpVHoekNc0Qaql3XFE=
+PKGPATH:    gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjtamx17/taproomhop

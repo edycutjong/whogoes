@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/local-tpjt45/tabtoken/gen/012-clone -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjt45x12/tabtoken -gas-fee 50000ugnot -gas-wanted 50000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+OK!
+GAS WANTED: 50000000
+GAS USED:   5214183
+HEIGHT:     53
+STORAGE DELTA:  10882 bytes
+STORAGE FEE:    1088200ugnot
+TOTAL TX COST:  1138200ugnot
+EVENTS:     [{"bytes_delta":10882,"fee_delta":{"denom":"ugnot","amount":1088200},"pkg_path":"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjt45x12/tabtoken"}]
+INFO:       
+TX HASH:    SkBf3H9LbRUh33S5+hhBdXopvXN2epZyVfID7rSGM0g=
+PKGPATH:    gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjt45x12/tabtoken

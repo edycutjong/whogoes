@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/mirror-tpjthe/strongbox/gen/003-hop -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjthex3/strongboxhop -gas-fee 10591ugnot -gas-wanted 10590882 -chainid dev -remote http://127.0.0.1:46657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-hopper
+Enter password.
+
+OK!
+GAS WANTED: 10590882
+GAS USED:   3790571
+HEIGHT:     99
+STORAGE DELTA:  4464 bytes
+STORAGE FEE:    446400ugnot
+TOTAL TX COST:  456991ugnot
+EVENTS:     [{"bytes_delta":4464,"fee_delta":{"denom":"ugnot","amount":446400},"pkg_path":"gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjthex3/strongboxhop"}]
+INFO:       
+TX HASH:    KbvAaBKo5SFmpMWDdrG3z4/CvDJLqRQexCnBCXmSWUU=
+PKGPATH:    gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjthex3/strongboxhop

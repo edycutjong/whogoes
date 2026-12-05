@@ -1,0 +1,30 @@
+# gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjtamx3/strongboxlure -func Withdraw -gas-fee 2139ugnot -gas-wanted 2138724 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+GAS WANTED: 2138724
+GAS USED:   1432678
+HEIGHT:     453
+EVENTS:     []
+INFO:       vm.version=develop
+TX HASH:    IZYanwmXHMAi+KFm4aISyYo1ZRkXdp6hpGyskVhF6hs=
+--= Error =--
+Data: not the keeper
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"not the keeper", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: not the keeper
+Stacktrace:
+panic: not the keeper
+Withdraw at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjtamx3/strongbox/strongbox.gno:29
+Withdraw at gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjtamx3/strongboxlure/strongboxlure.gno:15
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+    4  toolchain/runtime/panic.go:783
+... 27 more lines elided,events:[]
+--= /Error =--
+
