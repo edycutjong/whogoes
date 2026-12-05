@@ -1,0 +1,12 @@
+# scripts/sample-qpaths.sh, run 2026-12-05T11:53:58Z (read-only ABCI queries on onyx-1, no transaction)
+# the 60 paths the real-realm scan used hash to bca60729b39e7fdfd4b6fa0ee5400bd6120f3c161a134ce559aee4926b79866c
+
+$ scripts/sample-qpaths.sh --height 1630115
+rpc https://rpc.onyx.testnets.gno.land:443 · height 1630115 · listing rows 1000
+rows taken: 60 (1,13,25, … 709)
+selection sha256: bca60729b39e7fdfd4b6fa0ee5400bd6120f3c161a134ce559aee4926b79866c
+
+$ scripts/sample-qpaths.sh   # latest height: the listing has grown, so the sample shifts
+rpc https://rpc.onyx.testnets.gno.land:443 · height latest · listing rows 1000
+rows taken: 60 (1,13,25, … 709)
+selection sha256: 764ece907f566d719aa86192990eb7a06ab031bee2db7ceac1faf4551094b512
