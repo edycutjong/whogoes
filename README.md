@@ -4,7 +4,7 @@
   <p><em>Ironclad reads the code; Who Goes There calls it.</em></p>
   <img src="docs/assets/readme-hero.png" alt="Who Goes There — a function × persona matrix where the cell that lets a lured owner in is red, with the transaction hash that proves it" width="100%">
 
-  <p><strong>A Gno realm that trusts <code>unsafe.OriginCaller()</code> can be taken over by any realm its admin ever touches.</strong> <code>wgt audit</code> clones a realm into a sandbox, sends real transactions at every exported crossing function as five personas (the owner's own call as baseline, plus four impostor paths), and files a <code>Render()</code> matrix where every red cell carries the two transaction hashes that prove it. Everything below ran on a local gnodev chain built from the Onyx commit; nothing is deployed on the Onyx testnet yet (see <a href="#%EF%B8%8F-live-deployment">Live Deployment</a>).</p>
+  <p><strong>A Gno realm that trusts <code>unsafe.OriginCaller()</code> can be taken over by any realm its admin ever touches.</strong> <code>wgt audit</code> clones a realm into a sandbox, sends real transactions at each exported crossing function it can reproduce on the clone as five personas (the owner's own call as baseline, plus four impostor paths) and writes the matrix; <code>wgt file</code> files it as a <code>Render()</code> matrix where every red cell carries the two transaction hashes that prove it. Every transaction below ran on a local gnodev chain built from the Onyx commit (onyx-1 was only read); nothing is deployed on the Onyx testnet yet (see <a href="#%EF%B8%8F-live-deployment">Live Deployment</a>).</p>
 
   <br/>
 
@@ -56,7 +56,7 @@ Core named the first class itself: at the Onyx commit, `OriginCaller` lives in `
 1. reads the realm's source from chain (`vm/qfile`) and its typed ABI (`vm/qfuncs`);
 2. deploys an identical **clone under our sandbox namespace**, with hard-coded addresses rewritten to sandbox personas, every rewritten line reported;
 3. generates a hop realm and a hostile realm for that clone;
-4. sends **real transactions** at every exported crossing function as five personas;
+4. sends **real transactions** at every exported crossing function it can reproduce on a clone (functions that reach another r/ realm get none) as five personas;
 5. classifies each cell by comparing the persona's effect with the owner's own call;
 6. files the result in the registry realm `r/<ns>/whogoes`, whose `Render()` is the function × persona matrix, with a one-line fix per red cell.
 
