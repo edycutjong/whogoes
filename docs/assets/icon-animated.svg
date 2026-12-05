@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Who Goes There — calls every exported function as five impostors. The owner signs one free pint; the gate that turned away every stranger in green stamps LET IN in red.">
+<!-- STORYBOARD (dur 6s — must equal this file's single master dur)
+  0-10%   steady state: wood plate, lantern rim, ledger rules, three green turned-away cells, an empty dashed stamp slot (poster = the mark minus the verdict)
+  10-25%  trigger:      the watchman's lamp knocks along the three cells; each flashes and stays green (turned away)      data-story="beat-2"
+  25-55%  mechanism:    The owner signs one free pint; the gate that turned away every stranger in green stamps LET IN in red.      data-story="beat-3"
+  55-80%  resolution:   the LET IN stamp stays inked; a red glow breathes under it (held state persists)               data-story="beat-4"
+  80-100% breathe + seam fade (story layer out 93-99%, back to the poster)
+-->
+<title>Who Goes There</title>
+<defs><radialGradient id="ic-plate" cx="70%" cy="22%" r="95%"><stop offset="0" stop-color="var(--rule, #3A3128)"/><stop offset=".55" stop-color="var(--wood, #231D17)"/><stop offset="1" stop-color="var(--ink, #15120F)"/></radialGradient>
+<filter id="ic-glow" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<style>
+[data-story]{transform-box:fill-box;transform-origin:center}
+.slam{animation:slam 6s linear infinite}
+.breath{animation:breath 6s ease-in-out infinite}
+@keyframes slam{0%,30%{opacity:0;transform:scale(1.9) rotate(-9deg);animation-timing-function:cubic-bezier(.5,0,.9,.4)}
+ 35%{opacity:1;transform:scale(.93) rotate(1deg);animation-timing-function:cubic-bezier(.2,1.4,.4,1)}
+ 39%,93%{opacity:1;transform:scale(1) rotate(0)} 99%,100%{opacity:0;transform:scale(1) rotate(0)}}
+@keyframes breath{0%,40%{opacity:0} 55%{opacity:.55} 68%{opacity:.25} 80%{opacity:.5} 93%{opacity:.3} 99%,100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.keep{opacity:1!important}}
+</style>
+<rect x="16" y="16" width="480" height="480" rx="76" fill="url(#ic-plate)"/>
+<rect x="22" y="22" width="468" height="468" rx="70" fill="none" stroke="var(--lantern, #E9A93B)" stroke-width="10"/>
+<path d="M74 214H438M74 430H438" stroke="var(--rule, #3A3128)" stroke-width="6" stroke-linecap="round"/>
+<rect x="96" y="92" width="96" height="96" rx="8" fill="var(--turned-away-ink, #3E9B67)"/>
+<rect x="208" y="92" width="96" height="96" rx="8" fill="var(--turned-away-ink, #3E9B67)"/>
+<rect x="320" y="92" width="96" height="96" rx="8" fill="var(--turned-away-ink, #3E9B67)"/>
+<rect x="94" y="250" width="324" height="144" rx="10" fill="none" stroke="var(--muted, #A79C88)" stroke-width="4" stroke-dasharray="10 12" opacity=".45" transform="rotate(-4 256 322)"/>
+<g data-story="beat-2" opacity="0">
+  <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.10;0.12;0.24;0.27;1" dur="6s" repeatCount="indefinite"/>
+  <circle cx="144" cy="140" r="64" fill="none" stroke="var(--lantern, #E9A93B)" stroke-width="6">
+    <animate attributeName="cx" values="144;144;256;368;368" keyTimes="0;0.12;0.17;0.22;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+</g>
+<g data-story="beat-4" class="breath" opacity="0" filter="url(#ic-glow)"><g transform="rotate(-4 256 322)"><rect x="88" y="244" width="336" height="156" rx="12" fill="#D9472F" opacity=".55"/></g></g>
+<g transform="rotate(-4 256 322)">
+<g data-story="beat-3" class="slam keep" opacity="0">
+<rect x="88" y="244" width="336" height="156" rx="12" fill="none" stroke="var(--accent, #D9472F)" stroke-width="18"/>
+<rect x="114" y="270" width="284" height="104" rx="6" fill="none" stroke="var(--accent, #D9472F)" stroke-width="7"/>
+<path d="M256 282 L310 362 L202 362 Z" fill="var(--accent, #D9472F)"/>
+</g>
+</g>
+<g data-story="beat-3" opacity="0">
+  <animate attributeName="opacity" values="0;0;0.9;0;0" keyTimes="0;0.34;0.36;0.50;1" dur="6s" repeatCount="indefinite"/>
+  <circle cx="256" cy="322" r="40" fill="none" stroke="#D9472F" stroke-width="5">
+    <animate attributeName="r" values="40;40;40;230;230" keyTimes="0;0.34;0.36;0.50;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+</g>
+</svg>

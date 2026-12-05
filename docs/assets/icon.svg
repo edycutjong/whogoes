@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Who Goes There — three knocks turned away, one stamped LET IN">
+<title>Who Goes There</title>
+<defs><radialGradient id="ic-plate" cx="70%" cy="22%" r="95%"><stop offset="0" stop-color="var(--rule, #3A3128)"/><stop offset=".55" stop-color="var(--wood, #231D17)"/><stop offset="1" stop-color="var(--ink, #15120F)"/></radialGradient></defs>
+<rect x="16" y="16" width="480" height="480" rx="76" fill="url(#ic-plate)"/>
+<rect x="22" y="22" width="468" height="468" rx="70" fill="none" stroke="var(--lantern, #E9A93B)" stroke-width="10"/>
+<path d="M74 214H438M74 430H438" stroke="var(--rule, #3A3128)" stroke-width="6" stroke-linecap="round"/>
+<rect x="96" y="92" width="96" height="96" rx="8" fill="var(--turned-away-ink, #3E9B67)"/>
+<rect x="208" y="92" width="96" height="96" rx="8" fill="var(--turned-away-ink, #3E9B67)"/>
+<rect x="320" y="92" width="96" height="96" rx="8" fill="var(--turned-away-ink, #3E9B67)"/>
+<g transform="rotate(-4 256 322)">
+<rect x="88" y="244" width="336" height="156" rx="12" fill="none" stroke="var(--accent, #D9472F)" stroke-width="18"/>
+<rect x="114" y="270" width="284" height="104" rx="6" fill="none" stroke="var(--accent, #D9472F)" stroke-width="7"/>
+<path d="M256 282 L310 362 L202 362 Z" fill="var(--accent, #D9472F)"/>
+</g>
+</svg>
