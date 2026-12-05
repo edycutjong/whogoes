@@ -610,7 +610,10 @@ func (a *auditor) scrub(r *gnokey.Receipt) {
 func (a *auditor) saveRaw(tag string, r gnokey.Receipt) string {
 	a.seq++
 	name := filepath.Join("raw", fmt.Sprintf("%03d-%s.txt", a.seq, tag))
-	os.WriteFile(filepath.Join(a.dir, name), []byte(r.Raw), 0o644)
+	if err := os.WriteFile(filepath.Join(a.dir, name), []byte(r.Raw), 0o644); err != nil {
+		fmt.Fprintf(os.Stderr, "wgt: raw receipt %s not saved: %v\n", name, err)
+		return "" // never point a TxRec at a file that does not exist
+	}
 	return name
 }
 
