@@ -117,3 +117,29 @@ func TestFixAliasNotFooledBySubstring(t *testing.T) {
 		t.Fatalf("import handling wrong:\n%s", out["x.gno"])
 	}
 }
+
+// The admin variable is chosen deterministically (a2a r04): several package
+// variables initialised from the owner's address → the one whose name reads
+// as the admin; several such names (or none among several) → no automatic fix.
+func TestFixRealmTrustPicksAdminDeterministically(t *testing.T) {
+	owner := "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug"
+	src := func(vars string) map[string]string {
+		return map[string]string{"gnomod.toml": "module = \"gno.land/r/x/y\"\n", "a.gno": "package y\n\n" + vars +
+			"\nfunc Set(cur realm, a address) { _ = a }\n"}
+	}
+	two := `var feeSink = address("` + owner + `")` + "\n" + `var admin = address("` + owner + `")` + "\n"
+	for i := 0; i < 20; i++ {
+		out, _, err := Fix(src(two), "Set", "realm-trust", owner, "gno.land/p/z/whogoes")
+		if err != nil || !strings.Contains(out["a.gno"], "whogoes.MustBeCaller(admin, cur)") {
+			t.Fatalf("want the admin-named var, got %v\n%s", err, out["a.gno"])
+		}
+	}
+	amb := `var admin = address("` + owner + `")` + "\n" + `var owner2 = address("` + owner + `")` + "\n"
+	if _, _, err := Fix(src(amb), "Set", "realm-trust", owner, "gno.land/p/z/whogoes"); err == nil || !strings.Contains(err.Error(), "no automatic fix") {
+		t.Fatalf("two admin-named vars must refuse, got %v", err)
+	}
+	none := `var feeSink = address("` + owner + `")` + "\n" + `var treasury = address("` + owner + `")` + "\n"
+	if _, _, err := Fix(src(none), "Set", "realm-trust", owner, "gno.land/p/z/whogoes"); err == nil {
+		t.Fatal("two unnamed candidates must refuse")
+	}
+}
