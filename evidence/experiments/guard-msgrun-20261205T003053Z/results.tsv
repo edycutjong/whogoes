@@ -1,0 +1,6 @@
+step	key	msg	got	height	gas_used	tx_hash	panic	panic_frame
+addpkg-guarded	wgt-deployer	addpkg	ok	25	6509706	+bd+tpg+3/ZjdCSG7Z6jCZWwPkzcJ7apWGIHVL7MZgU=		
+1-owner-msgcall-setdirect	wgt-owner	call	ok	27	2186982	nJpBOnbJkL5i+yrJlyiZzFhFRlkBQpuHVnHZ36oSad0=		
+2-runner-msgrun-setdirect	wgt-runner	run	fail	29	1834264	NfB+jksimtK2oBhl5w1ZiHm1aB3Y26CL2ign9OEHqrw=	whogoes: refused: not a direct user call	MustBeDirectUser at gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/whogoes.gno:68
+3-runner-msgrun-setifuser	wgt-runner	run	ok	31	2365819	50VKzfU6rWD97K2275CfYdemzVuLW06aIp+IpQsMBDY=		
+addpkg-board	wgt-owner	addpkg	fail	33	631598	s03eHrh0ptKjInb/gYs/x3fz6b152Bsv+a5Njg6hXMs=	invalid package path	

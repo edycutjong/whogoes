@@ -1,0 +1,15 @@
+# gnokey maketx call -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtguard1796430653/guarded -func SetDirect -args 3 -gas-fee 30000ugnot -gas-wanted 30000000  -chainid dev -remote http://127.0.0.1:36657 wgt-owner
+Enter password.
+
+
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   2186982
+HEIGHT:     27
+STORAGE DELTA:  79 bytes
+STORAGE FEE:    7900ugnot
+TOTAL TX COST:  37900ugnot
+EVENTS:     [{"bytes_delta":79,"fee_delta":{"denom":"ugnot","amount":7900},"pkg_path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtguard1796430653/guarded"}]
+INFO:       
+TX HASH:    nJpBOnbJkL5i+yrJlyiZzFhFRlkBQpuHVnHZ36oSad0=

@@ -1,0 +1,11 @@
+# gnokey maketx run -gas-fee 30000ugnot -gas-wanted 30000000 evidence/experiments/guard-msgrun-20261205T003053Z/gen/run-isuser/run.gno -chainid dev -remote http://127.0.0.1:36657 wgt-runner
+Enter password.
+0 0 4 g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   2365819
+HEIGHT:     31
+EVENTS:     []
+INFO:       
+TX HASH:    50VKzfU6rWD97K2275CfYdemzVuLW06aIp+IpQsMBDY=

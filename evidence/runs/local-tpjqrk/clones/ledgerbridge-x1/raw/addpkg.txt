@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpjqrk/clones/ledgerbridge-x1/src -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjqrkx1/ledgerbridge -gas-fee 50000ugnot -gas-wanted 50000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+OK!
+GAS WANTED: 50000000
+GAS USED:   4507722
+HEIGHT:     43
+STORAGE DELTA:  5116 bytes
+STORAGE FEE:    511600ugnot
+TOTAL TX COST:  561600ugnot
+EVENTS:     [{"bytes_delta":5116,"fee_delta":{"denom":"ugnot","amount":511600},"pkg_path":"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjqrkx1/ledgerbridge"}]
+INFO:       
+TX HASH:    mKkZ8fBU787R2eut+GGGsuDHCb9EsNOdmlaJyRsm4oo=
+PKGPATH:    gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjqrkx1/ledgerbridge

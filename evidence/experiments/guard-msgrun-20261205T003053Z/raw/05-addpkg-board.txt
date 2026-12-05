@@ -1,0 +1,31 @@
+# gnokey maketx addpkg -pkgdir ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/experiments/guard-msgrun-20261205T003053Z/gen/board -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wgtname1796430653/board -gas-fee 50000ugnot -gas-wanted 50000000  -chainid dev -remote http://127.0.0.1:36657 wgt-owner
+Enter password.
+GAS WANTED: 50000000
+GAS USED:   631598
+HEIGHT:     33
+EVENTS:     []
+INFO:       vm.version=develop
+TX HASH:    s03eHrh0ptKjInb/gYs/x3fz6b152Bsv+a5Njg6hXMs=
+PKGPATH:    gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wgtname1796430653/board
+--= Error =--
+Data: invalid package path
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: vm.InvalidPkgPathError{abciError:vm.abciError{}}
+Msg Traces:
+    0  gno/gno.land/pkg/sdk/vm/errors.go:89 - package name "noticeboard" does not match path element "board"
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:93
+    1  gno/gno.land/pkg/sdk/vm/errors.go:89
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:706
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:884
+    4  gno/gno.land/pkg/sdk/vm/handler.go:47
+    5  gno/gno.land/pkg/sdk/vm/handler.go:30
+    6  gno/tm2/pkg/sdk/baseapp.go:833
+    7  gno/tm2/pkg/sdk/baseapp.go:1104
+    8  gno/tm2/pkg/sdk/baseapp.go:720
+    9  gno/tm2/pkg/bft/abci/client/local_client.go:95
+   10  gno/tm2/pkg/bft/appconn/app_conn.go:74
+... 13 more lines elided,events:[]
+--= /Error =--
+

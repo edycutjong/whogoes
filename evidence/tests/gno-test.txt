@@ -1,0 +1,38 @@
+owner direct, MustBeCaller: 7 0 0 g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug 
+origin-trusting admin after the lure: 0 0 0 g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys 
+trusted helper, MustBeRealm: 0 5 0 g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug 
+owner direct, MustBeDirectUser: 0 0 3 g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug
+hop realm as the wanted caller: 8 0 0 g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug 
+=== RUN   ./gno/p/whogoes/z01_owner_direct_caller_filetest.gno
+--- PASS: ./gno/p/whogoes/z01_owner_direct_caller_filetest.gno (gas: 639009, storage: gno.land/r/wgttest/guarded:+10b)
+=== RUN   ./gno/p/whogoes/z02_stranger_direct_caller_filetest.gno
+--- PASS: ./gno/p/whogoes/z02_stranger_direct_caller_filetest.gno (gas: 606649)
+=== RUN   ./gno/p/whogoes/z03_stranger_hop_caller_filetest.gno
+--- PASS: ./gno/p/whogoes/z03_stranger_hop_caller_filetest.gno (gas: 620310)
+=== RUN   ./gno/p/whogoes/z04_owner_hop_caller_filetest.gno
+--- PASS: ./gno/p/whogoes/z04_owner_hop_caller_filetest.gno (gas: 620274)
+=== RUN   ./gno/p/whogoes/z05_owner_lured_caller_filetest.gno
+--- PASS: ./gno/p/whogoes/z05_owner_lured_caller_filetest.gno (gas: 617760)
+=== RUN   ./gno/p/whogoes/z06_owner_lured_origin_contrast_filetest.gno
+--- PASS: ./gno/p/whogoes/z06_owner_lured_origin_contrast_filetest.gno (gas: 637193, storage: gno.land/r/wgttest/guarded:+10b)
+=== RUN   ./gno/p/whogoes/z07_helper_realm_passes_filetest.gno
+--- PASS: ./gno/p/whogoes/z07_helper_realm_passes_filetest.gno (gas: 651743, storage: gno.land/r/wgttest/guarded:+10b)
+=== RUN   ./gno/p/whogoes/z08_prefix_squat_realm_filetest.gno
+--- PASS: ./gno/p/whogoes/z08_prefix_squat_realm_filetest.gno (gas: 617336)
+=== RUN   ./gno/p/whogoes/z09_user_direct_realm_filetest.gno
+--- PASS: ./gno/p/whogoes/z09_user_direct_realm_filetest.gno (gas: 607152)
+=== RUN   ./gno/p/whogoes/z10_helper_of_helper_realm_filetest.gno
+--- PASS: ./gno/p/whogoes/z10_helper_of_helper_realm_filetest.gno (gas: 628846)
+=== RUN   ./gno/p/whogoes/z11_owner_direct_user_filetest.gno
+--- PASS: ./gno/p/whogoes/z11_owner_direct_user_filetest.gno (gas: 644419, storage: gno.land/r/wgttest/guarded:+79b)
+=== RUN   ./gno/p/whogoes/z12_stranger_hop_direct_user_filetest.gno
+--- PASS: ./gno/p/whogoes/z12_stranger_hop_direct_user_filetest.gno (gas: 620778)
+=== RUN   ./gno/p/whogoes/z13_owner_lured_direct_user_filetest.gno
+--- PASS: ./gno/p/whogoes/z13_owner_lured_direct_user_filetest.gno (gas: 618228)
+=== RUN   ./gno/p/whogoes/z14_stale_realm_value_filetest.gno
+--- PASS: ./gno/p/whogoes/z14_stale_realm_value_filetest.gno (gas: 611489)
+=== RUN   ./gno/p/whogoes/z15_empty_realm_path_filetest.gno
+--- PASS: ./gno/p/whogoes/z15_empty_realm_path_filetest.gno (gas: 596990)
+=== RUN   ./gno/p/whogoes/z16_realm_address_caller_filetest.gno
+--- PASS: ./gno/p/whogoes/z16_realm_address_caller_filetest.gno (gas: 707012, storage: gno.land/r/wgttest/guarded:+10b)
+ok      ./gno/p/whogoes 	0.63s
