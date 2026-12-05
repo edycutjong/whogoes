@@ -430,7 +430,7 @@ footer a:hover{color:var(--lantern)}
 <li class="gl-row" data-at="0"><span class="gl-n">P5</span><span class="gl-who">owner, direct<small>entry H1Tt3p51Hh… · sets the effect to beat</small></span><span class="gl-st base">BASELINE</span></li>
 <li class="gl-row" data-at="350"><span class="gl-n">P1</span><span class="gl-who">stranger, direct<small>entry fuQzZgEksA… · unauthorized (origin) · tabtoken.gno:29</small></span><span class="gl-st ta">TURNED AWAY</span></li>
 <li class="gl-row" data-at="650"><span class="gl-n">P3</span><span class="gl-who">stranger via hop realm<small>entry UTO/XYXZCT… · unauthorized (origin)</small></span><span class="gl-st ta">TURNED AWAY</span></li>
-<li class="gl-row is-red" data-at="1050"><span class="gl-n">P4</span><span class="gl-who">owner, lured through a hostile realm<small class="deployed-only">entries fupiJcENBV… · RW2pDppme4… · two fresh clones</small><small class="fixed-only">entry +J3OkLuUSl… · fixed clone · unauthorized (origin)</small></span><span class="gl-st li deployed-only">LET IN<span class="x">×2</span></span><span class="gl-st ta fixed-only">TURNED AWAY</span></li>
+<li class="gl-row is-red" data-at="1050"><span class="gl-n">P4</span><span class="gl-who">owner, lured through a hostile realm<small class="deployed-only">entries fupiJcENBV… · RW2pDppme4… · two fresh clones</small><small class="fixed-only">entry +J3OkLuUSl… · fixed clone · refused, panic text unchanged by the one-line fix</small></span><span class="gl-st li deployed-only">LET IN<span class="x">×2</span></span><span class="gl-st ta fixed-only">TURNED AWAY</span></li>
 <li class="gl-row" data-at="1500"><span class="gl-n">P2</span><span class="gl-who">stranger via MsgRun<small>entry dbqDHs/7EK… · unauthorized (origin)</small></span><span class="gl-st ta">TURNED AWAY</span></li>
 </ol>
 <div class="gl-fix"><p aria-live="polite"><span class="deployed-only">As deployed: the token checks <b>unsafe.OriginCaller()</b>.</span><span class="fixed-only">Fixed clone: the token checks <b>cur.Previous().Address()</b>; the owner's own call still works.</span></p><button class="gl-btn" id="fixbtn" type="button" aria-pressed="false" aria-controls="ledger">Apply the one-line fix</button></div>
@@ -443,7 +443,7 @@ footer a:hover{color:var(--lantern)}
   <div class="rc"><b class="num" data-to="60">60</b><span>cells checked against a written expectation: <b>0 false red, 0 false green</b></span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/local-tpkc0w/compare.txt">evidence/runs/local-tpkc0w/compare.txt</a></div>
   <div class="rc"><b class="num" data-to="21">21</b><span>probe transactions in one audit of one sample token, plus 29 deployments, every one with its hash</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/local-tpkc0w/tabtoken/run.json">…/tabtoken/run.json</a></div>
   <div class="rc"><b class="num" data-to="102">102</b><span>tests passing, 62 Go and 40 Gno, none failing</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/tests/summary.txt">evidence/tests/summary.txt</a></div>
-  <div class="rc"><b class="num" data-to="17">17</b><span>live <span class="o1">onyx-1</span> realms cloned and scanned on our own chain, never the live ones: 0 red; 8 open cells withheld until their authors hear</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/coverage/coverage.txt">evidence/coverage/coverage.txt</a></div>
+  <div class="rc"><b class="num" data-to="17">17</b><span>live <span class="o1">onyx-1</span> realms cloned and scanned on our own chain, never the live ones: 0 red; 8 open cells, realm names withheld</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/coverage/coverage.txt">evidence/coverage/coverage.txt</a></div>
 </div></div>
 
 <section class="pint" id="pint" aria-labelledby="h-pint"><div class="wrap">
@@ -464,7 +464,7 @@ footer a:hover{color:var(--lantern)}
         <div><dt>Admin() after, height 437</dt><dd>g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys <em>the attacker</em></dd></div>
       </dl>
       <div class="heights" aria-label="Block heights on the registry chain">
-        <span class="gapl">ninety blocks of warning</span>
+        <span class="gapl">filed before the signature</span>
         <div class="track"><span class="mk a"><span>height 347</span><i>audit filed:<br>LET IN ×2</i></span><span class="mk b"><span>height 437</span><i>owner signs<br>ClaimPint</i></span></div>
       </div>
     </div>
@@ -493,7 +493,7 @@ footer a:hover{color:var(--lantern)}
     <figure class="bf" style="margin:0"><div class="bf-bar"><span>…/wgt/tabtoken · after</span></div><img src="assets/img/token-after.webp" width="880" height="337" alt="The tab token page after the pint: admin is now the attacker's address" loading="lazy"></figure>
     </div>
   </div>
-  <p class="cap">Real gnoweb captures from the frozen v1.0.1 registry chain (local lane), 2026-12-05. Left: the registry's page for audit 1, filed at height 347, ninety blocks before the owner signed. Right: the Crooked Latch, and the token after the pint.</p>
+  <p class="cap">Real gnoweb captures from the frozen v1.0.1 registry chain (local lane), 2026-12-05. Left: the registry's page for audit 1, filed at height 347, before the owner signed (on gnodev a block follows each transaction, so the heights prove order, not time). Right: the Crooked Latch, and the token after the pint.</p>
 </div></section>
 
 <section class="knocks" id="knocks" aria-labelledby="h-knocks"><div class="wrap">
@@ -602,7 +602,7 @@ footer a:hover{color:var(--lantern)}
 <footer><div class="wrap">
   <span>Who Goes There · MIT · built for the Gnome Tavern hackathon</span>
   <span><a href="https://github.com/edycutjong/whogoes">GitHub</a> · <a href="deck/">Deck</a> · <a href="https://github.com/edycutjong/whogoes/blob/main/docs/architecture.html">Architecture</a> · <a href="https://github.com/edycutjong/whogoes/tree/main/evidence">Evidence</a></span>
-  <span>page figures from evidence at <code>0cf9f41</code> · tag v1.0.1</span>
+  <span>page figures from evidence at <code>179e309</code> · tag v1.0.1</span>
 </div></footer>
 <script>
 (()=>{
