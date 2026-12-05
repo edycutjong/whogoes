@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Who Goes There · architecture</title>
-<meta name="description" content="How Who Goes There audits a Gno realm: wgt clones it into a sandbox and calls every exported function as five impostors. Drawn from the code; every box greps to a file and line.">
+<meta name="description" content="How Who Goes There audits a Gno realm: wgt clones it into a sandbox and calls every exported function as four impostors against the owner's own call. Drawn from the code; every box greps to a file and line.">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Literata:opsz,wght@7..72,400;7..72,600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -50,15 +50,15 @@ td{border:0;padding:.1rem 0}td.n{white-space:normal}td:last-child{grid-column:2}
 <body>
 <main class="frame">
 <p class="eyebrow"><b>Who Goes There</b> · architecture · drawn from the code</p>
-<h1>Five impostors, one sandbox clone</h1>
-<p class="lede"><code>wgt audit &lt;pkgpath&gt;</code> reads a deployed Gno realm, rebuilds it under keys it holds, and calls every exported function as five impostors. The target itself is only read; every transaction lands on a fresh clone. What changed on the clone, not who sent the call, decides each cell.</p>
+<h1>Four impostors, one sandbox clone</h1>
+<p class="lede"><code>wgt audit &lt;pkgpath&gt;</code> reads a deployed Gno realm, rebuilds it under keys it holds, and calls every exported function as four impostors, each checked against the owner's own call. The target itself is only read; every transaction lands on a fresh clone. What changed on the clone, not who sent the call, decides each cell.</p>
 
 <figure>
 <p class="hint" aria-hidden="true">Fig. 1 · scrolls sideways →</p>
 <div class="diagram-container" tabindex="0" role="region" aria-label="Figure 1, scrolls sideways on narrow screens">
 <svg viewBox="0 0 960 712" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-impostors-title architecture-impostors-desc" data-fig="impostors" style="min-width:960px">
-<title id="architecture-impostors-title">Who Goes There: five impostors, one sandbox clone</title>
-<desc id="architecture-impostors-desc">wgt reads a deployed target realm with vm/qfile and vm/qfuncs, deploys a fresh sandbox clone per cell, and calls it as five personas: the owner and a stranger directly, a stranger through a hop realm, the owner lured through a hostile lure realm, and a stranger through MsgRun on the local lane. It reads the clone&#x27;s Render and getters back, writes run.json evidence, and files the matrix to the registry realm that judges read on gnoweb; the guard package supplies the fix line.</desc>
+<title id="architecture-impostors-title">Who Goes There: four impostors, one sandbox clone</title>
+<desc id="architecture-impostors-desc">wgt reads a deployed target realm with vm/qfile and vm/qfuncs, deploys a fresh sandbox clone per cell, and calls it as the owner (the baseline) and four impostors: a stranger directly, a stranger through a hop realm, the owner lured through a hostile lure realm, and a stranger through MsgRun on the local lane. It reads the clone&#x27;s Render and getters back, writes run.json evidence, and files the matrix to the registry realm that judges read on gnoweb; the guard package supplies the fix line.</desc>
 <defs><marker id="impostors-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#A79C88"/></marker><marker id="impostors-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#E9A93B"/></marker><marker id="impostors-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8BA6C1"/></marker></defs>
 <rect width="100%" height="100%" fill="#15120F"/>
 <rect x="288" y="164" width="648" height="300" rx="8" fill="rgba(233,169,59,0.025)" stroke="rgba(233,169,59,0.40)" stroke-width="0.8" stroke-dasharray="4,4"/><rect x="304" y="158" width="364" height="12" rx="2" fill="#15120F"/><text x="486" y="167" fill="#948A76" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">SANDBOX · ONE FRESH SET PER CELL · ONLY CLONES ARE ATTACKED</text>
