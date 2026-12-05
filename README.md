@@ -88,7 +88,7 @@ The rule that matters most is the second: **a false red is the failure that woul
 
 <img src="docs/architecture.png" alt="Architecture: which persona touches which function of the clone, the real tabtoken.SetAdmin row, and its verified fix" width="100%">
 
-The pipeline (`docs/architecture-pipeline.png`, interactive version `docs/architecture.html`; every box greps to a code line, checked by `scripts/check-architecture.sh`: 32 elements, 76 greps, 0 failures):
+The pipeline (`docs/architecture-pipeline.png`, interactive version `docs/architecture.html`, served at https://whogoes-ledger.vercel.app/architecture/; every box greps to a code line, checked by `scripts/check-architecture.sh`: 32 elements, 76 greps, 0 failures):
 
 `vm/qfile` + `vm/qfuncs` → clone with address rewrite → `addpkg` under the sandbox namespace → probe codegen (hop, lure, MsgRun sources) → five-persona runner → differential classifier → twice-from-clean re-verification → fix check → registry realm `Render()`.
 
