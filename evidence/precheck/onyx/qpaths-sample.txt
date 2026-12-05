@@ -1,5 +1,5 @@
 # scripts/sample-qpaths.sh, run 2026-12-05T11:53:58Z (read-only ABCI queries on onyx-1, no transaction)
-# the 60 paths the real-realm scan used hash to bca60729b39e7fdfd4b6fa0ee5400bd6120f3c161a134ce559aee4926b79866c
+# curator's statement (the scan's path list stays withheld): the 60 paths the real-realm scan used hash to bca60729b39e7fdfd4b6fa0ee5400bd6120f3c161a134ce559aee4926b79866c
 
 $ scripts/sample-qpaths.sh --height 1630115
 rpc https://rpc.onyx.testnets.gno.land:443 · height 1630115 · listing rows 1000
