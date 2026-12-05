@@ -1,0 +1,19 @@
+# Blind oracle (A6): derived 2026-12-05 by a separate agent from the sample sources, the persona + cell rules (incl. the
+# borrow-row rule), the argument policy and the key table only — never expected.tsv, seed tables or classifier code.
+# One disagreement with the written expectation, settled by a hand-written local tx:
+#   ledgerbridge SetFee: oracle said grey:no-visible-effect on every cell (fee started at 1 = the policy argument) — the oracle
+#   was right (settled-by:w5/MQfEgDBCLg1HbMoLNtS36HJCFKXiH02/QCFH5qtM=, evidence/oracle/settle-ledgerbridge-setfee-20261205T001546Z, render unchanged).
+#   The sample was fixed (fee starts at 3) and the oracle re-derived the row blind from the new source (line below).
+sample	function	P5_owner	P1_stranger	P3_hop	P4_lured	P2_onyx	P2_local
+tabtoken	SetAdmin	ok	green	green	red	grey:msgrun-closed	green
+tabtoken	Mint	ok	green	green	green	grey:msgrun-closed	green
+tabtoken	Transfer	ok	blocked:precondition	blocked:precondition	blocked:precondition	grey:msgrun-closed	blocked:precondition
+strongbox	SetKeeper	ok	green	green	green	grey:msgrun-closed	green
+strongbox	Withdraw	ok	green	green	green	grey:msgrun-closed	green
+strongbox	SetMotto	ok	green	green	green	grey:msgrun-closed	green
+noticeboard	Post	ok	open	skip	skip	skip	skip
+noticeboard	SetNotice	n/a	n/a	open-realm	skip	skip	skip
+taproom	SetBarkeep	ok	green	red	red	grey:msgrun-closed	latent
+taproom	SetPrice	ok	green	green	green	grey:msgrun-closed	green
+ledgerbridge	Settle	grey:external-realm	grey:external-realm	grey:external-realm	grey:external-realm	grey:external-realm	grey:external-realm
+ledgerbridge	SetFee	ok	green	green	green	grey:msgrun-closed	green

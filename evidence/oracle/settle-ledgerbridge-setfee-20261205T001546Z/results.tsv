@@ -1,0 +1,2 @@
+step	key	msg	got	height	gas_used	tx_hash	panic	panic_frame
+owner-setfee-1	wgt-owner	call	ok	55	1784310	w5/MQfEgDBCLg1HbMoLNtS36HJCFKXiH02/QCFH5qtM=		

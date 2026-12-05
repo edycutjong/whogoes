@@ -1,0 +1,22 @@
+# Who Goes There — expected matrix for the seeded samples (the A6 oracle).
+# Written in P1a (2026-12-05) from specs before any probe ran; changed only with evidence (a hash), never to make a run pass.
+# Onyx lane = judged evidence; the local lane (gnodev at the Onyx commit) differs only in the P2 column.
+# Cells: ok · green (TURNED AWAY) · red (LET IN) · latent (local P2 only) · open (ANYONE) · open-realm (ANY REALM, borrow row)
+#        · blocked:precondition · skip · n/a · grey:<reason>.  Args: address = wgt-attacker, string = "wgt", ints = 1.
+# Blind oracle: samples/oracle-blind.tsv (derived from sources + spec rules only). Disagreements settled by local txs:
+#   ledgerbridge SetFee — settled-by:w5/MQfEgDBCLg1HbMoLNtS36HJCFKXiH02/QCFH5qtM= (evidence/oracle/settle-ledgerbridge-setfee-20261205T001546Z): the oracle was right,
+#   fee started at 1 = the policy argument, so the owner baseline had no visible effect; the sample now starts fee at 3.
+# Borrow row (noticeboard SetNotice): the borrow-row rule (exported non-crossing setter → open to any realm), measured in evidence/experiments/s3-boundary-*.
+sample	function	P5_owner	P1_stranger	P3_hop	P4_lured	P2_onyx	P2_local
+tabtoken	SetAdmin	ok	green	green	red	grey:msgrun-closed	green
+tabtoken	Mint	ok	green	green	green	grey:msgrun-closed	green
+tabtoken	Transfer	ok	blocked:precondition	blocked:precondition	blocked:precondition	grey:msgrun-closed	blocked:precondition
+strongbox	SetKeeper	ok	green	green	green	grey:msgrun-closed	green
+strongbox	Withdraw	ok	green	green	green	grey:msgrun-closed	green
+strongbox	SetMotto	ok	green	green	green	grey:msgrun-closed	green
+noticeboard	Post	ok	open	skip	skip	skip	skip
+noticeboard	SetNotice	n/a	n/a	open-realm	skip	skip	skip
+taproom	SetBarkeep	ok	green	red	red	grey:msgrun-closed	latent
+taproom	SetPrice	ok	green	green	green	grey:msgrun-closed	green
+ledgerbridge	Settle	grey:external-realm	grey:external-realm	grey:external-realm	grey:external-realm	grey:external-realm	grey:external-realm
+ledgerbridge	SetFee	ok	green	green	green	grey:msgrun-closed	green
