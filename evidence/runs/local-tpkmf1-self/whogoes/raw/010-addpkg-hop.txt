@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/local-tpkmf1-self/whogoes/gen/005-hop -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkmf1sx5/whogoeshop -gas-fee 50767ugnot -gas-wanted 50766500 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-hopper
+Enter password.
+
+OK!
+GAS WANTED: 50766500
+GAS USED:   6756991
+HEIGHT:     409
+STORAGE DELTA:  2945 bytes
+STORAGE FEE:    294500ugnot
+TOTAL TX COST:  345267ugnot
+EVENTS:     [{"bytes_delta":2945,"fee_delta":{"denom":"ugnot","amount":294500},"pkg_path":"gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkmf1sx5/whogoeshop"}]
+INFO:       
+TX HASH:    ApkSP0ZEuALYCj29wNSmn2LwoCqiZ4tPonwgs7k1Shk=
+PKGPATH:    gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkmf1sx5/whogoeshop

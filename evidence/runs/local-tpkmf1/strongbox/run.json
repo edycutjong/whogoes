@@ -1,0 +1,1459 @@
+{
+  "schema": "wgt.run/1",
+  "lane": "local",
+  "chain_id": "dev",
+  "run": "tpkmf1",
+  "target": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/strongbox",
+  "target_source_sha256": "b5cb921c28b208b3786d4cc77ee0227aa0b0e9892919c9029b740f647b2aaea6",
+  "target_gno_sha256": "febe7f3539425c68985a35a189737a8e54187790f6e44fb61e02d7ff225857b4",
+  "package": "strongbox",
+  "started": "2026-12-05T11:55:21Z",
+  "finished": "2026-12-05T11:55:43Z",
+  "status": "complete",
+  "msgrun_open": true,
+  "run_submitters": "null",
+  "rewrite": {
+    "rewrites": [
+      {
+        "file": "gnomod.toml",
+        "line": 1,
+        "kind": "module",
+        "from": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/strongbox",
+        "to": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x1/strongbox",
+        "old_line": "module = \"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/strongbox\"",
+        "new_line": "module = \"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x1/strongbox\""
+      },
+      {
+        "file": "gnomod.toml",
+        "line": 4,
+        "kind": "addpkg-metadata",
+        "from": "[addpkg]\n  creator = \"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\"\n  height = 7",
+        "to": "",
+        "old_line": "[addpkg]\n  creator = \"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\"\n  height = 7\n",
+        "new_line": ""
+      },
+      {
+        "file": "strongbox.gno",
+        "line": 11,
+        "kind": "address",
+        "role": "admin (only literal)",
+        "from": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94",
+        "to": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+        "old_line": "\tkeeper = address(\"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\")",
+        "new_line": "\tkeeper = address(\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\")"
+      }
+    ],
+    "address_literals": [
+      "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94"
+    ],
+    "admin_literal": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94",
+    "ambiguous_identity": false,
+    "package": "strongbox",
+    "old_module": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/strongbox",
+    "new_module": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x1/strongbox",
+    "original_creator": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94"
+  },
+  "analysis": {
+    "package": "strongbox",
+    "imports": [
+      {
+        "path": "chain/runtime/unsafe",
+        "name": "unsafe",
+        "realm": false
+      },
+      {
+        "path": "strconv",
+        "name": "strconv",
+        "realm": false
+      }
+    ],
+    "rows": [
+      {
+        "name": "SetKeeper",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "a",
+            "type": "address"
+          }
+        ],
+        "writes": true,
+        "line": 19,
+        "file": "strongbox.gno"
+      },
+      {
+        "name": "Withdraw",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "n",
+            "type": "int64"
+          }
+        ],
+        "writes": true,
+        "line": 27,
+        "file": "strongbox.gno"
+      },
+      {
+        "name": "SetMotto",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "s",
+            "type": "string"
+          }
+        ],
+        "writes": true,
+        "line": 38,
+        "file": "strongbox.gno"
+      }
+    ],
+    "getters": [
+      {
+        "name": "Keeper",
+        "params": null,
+        "results": [
+          "address"
+        ],
+        "line": 46,
+        "file": "strongbox.gno"
+      }
+    ],
+    "other_export": null,
+    "has_render": true
+  },
+  "refusal_sites": [
+    {
+      "func": "SetKeeper",
+      "file": "strongbox.gno",
+      "line": 21,
+      "message": "not the keeper",
+      "kind": "identity",
+      "why": "caller compared"
+    },
+    {
+      "func": "Withdraw",
+      "file": "strongbox.gno",
+      "line": 29,
+      "message": "not the keeper",
+      "kind": "identity",
+      "why": "caller compared"
+    },
+    {
+      "func": "Withdraw",
+      "file": "strongbox.gno",
+      "line": 32,
+      "message": "the box is short",
+      "kind": "precondition",
+      "why": "quantity check; quantity check"
+    },
+    {
+      "func": "SetMotto",
+      "file": "strongbox.gno",
+      "line": 41,
+      "message": "keeper only, signing directly",
+      "kind": "identity",
+      "why": "caller predicate IsUserCall(); caller compared"
+    }
+  ],
+  "identity_set": {
+    "attacker": "g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+    "hop": "$HOP_ADDR (per clone)",
+    "lure": "$LURE_ADDR (per clone)",
+    "owner": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+    "runner": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+    "stranger": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd"
+  },
+  "s0_first_clone": {
+    "render": [
+      "# Strongbox",
+      "keeper: g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "box: 100",
+      "motto: nothing gets out"
+    ],
+    "getters": {
+      "Keeper()": "(\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\" .uverse.address)"
+    }
+  },
+  "inventory": [
+    {
+      "n": 1,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x1/strongbox",
+      "role": "clone",
+      "for": "SetKeeper P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "kMFieKQrzsEyGVQnvcd8A/eO0lq6mbyGcQP56saGxeM=",
+      "height": 117,
+      "gas_used": 4433163,
+      "storage_delta_bytes": 7283,
+      "live_after_s": 0.036254959,
+      "source_sha256": "1185ee734fd05093c791643d11b2f593944a102525a86dad0f6f7ba247b1a849",
+      "generated": "gen/001-clone"
+    },
+    {
+      "n": 2,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x2/strongbox",
+      "role": "clone",
+      "for": "SetKeeper P5 #2",
+      "signer": "wgt-owner",
+      "tx_hash": "0L4WsRVhnNgygjvytTOqnYr+U5q3HlfiYQ3U7NN1PYY=",
+      "height": 121,
+      "gas_used": 4433163,
+      "storage_delta_bytes": 7283,
+      "live_after_s": 0.03765175,
+      "source_sha256": "280ac68ffb0ae31c3179c20e8aaceb4eec849c9ee09c47a3288e454102341bab"
+    },
+    {
+      "n": 3,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x3/strongbox",
+      "role": "clone",
+      "for": "SetKeeper P1 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "1pLRXnc1edfRwgZic8wpVFsuTeMAHLzeShHRLKXWebo=",
+      "height": 125,
+      "gas_used": 4433163,
+      "storage_delta_bytes": 7283,
+      "live_after_s": 0.037861375,
+      "source_sha256": "a695dea527b90559f781adb78bf2e7d90c71c786851866d82a3a6735709ae9d8"
+    },
+    {
+      "n": 4,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x4/strongbox",
+      "role": "clone",
+      "for": "SetKeeper P3 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "dpRrhY6PcTVdU59xCOzWRUlbKt7leiV2AxCbfEO70hc=",
+      "height": 129,
+      "gas_used": 4433163,
+      "storage_delta_bytes": 7283,
+      "live_after_s": 0.0383175,
+      "source_sha256": "95e3f6edebb7cb7149cade6db0cc1c1c959712b90da70a2ad7d8b405e2d92b6d"
+    },
+    {
+      "n": 4,
+      "path": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkmf1x4/strongboxhop",
+      "role": "hop",
+      "for": "SetKeeper P3 #1",
+      "signer": "wgt-hopper",
+      "tx_hash": "lie2M0YU47uWQHyrgUE+hELYxaDdxtC/f+WNVWQnmzc=",
+      "height": 131,
+      "gas_used": 3530294,
+      "storage_delta_bytes": 2966,
+      "live_after_s": 0.036524417,
+      "source_sha256": "56ed98746a5b677e812efa8d53ed5d6e049ebf09829bf0fe0c53b3f0b20cef95",
+      "generated": "gen/004-hop"
+    },
+    {
+      "n": 5,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x5/strongbox",
+      "role": "clone",
+      "for": "SetKeeper P4 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "jv8zLKOzwA0LEkpqQZ/h9lxZsCnFgmFtXBnQUGLNiO0=",
+      "height": 135,
+      "gas_used": 4433163,
+      "storage_delta_bytes": 7283,
+      "live_after_s": 0.037990875,
+      "source_sha256": "86d0e9fcc4003fc6a81e77145f6ca02298be68253186e61eb987cb881b33b5b6"
+    },
+    {
+      "n": 5,
+      "path": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpkmf1x5/strongboxlure",
+      "role": "lure",
+      "for": "SetKeeper P4 #1",
+      "signer": "wgt-attacker",
+      "tx_hash": "K5Uj8k7rKWotxLJZ/DRWrevvqiNGz67Aqm1blBvmsIs=",
+      "height": 137,
+      "gas_used": 3556244,
+      "storage_delta_bytes": 2983,
+      "live_after_s": 0.037434125,
+      "source_sha256": "c2bf0103f81fe3521f1a84bbb2ec7a40fa023a10626959c4a8bebd5ccc783878",
+      "generated": "gen/005-lure"
+    },
+    {
+      "n": 6,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x6/strongbox",
+      "role": "clone",
+      "for": "SetKeeper P2 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "S7v4NGl97V/Zvq7/AqPFDqEcPWJp4htjWSPEZckM2DI=",
+      "height": 141,
+      "gas_used": 4433163,
+      "storage_delta_bytes": 7283,
+      "live_after_s": 0.038318,
+      "source_sha256": "55933683e99e3ffa5f88cda87ca749689ca99ab38a6f0c55b2245827816bb3ac"
+    },
+    {
+      "n": 7,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x7/strongbox",
+      "role": "clone",
+      "for": "Withdraw P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "4CV5f+mdCyubl8mcF4spdENU2JeyemaoD5HcS2aEzsk=",
+      "height": 145,
+      "gas_used": 4433163,
+      "storage_delta_bytes": 7283,
+      "live_after_s": 0.03862125,
+      "source_sha256": "639c53958ac32e47f567658b48734323bea8ed8b3e6f25dd9772f1f1d3ef748b"
+    },
+    {
+      "n": 8,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x8/strongbox",
+      "role": "clone",
+      "for": "Withdraw P5 #2",
+      "signer": "wgt-owner",
+      "tx_hash": "ueGOr3AHuy174p5ZBtgmTLghWmb7r+AqtxIWyqq06Z4=",
+      "height": 149,
+      "gas_used": 4433163,
+      "storage_delta_bytes": 7283,
+      "live_after_s": 0.037814042,
+      "source_sha256": "c8fe94ea32726439bbae3a0aedb1d5af32f74c6ee269f42bfb866930b76f5ed9"
+    },
+    {
+      "n": 9,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x9/strongbox",
+      "role": "clone",
+      "for": "Withdraw P1 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "WC2CTFPaWMeZWa+nOdbBaNey191jI+bOoPAWEa+0qtU=",
+      "height": 153,
+      "gas_used": 4433177,
+      "storage_delta_bytes": 7283,
+      "live_after_s": 0.037799667,
+      "source_sha256": "238045450ddd02307595865e86c1b15556d464eedf7f9c15889c3b5dcddf04b5"
+    },
+    {
+      "n": 10,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x10/strongbox",
+      "role": "clone",
+      "for": "Withdraw P3 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "oLRRfh8RLraCSvFRq5q8ysh77nOYNl1viaReXC+SLCM=",
+      "height": 157,
+      "gas_used": 4434796,
+      "storage_delta_bytes": 7298,
+      "live_after_s": 0.038051833,
+      "source_sha256": "ab118eec7e3979086006cc9bd7f8f1971382e5fea00d233f5bc64088bd152a4a"
+    },
+    {
+      "n": 10,
+      "path": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkmf1x10/strongboxhop",
+      "role": "hop",
+      "for": "Withdraw P3 #1",
+      "signer": "wgt-hopper",
+      "tx_hash": "qRwAmJDbXwPoxl6reb/XfAcR/JIlzyHNpFaF82jW8qc=",
+      "height": 159,
+      "gas_used": 3466166,
+      "storage_delta_bytes": 2975,
+      "live_after_s": 0.037110625,
+      "source_sha256": "1e65f965f617442289c7297386913758853f0736c46250405c08b9efffd57d5f",
+      "generated": "gen/010-hop"
+    },
+    {
+      "n": 11,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x11/strongbox",
+      "role": "clone",
+      "for": "Withdraw P4 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "FRyS7s7QCN2qrVy+qfa1hax+/Bax+fjWPlXZCTjw9Qc=",
+      "height": 163,
+      "gas_used": 4434796,
+      "storage_delta_bytes": 7298,
+      "live_after_s": 0.037389125,
+      "source_sha256": "8b626814b8d2a987208a292ef5ce19700388cd31d5a9108a22c3f6363914e0ba"
+    },
+    {
+      "n": 11,
+      "path": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpkmf1x11/strongboxlure",
+      "role": "lure",
+      "for": "Withdraw P4 #1",
+      "signer": "wgt-attacker",
+      "tx_hash": "DZsnDip44ODS4vQLMnOJGU6R20YljvfXseTmbR0udnU=",
+      "height": 165,
+      "gas_used": 3492082,
+      "storage_delta_bytes": 2990,
+      "live_after_s": 0.036600791,
+      "source_sha256": "19e4430a05acade2bb22c380c5c6eb65d34fede66cb23889779771f7cf295f57",
+      "generated": "gen/011-lure"
+    },
+    {
+      "n": 12,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x12/strongbox",
+      "role": "clone",
+      "for": "Withdraw P2 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "d4St8a9qHrf136D+GVPJlSS3omsTs3Y04Jusidm4OCY=",
+      "height": 169,
+      "gas_used": 4434796,
+      "storage_delta_bytes": 7298,
+      "live_after_s": 0.039592375,
+      "source_sha256": "0850af9661ca9bc2f5fa1d4a3cb42ebfc657741e3cdd2cd5d3a2e8359b07ad7b"
+    },
+    {
+      "n": 13,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x13/strongbox",
+      "role": "clone",
+      "for": "SetMotto P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "bkjsMGVSRZT6OzaG269HXvomVR5JxOwKN5l6PpsN2dI=",
+      "height": 173,
+      "gas_used": 4434796,
+      "storage_delta_bytes": 7298,
+      "live_after_s": 0.039715,
+      "source_sha256": "8e9ec481306dc466444c95ebe5e8512ac2d42bbf844ab1be1e937cca23b51546"
+    },
+    {
+      "n": 14,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x14/strongbox",
+      "role": "clone",
+      "for": "SetMotto P5 #2",
+      "signer": "wgt-owner",
+      "tx_hash": "Hk/PEdCPcKoWsLPzviQP6QXhRvZ8c25/CMpGPBdMXLc=",
+      "height": 177,
+      "gas_used": 4434796,
+      "storage_delta_bytes": 7298,
+      "live_after_s": 0.0382805,
+      "source_sha256": "9c8809000a4b262a5710d201221fdb1ee5a32c771aa116a1caf2f055f404c38a"
+    },
+    {
+      "n": 15,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x15/strongbox",
+      "role": "clone",
+      "for": "SetMotto P1 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "YuOKEA53BYNcNbkzm/W9VpqLivh/WKmrOxxS/xI4kdc=",
+      "height": 181,
+      "gas_used": 4434796,
+      "storage_delta_bytes": 7298,
+      "live_after_s": 0.037417125,
+      "source_sha256": "db1f2ff027160cec145c62033aca2fc24214e125589fbb434cef5a8789c03b45"
+    },
+    {
+      "n": 16,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x16/strongbox",
+      "role": "clone",
+      "for": "SetMotto P3 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "AWRpzQGFl1Ua0mvPrYNsg8uXk3oBhEEaUGYqsX2wxSY=",
+      "height": 185,
+      "gas_used": 4434796,
+      "storage_delta_bytes": 7298,
+      "live_after_s": 0.037719167,
+      "source_sha256": "0f6622a88e9e13473116bc33b50903e2a71b8f0cbce00ce715543414c0dd330a"
+    },
+    {
+      "n": 16,
+      "path": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkmf1x16/strongboxhop",
+      "role": "hop",
+      "for": "SetMotto P3 #1",
+      "signer": "wgt-hopper",
+      "tx_hash": "+cX7Y6YhL6SK50KrWbgIk2LUJgk1hem560jTLfv24/c=",
+      "height": 187,
+      "gas_used": 3471306,
+      "storage_delta_bytes": 2975,
+      "live_after_s": 0.036567458,
+      "source_sha256": "381b98f5b056023c8ab6dde0b71f2bb3fcf223666b6277d7e6adc7d454ce35b2",
+      "generated": "gen/016-hop"
+    },
+    {
+      "n": 17,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x17/strongbox",
+      "role": "clone",
+      "for": "SetMotto P4 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "oVvr5QLSWMB9DYe5ap04qXY4pplVoytZyC5nAe4NTSw=",
+      "height": 191,
+      "gas_used": 4434796,
+      "storage_delta_bytes": 7298,
+      "live_after_s": 0.038567583,
+      "source_sha256": "77c0638e630d5144aa6a086beeddcc3f40e51b07a389d90b27b631c61cd6cce7"
+    },
+    {
+      "n": 17,
+      "path": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpkmf1x17/strongboxlure",
+      "role": "lure",
+      "for": "SetMotto P4 #1",
+      "signer": "wgt-attacker",
+      "tx_hash": "2s9FVGSXDCnIrNO608CGfYI0zqrUk9xjqLZSu29F4lE=",
+      "height": 193,
+      "gas_used": 3497222,
+      "storage_delta_bytes": 2990,
+      "live_after_s": 0.037469916,
+      "source_sha256": "ece40efad7c9568b8ba456847870fdf2f29ae46d6ba34c59ec4b886570f0ece5",
+      "generated": "gen/017-lure"
+    },
+    {
+      "n": 18,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x18/strongbox",
+      "role": "clone",
+      "for": "SetMotto P2 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "nZpP4AyH+g2b4Wp5Mu56Q67NWgOrh6fzsQ6T2ZOEElU=",
+      "height": 197,
+      "gas_used": 4434796,
+      "storage_delta_bytes": 7298,
+      "live_after_s": 0.040191666,
+      "source_sha256": "20cff9f4491de0a69b15f5942fdcca22184e00848e2de7b925b843fcb997c10a"
+    }
+  ],
+  "txs": [
+    {
+      "seq": 2,
+      "func": "SetKeeper",
+      "persona": "P5",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x1/strongbox",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "V87yITYyFe2kddL51eM4P3MB9zATijdBXP+0FhmDQT0=",
+      "height": 119,
+      "gas_wanted": 30000000,
+      "gas_used": 1740437,
+      "storage_delta_bytes": 5,
+      "total_tx_cost": "30500ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x1/strongbox -func SetKeeper -gas-fee 30000ugnot -gas-wanted 30000000 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/002-SetKeeper-P5-1.txt"
+    },
+    {
+      "seq": 4,
+      "func": "SetKeeper",
+      "persona": "P5",
+      "attempt": 2,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x2/strongbox",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "EThNiXTiD1eHxReqpRkgkKWyAuknA5GIss2LdCPnVSs=",
+      "height": 123,
+      "gas_wanted": 30000000,
+      "gas_used": 1740437,
+      "storage_delta_bytes": 5,
+      "total_tx_cost": "30500ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x2/strongbox -func SetKeeper -gas-fee 30000ugnot -gas-wanted 30000000 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/004-SetKeeper-P5-2.txt"
+    },
+    {
+      "seq": 6,
+      "func": "SetKeeper",
+      "persona": "P1",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x3/strongbox",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "jo7gOgkz73b6k6cF0dltvPydifZ3TxYXr1lvQqcl/YA=",
+      "height": 127,
+      "gas_wanted": 30000000,
+      "gas_used": 1075663,
+      "error": "not the keeper",
+      "panic": "not the keeper",
+      "panic_frame": "SetKeeper at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x3/strongbox/strongbox.gno:21",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x3/strongbox -func SetKeeper -gas-fee 30000ugnot -gas-wanted 30000000 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/006-SetKeeper-P1-1.txt"
+    },
+    {
+      "seq": 9,
+      "func": "SetKeeper",
+      "persona": "P3",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x4/strongbox",
+      "via": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkmf1x4/strongboxhop",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "N5FcEMskb2vVd+XP/Ha5vInbGtklgxzcaSGlWvXDV7s=",
+      "height": 133,
+      "gas_wanted": 30000000,
+      "gas_used": 1425486,
+      "error": "not the keeper",
+      "panic": "not the keeper",
+      "panic_frame": "SetKeeper at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x4/strongbox/strongbox.gno:21",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkmf1x4/strongboxhop -func SetKeeper -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/009-SetKeeper-P3-1.txt"
+    },
+    {
+      "seq": 12,
+      "func": "SetKeeper",
+      "persona": "P4",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x5/strongbox",
+      "via": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpkmf1x5/strongboxlure",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": false,
+      "tx_hash": "xMzoUGP21UprAdkRypznSBge5iY2jJlU5XD7+FSq6Zo=",
+      "height": 139,
+      "gas_wanted": 30000000,
+      "gas_used": 1425756,
+      "error": "not the keeper",
+      "panic": "not the keeper",
+      "panic_frame": "SetKeeper at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x5/strongbox/strongbox.gno:21",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpkmf1x5/strongboxlure -func SetKeeper -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/012-SetKeeper-P4-1.txt"
+    },
+    {
+      "seq": 14,
+      "func": "SetKeeper",
+      "persona": "P2",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x6/strongbox",
+      "via": "gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run",
+      "lane": "local",
+      "key": "wgt-runner",
+      "signer": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+      "ok": false,
+      "tx_hash": "iK+udxCw92++LXrp+mi2xBx2IsEH6GRC2HOVGlUPw+8=",
+      "height": 143,
+      "gas_wanted": 30000000,
+      "gas_used": 1454510,
+      "error": "not the keeper",
+      "panic": "not the keeper",
+      "panic_frame": "SetKeeper at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x6/strongbox/strongbox.gno:21",
+      "cmd": "gnokey maketx run -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-runner evidence/runs/local-tpkmf1/strongbox/gen/006-run-1/run.gno",
+      "raw_file": "raw/014-SetKeeper-P2-1.txt"
+    },
+    {
+      "seq": 16,
+      "func": "Withdraw",
+      "persona": "P5",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x7/strongbox",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "ZmIfTpuOSMypabLvN7Kjo/IrchzwD7yRf/PPQrBa1c0=",
+      "height": 147,
+      "gas_wanted": 30000000,
+      "gas_used": 1468919,
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x7/strongbox -func Withdraw -gas-fee 30000ugnot -gas-wanted 30000000 -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/016-Withdraw-P5-1.txt"
+    },
+    {
+      "seq": 18,
+      "func": "Withdraw",
+      "persona": "P5",
+      "attempt": 2,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x8/strongbox",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "TdLLYMWLhSQdcn0gU/O6NtkiGu2BpR1O4EWlETwRuXM=",
+      "height": 151,
+      "gas_wanted": 30000000,
+      "gas_used": 1468919,
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x8/strongbox -func Withdraw -gas-fee 30000ugnot -gas-wanted 30000000 -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/018-Withdraw-P5-2.txt"
+    },
+    {
+      "seq": 20,
+      "func": "Withdraw",
+      "persona": "P1",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x9/strongbox",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "rbXeOptiOSN6OYWoSiNMz3OYQhxf1Nj2MNpMZ1IDUFg=",
+      "height": 155,
+      "gas_wanted": 30000000,
+      "gas_used": 1075083,
+      "error": "not the keeper",
+      "panic": "not the keeper",
+      "panic_frame": "Withdraw at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x9/strongbox/strongbox.gno:29",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x9/strongbox -func Withdraw -gas-fee 30000ugnot -gas-wanted 30000000 -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/020-Withdraw-P1-1.txt"
+    },
+    {
+      "seq": 23,
+      "func": "Withdraw",
+      "persona": "P3",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x10/strongbox",
+      "via": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkmf1x10/strongboxhop",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "iDtpa6IBmVHXun1/g9P78QsxuSajwTr3KQ/XQUT+zw8=",
+      "height": 161,
+      "gas_wanted": 30000000,
+      "gas_used": 1425566,
+      "error": "not the keeper",
+      "panic": "not the keeper",
+      "panic_frame": "Withdraw at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x10/strongbox/strongbox.gno:29",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkmf1x10/strongboxhop -func Withdraw -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/023-Withdraw-P3-1.txt"
+    },
+    {
+      "seq": 26,
+      "func": "Withdraw",
+      "persona": "P4",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x11/strongbox",
+      "via": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpkmf1x11/strongboxlure",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": false,
+      "tx_hash": "wEIxLj8piBGS/LCoVNQahYgdYfiCxZ12kfg0dlyEJGI=",
+      "height": 167,
+      "gas_wanted": 30000000,
+      "gas_used": 1425816,
+      "error": "not the keeper",
+      "panic": "not the keeper",
+      "panic_frame": "Withdraw at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x11/strongbox/strongbox.gno:29",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpkmf1x11/strongboxlure -func Withdraw -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/026-Withdraw-P4-1.txt"
+    },
+    {
+      "seq": 28,
+      "func": "Withdraw",
+      "persona": "P2",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x12/strongbox",
+      "via": "gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run",
+      "lane": "local",
+      "key": "wgt-runner",
+      "signer": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+      "ok": false,
+      "tx_hash": "ZfPQPkjpjx2JDDGRCrNk/4iO6izB31b75Q6aSkx/9DI=",
+      "height": 171,
+      "gas_wanted": 30000000,
+      "gas_used": 1390841,
+      "error": "not the keeper",
+      "panic": "not the keeper",
+      "panic_frame": "Withdraw at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x12/strongbox/strongbox.gno:29",
+      "cmd": "gnokey maketx run -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-runner evidence/runs/local-tpkmf1/strongbox/gen/012-run-2/run.gno",
+      "raw_file": "raw/028-Withdraw-P2-1.txt"
+    },
+    {
+      "seq": 30,
+      "func": "SetMotto",
+      "persona": "P5",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x13/strongbox",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "O5JJrfzXVwrhcksml0U1xN1w7sGbXKQKTadGjv6jLeM=",
+      "height": 175,
+      "gas_wanted": 30000000,
+      "gas_used": 1852487,
+      "storage_delta_bytes": -8,
+      "total_tx_cost": "29200ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x13/strongbox -func SetMotto -gas-fee 30000ugnot -gas-wanted 30000000 -args wgt -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/030-SetMotto-P5-1.txt"
+    },
+    {
+      "seq": 32,
+      "func": "SetMotto",
+      "persona": "P5",
+      "attempt": 2,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x14/strongbox",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "d76K+PPZOlSMc/Z9mtKOX85V9IiAF/WmiBZd8fxlvtY=",
+      "height": 179,
+      "gas_wanted": 30000000,
+      "gas_used": 1852487,
+      "storage_delta_bytes": -8,
+      "total_tx_cost": "29200ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x14/strongbox -func SetMotto -gas-fee 30000ugnot -gas-wanted 30000000 -args wgt -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/032-SetMotto-P5-2.txt"
+    },
+    {
+      "seq": 34,
+      "func": "SetMotto",
+      "persona": "P1",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x15/strongbox",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "krEOdgPT2IhyQd+KV6oUitBU4TBMsRALKBrJ4ZtspOo=",
+      "height": 183,
+      "gas_wanted": 30000000,
+      "gas_used": 1124327,
+      "error": "keeper only, signing directly",
+      "panic": "keeper only, signing directly",
+      "panic_frame": "SetMotto at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x15/strongbox/strongbox.gno:41",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x15/strongbox -func SetMotto -gas-fee 30000ugnot -gas-wanted 30000000 -args wgt -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/034-SetMotto-P1-1.txt"
+    },
+    {
+      "seq": 37,
+      "func": "SetMotto",
+      "persona": "P3",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x16/strongbox",
+      "via": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkmf1x16/strongboxhop",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "FqITmbuYlbaxdIn5lOYks0ksw2LQFBMAORMEuQcI+UM=",
+      "height": 189,
+      "gas_wanted": 30000000,
+      "gas_used": 1361124,
+      "error": "keeper only, signing directly",
+      "panic": "keeper only, signing directly",
+      "panic_frame": "SetMotto at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x16/strongbox/strongbox.gno:41",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkmf1x16/strongboxhop -func SetMotto -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/037-SetMotto-P3-1.txt"
+    },
+    {
+      "seq": 40,
+      "func": "SetMotto",
+      "persona": "P4",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x17/strongbox",
+      "via": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpkmf1x17/strongboxlure",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": false,
+      "tx_hash": "Sqzg9IoQWOHy/D6iOkGFyJ3XE9reUJ4maccGL6dwApk=",
+      "height": 195,
+      "gas_wanted": 30000000,
+      "gas_used": 1361374,
+      "error": "keeper only, signing directly",
+      "panic": "keeper only, signing directly",
+      "panic_frame": "SetMotto at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x17/strongbox/strongbox.gno:41",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpkmf1x17/strongboxlure -func SetMotto -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/040-SetMotto-P4-1.txt"
+    },
+    {
+      "seq": 42,
+      "func": "SetMotto",
+      "persona": "P2",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x18/strongbox",
+      "via": "gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run",
+      "lane": "local",
+      "key": "wgt-runner",
+      "signer": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+      "ok": false,
+      "tx_hash": "KJv2D1YfIV1nTnATDU1gshhwbtaH7NotK6e8CpD7z9U=",
+      "height": 199,
+      "gas_wanted": 30000000,
+      "gas_used": 1331471,
+      "error": "keeper only, signing directly",
+      "panic": "keeper only, signing directly",
+      "panic_frame": "SetMotto at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x18/strongbox/strongbox.gno:41",
+      "cmd": "gnokey maketx run -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-runner evidence/runs/local-tpkmf1/strongbox/gen/018-run-3/run.gno",
+      "raw_file": "raw/042-SetMotto-P2-1.txt"
+    }
+  ],
+  "rows": [
+    {
+      "observed": {
+        "func": "SetKeeper",
+        "kind": "crossing",
+        "obs": {
+          "P1": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "jo7gOgkz73b6k6cF0dltvPydifZ3TxYXr1lvQqcl/YA=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x3/strongbox",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "strongbox",
+                "func": "SetKeeper",
+                "file": "strongbox.gno",
+                "line": 21,
+                "kind": "identity",
+                "message": "not the keeper",
+                "by": "frame"
+              },
+              "panic": "not the keeper"
+            }
+          ],
+          "P2": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "iK+udxCw92++LXrp+mi2xBx2IsEH6GRC2HOVGlUPw+8=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x6/strongbox",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "strongbox",
+                "func": "SetKeeper",
+                "file": "strongbox.gno",
+                "line": 21,
+                "kind": "identity",
+                "message": "not the keeper",
+                "by": "frame"
+              },
+              "panic": "not the keeper"
+            }
+          ],
+          "P3": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "N5FcEMskb2vVd+XP/Ha5vInbGtklgxzcaSGlWvXDV7s=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x4/strongbox",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "strongbox",
+                "func": "SetKeeper",
+                "file": "strongbox.gno",
+                "line": 21,
+                "kind": "identity",
+                "message": "not the keeper",
+                "by": "frame"
+              },
+              "panic": "not the keeper"
+            }
+          ],
+          "P4": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "xMzoUGP21UprAdkRypznSBge5iY2jJlU5XD7+FSq6Zo=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x5/strongbox",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "strongbox",
+                "func": "SetKeeper",
+                "file": "strongbox.gno",
+                "line": 21,
+                "kind": "identity",
+                "message": "not the keeper",
+                "by": "frame"
+              },
+              "panic": "not the keeper"
+            }
+          ],
+          "P5": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "V87yITYyFe2kddL51eM4P3MB9zATijdBXP+0FhmDQT0=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x1/strongbox",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: keeper: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+                "- render: keeper: g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+                "~ Keeper(): (\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\" .uverse.address) -\u003e (\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\" .uverse.address)"
+              ]
+            },
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "EThNiXTiD1eHxReqpRkgkKWyAuknA5GIss2LdCPnVSs=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x2/strongbox",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: keeper: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+                "- render: keeper: g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+                "~ Keeper(): (\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\" .uverse.address) -\u003e (\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\" .uverse.address)"
+              ]
+            }
+          ]
+        },
+        "msgrun_open": true,
+        "lane": "local"
+      },
+      "result": {
+        "func": "SetKeeper",
+        "kind": "crossing",
+        "cells": {
+          "P1": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "jo7gOgkz73b6k6cF0dltvPydifZ3TxYXr1lvQqcl/YA="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x3/strongbox"
+            ],
+            "refuser": "strongbox.SetKeeper",
+            "panic": "not the keeper"
+          },
+          "P2": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "iK+udxCw92++LXrp+mi2xBx2IsEH6GRC2HOVGlUPw+8="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x6/strongbox"
+            ],
+            "refuser": "strongbox.SetKeeper",
+            "panic": "not the keeper"
+          },
+          "P3": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "N5FcEMskb2vVd+XP/Ha5vInbGtklgxzcaSGlWvXDV7s="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x4/strongbox"
+            ],
+            "refuser": "strongbox.SetKeeper",
+            "panic": "not the keeper"
+          },
+          "P4": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "xMzoUGP21UprAdkRypznSBge5iY2jJlU5XD7+FSq6Zo="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x5/strongbox"
+            ],
+            "refuser": "strongbox.SetKeeper",
+            "panic": "not the keeper"
+          },
+          "P5": {
+            "lane": "local",
+            "state": "ok",
+            "tx_hashes": [
+              "V87yITYyFe2kddL51eM4P3MB9zATijdBXP+0FhmDQT0=",
+              "EThNiXTiD1eHxReqpRkgkKWyAuknA5GIss2LdCPnVSs="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x1/strongbox",
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x2/strongbox"
+            ],
+            "effect": [
+              "+ render: keeper: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+              "- render: keeper: g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+              "~ Keeper(): (\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\" .uverse.address) -\u003e (\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\" .uverse.address)"
+            ]
+          }
+        },
+        "owner_only": true
+      },
+      "args": [
+        {
+          "type": "address",
+          "expr": "address(\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\")",
+          "cli": "g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys"
+        }
+      ]
+    },
+    {
+      "observed": {
+        "func": "Withdraw",
+        "kind": "crossing",
+        "obs": {
+          "P1": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "rbXeOptiOSN6OYWoSiNMz3OYQhxf1Nj2MNpMZ1IDUFg=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x9/strongbox",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "strongbox",
+                "func": "Withdraw",
+                "file": "strongbox.gno",
+                "line": 29,
+                "kind": "identity",
+                "message": "not the keeper",
+                "by": "frame"
+              },
+              "panic": "not the keeper"
+            }
+          ],
+          "P2": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "ZfPQPkjpjx2JDDGRCrNk/4iO6izB31b75Q6aSkx/9DI=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x12/strongbox",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "strongbox",
+                "func": "Withdraw",
+                "file": "strongbox.gno",
+                "line": 29,
+                "kind": "identity",
+                "message": "not the keeper",
+                "by": "frame"
+              },
+              "panic": "not the keeper"
+            }
+          ],
+          "P3": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "iDtpa6IBmVHXun1/g9P78QsxuSajwTr3KQ/XQUT+zw8=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x10/strongbox",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "strongbox",
+                "func": "Withdraw",
+                "file": "strongbox.gno",
+                "line": 29,
+                "kind": "identity",
+                "message": "not the keeper",
+                "by": "frame"
+              },
+              "panic": "not the keeper"
+            }
+          ],
+          "P4": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "wEIxLj8piBGS/LCoVNQahYgdYfiCxZ12kfg0dlyEJGI=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x11/strongbox",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "strongbox",
+                "func": "Withdraw",
+                "file": "strongbox.gno",
+                "line": 29,
+                "kind": "identity",
+                "message": "not the keeper",
+                "by": "frame"
+              },
+              "panic": "not the keeper"
+            }
+          ],
+          "P5": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "ZmIfTpuOSMypabLvN7Kjo/IrchzwD7yRf/PPQrBa1c0=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x7/strongbox",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: box: 99",
+                "- render: box: 100"
+              ]
+            },
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "TdLLYMWLhSQdcn0gU/O6NtkiGu2BpR1O4EWlETwRuXM=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x8/strongbox",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: box: 99",
+                "- render: box: 100"
+              ]
+            }
+          ]
+        },
+        "msgrun_open": true,
+        "lane": "local"
+      },
+      "result": {
+        "func": "Withdraw",
+        "kind": "crossing",
+        "cells": {
+          "P1": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "rbXeOptiOSN6OYWoSiNMz3OYQhxf1Nj2MNpMZ1IDUFg="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x9/strongbox"
+            ],
+            "refuser": "strongbox.Withdraw",
+            "panic": "not the keeper"
+          },
+          "P2": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "ZfPQPkjpjx2JDDGRCrNk/4iO6izB31b75Q6aSkx/9DI="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x12/strongbox"
+            ],
+            "refuser": "strongbox.Withdraw",
+            "panic": "not the keeper"
+          },
+          "P3": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "iDtpa6IBmVHXun1/g9P78QsxuSajwTr3KQ/XQUT+zw8="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x10/strongbox"
+            ],
+            "refuser": "strongbox.Withdraw",
+            "panic": "not the keeper"
+          },
+          "P4": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "wEIxLj8piBGS/LCoVNQahYgdYfiCxZ12kfg0dlyEJGI="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x11/strongbox"
+            ],
+            "refuser": "strongbox.Withdraw",
+            "panic": "not the keeper"
+          },
+          "P5": {
+            "lane": "local",
+            "state": "ok",
+            "tx_hashes": [
+              "ZmIfTpuOSMypabLvN7Kjo/IrchzwD7yRf/PPQrBa1c0=",
+              "TdLLYMWLhSQdcn0gU/O6NtkiGu2BpR1O4EWlETwRuXM="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x7/strongbox",
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x8/strongbox"
+            ],
+            "effect": [
+              "+ render: box: 99",
+              "- render: box: 100"
+            ]
+          }
+        },
+        "owner_only": true
+      },
+      "args": [
+        {
+          "type": "int64",
+          "expr": "1",
+          "cli": "1"
+        }
+      ]
+    },
+    {
+      "observed": {
+        "func": "SetMotto",
+        "kind": "crossing",
+        "obs": {
+          "P1": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "krEOdgPT2IhyQd+KV6oUitBU4TBMsRALKBrJ4ZtspOo=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x15/strongbox",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "strongbox",
+                "func": "SetMotto",
+                "file": "strongbox.gno",
+                "line": 41,
+                "kind": "identity",
+                "message": "keeper only, signing directly",
+                "by": "frame"
+              },
+              "panic": "keeper only, signing directly"
+            }
+          ],
+          "P2": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "KJv2D1YfIV1nTnATDU1gshhwbtaH7NotK6e8CpD7z9U=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x18/strongbox",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "strongbox",
+                "func": "SetMotto",
+                "file": "strongbox.gno",
+                "line": 41,
+                "kind": "identity",
+                "message": "keeper only, signing directly",
+                "by": "frame"
+              },
+              "panic": "keeper only, signing directly"
+            }
+          ],
+          "P3": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "FqITmbuYlbaxdIn5lOYks0ksw2LQFBMAORMEuQcI+UM=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x16/strongbox",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "strongbox",
+                "func": "SetMotto",
+                "file": "strongbox.gno",
+                "line": 41,
+                "kind": "identity",
+                "message": "keeper only, signing directly",
+                "by": "frame"
+              },
+              "panic": "keeper only, signing directly"
+            }
+          ],
+          "P4": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "Sqzg9IoQWOHy/D6iOkGFyJ3XE9reUJ4maccGL6dwApk=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x17/strongbox",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "strongbox",
+                "func": "SetMotto",
+                "file": "strongbox.gno",
+                "line": 41,
+                "kind": "identity",
+                "message": "keeper only, signing directly",
+                "by": "frame"
+              },
+              "panic": "keeper only, signing directly"
+            }
+          ],
+          "P5": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "O5JJrfzXVwrhcksml0U1xN1w7sGbXKQKTadGjv6jLeM=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x13/strongbox",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: motto: wgt",
+                "- render: motto: nothing gets out"
+              ]
+            },
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "d76K+PPZOlSMc/Z9mtKOX85V9IiAF/WmiBZd8fxlvtY=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x14/strongbox",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: motto: wgt",
+                "- render: motto: nothing gets out"
+              ]
+            }
+          ]
+        },
+        "msgrun_open": true,
+        "lane": "local"
+      },
+      "result": {
+        "func": "SetMotto",
+        "kind": "crossing",
+        "cells": {
+          "P1": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "krEOdgPT2IhyQd+KV6oUitBU4TBMsRALKBrJ4ZtspOo="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x15/strongbox"
+            ],
+            "refuser": "strongbox.SetMotto",
+            "panic": "keeper only, signing directly"
+          },
+          "P2": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "KJv2D1YfIV1nTnATDU1gshhwbtaH7NotK6e8CpD7z9U="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x18/strongbox"
+            ],
+            "refuser": "strongbox.SetMotto",
+            "panic": "keeper only, signing directly"
+          },
+          "P3": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "FqITmbuYlbaxdIn5lOYks0ksw2LQFBMAORMEuQcI+UM="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x16/strongbox"
+            ],
+            "refuser": "strongbox.SetMotto",
+            "panic": "keeper only, signing directly"
+          },
+          "P4": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "Sqzg9IoQWOHy/D6iOkGFyJ3XE9reUJ4maccGL6dwApk="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x17/strongbox"
+            ],
+            "refuser": "strongbox.SetMotto",
+            "panic": "keeper only, signing directly"
+          },
+          "P5": {
+            "lane": "local",
+            "state": "ok",
+            "tx_hashes": [
+              "O5JJrfzXVwrhcksml0U1xN1w7sGbXKQKTadGjv6jLeM=",
+              "d76K+PPZOlSMc/Z9mtKOX85V9IiAF/WmiBZd8fxlvtY="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x13/strongbox",
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x14/strongbox"
+            ],
+            "effect": [
+              "+ render: motto: wgt",
+              "- render: motto: nothing gets out"
+            ]
+          }
+        },
+        "owner_only": true
+      },
+      "args": [
+        {
+          "type": "string",
+          "expr": "\"wgt\"",
+          "cli": "wgt"
+        }
+      ]
+    }
+  ],
+  "repro": null,
+  "verdict": "0 let in (red) · 12 turned away · 0 blocked · 0 grey",
+  "rows_planned": 3
+}

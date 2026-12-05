@@ -1,0 +1,2 @@
+step	key	msg	got	height	gas_used	tx_hash	panic	panic_frame
+record-coverage	wgt-deployer	call	ok	431	7176585	9LxvZKr3QcJ9VycXmcKBCfYacsj9yW2cIf8Z8g2JRTk=		

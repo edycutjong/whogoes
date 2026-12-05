@@ -1,0 +1,15 @@
+--- gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/strongbox/gnomod.toml
++++ gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x1/strongbox/gnomod.toml
+@@ -1 +1 @@ module
+-module = "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/strongbox"
++module = "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x1/strongbox"
+@@ -4 @@ addpkg-metadata (written by the chain; the clone gets its own)
+-[addpkg]
+-  creator = "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94"
+-  height = 7
+-
+--- gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/strongbox/strongbox.gno
++++ gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x1/strongbox/strongbox.gno
+@@ -11 +11 @@ address (admin (only literal))
+-	keeper = address("g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94")
++	keeper = address("g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug")

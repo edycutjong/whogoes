@@ -1,0 +1,52 @@
+# freeze v1.0.2 · commit 20a6dd6f15a9b05fdb0698fa9f679d5c7780babc · lane local · 2026-12-05T11:54:27Z · gno commit 296f29a
+yes gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes R4JJcwWR6HiVNy2MPaDcTYvrewgLncoVDe9HUd7MSSI= live=live
+yes gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken v+5vM3tjZYjh4X0DNtW1VglKkn07k8BCWXd4/JIWICI= live=live
+yes gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/strongbox WqFEyaTdVHdjkzZCezpOEcdqXjA7OxxvDa7HezRhEXw= live=live
+yes gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard 4KNJAY213PxQJjdX6phBMn3brM5D3S93HZzPs5jTMSw= live=live
+yes gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom xcSrG3mK3HmVFFCzqkW96njegdiIn4RUdlSpWeh9/kw= live=live
+yes gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/ledgerbridge JRCTEQpKQNXGY8aaV+k6iMsEMlu2O4LYRipL+E+rdOs= live=live
+yes gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes Rj5IEB8XJ5eWqYIZAeJdfxHPWIuo6d9GmkOh0hXibQQ= live=live
+pkgpath                                                               ok   height  gas_used   storage_bytes  total_cost     tx_hash                                       live  live_after_s
+gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes           yes  3       15838369   4076           457600ugnot    R4JJcwWR6HiVNy2MPaDcTYvrewgLncoVDe9HUd7MSSI=  live  0
+gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken      yes  5       5274182    10895          1139500ugnot   v+5vM3tjZYjh4X0DNtW1VglKkn07k8BCWXd4/JIWICI=  live  0
+gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/strongbox     yes  7       4423517    7193           769300ugnot    WqFEyaTdVHdjkzZCezpOEcdqXjA7OxxvDa7HezRhEXw=  live  0
+gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard   yes  9       3446245    4227           472700ugnot    4KNJAY213PxQJjdX6phBMn3brM5D3S93HZzPs5jTMSw=  live  0
+gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom       yes  11      4326926    4997           549700ugnot    xcSrG3mK3HmVFFCzqkW96njegdiIn4RUdlSpWeh9/kw=  live  0
+gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/ledgerbridge  yes  13      4498771    5062           556200ugnot    JRCTEQpKQNXGY8aaV+k6iMsEMlu2O4LYRipL+E+rdOs=  live  0
+gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes           yes  15      123181131  103467         10646700ugnot  Rj5IEB8XJ5eWqYIZAeJdfxHPWIuo6d9GmkOh0hXibQQ=  live  0
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken	21 txs	/Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/tabtoken
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/strongbox	18 txs	/Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/strongbox
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard	6 txs	/Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/noticeboard
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom	19 txs	/Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/taproom
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/ledgerbridge	6 txs	/Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/ledgerbridge
+12/12 rows match · 60 cells compared · 0 false red · 0 false green · 0 other mismatches (lane local, 5 matrices)
+run: /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1
+payload 6643 bytes, 58 lines → /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/tabtoken/payload.wgt1
+filed audit 1 · zz3XaShaGoSveWjsDPDEmBpa68r6wc3iNuQBTSa4mAg= · height 347 · gas 179012773
+payload 5407 bytes, 47 lines → /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/strongbox/payload.wgt1
+filed audit 2 · 1stI7pFfOmfusLmtmJD9gdjN7/tWlA3QgktXI/84YPc= · height 349 · gas 151925301
+payload 2041 bytes, 22 lines → /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/noticeboard/payload.wgt1
+filed audit 3 · 3sznIejOHMtMjAPQdmmrBBXl2bbQcfZanORwlet3VyQ= · height 351 · gas 63187584
+payload 5093 bytes, 41 lines → /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/taproom/payload.wgt1
+filed audit 4 · Ug6t430JPlQHJ+rfK+Z4AJN/yT91YJvAZXye+N34KPg= · height 353 · gas 143572376
+payload 2227 bytes, 24 lines → /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/ledgerbridge/payload.wgt1
+filed audit 5 · WOhJyhi3DPIF+QysXN+M5lUQ+wj113x2Ji+6SgmJoqM= · height 355 · gas 71446285
+complete	gno.land/r/g1dhf7qvq8v8nx7vcr2huvgs2ppeujvc8caqcd2n/oracle	7 txs	/Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1-a14/oracle
+payload 2552 bytes, 26 lines → /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1-a14/oracle/payload.wgt1
+filed audit 6 · VYHe5FTnLALIt9i/pczHkNrdWLghYU3W+pM+imOjB7s= · height 389 · gas 81602816
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes	9 txs	/Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1-self/whogoes
+record-coverage: ok 9LxvZKr3QcJ9VycXmcKBCfYacsj9yW2cIf8Z8g2JRTk= 
+addpkg-freepint: ok Qg7V3ToW7y/HQD2RsIYJ2cYjbJUQK1s7UTW3Jez1muo= 
+stranger-claims: fail lBYs3qI7ZE145EC0h8sPzfB/caS6EmGg8ruImk7QI64= — unauthorized (origin)
+owner-claims: ok 5kHlakmXnFXQ17wkX2BKyqnJmhCqAsjDidDyIzG6jXw= 
+admin before: g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug · after: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys · owner ClaimPint ok at 437 (5kHlakmXnFXQ17wkX2BKyqnJmhCqAsjDidDyIzG6jXw=) · stranger ClaimPint fail
+record-demo: ok dXhEhGBARi5FjpnTCP0QOuUh0juIgUgy2SkWrY4Z9GM= 
+registry: filed height H1 < demo height H2 (437)
+file-synthetic32: ok Z9oje2ex4Ss0Gsez8Cjgm8My38a6nHLasla4PvcO0HI= 
+# registry stress · local lane · 2026-12-05T11:56:56Z · payload 57089 bytes, 32 rows, filed as audit 7 by wgt-stranger
+filing: ok · gas used 1535841535 · height 441 · Z9oje2ex4Ss0Gsez8Cjgm8My38a6nHLasla4PvcO0HI=
+render [a/7]: ok (43844 bytes)
+render [a/7/f/F31]: ok (15531 bytes)
+render [community]: ok (493 bytes)
+render []: ok (55601 bytes)
+on-chain Version: 1.0.2 · Count(): 7

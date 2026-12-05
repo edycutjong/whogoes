@@ -1,0 +1,15 @@
+# gnokey maketx call -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes -func RecordDemo -args demo2|dev|gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken|gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/freepint|437|5kHlakmXnFXQ17wkX2BKyqnJmhCqAsjDidDyIzG6jXw=|g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug|g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -gas-fee 30000ugnot -gas-wanted 30000000  -chainid dev -remote http://127.0.0.1:36657 wgt-deployer
+Enter password.
+
+
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   9315680
+HEIGHT:     439
+STORAGE DELTA:  1422 bytes
+STORAGE FEE:    142200ugnot
+TOTAL TX COST:  172200ugnot
+EVENTS:     [{"bytes_delta":1422,"fee_delta":{"denom":"ugnot","amount":142200},"pkg_path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes"}]
+INFO:       
+TX HASH:    dXhEhGBARi5FjpnTCP0QOuUh0juIgUgy2SkWrY4Z9GM=
