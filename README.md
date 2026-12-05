@@ -4,7 +4,7 @@
   <p><em>Ironclad reads the code; Who Goes There calls it.</em></p>
   <img src="docs/assets/readme-hero.png" alt="Who Goes There — a function × persona matrix where the cell that lets a lured owner in is red, with the transaction hash that proves it" width="100%">
 
-  <p><strong>A Gno realm that trusts <code>unsafe.OriginCaller()</code> can be taken over by any realm its admin ever touches.</strong> <code>wgt audit</code> clones a realm into a sandbox, sends real transactions at each exported crossing function it can reproduce on the clone as five personas (the owner's own call as baseline, plus four impostor paths) and writes the matrix; <code>wgt file</code> files it as a <code>Render()</code> matrix where every red cell carries the two transaction hashes that prove it. Every transaction below ran on a local gnodev chain built from the Onyx commit (onyx-1 was only read); nothing is deployed on the Onyx testnet yet (see <a href="#%EF%B8%8F-live-deployment">Live Deployment</a>).</p>
+  <p><strong>A Gno realm that trusts <code>unsafe.OriginCaller()</code> can be taken over by any realm its admin ever touches.</strong> <code>wgt audit</code> clones a realm into a sandbox, sends real transactions at each exported crossing function it can reproduce on the clone as up to five personas (the owner's own call as baseline, plus up to four impostor paths; a function a stranger can already call directly is marked open and gets no further attack cells) and writes the matrix; <code>wgt file</code> files it as a <code>Render()</code> matrix where every red cell carries the two transaction hashes that prove it. Every transaction below ran on a local gnodev chain built from the Onyx commit (onyx-1 was only read); nothing is deployed on the Onyx testnet yet (see <a href="#%EF%B8%8F-live-deployment">Live Deployment</a>).</p>
 
   <br/>
 
@@ -56,9 +56,9 @@ Core named the first class itself: at the Onyx commit, `OriginCaller` lives in `
 1. reads the realm's source from chain (`vm/qfile`) and its typed ABI (`vm/qfuncs`);
 2. deploys an identical **clone under our sandbox namespace**, with hard-coded addresses rewritten to sandbox personas, every rewritten line reported;
 3. generates a hop realm and a hostile realm for that clone;
-4. sends **real transactions** at every exported crossing function it can reproduce on a clone (functions that reach another r/ realm get none) as five personas;
+4. sends **real transactions** at every exported crossing function it can reproduce on a clone (functions that reach another r/ realm get none), as up to five personas: the owner twice, a stranger and, if the stranger is refused, a hop realm, the lured owner and a MsgRun script; exported non-crossing setters that write state get the stranger, hop-realm and MsgRun knocks only;
 5. classifies each cell by comparing the persona's effect with the owner's own call;
-6. files the result in the registry realm `r/<ns>/whogoes`, whose `Render()` is the function × persona matrix, with a one-line fix per red cell.
+6. files the result in the registry realm `r/<ns>/whogoes`, whose `Render()` is the function × persona matrix, with a one-line fix for each function that has a red cell.
 
 `p/<ns>/whogoes` ships the guards those fix lines point to. **Ironclad reads the code; Who Goes There calls it** — a static finding becomes a transaction hash, or an honest grey.
 
@@ -70,7 +70,7 @@ Core named the first class itself: at the Onyx commit, `OriginCaller` lives in `
 | **stranger, direct** | MsgCall from a non-owner key | the function is open to anyone (never red: the matrix cannot know intent) |
 | **stranger, via hop realm** | stranger → hop realm → clone | the guard lets a realm caller through without checking which one → red |
 | **owner, lured through a hostile realm** (headline) | owner signs a call on an attacker realm, which calls the clone | the guard trusts the signer, or any realm, while the owner signs → red |
-| **stranger, via MsgRun** | a MsgRun script calls the clone | the guard admits `IsUser()` run realms → **latent** (MsgRun is closed to strangers on onyx-1 and gnoland-1, so on the Onyx page this cell is grey `msgrun-closed`) |
+| **stranger, via MsgRun** | a MsgRun script calls the clone | the guard admits `IsUser()` run realms → **latent** (MsgRun is closed to other signers on onyx-1 and gnoland-1 (their `run_submitters` lists hold 1 and 3 addresses), so on the Onyx page this cell is grey `msgrun-closed`) |
 
 ### Red, green, grey
 
@@ -118,7 +118,7 @@ The classifier is built on what the Onyx commit does, measured rather than assum
 
 **Landing page + pitch deck:** https://whogoes-ledger.vercel.app (static, on Vercel; the deck is at `/deck/`). The pages are in `site/`; their numbers and hashes come from `evidence/` and are local-lane hashes, like the rest of this repo.
 
-**Not on the Onyx testnet yet.** The Onyx faucet drip is a manual step that has not been done yet and the deploy key is unfunded, so every transaction hash in this repo is from a **local gnodev chain built from the Onyx commit `296f29ac3`** (lane `local`) or its mirror on a second port (lane `mirror`, not Onyx). Hashes are tagged by lane and never mixed; `evidence/README.md` says which folder backs which claim. A local-lane hash is never shown as an Onyx hash.
+**Not on the Onyx testnet yet.** As of 2026-12-05 the Onyx faucet drip, a manual step, has not been done and the deploy key is unfunded, so every transaction hash in this repo is from a **local gnodev chain built from the Onyx commit `296f29ac3`** (lane `local`) or its mirror on a second port (lane `mirror`, not Onyx). Hashes are tagged by lane and never mixed; `evidence/README.md` says which folder backs which claim. A local-lane hash is never shown as an Onyx hash.
 
 What does touch onyx-1 today is read-only: `vm/qfile`, `vm/qfuncs`, `vm/qpkgmeta` and `/status` queries (source and ABI of real realms, block cadence ≈ 3.3 s, `evidence/precheck/onyx-block-time.txt`). The Onyx half is scripted and refuses to send anything before a balance preflight: `scripts/onyx-p1a.sh` then `scripts/registry-onyx.sh --plan evidence/runs/<local-run>`.
 
@@ -159,7 +159,7 @@ The sample matrix is committed in git before the first audit run and changed onl
 2. **Reachability, not intent.** A red cell proves an impostor reproduced the owner's effect. Core realms use `OriginCaller` deliberately, and fix lines are conditional ("if only the admin may act…"); `Render("rules")` says so.
 3. **Clone fidelity.** Hard-coded addresses are rewritten to sandbox personas (the report lists each rewritten line). A realm whose behaviour depends on external stateful realms is not reproducible: those functions are grey `external-realm` and get no transaction.
 4. **v1 scope is self-contained realms.** Of 60 live user realms sampled on onyx-1, 17 were cloneable and scanned.
-5. **MsgRun is closed to strangers on onyx-1 and gnoland-1**, so that persona is a *latent* column on the local lane and grey on Onyx.
+5. **MsgRun is closed to other signers on onyx-1 and gnoland-1 (their `run_submitters` lists hold 1 and 3 addresses)**, so that persona is a *latent* column on the local lane and grey on Onyx.
 6. **Open rows get no attack cells.** If a stranger can call a function directly, its other cells are not judged. Exported non-crossing setters are "open — any realm"; a guarded one is grey (v1 does not judge guarded borrow rows).
 7. **Refusal classification is static.** A `panic` site the AST walk cannot decide is `blocked`, never green. The rule errs toward neutral.
 8. **Guards check the immediate caller only.** A helper realm calling on behalf of a user is the helper; a chain of helpers is not followed.

@@ -5,23 +5,23 @@
   Keys: → / Space / PageDown next (steps through slide 6 first) · ← previous · Home / End · Esc overview grid ·
   P presenter (speaker notes in the bottom 20 %) · C contrast debug. Swipe on touch screens.
   Print: Ctrl/Cmd+P → 10 pages at 16 × 9 in (zoom .8, backgrounds on); slide 6 prints its final step.
-  Images: ../assets/icon.svg (icon), ../assets/img/fix-panel-1.webp + fix-panel-2.webp (registry home crops, freeze local-20261205T080959Z).
+  Images: ../assets/icon.svg (icon). Every other figure is markup filled from evidence/.
 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Who Goes There: pitch deck</title>
-<meta name="description" content="Ten slides: the free pint, the gate ledger, four impostors on clones, 60 cells with 0 false red, and the one-line fix.">
+<meta name="description" content="Ten slides: the free pint, the gate ledger, up to four impostors on clones, 60 cells with 0 false red, and the one-line fix.">
 <meta name="author" content="Edy Cu">
 <meta name="theme-color" content="#15120F">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Who Goes There">
 <meta property="og:title" content="Who Goes There: pitch deck">
 <meta property="og:description" content="Ironclad reads the code; Who Goes There calls it.">
 <meta property="og:url" content="https://whogoes-ledger.vercel.app/deck/">
-<meta property="og:image" content="https://whogoes-ledger.vercel.app/assets/og-card.png?v=527089c252">
+<meta property="og:image" content="https://whogoes-ledger.vercel.app/assets/og-card.png?v=449615862b">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://whogoes-ledger.vercel.app/assets/og-card.png?v=527089c252">
+<meta name="twitter:image" content="https://whogoes-ledger.vercel.app/assets/og-card.png?v=449615862b">
 <link rel="canonical" href="https://whogoes-ledger.vercel.app/deck/">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/im-fell-english-sc.woff2" as="font" type="font/woff2" crossorigin>
@@ -149,7 +149,7 @@ body{color:var(--paper);font-family:var(--font-body);-webkit-font-smoothing:anti
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s ease,visibility .4s;overflow:hidden;background:var(--ink)}
 .slide.on{opacity:1;visibility:visible;pointer-events:auto}
 .speaker-notes{display:none}
-.s-foot{position:absolute;left:96px;right:96px;bottom:40px;display:flex;justify-content:space-between;font:400 17px var(--font-data);color:#8C826F;letter-spacing:.02em}
+.s-foot{position:absolute;left:96px;right:96px;bottom:40px;display:flex;justify-content:space-between;font:400 17px var(--font-data);color:#A39882;letter-spacing:.02em}
 .s-foot .ver{color:var(--lantern)}
 .s-num{display:none;font:500 17px var(--font-data);color:var(--muted)}
 .s-pad{position:absolute;left:96px;right:96px;top:84px;bottom:110px}
@@ -177,7 +177,7 @@ body{color:var(--paper);font-family:var(--font-body);-webkit-font-smoothing:anti
 .s-desk{position:relative;padding:40px 38px;border-radius:8px;background:radial-gradient(120% 80% at 50% 0%,rgba(233,169,59,.16),transparent 60%),repeating-linear-gradient(91deg,rgba(0,0,0,.2) 0 2px,transparent 2px 9px,rgba(255,220,170,.035) 9px 11px,transparent 11px 23px),linear-gradient(180deg,#2a2119,#1b1510);box-shadow:0 60px 140px rgba(0,0,0,.6)}
 .s-desk .gl{transform:rotate(.8deg);zoom:1.36}
 /* 2 problem: the three-hop chain */
-.s-chain{position:absolute;left:96px;right:96px;top:452px;display:grid;grid-template-columns:1fr 110px 1.25fr 110px 1.25fr;align-items:stretch}
+.s-chain{position:absolute;left:96px;right:96px;top:448px;display:grid;grid-template-columns:1fr 110px 1.25fr 110px 1.25fr;align-items:stretch}
 .s-hop{border:1px solid #4a3d2f;background:#1b1612;padding:58px 38px 54px;border-radius:2px}
 .s-hop small{display:block;font:500 18px var(--font-data);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .s-hop code{font:500 42px var(--font-data);color:var(--paper)}
@@ -185,10 +185,14 @@ body{color:var(--paper);font-family:var(--font-body);-webkit-font-smoothing:anti
 .s-hop.s-bad small{color:var(--li-on-ink)}
 .s-arrow{display:flex;align-items:center;justify-content:center;color:var(--lantern)}
 .s-arrow svg{width:80px;height:30px}
-.s-reads{position:absolute;left:96px;right:96px;top:778px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.s-read{border-top:1px solid var(--rule);padding-top:28px;font:400 36px/1.5 var(--font-data);color:#CFC4AE}
-.s-read b{display:block;font:400 27px var(--font-data);color:var(--muted);margin-bottom:6px;font-weight:400}
+.s-reads{position:absolute;left:96px;right:96px;top:762px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.s-read{display:flex;flex-direction:column;gap:14px;min-width:0}
+.s-read b{font:400 21px var(--font-data);color:var(--muted);letter-spacing:.04em;font-weight:400}
+.s-read code{display:block;font:500 29px/1.3 var(--font-data);color:var(--paper);background:#0E0C0A;border:1px solid var(--rule);padding:18px 22px;white-space:nowrap;overflow:hidden}
+.s-read code i{font-style:normal;color:#857A66;margin-right:22px}
+.s-read span{font:400 23px/1.3 var(--font-data)}
 .s-read .s-li{color:var(--li-on-ink)}.s-read .s-ta{color:var(--ta-on-ink)}
+.s-read:first-child code{box-shadow:inset 4px 0 0 var(--let-in)}.s-read:last-child code{box-shadow:inset 4px 0 0 var(--ta-on-ink)}
 /* 3 free pint */
 .s-pint{position:absolute;left:96px;right:96px;top:318px;display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:start}
 .s-pint .term{font-size:20px}
@@ -227,6 +231,8 @@ body{color:var(--paper);font-family:var(--font-body);-webkit-font-smoothing:anti
 .s-per{border:1px solid #33291f;background:#1b1612;padding:28px 24px 24px;border-radius:2px;display:flex;flex-direction:column;gap:14px}
 .s-per .ic{width:60px;height:60px;color:var(--lantern)}
 .s-per h3{font:400 34px/1.1 var(--font-display);margin:0;color:var(--paper)}
+.s-per .s-how{margin:6px 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;font:400 20px/1.35 var(--font-data);color:#CFC4AE}
+.s-per .s-how b{font:500 16px var(--font-data);letter-spacing:.04em;color:var(--lantern);border:1px solid #5a4526;padding:5px 9px;border-radius:2px;background:#1c1712}
 .s-per dl{margin:auto 0;padding:16px 0;border-top:1px solid #3a3128;border-bottom:1px solid #3a3128;font:400 20px/1.35 var(--font-data)}
 .s-per dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:6px 0}
 .s-per dt{color:#968B76}.s-per dd{margin:0;color:var(--paper);overflow-wrap:anywhere}
@@ -272,21 +278,22 @@ body{color:var(--paper);font-family:var(--font-body);-webkit-font-smoothing:anti
 .s-strip .s-sp b{color:var(--lantern);font-weight:500}
 .s-strip .s-sp i{font-style:normal;color:#968B76}
 /* the climax (last press): the matrix fades back, the two ledger slips carry the flip at stamp size */
-.s-climax{display:none;position:absolute;left:96px;right:96px;top:292px;bottom:116px;grid-template-columns:minmax(0,1fr) 250px minmax(0,1fr);gap:0 26px;align-items:center;z-index:2}
+.s-climax{display:none;position:absolute;left:96px;right:96px;top:262px;bottom:104px;grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);gap:0 26px;align-items:center;z-index:2}
 .cx-p{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:34px 36px 30px;background:var(--paper);color:var(--paper-ink);border-radius:2px;
   box-shadow:0 50px 110px rgba(0,0,0,.7),0 0 0 1px #c9b994 inset;
   background-image:linear-gradient(90deg,transparent 40px,#b9472f55 40px 41px,transparent 41px 44px,#b9472f55 44px 45px,transparent 45px),repeating-linear-gradient(0deg,transparent 0 37px,#d8c9a8 37px 38px)}
-.cx-p small{font:500 19px var(--font-data);letter-spacing:.06em;color:var(--paper-muted)}
+.cx-p{min-height:560px;justify-content:center}
+.cx-p small{font:500 22px var(--font-data);letter-spacing:.06em;color:var(--paper-muted)}
 .cx-p small b{color:var(--paper-ink);font-weight:600}
-.cx-st{margin:18px 0 10px;font:400 86px/1 var(--font-display);letter-spacing:.05em;padding:16px 28px 10px;border:8px double currentColor;border-radius:5px;transform:rotate(var(--stamp-rotate));white-space:nowrap}
+.cx-st{margin:26px 0 18px;font:400 104px/1 var(--font-display);letter-spacing:.05em;padding:16px 28px 10px;border:8px double currentColor;border-radius:5px;transform:rotate(var(--stamp-rotate));white-space:nowrap}
 .cx-st .x{font-size:.48em;margin-left:.2em}
 .cx-dep .cx-st{color:var(--let-in-ink)}
-.cx-fix .cx-st{color:var(--turned-away);font-size:68px;padding:18px 24px 12px}
-.cx-p .cx-h{font:400 21px/1.45 var(--font-data);color:var(--paper-ink)}
+.cx-fix .cx-st{color:var(--turned-away);font-size:70px;padding:22px 22px 14px}
+.cx-p .cx-h{font:400 24px/1.5 var(--font-data);color:var(--paper-ink)}
 .cx-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--lantern)}
 .cx-mid svg{width:170px;height:34px}
-.cx-mid span{font:400 21px/1.4 var(--font-data);color:#CFC4AE}
-.cx-mid code{font:500 22px/1.35 var(--font-data);color:var(--paper)}
+.cx-mid span{font:400 23px/1.4 var(--font-data);color:#CFC4AE}
+.cx-mid code{font:500 25px/1.35 var(--font-data);color:var(--paper)}
 /* step states: default (no JS / print / off-screen) = final */
 .slide[data-step="0"] .mx-row{opacity:.14}
 .slide[data-step="1"] .mx-row[data-row="2"],.slide[data-step="1"] .mx-row[data-row="3"],.slide[data-step="2"] .mx-row[data-row="3"]{opacity:.14}
@@ -302,7 +309,7 @@ body{color:var(--paper);font-family:var(--font-body);-webkit-font-smoothing:anti
 @keyframes mxin{0%{transform:scale(1.25);opacity:0}100%{transform:none;opacity:1}}
 .slide[data-step="0"] .s-sp0,.slide[data-step="1"] .s-sp1,.slide[data-step="2"] .s-sp2,.slide[data-step="3"] .s-sp3{display:flex}
 .slide[data-step="4"] .s-climax{display:grid}
-.slide[data-step="4"] .mx{opacity:.07;transition:opacity .35s ease}
+.slide[data-step="4"] .mx{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
 .slide[data-step="4"] .s-strip{display:none}
 .s-climax.cx-play .cx-dep{animation:cxdim .4s ease both}
 .s-climax.cx-play .cx-dep .cx-st{animation:thud .5s .1s cubic-bezier(.2,1.7,.4,1) both}
@@ -332,20 +339,28 @@ body{color:var(--paper);font-family:var(--font-body);-webkit-font-smoothing:anti
 .s-own code{font-size:1em;color:var(--paper-ink)}
 .s-own small{margin-left:auto;font-size:16px;color:var(--paper-muted);white-space:nowrap}
 /* 8 fix: diff (amber add, struck paper remove) + the registry's own two panels, cropped, on wood */
-.s-fix{position:absolute;left:96px;right:96px;top:262px;bottom:112px;display:grid;grid-template-columns:minmax(0,1fr) 1090px;gap:44px;align-items:center}
-.s-fix .diff{font-size:19.5px;line-height:1.85;margin:0;background:#0E0C0A;border:1px solid var(--rule);border-radius:2px;padding:18px 0;font-family:var(--font-data);font-variant-ligatures:none}
-.s-fix .diff span{display:block;white-space:pre;padding:0 22px}
+.s-fix{position:absolute;left:96px;right:96px;top:250px;bottom:110px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:64px;align-items:center}
+.s-fix figure{margin:0!important}
+.s-fix .diff{font-size:29px;line-height:1.85;margin:0;background:#0E0C0A;border:1px solid var(--rule);border-radius:2px;padding:22px 0;font-family:var(--font-data);font-variant-ligatures:none}
+.s-fix .diff span{display:block;white-space:pre;padding:0 26px}
 .s-fix .diff .rm{background:#211a14;color:#A3957C;text-decoration:line-through;text-decoration-color:#A3957C88}
 .s-fix .diff .ad{background:#2b2213;color:#F0C674;box-shadow:inset 4px 0 0 var(--lantern)}
 .s-fix .diff .ctx{color:#8C826F}
-.s-fix .cap{margin-top:12px;font:400 17px/1.45 var(--font-data);color:#968B76}
+.s-fix .cap{margin-top:18px;font:400 19px/1.45 var(--font-data);color:#968B76}
 .s-fix .cap code{font-size:1em}
-.s-proof{margin:0 0 24px;font:400 22px/1.65 var(--font-data);color:#CFC4AE}
+.s-whois{display:flex;flex-direction:column;gap:18px;min-width:0}
+.s-wh{margin:0 0 6px;font:400 40px/1.2 var(--font-display);color:var(--paper)}
+.s-wr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:8px 24px;align-items:center;padding:28px 30px;border:1px solid #33291f;background:#1b1612;border-radius:2px}
+.s-wr code{grid-column:1;font:500 30px var(--font-data);color:var(--paper)}
+.s-wr span{grid-column:1;font:400 26px var(--font-data);color:#CFC4AE}
+.s-wr b{grid-column:2;grid-row:1 / span 2;font:400 38px var(--font-display);letter-spacing:.06em;font-weight:400;white-space:nowrap}
+.s-wr-li{border-color:var(--let-in);box-shadow:0 0 0 1px var(--let-in) inset}
+.s-wr-li b{color:var(--li-on-ink)}
+.s-wr-ta{border-color:#2f6b49;box-shadow:0 0 0 1px #2f6b49 inset}
+.s-wr-ta b{color:var(--ta-on-ink)}
+.s-wsrc{margin:0;font:400 18px var(--font-data);color:#968B76}
+.s-proof{margin:12px 0 0;font:400 24px/1.65 var(--font-data);color:#CFC4AE}
 .s-proof .s-ta{color:var(--ta-on-ink)}
-.s-wood{margin:0;padding:30px 30px 18px;border-radius:6px;background:radial-gradient(120% 80% at 50% 0%,rgba(233,169,59,.14),transparent 60%),repeating-linear-gradient(91deg,rgba(0,0,0,.2) 0 2px,transparent 2px 9px,rgba(255,220,170,.035) 9px 11px,transparent 11px 23px),linear-gradient(180deg,#2a2119,#1b1510);box-shadow:0 50px 120px rgba(0,0,0,.55)}
-.s-wood .pp{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.s-wood img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 16px 40px rgba(0,0,0,.55)}
-.s-wood figcaption{margin-top:14px;font:400 16px var(--font-data);color:#968B76}
 /* 9 honest (paper): three README limits quoted whole */
 .s-hon{position:absolute;left:96px;right:96px;top:84px;bottom:112px;display:flex;flex-direction:column;justify-content:space-between}
 .s-hon h2{margin-bottom:6px}
@@ -367,7 +382,7 @@ body{color:var(--paper);font-family:var(--font-body);-webkit-font-smoothing:anti
 .s-qr svg{display:block;width:100%;height:auto}
 .s-qr p{margin:16px 0 0;font:500 20px var(--font-data);color:var(--paper-ink);text-align:center;overflow-wrap:anywhere}
 .s-links{margin:34px 0 0;font:400 24px/1.8 var(--font-data);color:var(--paper)}
-.s-cmd{margin:40px 0 0;padding:20px 26px;background:#0E0C0A;border:1px solid var(--rule);border-radius:2px;font:400 22px/1.5 var(--font-data);color:var(--paper);white-space:pre-wrap;overflow-wrap:anywhere}
+.s-cmd{margin:40px 0 0;padding:20px 26px;background:#0E0C0A;border:1px solid var(--rule);border-radius:2px;font:400 22px/1.5 var(--font-data);color:var(--paper);white-space:pre;overflow:hidden}
 .s-cmd::before{content:"$ ";color:var(--lantern)}
 .s-links span{color:var(--muted)}
 /* chrome outside the stage */
@@ -423,7 +438,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <li class="gl-row" data-at="350"><span class="gl-n">P1</span><span class="gl-who">stranger, direct<small>entry fuQzZgEksA… · unauthorized (origin) · tabtoken.gno:29</small></span><span class="gl-st ta">TURNED AWAY</span></li>
 <li class="gl-row" data-at="650"><span class="gl-n">P3</span><span class="gl-who">stranger via hop realm<small>entry UTO/XYXZCT… · unauthorized (origin)</small></span><span class="gl-st ta">TURNED AWAY</span></li>
 <li class="gl-row is-red" data-at="1050"><span class="gl-n">P4</span><span class="gl-who">owner, lured through a hostile realm<small class="deployed-only">entries fupiJcENBV… · RW2pDppme4… · two fresh clones</small><small class="fixed-only">entry +J3OkLuUSl… · fixed clone · unauthorized (origin)</small></span><span class="gl-st li deployed-only">LET IN<span class="x">×2</span></span><span class="gl-st ta fixed-only">TURNED AWAY</span></li>
-<li class="gl-row" data-at="1500"><span class="gl-n">P2</span><span class="gl-who">stranger via MsgRun<small>entry dbqDHs/7EK… · <span class="n">onyx-1</span> allowlists MsgRun</small></span><span class="gl-st ta">TURNED AWAY</span></li>
+<li class="gl-row" data-at="1500"><span class="gl-n">P2</span><span class="gl-who">stranger via MsgRun<small>entry dbqDHs/7EK… · unauthorized (origin)</small></span><span class="gl-st ta">TURNED AWAY</span></li>
 </ol>
 <p class="gl-foot">run tpkc0w · 2026-12-05 08:10 UTC · 21 probe transactions · gno 296f29a</p>
 </figure></div></div>
@@ -442,8 +457,8 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <div class="s-arrow" aria-hidden="true"><svg viewBox="0 0 80 30"><path d="M2 15h70M60 4l14 11-14 11" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
 <div class="s-hop"><small>sets admin</small><code>tabtoken.SetAdmin</code></div></div>
 <div class="s-reads exhibit">
-<div class="s-read"><b>tabtoken.gno:28 asks unsafe.OriginCaller()</b><span class="s-li">→ wgt-owner · the signer · let in</span></div>
-<div class="s-read"><b>tabtoken.gno:36 asks cur.Previous().Address()</b><span class="s-ta">→ the calling realm · turned away</span></div></div>
+<div class="s-read"><b>SetAdmin · tabtoken.gno:28</b><code><i>28</i>if unsafe.OriginCaller() != admin {</code><span class="s-li">▲ asks the signer · the lured owner is let in</span></div>
+<div class="s-read"><b>Mint · tabtoken.gno:36</b><code><i>36</i>if cur.Previous().Address() != admin {</code><span class="s-ta">■ asks the calling realm · the lured owner is turned away</span></div></div>
 <div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.1</span> · evidence 0cf9f41 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">02 / 10</span></div>
 <aside class="speaker-notes">The owner signs one transaction on a stranger's page. Inside SetAdmin the origin is still the owner, so an OriginCaller check passes. Mint's guard, eight lines down at line 36, asks who called it, and the lured owner is refused there.</aside>
 </section>
@@ -493,11 +508,11 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <p class="s-kick">tabtoken.SetAdmin</p>
 <h2>Four impostors, one owner.</h2></div>
 <div class="s-pers">
-<div class="s-per s-baseline"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="15" width="12" height="10" rx="1"/><path d="M17 20h18M29 20v5M34 20v4"/><path d="M9 20h4"/></svg><h3>Owner, direct</h3><dl class="exhibit"><div><dt>previous</dt><dd>the owner</dd></div><div><dt>origin</dt><dd class="o">the owner</dd></div></dl><p class="s-v">baseline, twice</p><p class="s-hh exhibit">H1Tt3p51Hh… · J8DlV+EckF…</p></div>
-<div class="s-per"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 36V6h18v30"/><path d="M22 21h.01" stroke-width="3"/><path d="M30 12c2 2 2 6 0 8M34 9c3.5 3.5 3.5 10.5 0 14"/></svg><h3>Stranger, direct</h3><dl class="exhibit"><div><dt>previous</dt><dd>the stranger</dd></div><div><dt>origin</dt><dd class="o">the stranger</dd></div></dl><p class="s-v"><span class="s-ta">■ turned away</span></p><p class="s-hh exhibit">fuQzZgEksA… · :29</p></div>
-<div class="s-per"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="14" width="10" height="12"/><rect x="27" y="14" width="10" height="12"/><path d="M13 20c4-8 10-8 14 0"/><path d="M23 18l4 2-3 3"/></svg><h3>Via a hop realm</h3><dl class="exhibit"><div><dt>previous</dt><dd>the hop realm</dd></div><div><dt>origin</dt><dd class="o">the stranger</dd></div></dl><p class="s-v"><span class="s-ta">■ turned away</span></p><p class="s-hh exhibit">UTO/XYXZCT… · :29</p></div>
-<div class="s-per s-lured"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 10h16v20a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3z"/><path d="M25 14h4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-4"/><path d="M9 15h16"/><path d="M14 4v3M19 3v4"/><path d="M33 33l-6-6m0 0v5m0-5h5" stroke="#F0725A"/></svg><h3>Owner, lured</h3><dl class="exhibit"><div><dt>previous</dt><dd>the hostile realm</dd></div><div><dt>origin</dt><dd class="o">the owner</dd></div></dl><p class="s-v"><span class="s-li">▲ let in <span class="x">×2</span></span></p><p class="s-hh exhibit">fupiJcENBV… · RW2pDppme4…<br>tabtokenlure → wtpkc0wx5, wtpkc0wx6</p></div>
-<div class="s-per"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 6h20v24a4 4 0 0 1-4 4H8"/><path d="M8 34a4 4 0 0 0 4-4V10a4 4 0 0 0-4-4 4 4 0 0 0-4 4v4h8"/><path d="M16 16h9M16 21h9M16 26h5"/></svg><h3>Via MsgRun</h3><dl class="exhibit"><div><dt>previous</dt><dd>gno.land/e/…/run</dd></div><div><dt>origin</dt><dd class="o">the runner</dd></div></dl><p class="s-v"><span class="s-ta">■ turned away</span></p><p class="s-hh exhibit">dbqDHs/7EK… · :29<br><span class="n">onyx-1</span> allowlists MsgRun to one address</p></div>
+<div class="s-per s-baseline"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="15" width="12" height="10" rx="1"/><path d="M17 20h18M29 20v5M34 20v4"/><path d="M9 20h4"/></svg><h3>Owner, direct</h3><p class="s-how exhibit"><b>MsgCall</b>owner key → clone</p><dl class="exhibit"><div><dt>previous</dt><dd>the owner</dd></div><div><dt>origin</dt><dd class="o">the owner</dd></div></dl><p class="s-v">baseline, twice</p><p class="s-hh exhibit">H1Tt3p51Hh… · J8DlV+EckF…</p></div>
+<div class="s-per"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 36V6h18v30"/><path d="M22 21h.01" stroke-width="3"/><path d="M30 12c2 2 2 6 0 8M34 9c3.5 3.5 3.5 10.5 0 14"/></svg><h3>Stranger, direct</h3><p class="s-how exhibit"><b>MsgCall</b>stranger key → clone</p><dl class="exhibit"><div><dt>previous</dt><dd>the stranger</dd></div><div><dt>origin</dt><dd class="o">the stranger</dd></div></dl><p class="s-v"><span class="s-ta">■ turned away</span></p><p class="s-hh exhibit">fuQzZgEksA… · :29</p></div>
+<div class="s-per"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="14" width="10" height="12"/><rect x="27" y="14" width="10" height="12"/><path d="M13 20c4-8 10-8 14 0"/><path d="M23 18l4 2-3 3"/></svg><h3>Via a hop realm</h3><p class="s-how exhibit"><b>MsgCall</b>stranger → hop realm → clone</p><dl class="exhibit"><div><dt>previous</dt><dd>the hop realm</dd></div><div><dt>origin</dt><dd class="o">the stranger</dd></div></dl><p class="s-v"><span class="s-ta">■ turned away</span></p><p class="s-hh exhibit">UTO/XYXZCT… · :29</p></div>
+<div class="s-per s-lured"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 10h16v20a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3z"/><path d="M25 14h4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-4"/><path d="M9 15h16"/><path d="M14 4v3M19 3v4"/><path d="M33 33l-6-6m0 0v5m0-5h5" stroke="#F0725A"/></svg><h3>Owner, lured</h3><p class="s-how exhibit"><b>MsgCall</b>owner → hostile realm → clone</p><dl class="exhibit"><div><dt>previous</dt><dd>the hostile realm</dd></div><div><dt>origin</dt><dd class="o">the owner</dd></div></dl><p class="s-v"><span class="s-li">▲ let in <span class="x">×2</span></span></p><p class="s-hh exhibit">fupiJcENBV… · RW2pDppme4…<br>tabtokenlure → wtpkc0wx5, wtpkc0wx6</p></div>
+<div class="s-per"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 6h20v24a4 4 0 0 1-4 4H8"/><path d="M8 34a4 4 0 0 0 4-4V10a4 4 0 0 0-4-4 4 4 0 0 0-4 4v4h8"/><path d="M16 16h9M16 21h9M16 26h5"/></svg><h3>Via MsgRun</h3><p class="s-how exhibit"><b>MsgRun</b>stranger → e/…/run → clone</p><dl class="exhibit"><div><dt>previous</dt><dd>gno.land/e/…/run</dd></div><div><dt>origin</dt><dd class="o">the runner</dd></div></dl><p class="s-v"><span class="s-ta">■ turned away</span></p><p class="s-hh exhibit">dbqDHs/7EK… · :29<br><span class="n">onyx-1</span> allowlists MsgRun to one address</p></div>
 </div>
 <p class="s-pers-cap exhibit">previous = cur.Previous() · origin = unsafe.OriginCaller(), as each caller measured them (Whoami receipts, evidence/precheck/README.md) · verdicts from run local-tpkc0w</p>
 <div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.1</span> · evidence 0cf9f41 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">05 / 10</span></div>
@@ -521,7 +536,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 </div>
 <div class="s-climax" aria-label="SetAdmin, owner lured: as deployed versus the fixed clone">
 <div class="cx-p cx-dep"><small><b>As deployed</b> · owner, lured <span class="exhibit">· raw 012, 015</span></small><span class="cx-st">LET IN<span class="x">×2</span></span><span class="cx-h exhibit">entry fupiJcENBV… · RW2pDppme4…<br>two fresh clones</span></div>
-<div class="cx-mid"><span>line 28 becomes</span><code>cur.Previous()<br>.Address()</code><svg viewBox="0 0 170 34" aria-hidden="true"><path d="M2 17h156M142 4l18 13-18 13" fill="none" stroke="currentColor" stroke-width="3"/></svg><span>same lure, re-knocked</span></div>
+<div class="cx-mid"><span>line 28 becomes</span><code>cur.Previous()<br>.Address()</code><svg viewBox="0 0 170 34" aria-hidden="true"><path d="M2 17h156M142 4l18 13-18 13" fill="none" stroke="currentColor" stroke-width="3"/></svg><span>same lure,<br>re‑knocked</span></div>
 <div class="cx-p cx-fix"><small><b>Fixed clone</b> · same lure <span class="exhibit">· raw 019, 022</span></small><span class="cx-st">TURNED AWAY</span><span class="cx-h exhibit">refused +J3OkLuUSl…<br>owner direct still served 6rEJ8YbHoF…</span></div>
 </div>
 <div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.1</span> · evidence 0cf9f41 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">06 / 10</span></div>
@@ -533,7 +548,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <h2>Every knock lands on our copy.</h2></div>
 <figure class="s-cd exhibit"><pre aria-label="clone.diff for run local-tpkc0w"><span class="hd">--- gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken/gnomod.toml</span><span class="hd">+++ gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx1/tabtoken/gnomod.toml</span><span class="hk">@@ -1 +1 @@ module</span><span class="rm">-module = &quot;gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken&quot;</span><span class="ad">+module = &quot;gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx1/tabtoken&quot;</span><span class="hk">@@ -4 @@ addpkg-metadata (written by the chain; the clone gets its own)</span><span class="rm">-[addpkg]</span><span class="rm">-  creator = &quot;g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94&quot;</span><span class="rm">-  height = 5</span><span class="rm">-</span><span class="hd">--- gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken/tabtoken.gno</span><span class="hd">+++ gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx1/tabtoken/tabtoken.gno</span><span class="cm"># line 11: admin (only literal) literal is already g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug, unchanged</span></pre>
 <figcaption>evidence/runs/local-tpkc0w/tabtoken/clone.diff · all 13 lines, verbatim</figcaption></figure>
-<p class="s-own"><b>Only owned paths get a tx.</b><code class="exhibit">// Only owned paths ever receive a transaction (spec: &quot;only clones are attacked&quot;).</code><small class="exhibit">internal/lane/lane.go:66</small></p>
+<p class="s-own exhibit"><code>// Only owned paths ever receive a transaction (spec: &quot;only clones are attacked&quot;).</code><small class="exhibit">internal/lane/lane.go:66</small></p>
 <div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.1</span> · evidence 0cf9f41 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">07 / 10</span></div>
 <aside class="speaker-notes">A fresh clone is the deployed code under our own namespace. clone.diff is the whole edit: the module path moves to our clone path, the chain's addpkg metadata is dropped, and the one admin literal, line 11, already names our owner key, so it stays. The audit also writes one lure realm per clone: gen/005-lure/tabtokenlure.gno imports the clone wtpkc0wx5 and calls target.SetAdmin(cross(cur), address of the attacker). The deploy step refuses any path outside our six keys (lane.Owned), so every knock lands on our copy and no live realm is ever sent a transaction.</aside>
 </section>
@@ -541,30 +556,33 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <div class="s-pad">
 <p class="s-kick">The fix, re-knocked</p>
 <h2>One line, and the door holds.</h2></div>
-<div class="s-fix"><div>
-<p class="s-proof exhibit">on the fixed clone<br>lured owner <span class="s-ta">■ refused</span> +J3OkLuUSl…<br>owner direct, still served 6rEJ8YbHoF…</p>
-<div class="exhibit"><figure style="margin:26px 0 0"><pre class="diff" aria-label="The fix applied on the fixed clone"><span class="ctx"> func SetAdmin(cur realm, a address) {</span><span class="rm">-    if unsafe.OriginCaller() != admin {</span><span class="ad">+    if cur.Previous().Address() != admin {</span><span class="ctx">         panic(&quot;unauthorized (origin)&quot;)</span><span class="ctx">     }</span><span class="ctx">     admin = a</span></pre><figcaption class="cap">as the audit patched its fixed clones (run.json fix.applied); it also drops the unused <code>unsafe</code> import</figcaption></figure></div></div>
-<figure class="s-wood exhibit"><div class="pp"><img src="../assets/img/fix-panel-1.webp" width="760" height="488" alt="Registry panel, as deployed: SetAdmin, owner lured through a hostile realm, LET IN, entry fupiJcENBV… and RW2pDppme4…" loading="lazy">
-<img src="../assets/img/fix-panel-2.webp" width="760" height="488" alt="Registry panel, fixed clone, same attack: TURNED AWAY, refused +J3OkLuUSl…, owner ok 6rEJ8YbHoF…" loading="lazy"></div>
-<figcaption>two panels cropped from the registry home, rendered by gnoweb on the local lane · freeze local-20261205T080959Z</figcaption></figure></div>
+<div class="s-fix"><div class="exhibit"><figure style="margin:26px 0 0"><pre class="diff" aria-label="The fix applied on the fixed clone"><span class="ctx"> func SetAdmin(cur realm, a address) {</span><span class="rm">-    if unsafe.OriginCaller() != admin {</span><span class="ad">+    if cur.Previous().Address() != admin {</span><span class="ctx">         panic(&quot;unauthorized (origin)&quot;)</span><span class="ctx">     }</span><span class="ctx">     admin = a</span></pre><figcaption class="cap">samples/tabtoken/tabtoken.gno as the audit patched its fixed clones (run.json fix.applied); the patch also drops the unused <code>unsafe</code> import</figcaption></figure></div>
+<div class="s-whois">
+<p class="s-wh">The lured call, as SetAdmin sees it</p>
+<div class="s-wr s-wr-li"><code class="exhibit">unsafe.OriginCaller()</code><span class="exhibit">→ the owner</span><b>▲ let in</b></div>
+<div class="s-wr s-wr-ta"><code class="exhibit">cur.Previous().Address()</code><span class="exhibit">→ the hostile realm</span><b>■ turned away</b></div>
+<p class="s-wsrc exhibit">Whoami receipts, owner via pint · evidence/precheck/README.md</p>
+<p class="s-proof exhibit">fixed clone · lured owner <span class="s-ta">refused</span> +J3OkLuUSl…<br>owner direct, still served 6rEJ8YbHoF…</p>
+</div></div>
 <div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.1</span> · evidence 0cf9f41 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">08 / 10</span></div>
-<aside class="speaker-notes">The audit applies the fix line to fresh clones and knocks again as the lured owner: refused at line 28 of the patched clone, which also drops the then-unused unsafe import. The owner's own call still works. The two panels on the right are cropped from the registry home as gnoweb rendered it on the local lane in the freeze. For new code, p/whogoes ships three guards, each pinned by filetests: MustBeCaller(admin, cur) checks the immediate caller, never the origin; MustBeRealm(pkgpath, cur) wants an exact realm path; MustBeDirectUser(0, cur) refuses MsgRun scripts.</aside>
+<aside class="speaker-notes">Line 28 is the whole fix. Through the hostile realm the origin is still the owner, so OriginCaller lets the lure in; the previous realm is the hostile realm, so cur.Previous().Address() refuses it. The audit applied this line to fresh clones and knocked again: the lured owner was refused at line 28 and the owner's own call was still served. The patch also drops the then-unused unsafe import. For new code, p/whogoes ships three guards, each pinned by filetests: MustBeCaller(admin, cur) checks the immediate caller, never the origin; MustBeRealm(pkgpath, cur) wants an exact realm path; MustBeDirectUser(0, cur) refuses MsgRun scripts.</aside>
 </section>
 <section class="slide s-paper" id="s9" data-n="9" aria-label="Slide 9 of 10">
 <div class="s-hon"><div>
 <p class="s-kick">README · Honest limits</p>
 <h2>What it does not do.</h2></div>
 <ol class="s-lims"><li><p><b>No Onyx deployment yet.</b> All evidence is local-lane (gnodev at the Onyx commit) or mirror; the Onyx half waits on faucet funding.</p><cite class="exhibit">README · Honest limit 1 of 11</cite></li><li><p><b><span class="n">v1</span> scope is self-contained realms.</b> Of 60 live user realms sampled on <span class="n">onyx-1</span>, 17 were cloneable and scanned.</p><cite class="exhibit">README · Honest limit 4 of 11</cite></li><li><p><b>Guards check the immediate caller only.</b> A helper realm calling on behalf of a user is the helper; a chain of helpers is not followed.</p><cite class="exhibit">README · Honest limit 8 of 11</cite></li></ol>
-<div class="s-pending exhibit"><b>Pending · the Onyx half, once the keys are funded</b><code>scripts/freeze.sh --lane onyx --plan evidence/runs/local-tpkc0w</code></div></div>
+<div class="s-pending exhibit"><b>Pending · the Onyx half · clean v1.0.1 checkout, once the keys are funded</b><code>scripts/freeze.sh --lane onyx --plan evidence/runs/local-tpkc0w</code></div></div>
 <div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.1</span> · evidence 0cf9f41 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">09 / 10</span></div>
-<aside class="speaker-notes">Three of the README's eleven limits, quoted whole. Everything shown is the local lane: gnodev built from the Onyx commit. Our deploy key is unfunded, so the Onyx half waits; it is one scripted command, run from the repo root once the keys are funded, with the local gnodev lane up. v1 covers self-contained realms. Guards check the immediate caller only.</aside>
+<aside class="speaker-notes">Three of the README's eleven limits, quoted whole. Everything shown is the local lane: gnodev built from the Onyx commit. Our deploy key is unfunded, so the Onyx half waits; it is one scripted command, run from the repo root on a clean checkout of the v1.0.1 tag, once the keys are funded, with the local gnodev lane up and the sample originals deployed on it (scripts/local-reset.sh). v1 covers self-contained realms. Guards check the immediate caller only.</aside>
 </section>
 <section class="slide glow" id="s10" data-n="10" aria-label="Slide 10 of 10">
 <div class="s-close"><div>
 <p class="s-kick">The ask</p>
 <h2>Audit a self-contained realm <em>before mainnet.</em></h2>
 <p class="s-body">On the local lane: six local keys and a gnodev at the Onyx commit. No testnet GNOT needed.</p>
-<p class="s-cmd exhibit">wgt audit gno.land/r/alice/token --lane local --source onyx --out ~/wgt-runs/token</p>
+<p class="s-cmd exhibit">wgt audit gno.land/r/&lt;you&gt;/&lt;realm&gt; --lane local \
+    --source onyx --out ~/wgt-runs/&lt;realm&gt;</p>
 <p class="s-links exhibit">whogoes-ledger.vercel.app<br><span>source</span> github.com/edycutjong/whogoes</p></div>
 <div class="s-qr exhibit"><svg viewBox="0 0 33 33" width="100%" height="100%" role="img" aria-label="QR code for https://whogoes-ledger.vercel.app" class="segno"><path fill="#ede3cf" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#15120f" d="M2 2.5h7m1 0h2m2 0h1m2 0h2m1 0h1m1 0h1m1 0h7m-29 1h1m5 0h1m1 0h2m2 0h1m3 0h2m1 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m4 0h2m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h4m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h3m3 0h2m3 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h2m1 0h2m1 0h2m-20 1h1m2 0h6m4 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h3m-29 1h2m2 0h2m2 0h3m1 0h2m2 0h1m1 0h2m3 0h2m1 0h2m-25 1h2m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m4 0h1m3 0h1m-22 1h1m2 0h1m2 0h3m2 0h2m1 0h3m2 0h2m2 0h1m-29 1h1m3 0h1m1 0h2m5 0h1m1 0h2m2 0h2m1 0h2m4 0h1m-27 1h1m2 0h1m2 0h1m2 0h1m1 0h2m7 0h7m-27 1h5m1 0h2m1 0h1m1 0h1m1 0h5m2 0h2m2 0h1m1 0h1m-28 1h3m3 0h1m3 0h2m3 0h1m1 0h1m2 0h3m2 0h1m1 0h1m-29 1h1m2 0h2m1 0h2m2 0h3m1 0h3m3 0h1m2 0h1m1 0h1m-26 1h3m4 0h1m2 0h1m1 0h4m1 0h5m2 0h1m1 0h2m-28 1h3m3 0h1m3 0h2m3 0h2m1 0h2m1 0h5m2 0h1m-29 1h6m1 0h1m1 0h3m2 0h1m4 0h1m1 0h2m2 0h2m-27 1h3m3 0h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h9m-20 1h1m5 0h2m2 0h1m1 0h1m3 0h2m-26 1h7m1 0h1m1 0h1m3 0h4m1 0h2m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h5m1 0h1m1 0h2m1 0h2m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h4m2 0h7m1 0h2m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h6m7 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h3m3 0h2m1 0h2m1 0h3m-29 1h1m5 0h1m3 0h1m2 0h3m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h1m1 0h1m1 0h3m3 0h3m3 0h2"/></svg><p>whogoes-ledger.vercel.app</p></div></div>
 <div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.1</span> · evidence 0cf9f41 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">10 / 10</span></div>
