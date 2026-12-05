@@ -16,7 +16,7 @@
   ![License](https://img.shields.io/badge/license-MIT-blue?style=flat)
   ![Go](https://img.shields.io/badge/Go_1.25-00ADD8?style=flat&logo=go&logoColor=white)
   ![Gno](https://img.shields.io/badge/Gno.land-Onyx_296f29ac3-1f2937?style=flat)
-  ![Tests](https://img.shields.io/badge/tests-62_go_·_33_gno-brightgreen?style=flat)
+  ![Tests](https://img.shields.io/badge/tests-62_go_·_40_gno-brightgreen?style=flat)
   ![False reds](https://img.shields.io/badge/false_reds-0_of_60_cells-brightgreen?style=flat)
 
 </div>
@@ -120,14 +120,14 @@ The classifier is built on what the Onyx commit does, measured rather than assum
 
 What does touch onyx-1 today is read-only: `vm/qfile`, `vm/qfuncs`, `vm/qpkgmeta` and `/status` queries (source and ABI of real realms, block cadence ≈ 3.3 s, `evidence/precheck/onyx-block-time.txt`). The Onyx half is scripted and refuses to send anything before a balance preflight: `scripts/onyx-p1a.sh` then `scripts/registry-onyx.sh --plan evidence/runs/<local-run>`.
 
-**Freeze (versioned deploy).** The registry carries `const Version = "1.0.0"` (`gno/r/whogoes/home.gno`) and the git tag `v1.0.0` marks the frozen code. `scripts/freeze.sh` runs only from a clean tree whose on-chain and cell-deciding code (`gno/`, `samples/`, `cmd/`, `internal/`, `go.mod`, `go.sum`) is identical to that tag. It seeds the audits by script, reads `Version` back from the chain, measures what the heaviest pages cost to render with a MsgRun probe (`scripts/render-gas.sh`, local lane only), shoots 16 registry and demo pages plus the lookup form at 1280 and 390 px (34 checks: status, overflow, gnoweb components, form landing) and writes `evidence/freeze/<lane>-<timestamp>/MANIFEST.md`. The tagged `v1.0.0` freeze has run on the local lane: `evidence/freeze/local-20261205T074728Z/` (34/34 checks, on-chain `Version` 1.0.0, 12/12 rows vs `samples/expected.tsv` with 0 false red and 0 false green in `evidence/runs/local-tpkazd/compare.txt`; render gas: home 26 %, `a/1` 7 %, `a/1/f/SetAdmin` 6 %, the 32-row stress audit `a/7` 47 % of the 3B query cap). On Onyx it is the same script with `--lane onyx --plan evidence/runs/local-tpkazd` once the keys are funded (the local deploy cost 14.4 GNOT: sample originals and guard package 3.9, registry 10.4).
+**Freeze (versioned deploy).** The registry carries `const Version = "1.0.1"` (`gno/r/whogoes/home.gno`) and the git tag `v1.0.1` marks the frozen code. `scripts/freeze.sh` runs a tagged freeze only from a clean tree whose on-chain and cell-deciding code (`gno/`, `samples/`, `cmd/`, `internal/`, `go.mod`, `go.sum`) is identical to that tag (`--rehearsal`, local lane only, is the untagged pre-tag QA mode). It seeds the audits by script, reads `Version` back from the chain, measures what four pages cost to render with a MsgRun probe (home, one audit, one row and the 32-row stress audit; `scripts/render-gas.sh`, local lane only), shoots 16 registry and demo pages plus the lookup form at 1280 and 390 px (34 checks: status 200, no horizontal overflow, no broken image, no leaked `<gno-…>` tag, and the lookup form landing on its result; component counts are recorded in `manifest.json`) and writes `evidence/freeze/<lane>-<timestamp>/MANIFEST.md`. The tagged `v1.0.1` freeze has run on the local lane: `evidence/freeze/local-20261205T080959Z/` (34/34 checks, on-chain `Version` 1.0.1, 12/12 rows vs `samples/expected.tsv` with 0 false red and 0 false green in `evidence/runs/local-tpkc0w/compare.txt`; render gas: home 27 %, `a/1` 7 %, `a/1/f/SetAdmin` 6 %, the 32-row stress audit `a/7` 47 % of the 3B query cap). On Onyx it is the same script with `--lane onyx --plan evidence/runs/local-tpkc0w` once the keys are funded (the local deploy cost 14.4 GNOT: sample originals and guard package 3.9, registry 10.5; `evidence/deploy/local-20261205T081004Z/`).
 
 ## 📊 Engineering Rigor
 
 | Metric | Value | Where |
 |---|---|---|
 | Go tests (functions passed / failed) | 62 / 0 | `evidence/tests/summary.txt` |
-| Gno tests, `p/` + `r/` unit and filetests | 39 / 0 | `evidence/tests/summary.txt` |
+| Gno tests, `p/` + `r/` unit and filetests | 40 / 0 | `evidence/tests/summary.txt` |
 | `gno lint` | exit 0 | `evidence/tests/summary.txt` |
 | Sample matrix vs written oracle | 12 / 12 rows, 60 cells, **0 false red, 0 false green** | `evidence/runs/local-tpk3dm/`, `wgt expect` |
 | Two clean chains | identical matrices, outcomes, gas and panics (70 txs, 64 observations, 0 differences); originals deploy with identical tx hashes (`evidence/deploy/local-20261205T003029Z`, `…T003048Z`) | `evidence/runs/compare-local-tpjurk-tpjuuv.txt` |

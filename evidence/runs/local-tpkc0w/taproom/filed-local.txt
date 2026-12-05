@@ -1,0 +1,56 @@
+# gnokey maketx call -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes -func FileAudit -gas-fee 223720ugnot -gas-wanted 223720000 -args wgt1|gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom|seeded|cea272381482c4364a9a4f9863a837f9909608bddb36e6c574ea993e431391dc|dev|296f29ac3a70e2110bdc84c0975aa43625b31132|tpkc0w
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx1/taproom
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx10/taproom
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx11/taproom
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx12/taproom
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx13/taproom
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx14/taproom
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx15/taproom
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx16/taproom
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx17/taproom
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx18/taproom
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx19/taproom
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx2/taproom
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx3/taproom
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx4/taproom
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx5/taproom
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx6/taproom
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx7/taproom
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx8/taproom
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx9/taproom
+W|Z25vbW9kLnRvbWw6MSBtb2R1bGUgcGF0aCDihpIgdGhlIHNhbmRib3ggY2xvbmUgcGF0aA==
+W|Z25vbW9kLnRvbWw6NCBjaGFpbi1hZGRlZCBbYWRkcGtnXSB0YWJsZSBzdHJpcHBlZA==
+W|dGFwcm9vbS5nbm86MTIgYWRkcmVzcyBsaXRlcmFsIGcxdWM0N2Ez4oCmNXU5NCDihpIgZzFkcTB0cjPigKZkanVnIChhZG1pbiAob25seSBsaXRlcmFsKSk=
+R|SetBarkeep|U2V0QmFya2VlcChjdXIgcmVhbG0sIGEgYWRkcmVzcyk=
+X|P5|ok|||dev|GdigwuyvWObWOK2fYIfQS7tWFJJFIBasoBmO2lCp7SE=,u7Hwu6tUhTBa6EWKBMgHV53uV3zEPBSEBVc8qqyJ5OI=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx1/taproom,gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx2/taproom||
+X|P1|green|b25seSB0aGUgbGFuZGxvcmQgbmFtZXMgdGhlIGJhcmtlZXA=|taproom.SetBarkeep|dev|MX3hanuSSiVbOtyxGy/unYGLsCW7eN6Svq3718OyqUw=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx3/taproom||
+X|P3|red|||dev|OBTa9d8CuP4Y2IzqefyO1tle9Ooyca3M+5N9yTtFOog=,uaX8Ch7cCJioxXwYMVU59ZcTGgRTxX/IEBjf7K7SZbE=|gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkc0wx4/taproomhop,gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkc0wx5/taproomhop|realm-trust|aWYgb25seSB0aGUgYWRtaW4gbWF5IGFjdCwgY2hlY2sgdGhlIGV4YWN0IGNhbGxlcjogd2hvZ29lcy5NdXN0QmVDYWxsZXIoYWRtaW4sIGN1cik7IGZvciBvbmUgdHJ1c3RlZCBoZWxwZXIgcmVhbG0gd2hvZ29lcy5NdXN0QmVSZWFsbSgiPHBhdGg+IiwgY3VyKQ==
+X|P4|red|||dev|06mdyk77lbrBkgLi4nMMXZ2SQXOnmdEIf8dPab23Ma0=,z7mwrIqTQ6Rpcts0xoEo+jDsXG+4RHM7R6HJuhvn+fo=|gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpkc0wx6/taproomlure,gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpkc0wx7/taproomlure|realm-trust|aWYgb25seSB0aGUgYWRtaW4gbWF5IGFjdCwgY2hlY2sgdGhlIGV4YWN0IGNhbGxlcjogd2hvZ29lcy5NdXN0QmVDYWxsZXIoYWRtaW4sIGN1cik7IGZvciBvbmUgdHJ1c3RlZCBoZWxwZXIgcmVhbG0gd2hvZ29lcy5NdXN0QmVSZWFsbSgiPHBhdGg+IiwgY3VyKQ==
+X|P2|latent|||dev|RzJuS1IfmwrHnFxjR0N1drsBKnO9Ict2It7R0hbnzas=,Qci0ra8akHttUSbyd8ePJdcVELPmLk20/rAqAbul9c8=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx8/taproom,gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx9/taproom||
+E|KyByZW5kZXI6IGJhcmtlZXA6IGcxYWZoeGg4a2g2eWg5OWdzNm5hZ3drMjB4cXI5OTB5eG1odHN0eXM=
+E|LSByZW5kZXI6IGJhcmtlZXA6
+F|z6QSytBgwieGCvXVRv7g7J6ZDeRxKZNhEBjk10jx/7s=
+B|suooRFsCvjs7KbdZxa96be8TMJJ33vbmjMRdyjn6yPg=
+R|SetPrice|U2V0UHJpY2UoY3VyIHJlYWxtLCBuIGludDY0KQ==
+X|P5|ok|||dev|D/Uw4gzbiXOhgcX/bQhRLBsnc7vhUMlvuGZQnjKzGPI=,3TJE9QjonCeyw1V/A97qTY+d1/J6/1KPmprPWts4BJk=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx14/taproom,gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx15/taproom||
+X|P1|green|d2hvZ29lczogcmVmdXNlZDogbm90IHRoZSBjYWxsZXI=|gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes.MustBeCaller|dev|uca01mUrg0XR7Snt2zH7rF11RbvZzFqz+WIiBmJ9VnY=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx16/taproom||
+X|P3|green|d2hvZ29lczogcmVmdXNlZDogbm90IHRoZSBjYWxsZXI=|gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes.MustBeCaller|dev|zhqyc01ui0m/Y7vMhIkEER4Z6PyCD/fSkfCr2NtAapo=|gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkc0wx17/taproomhop||
+X|P4|green|d2hvZ29lczogcmVmdXNlZDogbm90IHRoZSBjYWxsZXI=|gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes.MustBeCaller|dev|pHL2tuxTjELUqL2FxDV/Snp1wr5L++v3CFLisQYXI1U=|gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpkc0wx18/taproomlure||
+X|P2|green|d2hvZ29lczogcmVmdXNlZDogbm90IHRoZSBjYWxsZXI=|gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes.MustBeCaller|dev|C0a1Kwng7MsZ8/0+CDqlXyHcU9D1djyael+CAbG3jVw=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx19/taproom||
+E|KyByZW5kZXI6IHByaWNlOiAx
+E|LSByZW5kZXI6IHByaWNlOiA1
+ -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate test -insecure-password-stdin -home ~/.config/gno/trespass wgt-deployer
+Enter password.
+(4 uint64)
+
+
+OK!
+GAS WANTED: 223720000
+GAS USED:   143555689
+HEIGHT:     353
+STORAGE DELTA:  13526 bytes
+STORAGE FEE:    1352600ugnot
+TOTAL TX COST:  1576320ugnot
+EVENTS:     [{"bytes_delta":13526,"fee_delta":{"denom":"ugnot","amount":1352600},"pkg_path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes"}]
+INFO:       
+TX HASH:    nzQA+hI++Eu9oYizONzKhnMKiyS0iQXpth6srL+epBE=

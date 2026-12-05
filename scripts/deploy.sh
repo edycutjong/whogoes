@@ -25,7 +25,7 @@ if [ "$LANE" = onyx ]; then
     || { echo "lint/test failed: not broadcasting to Onyx" >&2; exit 1; }
   bal=$(gnokey query "bank/balances/$DEP" -remote "$RPC" 2>&1 | sed -n 's/^data: "\(.*\)ugnot"$/\1/p')
   echo "wgt-deployer balance: ${bal:-0} ugnot"
-  [ "${bal:-0}" -ge 16000000 ] || { echo "wgt-deployer needs >= 16 GNOT on onyx-1 (originals ≈ 3.9 + registry ≈ 10.4 measured locally at v1.0.0 = 14.4, + margin)" >&2; exit 3; }
+  [ "${bal:-0}" -ge 16000000 ] || { echo "wgt-deployer needs >= 16 GNOT on onyx-1 (originals ≈ 3.9 + registry ≈ 10.5 measured locally at v1.0.1 = 14.4, + margin)" >&2; exit 3; }
 fi
 
 OUT=$ROOT/evidence/deploy/$LANE-$(date -u +%Y%m%dT%H%M%SZ)
@@ -78,7 +78,7 @@ STAGE=$(mktemp -d)/whogoes; mkdir -p "$STAGE"
 for f in "$ROOT"/gno/r/whogoes/*.gno "$ROOT"/gno/r/whogoes/gnomod.toml; do
   case "$f" in *_test.gno) ;; *) cp "$f" "$STAGE/";; esac
 done
-deploy "$STAGE" "gno.land/r/$DEP/whogoes" 300000000   # ≈ 118M gas measured without tests at v1.0.0 (curator = wgt-deployer)
+deploy "$STAGE" "gno.land/r/$DEP/whogoes" 300000000   # ≈ 121M gas measured without tests at v1.0.1 (curator = wgt-deployer)
 for s in tabtoken strongbox noticeboard taproom ledgerbridge; do
   gnokey query vm/qrender -data "gno.land/r/$DEP/wgt/$s:" -remote "$RPC" > "$OUT/render-$s.txt" 2>&1
 done
