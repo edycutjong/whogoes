@@ -43,6 +43,9 @@ wait_live() {
 
 deploy() { # deploy <dir> <pkgpath> [gas-wanted]
   local dir=$1 pkg=$2 gw=${3:-50000000} f="$OUT/raw/$(basename "$2").txt"
+  if gnokey query vm/qpkgmeta_json -data "$pkg" -remote "$RPC" 2>&1 | grep -q '"status":"live"'; then
+    echo -e "$pkg\texists\t\t\t\t\t\tlive\t0" >> "$LOG"; echo "exists $pkg (already live: not re-sent)"; return 0
+  fi
   echo "# gnokey maketx addpkg -pkgdir ${dir#$ROOT/} -pkgpath $pkg -gas-fee $(( (gw+999)/1000 ))ugnot -gas-wanted $gw -chainid $CHAIN -remote $RPC wgt-deployer" > "$f"
   gnokey maketx addpkg -pkgdir "$dir" -pkgpath "$pkg" -gas-fee $(( (gw+999)/1000 ))ugnot -gas-wanted $gw \
     -chainid "$CHAIN" -remote "$RPC" -broadcast -simulate skip -insecure-password-stdin -home "$GNOHOME" \

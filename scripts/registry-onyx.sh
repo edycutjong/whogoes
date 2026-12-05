@@ -15,8 +15,17 @@ PLAN=""
 while [ $# -gt 0 ]; do case "$1" in --plan) PLAN=$2; shift 2;; *) echo "usage: $0 --plan <local run dir>" >&2; exit 2;; esac; done
 [ -n "$PLAN" ] && [ -d "$PLAN" ] || { echo "--plan <finished local run dir> required" >&2; exit 2; }
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
+export PATH=$HOME/go/bin:$PATH
 BIN=${TMPDIR:-/tmp}/wgtbin
-"$ROOT/scripts/deploy.sh" --lane onyx || exit $?
+# onyx-p1a.sh usually deployed everything already (deploy.sh includes the
+# registry); deploy.sh skips live packages, and is skipped whole once the
+# registry is live (its 14 GNOT gate is for a first deploy)
+if gnokey query vm/qpkgmeta_json -data "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes" \
+     -remote https://rpc.onyx.testnets.gno.land:443 2>&1 | grep -q '"status":"live"'; then
+  echo "registry already live on onyx-1: deploy step skipped"
+else
+  "$ROOT/scripts/deploy.sh" --lane onyx || exit $?
+fi
 before=$(ls -d "$ROOT"/evidence/runs/onyx-* 2>/dev/null | sort)
 "$ROOT/scripts/onyx-audit.sh" --plan "$PLAN" || exit $?
 RUN=$(comm -13 <(echo "$before") <(ls -d "$ROOT"/evidence/runs/onyx-* | sort) | grep -v '\.txt$' | grep -v -- '-a14$' | tail -1)
