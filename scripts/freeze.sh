@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Freeze: the final versioned deploy, by script. Runs only from a clean tree
-# whose HEAD carries the tag v<Version> (Version in gno/r/whogoes/home.gno),
-# deploys exactly that commit, seeds the audits by script, reads the version
-# back from the chain, shoots every registry page at 1280 and 390 px and
+# whose on-chain and cell-deciding code (gno/ samples/ cmd/ internal/ go.mod
+# go.sum) is identical to the tag v<Version>
+# (Version in gno/r/whogoes/home.gno; commits after the tag may touch only
+# evidence, docs and scripts), seeds the audits by script, reads the version
+# back from the chain, shoots the registry and demo pages at 1280 and 390 px and
 # writes a manifest of the final paths with their HTTP status.
-#   scripts/freeze.sh --lane local                                   # rehearsal on gnodev, no GNOT
+#   scripts/freeze.sh --lane local                                   # the tagged freeze on gnodev, no GNOT
 #   scripts/freeze.sh --lane onyx --plan evidence/runs/local-<id>    # the real freeze (funded keys)
 #   scripts/freeze.sh --lane local --rehearsal                       # clean tree, no tag yet (pre-tag QA)
 # Exit 0 only when every page answers 200 at both widths with no horizontal
@@ -43,7 +45,9 @@ if [ $REHEARSAL = 1 ]; then
 else
   TAGC=$(git -C "$ROOT" rev-parse -q --verify "refs/tags/$TAG^{commit}") \
     || { echo "no tag $TAG: git tag -a $TAG -m 'registry $TAG' on the commit to freeze" >&2; exit 1; }
-  [ "$TAGC" = "$HEAD" ] || { echo "HEAD $HEAD is not $TAG ($TAGC)" >&2; exit 1; }
+  # evidence and docs may land after the tag; the code that goes on chain may not
+  git -C "$ROOT" diff --quiet "$TAGC" HEAD -- gno samples cmd internal go.mod go.sum \
+    || { echo "on-chain or cell-deciding code (gno/ samples/ cmd/ internal/ go.mod go.sum) differs from $TAG ($TAGC): bump Version and tag again" >&2; exit 1; }
 fi
 echo "freeze $TAG @ ${HEAD:0:7} · lane $LANE"
 
@@ -77,7 +81,7 @@ fi
 python3 "$ROOT/scripts/shoot-registry.py" --web "$WEB" --out "$OUT/screens" | tee "$OUT/screens.txt"
 shots=${PIPESTATUS[0]}
 
-python3 - "$OUT" "$TAG" "$HEAD" "$LANE" "$WEB" "$REG" "$onchain" "${count:-}" <<'EOF'
+python3 - "$OUT" "$TAG" "${TAGC:-$HEAD}" "$LANE" "$WEB" "$REG" "$onchain" "${count:-}" <<'EOF'
 import json, pathlib, sys
 out, tag, head, lane, web, reg, onchain, count = sys.argv[1:9]
 out = pathlib.Path(out)

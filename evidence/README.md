@@ -1,6 +1,7 @@
 # Evidence
 
 ## Start here (canonical evidence, one line each)
+- **The freeze (v1.0.0, newest):** `freeze/local-20261205T074728Z/` — `MANIFEST.md` (16 pages + the lookup form, 200 at 1280 and 390 px, 0 overflow: 34/34), `render-gas.txt` (home 26 % of the 3B query cap), on-chain `Version` 1.0.0, deployed from the tag `v1.0.0` by `scripts/freeze.sh`. Its run: `runs/local-tpkazd/` (`compare.txt`: 12/12 rows, 60 cells, 0 false red, 0 false green), `runs/local-tpkazd-a14/`, `runs/local-tpkazd-self/`, `deploy/local-20261205T074733Z/` (14.4 GNOT), `demo/local-20261205T074956Z/` (free pint). Same pipeline as the P1e lines below, on the v1.0.0 code; both runs match `samples/expected.tsv` 12/12.
 - **The matrix:** `runs/local-tpk3dm/` — five sample audits, 12/12 rows vs `samples/expected.tsv`, 60 cells, 0 false red, 0 false green (`wgt expect`). Re-derivable from a clean chain with `scripts/registry-local.sh` (≈ 2.5 min). Its `run.txt` says `wgt built from 9a2bd5e+dirty`: the only uncommitted change at build time was `.gitignore` (`git diff 9a2bd5e 7dbb838 -- cmd internal` is empty).
 - **The headline demo:** `demo/local-20261205T050546Z/` (free pint) and `screens/local-20261205T050551Z/` (22 gnoweb screenshots).
 - **Tests:** `tests/summary.txt` (go 62, gno 39, lint 0).
