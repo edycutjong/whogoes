@@ -174,18 +174,45 @@ func Analyze(files map[string]string) (*Report, error) {
 	edges := map[string]map[string]bool{}
 	scan := func(key string, n ast.Node) {
 		direct[key], edges[key] = map[string]bool{}, map[string]bool{}
+		// state = package vars, the method receiver (a method that writes its
+		// receiver counts as a write wherever it is called from), and locals
+		// aliasing package state (p := &v, c := m) — over-approximation.
+		state := map[string]bool{}
+		for v := range pkgVars {
+			state[v] = true
+		}
+		if fd, ok := n.(*ast.FuncDecl); ok && fd.Recv != nil {
+			for _, f := range fd.Recv.List {
+				for _, nm := range f.Names {
+					state[nm.Name] = true
+				}
+			}
+		}
+		for changed := true; changed; {
+			changed = false
+			ast.Inspect(n, func(x ast.Node) bool {
+				if a, ok := x.(*ast.AssignStmt); ok && len(a.Lhs) == len(a.Rhs) {
+					for i, r := range a.Rhs {
+						if id, ok := a.Lhs[i].(*ast.Ident); ok && !state[id.Name] && state[rootIdent(stripAddr(r))] {
+							state[id.Name], changed = true, true
+						}
+					}
+				}
+				return true
+			})
+		}
 		ast.Inspect(n, func(x ast.Node) bool {
 			switch x := x.(type) {
 			case *ast.AssignStmt:
 				if x.Tok != token.DEFINE {
 					for _, l := range x.Lhs {
-						if pkgVars[rootIdent(l)] {
+						if state[rootIdent(l)] && !isBareLocalRebind(l, pkgVars) {
 							writes[key] = true
 						}
 					}
 				}
 			case *ast.IncDecStmt:
-				if pkgVars[rootIdent(x.X)] {
+				if state[rootIdent(x.X)] {
 					writes[key] = true
 				}
 			case *ast.SelectorExpr:
@@ -202,11 +229,14 @@ func Analyze(files map[string]string) (*Report, error) {
 					if _, ok := funcs[id.Name]; ok {
 						edges[key][id.Name] = true
 					}
-					if id.Name == "delete" && len(x.Args) > 0 && pkgVars[rootIdent(x.Args[0])] {
-						writes[key] = true
+					switch id.Name {
+					case "delete", "clear", "copy":
+						if len(x.Args) > 0 && state[rootIdent(x.Args[0])] {
+							writes[key] = true
+						}
 					}
 				}
-				if sel, ok := x.Fun.(*ast.SelectorExpr); ok && pkgVars[rootIdent(sel.X)] && mutator(sel.Sel.Name) {
+				if sel, ok := x.Fun.(*ast.SelectorExpr); ok && state[rootIdent(sel.X)] && mutator(sel.Sel.Name) {
 					writes[key] = true
 				}
 			case *ast.Ident: // function values passed around
@@ -320,6 +350,22 @@ func rootIdent(e ast.Expr) string {
 			return ""
 		}
 	}
+}
+
+// stripAddr removes a leading & (p := &v aliases v).
+func stripAddr(e ast.Expr) ast.Expr {
+	if u, ok := e.(*ast.UnaryExpr); ok && u.Op == token.AND {
+		return u.X
+	}
+	return e
+}
+
+// isBareLocalRebind: assigning a whole new value to a plain local alias
+// (c = other) does not write package state; writing through it (c[k] = 1,
+// p.n = 9) or to a package var does.
+func isBareLocalRebind(l ast.Expr, pkgVars map[string]bool) bool {
+	id, ok := l.(*ast.Ident)
+	return ok && !pkgVars[id.Name]
 }
 
 // mutator: method names that change their receiver in common gno containers

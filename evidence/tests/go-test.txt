@@ -8,19 +8,21 @@
 --- PASS: TestParsesRepoGno (0.00s)
 === RUN   TestMutatingGettersAreBorrowCandidates
 --- PASS: TestMutatingGettersAreBorrowCandidates (0.00s)
+=== RUN   TestIndirectWrites
+--- PASS: TestIndirectWrites (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/analyze	0.011s
+ok  	github.com/edycutjong/whogoes/internal/analyze	0.010s
 === RUN   TestKnownAddresses
 --- PASS: TestKnownAddresses (0.00s)
 === RUN   TestRejects
 --- PASS: TestRejects (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/bech32	0.007s
+ok  	github.com/edycutjong/whogoes/internal/bech32	0.008s
 ?   	github.com/edycutjong/whogoes/internal/fetch	[no test files]
 === RUN   TestParseReceipts
 --- PASS: TestParseReceipts (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/gnokey	0.007s
+ok  	github.com/edycutjong/whogoes/internal/gnokey	0.008s
 === RUN   TestOwned
 --- PASS: TestOwned (0.00s)
 === RUN   TestFee
@@ -35,8 +37,10 @@ ok  	github.com/edycutjong/whogoes/internal/lane	0.007s
 --- PASS: TestMessages (0.00s)
 === RUN   TestRepoPackages
 --- PASS: TestRepoPackages (0.00s)
+=== RUN   TestPackageVarNotTainted
+--- PASS: TestPackageVarNotTainted (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/refusal	0.009s
+ok  	github.com/edycutjong/whogoes/internal/refusal	0.008s
 === RUN   TestSingleLiteral
 --- PASS: TestSingleLiteral (0.00s)
 === RUN   TestTwoLiteralsAdminVar
@@ -48,4 +52,4 @@ ok  	github.com/edycutjong/whogoes/internal/refusal	0.009s
 === RUN   TestStripsChainAddpkgTable
 --- PASS: TestStripsChainAddpkgTable (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/rewrite	0.010s
+ok  	github.com/edycutjong/whogoes/internal/rewrite	0.008s

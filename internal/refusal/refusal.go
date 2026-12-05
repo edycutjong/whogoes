@@ -85,7 +85,7 @@ func Sites(files map[string]string) ([]Site, error) {
 			}
 			w := &walker{fset: fset, consts: consts, pkgs: aliases, fn: fd, file: name,
 				realmVars: map[string]bool{}, callerVals: map[string]bool{}, addrParams: map[string]bool{}, flags: map[string]bool{},
-				txArgs: map[string]bool{}}
+				txArgs: map[string]bool{}, boolKind: map[string]string{}}
 			w.params(fd.Type.Params)
 			w.collectLocals(fd.Body)
 			w.walk(fd.Body, nil)
@@ -133,11 +133,12 @@ type walker struct {
 	pkgs       map[string]bool
 	fn         *ast.FuncDecl
 	file       string
-	realmVars  map[string]bool // parameters of type realm
-	callerVals map[string]bool // locals holding a caller value or its address/path
-	addrParams map[string]bool // address parameters (origin unknown)
-	txArgs     map[string]bool // parameters of a crossing function: chosen by whoever sends the tx
-	flags      map[string]bool // comma-ok results of a caller-keyed lookup
+	realmVars  map[string]bool   // parameters of type realm
+	callerVals map[string]bool   // locals holding a caller value or its address/path
+	addrParams map[string]bool   // address parameters (origin unknown)
+	txArgs     map[string]bool   // parameters of a crossing function: chosen by whoever sends the tx
+	flags      map[string]bool   // comma-ok results of a caller-keyed lookup
+	boolKind   map[string]string // boolean locals built from a caller value: the kind of their expression
 	sites      []Site
 }
 
@@ -186,10 +187,22 @@ func (w *walker) collectLocals(body *ast.BlockStmt) {
 				}
 				if len(s.Lhs) == len(s.Rhs) {
 					for i, r := range s.Rhs {
-						if w.isCaller(r) {
-							if id, ok := s.Lhs[i].(*ast.Ident); ok {
-								mark(w.callerVals, id)
-							}
+						id, ok := s.Lhs[i].(*ast.Ident)
+						if !ok {
+							continue
+						}
+						switch {
+						case w.isCaller(r):
+							mark(w.callerVals, id)
+						case s.Tok != token.DEFINE:
+							// only new locals are tracked: `admin = a` must not taint a package var
+						case w.isTxArg(r): // t := who; address(who): still the sender's choice
+							mark(w.txArgs, id)
+						case w.mentionsCaller(r) && w.boolKind[id.Name] == "":
+							// ok := caller == admin; isAdm := admins[caller]
+							k, _ := w.condKind([]ast.Expr{r})
+							w.boolKind[id.Name] = k
+							changed = true
 						}
 					}
 				}
@@ -254,7 +267,7 @@ func (w *walker) mentionsCaller(e ast.Expr) bool {
 		if ex, ok := x.(ast.Expr); ok && (w.isCaller(ex) || w.isRealmVal(ex)) {
 			found = true
 		}
-		if id, ok := x.(*ast.Ident); ok && w.flags[id.Name] {
+		if id, ok := x.(*ast.Ident); ok && (w.flags[id.Name] || w.boolKind[id.Name] != "") {
 			found = true
 		}
 		return !found
@@ -317,6 +330,9 @@ func (w *walker) leafKind(e ast.Expr) (string, string) {
 		if w.flags[x.Name] {
 			return Identity, "caller-keyed lookup"
 		}
+		if k := w.boolKind[x.Name]; k != "" {
+			return k, "boolean local built from the caller (" + k + ")"
+		}
 		if x.Name == "true" || x.Name == "false" {
 			return Precondition, "constant"
 		}
@@ -332,9 +348,17 @@ func isIndexByCaller(w *walker, e ast.Expr) bool {
 	return ok && w.isCaller(ix.Index)
 }
 
+// isTxArg: e contains a value the transaction's sender chose (a crossing
+// function's parameter, or a local derived from one), anywhere inside it.
 func (w *walker) isTxArg(e ast.Expr) bool {
-	id, ok := unparen(e).(*ast.Ident)
-	return ok && w.txArgs[id.Name]
+	found := false
+	ast.Inspect(e, func(x ast.Node) bool {
+		if id, ok := x.(*ast.Ident); ok && w.txArgs[id.Name] {
+			found = true
+		}
+		return !found
+	})
+	return found
 }
 
 func (w *walker) isAddrParam(e ast.Expr) bool {

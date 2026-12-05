@@ -97,6 +97,28 @@ func TestMoreShapes(t *testing.T) {
 }`, Identity},
 		{"caller vs tx argument", `func F(cur realm, to address) { if cur.Previous().Address() == to { panic("cannot send to self") } }`, Unclassified},
 		{"guard helper param is not a tx argument", `func must(want address, rlm realm) { if rlm.Previous().Address() != want { panic("no") } }`, Identity},
+		{"bool local from caller compare", `func F(cur realm) {
+	ok := cur.Previous().Address() == admin
+	if !ok { panic("no") }
+}`, Identity},
+		{"bool local from allowlist", `func F(cur realm) {
+	isAdm := allowed[cur.Previous().Address()]
+	if !isAdm { panic("no") }
+}`, Identity},
+		{"bool local from caller-keyed quantity", `func F(cur realm, n int64) {
+	enough := balances[cur.Previous().Address()] >= n
+	if !enough { panic("no") }
+}`, Precondition},
+		{"caller vs converted tx argument", `func F(cur realm, who string) { if cur.Previous().Address() != address(who) { panic("no") } }`, Unclassified},
+		{"caller vs aliased tx argument", `func F(cur realm, who address) {
+	t := who
+	if cur.Previous().Address() != t { panic("no") }
+}`, Unclassified},
+		{"pinned: quantity outside identity stays neutral", `func F(cur realm, k int) {
+	if k > 0 {
+		if cur.Previous().Address() != admin { panic("no") }
+	}
+}`, Unclassified},
 		{"helper with realm param", `func onlyAdmin(rlm realm) { if rlm.Previous().Address() != admin { panic("no") } }`, Identity},
 	}
 	for _, c := range cases {
@@ -195,5 +217,17 @@ func TestRepoPackages(t *testing.T) {
 				t.Errorf("%s: missing site %s", dir, k)
 			}
 		}
+	}
+}
+
+// Assigning a tx argument to a package variable must not make later
+// comparisons with that variable look sender-chosen.
+func TestPackageVarNotTainted(t *testing.T) {
+	s := one(t, head+`func Set(cur realm, a address) {
+	if cur.Previous().Address() != admin { panic("no") }
+	admin = a
+}`)
+	if len(s) != 1 || s[0].Kind != Identity {
+		t.Errorf("%+v", s)
 	}
 }

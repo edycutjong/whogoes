@@ -137,3 +137,39 @@ func IsOwner(a address) bool     { return a == owner }
 		}
 	}
 }
+
+// QA r2: writes through a method receiver, an alias, clear or copy.
+func TestIndirectWrites(t *testing.T) {
+	src := `package x
+
+type Store struct{ n int; m map[string]int }
+
+func (x *Store) Next()        { x.n++ }
+func (x *Store) Save(k string) { x.m[k] = 1 }
+func (x *Store) Peek() int    { return x.n }
+
+var s Store
+var tab = &Store{m: map[string]int{}}
+var cache = map[string]int{}
+var arr = []int{1, 2}
+
+func Count() int  { s.Next(); return 1 }
+func Sv() int     { tab.Save("x"); return 1 }
+func Alias() int  { p := &s; p.n = 9; return 1 }
+func Alias2() int { c := cache; c["a"] = 1; return 1 }
+func Clr() int    { clear(cache); return 1 }
+func Cp() int     { copy(arr, []int{3}); return 1 }
+func Read() int   { return s.Peek() + len(cache) }
+func Local() int  { c := cache; c = nil; _ = c; return 1 }
+`
+	r, err := Analyze(map[string]string{"x.gno": src})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := names(r.Getters); got != "Local,Read" {
+		t.Errorf("getters %s", got)
+	}
+	if got := names(r.OtherExport); got != "Count,Sv,Alias,Alias2,Clr,Cp" {
+		t.Errorf("borrow candidates %s", got)
+	}
+}
