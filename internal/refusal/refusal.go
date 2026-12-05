@@ -7,10 +7,14 @@
 //     / .PkgPath()) compared with == / != ; a predicate method on it (IsUser,
 //     IsUserCall, IsUserRun, IsCode, IsCurrent, IsEphemeral); or a boolean
 //     membership test keyed by a caller value (allowlist.Has(caller),
-//     !allowed[caller], _, ok := m[caller]; !ok).
+//     !allowed[caller], or _, ok := m[caller]; !ok when m is provably a SET:
+//     a package map of bool / struct{} values, or a tree only ever Set to
+//     true / struct{}{}).
 //   - precondition: any other check, including a caller-keyed value compared
-//     as a quantity (balances[caller] < n): the caller lacked something, no
-//     guard refused it.
+//     as a quantity (balances[caller] < n) or a missing entry in a provable
+//     RECORD container (_, ok := balances[caller]; a tree Set to amounts):
+//     the caller lacked something, no guard refused it. A comma-ok lookup in a
+//     container the walk cannot type is unclassified.
 //   - unclassified: the walk cannot decide (mixed caller and non-caller
 //     conditions, an address parameter compared with no knowledge of where it
 //     came from, an unconditional panic, a caller value used another way).
@@ -74,6 +78,7 @@ func Sites(files map[string]string) ([]Site, error) {
 			}
 		}
 	}
+	containers := containerKinds(parsed)
 	var out []Site
 	for _, name := range sortedFiles(parsed) {
 		f := parsed[name]
@@ -85,7 +90,7 @@ func Sites(files map[string]string) ([]Site, error) {
 			}
 			w := &walker{fset: fset, consts: consts, pkgs: aliases, fn: fd, file: name,
 				realmVars: map[string]bool{}, callerVals: map[string]bool{}, addrParams: map[string]bool{}, flags: map[string]bool{},
-				txArgs: map[string]bool{}, boolKind: map[string]string{}}
+				txArgs: map[string]bool{}, boolKind: map[string]string{}, containers: containers, flagSrc: map[string]string{}}
 			w.params(fd.Type.Params)
 			w.collectLocals(fd.Body)
 			w.walk(fd.Body, nil)
@@ -99,6 +104,102 @@ func Sites(files map[string]string) ([]Site, error) {
 		return out[i].Line < out[j].Line
 	})
 	return out, nil
+}
+
+// containerKinds types the package-level containers a caller-keyed lookup can
+// hit: "set" when membership is the whole value (map[K]bool, map[K]struct{},
+// or a tree whose every X.Set(k, v) stores true / struct{}{}), "record" when an
+// entry carries data (any other map value type, or a tree Set to anything
+// else). Containers it cannot see are absent, and their lookups stay
+// unclassified: an account map is not an allowlist.
+func containerKinds(parsed map[string]*ast.File) map[string]string {
+	kinds := map[string]string{}
+	mapKind := func(t ast.Expr) string {
+		mt, ok := unparen(t).(*ast.MapType)
+		if !ok {
+			return ""
+		}
+		switch v := mt.Value.(type) {
+		case *ast.Ident:
+			if v.Name == "bool" {
+				return "set"
+			}
+		case *ast.StructType:
+			if v.Fields == nil || len(v.Fields.List) == 0 {
+				return "set"
+			}
+		}
+		return "record"
+	}
+	setVal := func(e ast.Expr) bool {
+		switch v := unparen(e).(type) {
+		case *ast.Ident:
+			return v.Name == "true"
+		case *ast.CompositeLit:
+			st, ok := v.Type.(*ast.StructType)
+			return ok && (st.Fields == nil || len(st.Fields.List) == 0) && len(v.Elts) == 0
+		}
+		return false
+	}
+	pkgVars := map[string]bool{}
+	for _, f := range parsed {
+		for _, d := range f.Decls {
+			g, ok := d.(*ast.GenDecl)
+			if !ok || g.Tok != token.VAR {
+				continue
+			}
+			for _, sp := range g.Specs {
+				vs := sp.(*ast.ValueSpec)
+				for i, n := range vs.Names {
+					pkgVars[n.Name] = true
+					k := ""
+					if vs.Type != nil {
+						k = mapKind(vs.Type)
+					}
+					if k == "" && i < len(vs.Values) {
+						switch v := unparen(vs.Values[i]).(type) {
+						case *ast.CompositeLit:
+							k = mapKind(v.Type)
+						case *ast.CallExpr:
+							if id, ok := v.Fun.(*ast.Ident); ok && id.Name == "make" && len(v.Args) > 0 {
+								k = mapKind(v.Args[0])
+							}
+						}
+					}
+					if k != "" {
+						kinds[n.Name] = k
+					}
+				}
+			}
+		}
+	}
+	votes := map[string]string{}
+	for _, f := range parsed {
+		ast.Inspect(f, func(x ast.Node) bool {
+			c, ok := x.(*ast.CallExpr)
+			if !ok || len(c.Args) != 2 {
+				return true
+			}
+			sel, ok := c.Fun.(*ast.SelectorExpr)
+			if !ok || sel.Sel.Name != "Set" {
+				return true
+			}
+			id, ok := unparen(sel.X).(*ast.Ident)
+			if !ok || !pkgVars[id.Name] || kinds[id.Name] != "" && votes[id.Name] == "" {
+				return true // a typed map, or not a package-level container
+			}
+			if !setVal(c.Args[1]) {
+				votes[id.Name] = "record"
+			} else if votes[id.Name] == "" {
+				votes[id.Name] = "set"
+			}
+			return true
+		})
+	}
+	for n, k := range votes {
+		kinds[n] = k
+	}
+	return kinds
 }
 
 func sortedFiles(m map[string]*ast.File) []string {
@@ -138,6 +239,8 @@ type walker struct {
 	addrParams map[string]bool   // address parameters (origin unknown)
 	txArgs     map[string]bool   // parameters of a crossing function: chosen by whoever sends the tx
 	flags      map[string]bool   // comma-ok results of a caller-keyed lookup
+	flagSrc    map[string]string // comma-ok result → the container it looked up ("" when not a plain name)
+	containers map[string]string // package-level container → "set" | "record" (see containerKinds)
 	boolKind   map[string]string // boolean locals built from a caller value: the kind of their expression
 	sites      []Site
 }
@@ -182,6 +285,9 @@ func (w *walker) collectLocals(body *ast.BlockStmt) {
 					if ix, ok := s.Rhs[0].(*ast.IndexExpr); ok && w.isCaller(ix.Index) {
 						if id, ok := s.Lhs[1].(*ast.Ident); ok {
 							mark(w.flags, id)
+							if c, ok := unparen(ix.X).(*ast.Ident); ok && id.Name != "_" {
+								w.flagSrc[id.Name] = c.Name
+							}
 						}
 					}
 				}
@@ -315,6 +421,9 @@ func (w *walker) leafKind(e ast.Expr) (string, string) {
 				return Identity, "caller predicate " + sel.Sel.Name + "()"
 			}
 			if membership[sel.Sel.Name] && len(x.Args) == 1 && w.isCaller(x.Args[0]) {
+				if c, ok := unparen(sel.X).(*ast.Ident); ok && w.containers[c.Name] == "record" {
+					return Precondition, "caller has no entry (" + c.Name + "." + sel.Sel.Name + "() on a record container)"
+				}
 				return Identity, "caller membership " + sel.Sel.Name + "()"
 			}
 		}
@@ -328,7 +437,13 @@ func (w *walker) leafKind(e ast.Expr) (string, string) {
 		}
 	case *ast.Ident:
 		if w.flags[x.Name] {
-			return Identity, "caller-keyed lookup"
+			switch w.containers[w.flagSrc[x.Name]] {
+			case "set":
+				return Identity, "caller-keyed set lookup"
+			case "record":
+				return Precondition, "caller has no entry (record lookup)"
+			}
+			return Unclassified, "caller-keyed lookup (set or record unknown)"
 		}
 		if k := w.boolKind[x.Name]; k != "" {
 			return k, "boolean local built from the caller (" + k + ")"

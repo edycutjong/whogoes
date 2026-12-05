@@ -231,3 +231,55 @@ func TestPackageVarNotTainted(t *testing.T) {
 		t.Errorf("%+v", s)
 	}
 }
+
+// An existence lookup is identity only in a provable set: an account map's
+// missing entry means the caller lacked something (a2a r03).
+func TestSetVersusRecordLookup(t *testing.T) {
+	const h = `package x
+
+import "gno.land/p/nt/avl"
+
+var balances = map[address]int64{}
+var members = map[address]struct{}{}
+var deposits = make(map[address]uint64)
+var admins = avl.NewTree()
+var ledger = avl.NewTree()
+
+func init() {
+	admins.Set("g1admin", true)
+	ledger.Set("g1someone", int64(5))
+}
+`
+	cases := []struct{ name, body, want, why string }{
+		{"record map comma-ok", `func F(cur realm) {
+	_, ok := balances[cur.Previous().Address()]
+	if !ok { panic("no account") }
+}`, Precondition, "caller has no entry (record lookup)"},
+		{"make'd record map comma-ok", `func F(cur realm) {
+	if _, ok := deposits[cur.Previous().Address()]; !ok { panic("no deposit") }
+}`, Precondition, "caller has no entry (record lookup)"},
+		{"struct{} set comma-ok", `func F(cur realm) {
+	if _, ok := members[cur.Previous().Address()]; !ok { panic("not a member") }
+}`, Identity, "caller-keyed set lookup"},
+		{"untyped container comma-ok", `func F(cur realm) {
+	if _, ok := elsewhere[cur.Previous().Address()]; !ok { panic("no") }
+}`, Unclassified, "caller-keyed lookup (set or record unknown)"},
+		{"tree only Set to true", `func F(cur realm) {
+	if !admins.Has(cur.Previous().Address()) { panic("not admin") }
+}`, Identity, "caller membership Has()"},
+		{"tree Set to amounts", `func F(cur realm) {
+	if !ledger.Has(cur.Previous().Address()) { panic("no ledger entry") }
+}`, Precondition, "caller has no entry (ledger.Has() on a record container)"},
+	}
+	for _, c := range cases {
+		var got []Site
+		for _, s := range one(t, h+c.body) {
+			if s.Func == "F" {
+				got = append(got, s)
+			}
+		}
+		if len(got) != 1 || got[0].Kind != c.want || got[0].Why != c.why {
+			t.Errorf("%s: got %+v, want one %s site (%s)", c.name, got, c.want, c.why)
+		}
+	}
+}
