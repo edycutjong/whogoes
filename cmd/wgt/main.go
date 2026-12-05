@@ -40,6 +40,8 @@ func main() {
 		err = cmdExpect(os.Args[2:])
 	case "analyze":
 		err = cmdAnalyze(os.Args[2:])
+	case "file":
+		err = cmdFile(os.Args[2:])
 	case "parsecheck":
 		err = cmdParsecheck(os.Args[2:])
 	default:

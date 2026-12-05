@@ -1,0 +1,310 @@
+package main
+
+import (
+	"encoding/base64"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"os"
+	"path/filepath"
+	"regexp"
+	"sort"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/edycutjong/whogoes/internal/classify"
+	"github.com/edycutjong/whogoes/internal/gnokey"
+	"github.com/edycutjong/whogoes/internal/lane"
+)
+
+// OnyxCommit is the gno commit both lanes run (gnodev is built from it).
+const OnyxCommit = "296f29ac3a70e2110bdc84c0975aa43625b31132"
+
+// RegistryPath is the registry realm, deployed by wgt-deployer (the curator).
+var RegistryPath = "gno.land/r/" + lane.Deployer.Address + "/whogoes"
+
+var personaOrder = []string{classify.P5, classify.P1, classify.P3, classify.P4, classify.P2}
+
+var pkgpathFlag = regexp.MustCompile(`-pkgpath (\S+)`)
+
+func b64(s string) string {
+	if s == "" {
+		return ""
+	}
+	return base64.StdEncoding.EncodeToString([]byte(s))
+}
+
+// clip keeps a free-text field inside the registry's 240-byte cap, on a rune
+// boundary, and drops characters the registry refuses (backtick, control).
+func clip(s string) string {
+	s = strings.Map(func(r rune) rune {
+		if r == '`' || r < 0x20 || r == 0x7f {
+			return '\''
+		}
+		return r
+	}, s)
+	if len(s) <= 240 {
+		return s
+	}
+	cut := 236
+	for cut > 0 && !utf8Start(s[cut]) {
+		cut--
+	}
+	return s[:cut] + "…"
+}
+
+func utf8Start(b byte) bool { return b&0xC0 != 0x80 }
+
+// Encode turns one target's run record into a `wgt1` payload for FileAudit.
+// The lane field is the chain id, which the registry checks against its own.
+func Encode(rec *RunRecord, kind, commit string) (string, error) {
+	if rec.Status != "complete" {
+		return "", fmt.Errorf("run status is %q: only complete runs are filed", rec.Status)
+	}
+	if kind != "seeded" && kind != "self" && kind != "third-party" {
+		return "", fmt.Errorf("kind must be seeded, self or third-party")
+	}
+	chain := rec.ChainID
+	var b strings.Builder
+	fmt.Fprintf(&b, "wgt1|%s|%s|%s|%s|%s|%s\n", rec.Target, kind, rec.TargetSHA, chain, commit, rec.Run)
+
+	// hash → the pkgpath that tx called (clone, hop or lure); MsgRun → its clone
+	called := map[string]string{}
+	for _, t := range rec.Txs {
+		if t.Hash == "" {
+			continue
+		}
+		if m := pkgpathFlag.FindStringSubmatch(t.Cmd); m != nil {
+			called[t.Hash] = m[1]
+		} else {
+			called[t.Hash] = t.Clone
+		}
+	}
+	seen := map[string]bool{}
+	var clones []string
+	for _, inv := range rec.Inventory {
+		if inv.Role == "clone" && inv.Hash != "" && !seen[inv.Path] {
+			seen[inv.Path] = true
+			clones = append(clones, inv.Path)
+		}
+	}
+	sort.Strings(clones)
+	for _, c := range clones {
+		b.WriteString("C|" + c + "\n")
+	}
+	if rec.Rewrite != nil {
+		for _, w := range rec.Rewrite.Edits {
+			var line string
+			switch w.Kind {
+			case "module":
+				line = fmt.Sprintf("%s:%d module path → the sandbox clone path", w.File, w.Line)
+			case "addpkg-metadata":
+				line = fmt.Sprintf("%s:%d chain-added [addpkg] table stripped", w.File, w.Line)
+			default:
+				to := w.To
+				if to == w.From {
+					to = "kept"
+				}
+				line = fmt.Sprintf("%s:%d %s literal %s → %s", w.File, w.Line, w.Kind, short(w.From), short(to))
+				if w.Role != "" {
+					line += " (" + w.Role + ")"
+				}
+			}
+			b.WriteString("W|" + b64(clip(line)) + "\n")
+		}
+	}
+	sigs := map[string]string{}
+	if rec.Analysis != nil {
+		for _, r := range rec.Analysis.Rows {
+			var ps []string
+			for _, p := range r.Params {
+				ps = append(ps, strings.TrimSpace(p.Name+" "+p.Type))
+			}
+			sigs[r.Name] = r.Name + "(" + strings.Join(ps, ", ") + ")"
+		}
+	}
+	fixOf := map[string]FixRec{}
+	for _, f := range rec.Fix {
+		fixOf[f.Func] = f
+	}
+	for _, row := range rec.Rows {
+		res := row.Result
+		sig := sigs[res.Func]
+		if sig == "" {
+			sig = res.Func + "(…)"
+		}
+		b.WriteString("R|" + res.Func + "|" + b64(clip(sig)) + "\n")
+		hasRed := false
+		for _, c := range res.Cells {
+			if c.State == classify.Red {
+				hasRed = true
+			}
+		}
+		for _, p := range personaOrder {
+			c, ok := res.Cells[p]
+			if !ok {
+				return "", fmt.Errorf("%s: no cell for %s", res.Func, p)
+			}
+			reason := c.Reason
+			switch c.State {
+			case classify.Green:
+				reason = c.Panic
+			case classify.Blocked:
+				reason = c.Reason
+				if c.Panic != "" {
+					reason += ": " + c.Panic
+				}
+			}
+			var paths []string
+			for _, h := range c.Hashes {
+				p := called[h]
+				if p == "" {
+					return "", fmt.Errorf("%s %s: hash %s not in the run's txs", res.Func, p, h)
+				}
+				paths = append(paths, p)
+			}
+			lanef := ""
+			if len(c.Hashes) > 0 {
+				lanef = chain
+			}
+			class, fix := "", ""
+			switch c.State {
+			case classify.Red:
+				class, fix = res.Class, res.Fix
+			case classify.Latent:
+				if !hasRed {
+					class, fix = res.Class, res.Fix
+				}
+			case classify.Open, classify.OpenRealm:
+				fix = res.Fix
+			}
+			fmt.Fprintf(&b, "X|%s|%s|%s|%s|%s|%s|%s|%s|%s\n", p, c.State, b64(clip(reason)), c.Refuser, lanef,
+				strings.Join(c.Hashes, ","), strings.Join(paths, ","), class, b64(fix))
+		}
+		if o := res.Cells[classify.P5]; o.State == classify.OK {
+			for i, e := range o.Effect {
+				if i == 8 {
+					break
+				}
+				b.WriteString("E|" + b64(clip(e)) + "\n")
+			}
+		}
+		if f, ok := fixOf[res.Func]; ok && f.Verified {
+			for _, p := range personaOrder {
+				if o := f.Attacks[p]; o != nil && o.Hash != "" {
+					b.WriteString("F|" + o.Hash + "\n")
+					break
+				}
+			}
+			if f.Baseline != nil && f.Baseline.Hash != "" {
+				b.WriteString("B|" + f.Baseline.Hash + "\n")
+			}
+		}
+	}
+	return b.String(), nil
+}
+
+func short(s string) string {
+	if len(s) > 14 && strings.HasPrefix(s, "g1") {
+		return s[:8] + "…" + s[len(s)-4:]
+	}
+	return s
+}
+
+// FileRecord is what `wgt file` keeps next to the run: the payload's hash, the
+// FileAudit receipt and the audit id the registry returned.
+type FileRecord struct {
+	Schema   string          `json:"schema"`
+	Registry string          `json:"registry"`
+	Lane     string          `json:"lane"`
+	ChainID  string          `json:"chain_id"`
+	Kind     string          `json:"kind"`
+	Bytes    int             `json:"payload_bytes"`
+	AuditID  uint64          `json:"audit_id,omitempty"`
+	Receipt  *gnokey.Receipt `json:"receipt,omitempty"`
+	At       string          `json:"at"`
+}
+
+var uintData = regexp.MustCompile(`\((\d+) uint64\)`)
+
+func cmdFile(args []string) error {
+	fs := flag.NewFlagSet("file", flag.ExitOnError)
+	kind := fs.String("kind", "", "seeded | self | third-party (default: seeded for our samples, self for the registry)")
+	laneName := fs.String("lane", "local", "local | onyx | mirror — must be the run's lane")
+	keyName := fs.String("key", lane.Deployer.Name, "signing key (wgt-deployer = curator)")
+	only := fs.Bool("payload-only", false, "write payload.wgt1 and stop")
+	pos, err := parse(fs, args)
+	if err != nil || len(pos) != 1 {
+		return fmt.Errorf("usage: wgt file <run-dir/target> [--lane local] [--kind K] [--key NAME] [--payload-only]")
+	}
+	dir := pos[0]
+	var rec RunRecord
+	b, err := os.ReadFile(filepath.Join(dir, "run.json"))
+	if err != nil {
+		return err
+	}
+	if err := json.Unmarshal(b, &rec); err != nil {
+		return err
+	}
+	l, err := lane.ByName(*laneName)
+	if err != nil {
+		return err
+	}
+	if rec.Lane != l.Name {
+		return fmt.Errorf("run lane %s ≠ --lane %s: a hash is only ever filed on its own lane", rec.Lane, l.Name)
+	}
+	k := *kind
+	if k == "" {
+		switch {
+		case rec.Target == RegistryPath:
+			k = "self"
+		case lane.Owned(rec.Target):
+			k = "seeded"
+		default:
+			k = "third-party"
+		}
+	}
+	// Rule 5: a third-party realm's audit is filed only once A14 clears it.
+	if !lane.Owned(rec.Target) && !a14Cleared(repoRoot(), rec.Target) && !*only {
+		return fmt.Errorf("%s is not ours and not in evidence/a14-cleared.txt: refusing to publish (rule 5)", rec.Target)
+	}
+	payload, err := Encode(&rec, k, OnyxCommit)
+	if err != nil {
+		return err
+	}
+	if err := os.WriteFile(filepath.Join(dir, "payload.wgt1"), []byte(payload), 0o644); err != nil {
+		return err
+	}
+	fmt.Printf("payload %d bytes, %d lines → %s\n", len(payload), strings.Count(payload, "\n"), filepath.Join(dir, "payload.wgt1"))
+	if *only {
+		return nil
+	}
+	var key lane.Key
+	for _, x := range lane.All {
+		if x.Name == *keyName {
+			key = x
+		}
+	}
+	if key.Name == "" {
+		return fmt.Errorf("unknown key %s", *keyName)
+	}
+	c := gnokey.New(l)
+	gas := int64(60_000_000)
+	r, err := c.Call(key, RegistryPath, "FileAudit", gas, payload)
+	fr := FileRecord{Schema: "wgt.file/1", Registry: RegistryPath, Lane: l.Name, ChainID: l.ChainID, Kind: k,
+		Bytes: len(payload), Receipt: &r, At: time.Now().UTC().Format(time.RFC3339)}
+	if m := uintData.FindStringSubmatch(r.Raw); m != nil {
+		fr.AuditID, _ = strconv.ParseUint(m[1], 10, 64)
+	}
+	out := filepath.Join(dir, "filed-"+l.Name+".json")
+	if werr := writeJSON(out, fr); werr != nil {
+		return werr
+	}
+	_ = os.WriteFile(filepath.Join(dir, "filed-"+l.Name+".txt"), []byte(r.Raw), 0o644)
+	if err != nil || !r.OK {
+		return fmt.Errorf("FileAudit failed: %v %s %s", err, r.PanicMsg, r.ErrorData)
+	}
+	fmt.Printf("filed audit %d · %s · height %d · gas %d\n", fr.AuditID, r.Hash, r.Height, r.GasUsed)
+	return nil
+}
