@@ -1,7 +1,0 @@
-# scripts/onyx-audit.sh --plan evidence/runs/local-tpju33 --dry-run · 2026-12-05T01:48:14Z · onyx-1 balances read live (read-only)
-wgt-attacker  need    7654500  want(1.5x)   11481750  has          0  top-up   11481750 ugnot
-wgt-hopper    need    8337000  want(1.5x)   12505500  has          0  top-up   12505500 ugnot
-wgt-owner     need   32470819  want(1.5x)   48706228  has          0  top-up   48706228 ugnot
-wgt-stranger  need      48754  want(1.5x)      73131  has          0  top-up      73131 ugnot
-wgt-deployer has 0 ugnot; top-ups 72766609 + reserve 10000000
-not enough on wgt-deployer: HUMAN-TODO — another faucet drip to g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94
