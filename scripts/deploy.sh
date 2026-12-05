@@ -36,9 +36,9 @@ wait_live() {
   local t0=$(date +%s) s
   for _ in $(seq 1 150); do
     s=$(gnokey query vm/qpkgmeta_json -data "$1" -remote "$RPC" 2>&1 | grep -o '"status":"[a-z_]*"' | head -1 | cut -d'"' -f4)
-    case "$s" in live|"") echo "${s:-no-qpkgmeta} $(( $(date +%s)-t0 ))"; return 0;; esac
+    [ "$s" = live ] && { echo "live $(( $(date +%s)-t0 ))"; return 0; }   # an empty status is retried, never read as live
     sleep 2
-  done; echo "${s:-unknown} $(( $(date +%s)-t0 ))"; return 1; }
+  done; echo "${s:-no-status} $(( $(date +%s)-t0 ))"; return 1; }
 
 deploy() { # deploy <dir> <pkgpath>
   local dir=$1 pkg=$2 f="$OUT/raw/$(basename "$2").txt"
@@ -51,7 +51,7 @@ deploy() { # deploy <dir> <pkgpath>
   h=$(awk '/^HEIGHT:/{print $2; exit}' "$f"); g=$(awk '/^GAS USED:/{print $3; exit}' "$f")
   s=$(awk '/^STORAGE DELTA:/{print $3; exit}' "$f"); c=$(awk '/^TOTAL TX COST:/{print $4; exit}' "$f")
   x=$(awk '/^TX HASH:/{print $3; exit}' "$f")
-  if [ $ok = yes ]; then read -r live after < <(wait_live "$pkg"); fi
+  if [ $ok = yes ]; then read -r live after < <(wait_live "$pkg"); [ "$live" = live ] || ok=not-live; fi
   echo -e "$pkg\t$ok\t${h:-}\t${g:-}\t${s:-}\t${c:-}\t${x:-}\t$live\t$after" >> "$LOG"
   echo "$ok $pkg ${x:-no-hash} live=$live"
   [ $ok = yes ] || { echo "deploy of $pkg failed, see $f" >&2; exit 1; }

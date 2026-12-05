@@ -14,10 +14,19 @@ OWN=g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug
 bal() { gnokey query "bank/balances/$1" -remote "$RPC" 2>&1 | sed -n 's/^data: "\(.*\)ugnot"$/\1/p'; }
 curl -s -o /dev/null http://127.0.0.1:36657/status || { echo "local lane is down: run scripts/local-reset.sh" >&2; exit 2; }
 NEED=6000000
+DEP=g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94
+# preflight before any GNOT moves: lint + tests, and the deployer can cover both
+# the owner's share and its own deploy (>= 8 GNOT, checked again by deploy.sh)
+(cd "$ROOT" && GNOROOT=${GNOROOT:-$HOME/src/gno-onyx} gno lint ./gno/p/... ./samples/... \
+  && GNOROOT=${GNOROOT:-$HOME/src/gno-onyx} gno test ./gno/p/whogoes/ >/dev/null && go test ./... >/dev/null) \
+  || { echo "lint/tests failed: nothing sent" >&2; exit 1; }
 have=$(bal $OWN); have=${have:-0}
-if [ "$have" -lt "$NEED" ]; then
+dep=$(bal $DEP); dep=${dep:-0}
+short=$(( have < NEED ? NEED - have : 0 ))
+[ "$dep" -ge $(( short + 8000000 )) ] || { echo "wgt-deployer holds ${dep}ugnot; needs $(( short + 8000000 ))ugnot (testnet faucet)" >&2; exit 3; }
+if [ "$short" -gt 0 ]; then
   OUT=$ROOT/evidence/deploy/onyx-fund-$(date -u +%Y%m%dT%H%M%SZ); mkdir -p "$OUT"
-  gnokey maketx send -to "$OWN" -send "$((NEED-have))ugnot" -gas-fee 10000ugnot -gas-wanted 10000000 \
+  gnokey maketx send -to "$OWN" -send "${short}ugnot" -gas-fee 10000ugnot -gas-wanted 10000000 \
     -chainid "$CHAIN" -remote "$RPC" -broadcast -insecure-password-stdin -home "$GNOHOME" wgt-deployer \
     < "$GNOHOME/.password" 2>&1 | sed "s#$HOME#~#g" > "$OUT/send-owner.txt"
   grep -q '^OK!' "$OUT/send-owner.txt" || { echo "funding wgt-owner failed: $OUT/send-owner.txt" >&2; exit 3; }
