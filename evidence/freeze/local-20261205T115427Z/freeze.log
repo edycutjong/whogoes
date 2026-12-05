@@ -14,27 +14,27 @@ gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard   yes  9    
 gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom       yes  11      4326926    4997           549700ugnot    xcSrG3mK3HmVFFCzqkW96njegdiIn4RUdlSpWeh9/kw=  live  0
 gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/ledgerbridge  yes  13      4498771    5062           556200ugnot    JRCTEQpKQNXGY8aaV+k6iMsEMlu2O4LYRipL+E+rdOs=  live  0
 gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes           yes  15      123181131  103467         10646700ugnot  Rj5IEB8XJ5eWqYIZAeJdfxHPWIuo6d9GmkOh0hXibQQ=  live  0
-complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken	21 txs	/Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/tabtoken
-complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/strongbox	18 txs	/Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/strongbox
-complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard	6 txs	/Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/noticeboard
-complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom	19 txs	/Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/taproom
-complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/ledgerbridge	6 txs	/Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/ledgerbridge
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken	21 txs	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/tabtoken
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/strongbox	18 txs	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/strongbox
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard	6 txs	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/noticeboard
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom	19 txs	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/taproom
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/ledgerbridge	6 txs	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/ledgerbridge
 12/12 rows match · 60 cells compared · 0 false red · 0 false green · 0 other mismatches (lane local, 5 matrices)
-run: /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1
-payload 6643 bytes, 58 lines → /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/tabtoken/payload.wgt1
+run: ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1
+payload 6643 bytes, 58 lines → ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/tabtoken/payload.wgt1
 filed audit 1 · zz3XaShaGoSveWjsDPDEmBpa68r6wc3iNuQBTSa4mAg= · height 347 · gas 179012773
-payload 5407 bytes, 47 lines → /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/strongbox/payload.wgt1
+payload 5407 bytes, 47 lines → ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/strongbox/payload.wgt1
 filed audit 2 · 1stI7pFfOmfusLmtmJD9gdjN7/tWlA3QgktXI/84YPc= · height 349 · gas 151925301
-payload 2041 bytes, 22 lines → /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/noticeboard/payload.wgt1
+payload 2041 bytes, 22 lines → ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/noticeboard/payload.wgt1
 filed audit 3 · 3sznIejOHMtMjAPQdmmrBBXl2bbQcfZanORwlet3VyQ= · height 351 · gas 63187584
-payload 5093 bytes, 41 lines → /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/taproom/payload.wgt1
+payload 5093 bytes, 41 lines → ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/taproom/payload.wgt1
 filed audit 4 · Ug6t430JPlQHJ+rfK+Z4AJN/yT91YJvAZXye+N34KPg= · height 353 · gas 143572376
-payload 2227 bytes, 24 lines → /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/ledgerbridge/payload.wgt1
+payload 2227 bytes, 24 lines → ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1/ledgerbridge/payload.wgt1
 filed audit 5 · WOhJyhi3DPIF+QysXN+M5lUQ+wj113x2Ji+6SgmJoqM= · height 355 · gas 71446285
-complete	gno.land/r/g1dhf7qvq8v8nx7vcr2huvgs2ppeujvc8caqcd2n/oracle	7 txs	/Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1-a14/oracle
-payload 2552 bytes, 26 lines → /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1-a14/oracle/payload.wgt1
+complete	gno.land/r/g1dhf7qvq8v8nx7vcr2huvgs2ppeujvc8caqcd2n/oracle	7 txs	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1-a14/oracle
+payload 2552 bytes, 26 lines → ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1-a14/oracle/payload.wgt1
 filed audit 6 · VYHe5FTnLALIt9i/pczHkNrdWLghYU3W+pM+imOjB7s= · height 389 · gas 81602816
-complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes	9 txs	/Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1-self/whogoes
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes	9 txs	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpkmf1-self/whogoes
 record-coverage: ok 9LxvZKr3QcJ9VycXmcKBCfYacsj9yW2cIf8Z8g2JRTk= 
 addpkg-freepint: ok Qg7V3ToW7y/HQD2RsIYJ2cYjbJUQK1s7UTW3Jez1muo= 
 stranger-claims: fail lBYs3qI7ZE145EC0h8sPzfB/caS6EmGg8ruImk7QI64= — unauthorized (origin)
