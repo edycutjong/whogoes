@@ -223,7 +223,7 @@ func verdict(a *Audit) string {
 	return s
 }
 
-func counts(a *Audit) (red, green, blocked, open, grey int) {
+func counts(a *Audit) (red, green, blocked, open, grey, latent int) {
 	for _, r := range a.Rows {
 		for _, ci := range cellCols(a)[1:] {
 			switch r.Cells[ci].State {
@@ -237,6 +237,8 @@ func counts(a *Audit) (red, green, blocked, open, grey int) {
 				open++
 			case "grey":
 				grey++
+			case "latent":
+				latent++
 			}
 		}
 	}
@@ -418,8 +420,8 @@ func rowPage(ids, fn string) string {
 		}
 		b.WriteString("\n")
 	}
-	chain := [5]string{"owner → clone." + r.Func, "stranger → clone." + r.Func, "stranger → hop." + r.Func + " → clone." + r.Func, "owner signs lure." + r.Func + " → clone." + r.Func + " (attacker's arguments)", "stranger's MsgRun script → clone." + r.Func}
-	b.WriteString("## The knocks\n\n")
+	chain := [5]string{"owner → clone." + r.Func, "stranger → clone." + r.Func, "stranger → hop." + r.Func + " → clone." + r.Func, "owner signs lure." + r.Func + " → clone." + r.Func, "stranger's MsgRun script → clone." + r.Func}
+	b.WriteString("## The knocks\n\nEvery knock sends the same arguments as the owner's own call (an address argument is the attacker's address), so a red means the impostor got exactly what the owner's call did.\n\n")
 	for _, ci := range cellCols(a) {
 		c := r.Cells[ci]
 		b.WriteString("### " + personaNames[ci] + " — " + glyph(c.State) + " " + word(c.State) + "\n\n")
@@ -551,11 +553,15 @@ func home() string {
 		x := v.(*Audit)
 		red, green, blocked, open, grey := x.Red, x.Green, x.Blocked, x.Open, x.Grey
 		ids := strconv.FormatUint(x.ID, 10)
+		lat := ""
+		if x.Latent > 0 { // local lane only: the parser refuses latent on a public chain
+			lat = " · ◐ " + strconv.Itoa(x.Latent)
+		}
 		b.WriteString("- **[" + shortName(x.Target) + "](" + link("a/"+ids) + ")** · audit " + ids + " · " + strconv.Itoa(x.NRows) + " fn — ▲ " + strconv.Itoa(red) +
-			" · ■ " + strconv.Itoa(green) + " · □ " + strconv.Itoa(blocked) + " · ◇ " + strconv.Itoa(open) + " · ○ " + strconv.Itoa(grey) + "\n")
+			" · ■ " + strconv.Itoa(green) + " · □ " + strconv.Itoa(blocked) + " · ◇ " + strconv.Itoa(open) + lat + " · ○ " + strconv.Itoa(grey) + "\n")
 		return false
 	})
-	b.WriteString("\n*Cells per audit: ▲ let in · ■ turned away · □ blocked · ◇ open · ○ not reproducible. Lane and heights on each audit page.*\n\n" + strconv.Itoa(Count()) + " audits filed · " + strconv.Itoa(nCurated) + " by the curator · [community filings](" + link("community") + ") · [how a cell is decided](" + link("rules") + ") · [guard package](" + link("guards") + ")\n")
+	b.WriteString("\n*Cells per audit: ▲ let in · ■ turned away · □ blocked · ◇ open · ◐ latent (local lane) · ○ not reproducible. Lane and heights on each audit page.*\n\n" + strconv.Itoa(Count()) + " audits filed · " + strconv.Itoa(nCurated) + " by the curator · [community filings](" + link("community") + ") · [how a cell is decided](" + link("rules") + ") · [guard package](" + link("guards") + ")\n")
 	return b.String()
 }
 

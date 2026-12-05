@@ -286,7 +286,7 @@ func TestReasonIsNotMarkdown(t *testing.T) {
 func TestRedRowMatchesRedCount(t *testing.T) {
 	for _, p := range []string{payload_tabtoken, payload_taproom, payload_strongbox, payload_noticeboard, payload_ledgerbridge} {
 		a := parse(p, "dev")
-		red, _, _, _, _ := counts(a)
+		red, _, _, _, _, _ := counts(a)
 		if (red > 0) != (redRow(a) != nil) {
 			t.Errorf("%s: red count %d but redRow %v", a.Target, red, redRow(a))
 		}

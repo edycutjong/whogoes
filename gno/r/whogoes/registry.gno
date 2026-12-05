@@ -60,7 +60,7 @@ type Audit struct {
 	// Stored instead of the parsed rows (≈ 5× less storage): the validated
 	// payload and the counts the home page lists.
 	Payload                          string
-	NRows, Red, Green, Blocked, Open, Grey int
+	NRows, Red, Green, Blocked, Open, Grey, Latent int
 }
 
 // Demo is the curator's snapshot of one free-pint lure signature.
@@ -113,7 +113,7 @@ func FileAudit(cur realm, payload string) uint64 {
 	}
 	a.Payload = payload
 	a.NRows = len(a.Rows)
-	a.Red, a.Green, a.Blocked, a.Open, a.Grey = counts(a)
+	a.Red, a.Green, a.Blocked, a.Open, a.Grey, a.Latent = counts(a)
 	a.Rows, a.Clones, a.Rewrites = nil, nil, nil
 	lastID++
 	a.ID = lastID
@@ -179,6 +179,11 @@ func RecordCoverage(cur realm, payload string) {
 	coverage += " · " + n[4] + " let-in (red) cells · " + n[5] + " open cells — realm names withheld until their authors are told"
 }
 
+// IsCurator reports whether a may file curated audits and record the demo.
+// Exported as a one-address getter so Who Goes There's own fingerprint sees
+// AddCurator's effect when the registry audits itself.
+func IsCurator(a address) bool { return curators.Has(string(a)) }
+
 // Count is the number of filed audits (curated and community).
 func Count() int { return audits.Size() }
 
@@ -214,7 +219,7 @@ func CellState(id uint64, fn string, persona string) string {
 func full(a *Audit) *Audit {
 	p := parseP(a.Payload, a.Lane, false)
 	p.ID, p.Filer, p.Curated, p.Height = a.ID, a.Filer, a.Curated, a.Height
-	p.Payload, p.NRows, p.Red, p.Green, p.Blocked, p.Open, p.Grey = a.Payload, a.NRows, a.Red, a.Green, a.Blocked, a.Open, a.Grey
+	p.Payload, p.NRows, p.Red, p.Green, p.Blocked, p.Open, p.Grey, p.Latent = a.Payload, a.NRows, a.Red, a.Green, a.Blocked, a.Open, a.Grey, a.Latent
 	return p
 }
 
