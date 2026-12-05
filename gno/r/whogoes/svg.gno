@@ -240,31 +240,47 @@ func fixFlip(a *Audit, r *Row) string {
 		return ""
 	}
 	c := r.Cells[ci]
-	w, h, mid := 760, 262, 380
+	w, h, mid := 760, 270, 380
 	var b strings.Builder
 	b.WriteString(`<svg xmlns="http://www.w3.org/2000/svg" width="` + strconv.Itoa(w) + `" height="` + strconv.Itoa(h) + `" viewBox="0 0 ` + strconv.Itoa(w) + ` ` + strconv.Itoa(h) + `">`)
 	b.WriteString(`<defs><path id="li" d="` + stampLetIn + `"/><path id="ta" d="` + stampTurnedAway + `"/></defs>`)
 	b.WriteString(`<rect width="100%" height="100%" fill="` + cWood + `"/>`)
 	b.WriteString(`<rect x="8" y="8" width="` + strconv.Itoa(w-16) + `" height="` + strconv.Itoa(h-16) + `" fill="none" stroke="` + cRule + `" stroke-width="2"/>`)
 	b.WriteString(svgText(28, 40, 13, cLantern, fontBody, "start", "ONE LINE CLOSES THE GATE · "+r.Func, ` letter-spacing="2"`))
-	b.WriteString(svgText(28, 62, 13, cMuted, fontBody, "start", personaNames[ci]+" · "+strings.ToLower(laneWord(a.Lane)), ` font-style="italic"`))
-	b.WriteString(`<line x1="` + strconv.Itoa(mid) + `" y1="84" x2="` + strconv.Itoa(mid) + `" y2="196" stroke="` + cRule + `"/>`)
-	b.WriteString(svgText(28, 100, 17, cPaper, fontBody, "start", "as deployed", ""))
-	b.WriteString(stamp("red", mid-20, 116))
-	b.WriteString(svgText(28, 186, 12, cMuted, fontMono, "start", entries(c), ""))
-	b.WriteString(svgText(mid+20, 100, 17, cPaper, fontBody, "start", "one line changed", ""))
-	b.WriteString(stamp("green", w-28, 116))
-	b.WriteString(svgText(mid+20, 186, 12, cMuted, fontMono, "start", "entry "+trunc(r.FixProof, 13)+"  (fixed clone)", ""))
-	b.WriteString(`<line x1="24" y1="208" x2="` + strconv.Itoa(w-24) + `" y2="208" stroke="` + cRule + `"/>`)
+	lane := "lane " + a.Lane
+	if a.Lane == "dev" {
+		lane = "local lane: gnodev at the Onyx commit, not Onyx hashes"
+	}
+	b.WriteString(svgText(28, 62, 13, cMuted, fontBody, "start", personaNames[ci]+" · "+lane, ` font-style="italic"`))
+	b.WriteString(`<line x1="` + strconv.Itoa(mid) + `" y1="84" x2="` + strconv.Itoa(mid) + `" y2="204" stroke="` + cRule + `"/>`)
+	// each stamp centred in its half; the entries under it, hashes on one
+	// line and what they are on the next, so neither half runs into the other
+	lc, rc := (28+mid)/2, (mid+w-28)/2
+	b.WriteString(svgText(lc, 100, 17, cPaper, fontBody, "middle", "as deployed", ""))
+	b.WriteString(stamp("red", lc+(stampLetInW*30/100+28)/2, 112))
+	hs := "entry"
+	for i, x := range c.Hashes {
+		if i > 0 {
+			hs += " ·"
+		}
+		hs += " " + trunc(x, 11)
+	}
+	b.WriteString(svgText(lc, 180, 12, cMuted, fontMono, "middle", hs, ""))
+	b.WriteString(svgText(lc, 196, 12, cMuted, fontBody, "middle", "two fresh clones", ` font-style="italic"`))
+	b.WriteString(svgText(rc, 100, 17, cPaper, fontBody, "middle", "one line changed", ""))
+	b.WriteString(stamp("green", rc+(stampTurnedAwayW*26/100+28)/2, 112))
+	b.WriteString(svgText(rc, 180, 12, cMuted, fontMono, "middle", "entry "+trunc(r.FixProof, 11), ""))
+	b.WriteString(svgText(rc, 196, 12, cMuted, fontBody, "middle", "fixed clone, same attack", ` font-style="italic"`))
+	b.WriteString(`<line x1="24" y1="216" x2="` + strconv.Itoa(w-24) + `" y2="216" stroke="` + cRule + `"/>`)
 	if c.Class == "origin-trust" {
 		const before, after = "unsafe.OriginCaller()", "cur.Previous().Address()"
 		x1 := mid - 24
-		b.WriteString(svgText(x1, 240, 16, stateColor("red"), fontMono, "end", before, ""))
-		b.WriteString(`<line x1="` + strconv.Itoa(x1-len(before)*96/10) + `" y1="234" x2="` + strconv.Itoa(x1) + `" y2="234" stroke="` + stateColor("red") + `" stroke-width="2"/>`)
-		b.WriteString(svgText(mid, 240, 16, cMuted, fontBody, "middle", "→", ""))
-		b.WriteString(svgText(mid+24, 240, 16, "#3E9B67", fontMono, "start", after, ""))
+		b.WriteString(svgText(x1, 248, 16, stateColor("red"), fontMono, "end", before, ""))
+		b.WriteString(`<line x1="` + strconv.Itoa(x1-len(before)*96/10) + `" y1="242" x2="` + strconv.Itoa(x1) + `" y2="242" stroke="` + stateColor("red") + `" stroke-width="2"/>`)
+		b.WriteString(svgText(mid, 248, 16, cMuted, fontBody, "middle", "→", ""))
+		b.WriteString(svgText(mid+24, 248, 16, "#3E9B67", fontMono, "start", after, ""))
 	} else {
-		b.WriteString(svgText(mid, 240, 16, "#3E9B67", fontMono, "middle", "+ whogoes.MustBeCaller(admin, cur)   // first statement", ""))
+		b.WriteString(svgText(mid, 248, 16, "#3E9B67", fontMono, "middle", "+ whogoes.MustBeCaller(admin, cur)   // first statement", ""))
 	}
 	b.WriteString(`</svg>`)
 	return b.String()

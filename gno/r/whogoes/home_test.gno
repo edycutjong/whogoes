@@ -185,7 +185,7 @@ func TestFixFlip(t *testing.T) {
 	if strings.Count(f, `<use href="#li"`) != 1 || strings.Count(f, `<use href="#ta"`) != 1 {
 		t.Errorf("fix flip stamps: %d LET IN, %d TURNED AWAY", strings.Count(f, `<use href="#li"`), strings.Count(f, `<use href="#ta"`))
 	}
-	for _, w := range []string{"unsafe.OriginCaller()", "cur.Previous().Address()", "owner, lured through a hostile realm", "(fixed clone)"} {
+	for _, w := range []string{"unsafe.OriginCaller()", "cur.Previous().Address()", "owner, lured through a hostile realm", "fixed clone, same attack", "two fresh clones"} {
 		if !strings.Contains(f, w) {
 			t.Errorf("fix flip has no %q", w)
 		}
