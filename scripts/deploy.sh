@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Deploy the guard package and the five seeded sample originals, signed by
-# wgt-deployer, and keep every raw receipt.
+# Deploy the guard package, the five seeded sample originals and the registry,
+# signed by wgt-deployer, and keep every raw receipt.
 #   scripts/deploy.sh --lane local|onyx
 # Onyx parks new code as inert until its oracle enables it, so each package is
 # polled (vm/qpkgmeta_json) until live before the next one that imports it.
@@ -21,7 +21,7 @@ export PATH=$HOME/go/bin:$PATH GNOROOT=${GNOROOT:-$HOME/src/gno-onyx}
 DEP=g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94
 
 if [ "$LANE" = onyx ]; then
-  (cd "$ROOT" && gno lint ./gno/p/... ./samples/... && gno test ./gno/p/whogoes/ >/dev/null) \
+  (cd "$ROOT" && gno lint ./gno/p/... ./gno/r/... ./samples/... && gno test ./gno/p/whogoes/ ./gno/r/whogoes/ >/dev/null) \
     || { echo "lint/test failed: not broadcasting to Onyx" >&2; exit 1; }
   bal=$(gnokey query "bank/balances/$DEP" -remote "$RPC" 2>&1 | sed -n 's/^data: "\(.*\)ugnot"$/\1/p')
   echo "wgt-deployer balance: ${bal:-0} ugnot"
@@ -41,12 +41,19 @@ wait_live() {
     sleep 2
   done; echo "${s:-no-status} $(( $(date +%s)-t0 ))"; return 1; }
 
-deploy() { # deploy <dir> <pkgpath>
-  local dir=$1 pkg=$2 f="$OUT/raw/$(basename "$2").txt"
-  echo "# gnokey maketx addpkg -pkgdir ${dir#$ROOT/} -pkgpath $pkg -gas-fee 50000ugnot -gas-wanted 50000000 -chainid $CHAIN -remote $RPC wgt-deployer" > "$f"
-  gnokey maketx addpkg -pkgdir "$dir" -pkgpath "$pkg" -gas-fee 50000ugnot -gas-wanted 50000000 \
+deploy() { # deploy <dir> <pkgpath> [gas-wanted]
+  local dir=$1 pkg=$2 gw=${3:-50000000} f="$OUT/raw/$(basename "$2").txt"
+  echo "# gnokey maketx addpkg -pkgdir ${dir#$ROOT/} -pkgpath $pkg -gas-fee $(( (gw+999)/1000 ))ugnot -gas-wanted $gw -chainid $CHAIN -remote $RPC wgt-deployer" > "$f"
+  gnokey maketx addpkg -pkgdir "$dir" -pkgpath "$pkg" -gas-fee $(( (gw+999)/1000 ))ugnot -gas-wanted $gw \
     -chainid "$CHAIN" -remote "$RPC" -broadcast -simulate skip -insecure-password-stdin -home "$GNOHOME" \
     wgt-deployer < "$GNOHOME/.password" >> "$f" 2>&1
+  if grep -q 'signature verification failed' "$f"; then   # sequence race right after the last block: retry once
+    sleep 3; echo "# retry after a sequence race" >> "$f"
+    gnokey maketx addpkg -pkgdir "$dir" -pkgpath "$pkg" -gas-fee $(( (gw+999)/1000 ))ugnot -gas-wanted $gw \
+      -chainid "$CHAIN" -remote "$RPC" -broadcast -simulate skip -insecure-password-stdin -home "$GNOHOME" \
+      wgt-deployer < "$GNOHOME/.password" > "$f.retry" 2>&1; cat "$f.retry" >> "$f"; mv "$f.retry" "$f.last"
+    grep -q '^OK!' "$f.last" && ! grep -q -- '--= Error =--' "$f.last" && cp "$f.last" "$f"; rm -f "$f.last"
+  fi
   local ok=no; grep -q '^OK!' "$f" && ! grep -q -- '--= Error =--' "$f" && ok=yes
   local h g s c x live="-" after="-"
   h=$(awk '/^HEIGHT:/{print $2; exit}' "$f"); g=$(awk '/^GAS USED:/{print $3; exit}' "$f")
@@ -62,6 +69,13 @@ deploy "$ROOT/gno/p/whogoes" "gno.land/p/$DEP/whogoes"
 for s in tabtoken strongbox noticeboard taproom ledgerbridge; do   # ledgerbridge imports tabtoken: keep last
   deploy "$ROOT/samples/$s" "gno.land/r/$DEP/wgt/$s"
 done
+# the registry ships without its tests (addpkg uploads every file; tests are
+# ≈ 60 % of its bytes and storage is paid per byte)
+STAGE=$(mktemp -d)/whogoes; mkdir -p "$STAGE"
+for f in "$ROOT"/gno/r/whogoes/*.gno "$ROOT"/gno/r/whogoes/gnomod.toml; do
+  case "$f" in *_test.gno) ;; *) cp "$f" "$STAGE/";; esac
+done
+deploy "$STAGE" "gno.land/r/$DEP/whogoes" 300000000   # ≈ 141M gas measured with tests (curator = wgt-deployer)
 for s in tabtoken strongbox noticeboard taproom ledgerbridge; do
   gnokey query vm/qrender -data "gno.land/r/$DEP/wgt/$s:" -remote "$RPC" > "$OUT/render-$s.txt" 2>&1
 done

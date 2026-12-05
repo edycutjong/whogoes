@@ -199,6 +199,10 @@ func TestVerdictLine(t *testing.T) {
 	if v := verdict(a); !strings.HasPrefix(v, "Open to anyone: none. 1 function let an impostor in.") {
 		t.Errorf("tabtoken verdict %q", v)
 	}
+	tr := parse(payload_taproom, "dev")
+	if v := verdict(tr); !strings.Contains(v, "1 function let an impostor in. 1 function admitted a stranger's MsgRun script") {
+		t.Errorf("taproom verdict %q", v)
+	}
 	nb := parse(payload_noticeboard, "dev")
 	if v := verdict(nb); !strings.HasPrefix(v, "Open to anyone: Post, SetNotice — intended?") {
 		t.Errorf("noticeboard verdict %q", v)

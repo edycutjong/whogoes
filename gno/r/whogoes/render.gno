@@ -114,6 +114,9 @@ func cellText(a *Audit, c Cell) string {
 		w += " (" + trunc(c.Reason, 48) + ")"
 	}
 	s += w
+	if c.State == "ok" && len(c.Hashes) == 2 {
+		return s + " ×2 · " + hashLink(a.Lane, c.Hashes[0]) + " +1"
+	}
 	for i, h := range c.Hashes {
 		if i == 0 {
 			s += " · "
@@ -153,11 +156,15 @@ func bucket(a *Audit, r *Row) string {
 func verdict(a *Audit) string {
 	var open []string
 	n := map[string]int{}
+	latent := 0
 	for _, r := range a.Rows {
 		b := bucket(a, r)
 		n[b]++
 		if b == "open" {
 			open = append(open, r.Func)
+		}
+		if r.Cells[4].State == "latent" {
+			latent++ // counted on its own: a red row can also be latent
 		}
 	}
 	fn := func(k int) string {
@@ -172,7 +179,7 @@ func verdict(a *Audit) string {
 	}
 	s += " " + fn(n["red"]) + " let an impostor in."
 	if a.Lane == "dev" {
-		s += " " + fn(n["latent"]) + " admitted a MsgRun script (latent, local lane)."
+		s += " " + fn(latent) + " admitted a stranger's MsgRun script (latent, local lane)."
 	}
 	s += " " + fn(n["green"]) + " turned away every impostor that knocked. " + fn(n["blocked"]) + " blocked by a precondition. " + fn(n["grey"]) + " not reproducible in sandbox."
 	return s
@@ -212,7 +219,10 @@ func auditByStr(s string) *Audit {
 	if err != nil {
 		return nil
 	}
-	return get(id)
+	if a := get(id); a != nil {
+		return full(a)
+	}
+	return nil
 }
 
 func laneNote(a *Audit) string {
@@ -228,7 +238,7 @@ func auditPage(ids string) string {
 		return "# Who goes there?\n\nNo audit " + ids + ". [Back to the gate](" + base() + ")\n"
 	}
 	var b strings.Builder
-	b.WriteString("# Who goes there? · `" + a.Target + "`\n\n")
+	b.WriteString("# Who goes there? · " + shortName(a.Target) + "\n\n`" + a.Target + "`\n\n")
 	if !a.Curated {
 		b.WriteString("> **Filed by `" + string(a.Filer) + "` (signer verified by the chain) — results not reproduced by the curator.** No stamps, muted colours: the registry cannot verify a tx hash on chain, so it never vouches for a stranger's red.\n\n")
 	}
@@ -236,6 +246,7 @@ func auditPage(ids string) string {
 	b.WriteString(laneNote(a))
 	b.WriteString("> " + verdict(a) + "\n\n")
 	b.WriteString("![function × persona matrix](" + dataURI(overview(a)) + ")\n\n")
+	b.WriteString("*▲ let in · ■ turned away · □ blocked · ◇ open · ◐ latent · ○ not reproducible in sandbox — every cell links its tx hashes below*\n\n")
 	if a.Curated {
 		for _, r := range a.Rows {
 			if bucket(a, r) == "red" {
@@ -254,7 +265,7 @@ func auditPage(ids string) string {
 	}
 	b.WriteString("\n")
 	for _, r := range a.Rows {
-		b.WriteString("| [" + r.Func + "](" + link("a/"+ids+"/f/"+r.Func) + ") `" + r.Sig + "` |")
+		b.WriteString("| [" + r.Func + "](" + link("a/"+ids+"/f/"+r.Func) + ") |")
 		for _, ci := range cols {
 			b.WriteString(" " + cellText(a, r.Cells[ci]) + " |")
 		}
@@ -368,7 +379,8 @@ func rowPage(ids, fn string) string {
 // curated audit with a red row.
 func featured() (*Audit, *Row) {
 	if demo != nil {
-		if a := get(Latest(demo.Token)); a != nil {
+		if a := get(Latest(demo.Token)); a != nil && a.Red > 0 {
+			a = full(a)
 			for _, r := range a.Rows {
 				if bucket(a, r) == "red" {
 					return a, r
@@ -377,19 +389,24 @@ func featured() (*Audit, *Row) {
 		}
 	}
 	var fa *Audit
-	var fr *Row
-	audits.Iterate("", "", func(_ string, v any) bool {
+	audits.ReverseIterate("", "", func(_ string, v any) bool {
 		a := v.(*Audit)
-		if !a.Curated {
-			return false
-		}
-		for _, r := range a.Rows {
-			if bucket(a, r) == "red" {
-				fa, fr = a, r
-			}
+		if a.Curated && a.Red > 0 {
+			fa = a
+			return true
 		}
 		return false
 	})
+	if fa == nil {
+		return nil, nil
+	}
+	fa = full(fa)
+	var fr *Row
+	for _, r := range fa.Rows {
+		if fr == nil && bucket(fa, r) == "red" {
+			fr = r
+		}
+	}
 	return fa, fr
 }
 
@@ -424,12 +441,12 @@ func home() string {
 	}
 	if demo != nil {
 		b.WriteString("## The free pint\n\n")
-		b.WriteString("`owner → " + demo.Lure + ".ClaimPint → " + demo.Token + ".SetAdmin(attacker)`\n\n")
+		b.WriteString("`owner → " + shortName(demo.Lure) + ".ClaimPint → " + shortName(demo.Token) + ".SetAdmin(attacker)`\n\n")
 		b.WriteString("| | admin |\n|---|---|\n| before the signature | `" + string(demo.AdminBefore) + "` |\n| after (height " + strconv.FormatInt(demo.Height, 10) + ") | `" + string(demo.AdminAfter) + "` |\n\n")
 		b.WriteString("The owner signed one tx on a stranger's tavern page — " + hashLink(laneOf(), demo.Hash) + " — and lost admin. ")
 		b.WriteString("Snapshot recorded by the curator at height " + strconv.FormatInt(demo.FiledAt, 10) + ", so it survives any later reset of the token. ")
 		b.WriteString("Live state: [the token](/" + strings.TrimPrefix(demo.Token, "gno.land/") + ") · [the Crooked Latch](/" + strings.TrimPrefix(demo.Lure, "gno.land/") + ")\n\n")
-		b.WriteString("```\ngnokey maketx call -pkgpath " + demo.Lure + " -func ClaimPint … <owner key>\n```\n\n")
+		b.WriteString("```\ngnokey maketx call \\\n  -pkgpath " + demo.Lure + " \\\n  -func ClaimPint … <the token admin's key>\n```\n\n")
 	}
 	seeded, self, third := 0, 0, 0
 	audits.Iterate("", "", func(_ string, v any) bool {
@@ -451,19 +468,24 @@ func home() string {
 	if coverage != "" {
 		b.WriteString(coverage + "\n\n")
 	}
-	b.WriteString("| Audit | Target | rows | ▲ let in | ■ turned away | □ blocked | ◇ open | ○ grey | lane | height |\n|---|---|---|---|---|---|---|---|---|---|\n")
+	b.WriteString("| Audit | Realm | ▲ | ■ | □ | ◇ | ○ |\n|---|---|---|---|---|---|---|\n")
 	audits.ReverseIterate("", "", func(_ string, v any) bool {
 		x := v.(*Audit)
 		if !x.Curated {
 			return false
 		}
-		red, green, blocked, open, grey := counts(x)
+		red, green, blocked, open, grey := x.Red, x.Green, x.Blocked, x.Open, x.Grey
 		ids := strconv.FormatUint(x.ID, 10)
-		b.WriteString("| [" + ids + "](" + link("a/"+ids) + ") | `" + x.Target + "` | " + strconv.Itoa(len(x.Rows)) + " | " + strconv.Itoa(red) + " | " + strconv.Itoa(green) + " | " + strconv.Itoa(blocked) + " | " + strconv.Itoa(open) + " | " + strconv.Itoa(grey) + " | " + x.Lane + " | " + strconv.FormatInt(x.Height, 10) + " |\n")
+		b.WriteString("| [" + ids + "](" + link("a/"+ids) + ") | [" + shortName(x.Target) + "](" + link("a/"+ids) + ") · " + strconv.Itoa(x.NRows) + " fn | " + strconv.Itoa(red) + " | " + strconv.Itoa(green) + " | " + strconv.Itoa(blocked) + " | " + strconv.Itoa(open) + " | " + strconv.Itoa(grey) + " |\n")
 		return false
 	})
-	b.WriteString("\n" + strconv.Itoa(Count()) + " audits filed · " + strconv.Itoa(nCurated) + " by the curator · [community filings](" + link("community") + ") · [how a cell is decided](" + link("rules") + ") · [guard package](" + link("guards") + ")\n")
+	b.WriteString("\n*Cells per audit: ▲ let in · ■ turned away · □ blocked · ◇ open · ○ not reproducible. Lane and heights on each audit page.*\n\n" + strconv.Itoa(Count()) + " audits filed · " + strconv.Itoa(nCurated) + " by the curator · [community filings](" + link("community") + ") · [how a cell is decided](" + link("rules") + ") · [guard package](" + link("guards") + ")\n")
 	return b.String()
+}
+
+// shortName is a realm path's last element (the package name).
+func shortName(p string) string {
+	return p[strings.LastIndex(p, "/")+1:]
 }
 
 func laneOf() string {
@@ -488,7 +510,7 @@ func community() string {
 		}
 		n++
 		ids := strconv.FormatUint(x.ID, 10)
-		b.WriteString("| [" + ids + "](" + link("a/"+ids) + ") | `" + x.Target + "` | `" + string(x.Filer) + "` | " + strconv.Itoa(len(x.Rows)) + " | " + strconv.FormatInt(x.Height, 10) + " |\n")
+		b.WriteString("| [" + ids + "](" + link("a/"+ids) + ") | `" + x.Target + "` | `" + string(x.Filer) + "` | " + strconv.Itoa(x.NRows) + " | " + strconv.FormatInt(x.Height, 10) + " |\n")
 		return n >= 50
 	})
 	if n == 0 {

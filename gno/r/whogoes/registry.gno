@@ -56,7 +56,11 @@ type Audit struct {
 	Filer      address
 	Curated    bool
 	Height     int64
-	Rows       []*Row
+	Rows       []*Row // nil in storage: rebuilt from Payload by full()
+	// Stored instead of the parsed rows (≈ 5× less storage): the validated
+	// payload and the counts the home page lists.
+	Payload                          string
+	NRows, Red, Green, Blocked, Open, Grey int
 }
 
 // Demo is the curator's snapshot of one free-pint lure signature.
@@ -105,6 +109,10 @@ func FileAudit(cur realm, payload string) uint64 {
 			}
 		}
 	}
+	a.Payload = payload
+	a.NRows = len(a.Rows)
+	a.Red, a.Green, a.Blocked, a.Open, a.Grey = counts(a)
+	a.Rows, a.Clones, a.Rewrites = nil, nil, nil
 	lastID++
 	a.ID = lastID
 	a.Filer = filer
@@ -184,6 +192,7 @@ func CellState(id uint64, fn string, persona string) string {
 	if a == nil {
 		return ""
 	}
+	a = full(a)
 	for _, r := range a.Rows {
 		if r.Func == fn {
 			for i, p := range personas {
@@ -194,6 +203,14 @@ func CellState(id uint64, fn string, persona string) string {
 		}
 	}
 	return ""
+}
+
+// full re-parses a stored audit's payload (validated at filing) into rows.
+func full(a *Audit) *Audit {
+	p := parse(a.Payload, a.Lane)
+	p.ID, p.Filer, p.Curated, p.Height = a.ID, a.Filer, a.Curated, a.Height
+	p.Payload, p.NRows, p.Red, p.Green, p.Blocked, p.Open, p.Grey = a.Payload, a.NRows, a.Red, a.Green, a.Blocked, a.Open, a.Grey
+	return p
 }
 
 func get(id uint64) *Audit {

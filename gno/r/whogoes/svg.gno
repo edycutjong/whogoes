@@ -149,41 +149,41 @@ func ledger(a *Audit, r *Row) string {
 		}
 		b.WriteString(svgText(28, y+30, 16, lc, fontBody, "start", names[ci], ""))
 		b.WriteString(svgText(28, y+54, 12, cMuted, fontMono, "start", entries(c), ""))
-		sx := 470
+		right := w - 36 // verdicts are right-aligned in the ledger's last column
 		if a.Curated && (c.State == "red" || c.State == "green") {
-			b.WriteString(stamp(c.State, sx, y+12))
+			b.WriteString(stamp(c.State, right, y+12))
 		} else {
 			fill := stateColor(c.State)
 			if !a.Curated {
 				fill = cMuted
 			}
-			if g := shape(c.State, sx+12, y+32, 9, fill); g != "" {
+			wd := word(c.State)
+			b.WriteString(svgText(right, y+38, 15, cMuted, fontBody, "end", wd, ` letter-spacing="1"`))
+			if g := shape(c.State, right-len(wd)*10-22, y+32, 9, fill); g != "" {
 				b.WriteString(g)
 			}
-			b.WriteString(svgText(sx+30, y+38, 15, cMuted, fontBody, "start", word(c.State), ` letter-spacing="1"`))
 		}
 	}
 	b.WriteString(`</svg>`)
 	return b.String()
 }
 
-// stamp draws a rotated verdict stamp: double border + IM Fell outline.
+// stamp draws a rotated verdict stamp (double border + IM Fell outline) whose
+// right edge sits at x.
 func stamp(state string, x, y int) string {
-	id, wU, col := "ta", stampTurnedAwayW, stateColor("green")
+	id, wU, col, num := "ta", stampTurnedAwayW, "#3E9B67", 26 // the green ink is lighter than the cell fill so it reads on wood
 	if state == "red" {
-		id, wU, col = "li", stampLetInW, stateColor("red")
+		id, wU, col, num = "li", stampLetInW, stateColor("red"), 30
 	}
-	if state == "green" {
-		col = "#3E9B67" // the stamp ink: lighter than the cell fill so it reads on wood
-	}
-	// 128 units/em → 0.30 scale ≈ 38 px em, cap height ≈ 26 px
-	const num, den = 30, 100
-	tw := wU * num / den
+	// 128 units/em: scale 0.30 ≈ 38 px em (LET IN), 0.26 for the longer TURNED AWAY
+	tw := wU * num / 100
 	bw, bh := tw+28, 46
+	x -= bw
+	sc := "0." + strconv.Itoa(num)
 	g := `<g transform="translate(` + strconv.Itoa(x) + ` ` + strconv.Itoa(y) + `) rotate(-4 ` + strconv.Itoa(bw/2) + ` ` + strconv.Itoa(bh/2) + `)" opacity="0.94">`
 	g += `<rect x="0" y="0" width="` + strconv.Itoa(bw) + `" height="` + strconv.Itoa(bh) + `" rx="3" fill="none" stroke="` + col + `" stroke-width="3"/>`
 	g += `<rect x="5" y="5" width="` + strconv.Itoa(bw-10) + `" height="` + strconv.Itoa(bh-10) + `" rx="2" fill="none" stroke="` + col + `" stroke-width="1.2"/>`
-	g += `<use href="#` + id + `" transform="translate(14 35) scale(0.30)" fill="` + col + `"/>`
+	g += `<use href="#` + id + `" transform="translate(14 35) scale(` + sc + `)" fill="` + col + `"/>`
 	return g + `</g>`
 }
 

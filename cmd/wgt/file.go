@@ -290,7 +290,7 @@ func cmdFile(args []string) error {
 		return fmt.Errorf("unknown key %s", *keyName)
 	}
 	c := gnokey.New(l)
-	gas := int64(60_000_000)
+	gas := int64(600_000_000) // measured: a 6.6 KB payload ≈ see filed-*.json; the fee is gas × 1 ugnot/1000
 	r, err := c.Call(key, RegistryPath, "FileAudit", gas, payload)
 	fr := FileRecord{Schema: "wgt.file/1", Registry: RegistryPath, Lane: l.Name, ChainID: l.ChainID, Kind: k,
 		Bytes: len(payload), Receipt: &r, At: time.Now().UTC().Format(time.RFC3339)}
