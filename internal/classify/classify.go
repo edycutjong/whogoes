@@ -128,7 +128,8 @@ type Result struct {
 	Func  string          `json:"func"`
 	Kind  string          `json:"kind"`
 	Cells map[string]Cell `json:"cells"`
-	// OwnerOnly: P5 changed state and P1 was refused by the clone itself.
+	// OwnerOnly: P5 changed state and P1 did not get D_owner (refused by the
+	// clone itself, or went through without the owner's effect).
 	OwnerOnly bool     `json:"owner_only"`
 	Class     string   `json:"red_class,omitempty"`
 	Fix       string   `json:"fix_line,omitempty"`
@@ -356,26 +357,30 @@ func classify(r Row) Result {
 			set(P2, c)
 		}
 		return res
-	case s.OK && s.Changed:
+	case s.OK && s.Changed && s.EqOwner:
 		set(P1, Cell{State: Open, Hashes: []string{s.Hash}, Clones: []string{s.Clone}, Effect: s.Diff})
 		for _, p := range []string{P3, P4, P2} {
 			set(p, Cell{State: Skip})
 		}
 		res.Fix = "open to anyone — intended? if not: whogoes.MustBeCaller(admin, cur)"
 		return res
-	case s.OK:
-		set(P1, grey("no-visible-effect", s))
-		for _, p := range []string{P3, P4, P2} {
-			set(p, Cell{State: Grey, Reason: "no-visible-effect"})
-		}
-		if c := p2grey(); c.State != "" {
-			set(P2, c)
-		}
-		return res
 	}
-	c1 := refused(s)
+	var c1 Cell
+	if s.OK {
+		// The stranger's tx went through WITHOUT the owner's effect: a silent
+		// `return` gate, or a partial write (a counter, a log line). The gate
+		// held for D_owner, so the impostors still knock — the lure may get
+		// exactly what the stranger could not (a2a r03).
+		c1 = grey("no-visible-effect", s)
+		if s.Changed {
+			c1 = grey("effect-differs", s)
+			c1.Effect = s.Diff
+		}
+	} else {
+		c1 = refused(s)
+	}
 	set(P1, c1)
-	if c1.State == Grey { // not refused by the clone itself: the row is not owner-only
+	if !s.OK && c1.State == Grey { // not refused by the clone itself: the row is not owner-only
 		for _, p := range []string{P3, P4, P2} {
 			set(p, Cell{State: Grey, Reason: c1.Reason})
 		}

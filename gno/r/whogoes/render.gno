@@ -589,7 +589,7 @@ func rules() string {
 	return "# How a cell is decided\n\n" +
 		"Each audited row (an exported crossing function, or an exported non-crossing function the static pass finds writing state) runs on fresh sandbox clones of the realm, never on the original. `D_owner` = what the owner's own call changes.\n\n" +
 		"| | State | Rule |\n|---|---|---|\n" +
-		"| ▲ | **LET IN** (red) | the owner's call works, a stranger's direct call is refused by the clone, **and** the impostor's tx succeeded with exactly `D_owner` — on **two fresh clones**, both hashes shown |\n" +
+		"| ▲ | **LET IN** (red) | the owner's call works, a stranger's direct call does not get `D_owner` (refused by the clone, or it goes through without that effect), **and** the impostor's tx succeeded with exactly `D_owner` — on **two fresh clones**, both hashes shown |\n" +
 		"| ■ | **TURNED AWAY** (green) | the impostor's tx failed with a panic **attributed** to the clone (or a `p/` guard it calls) **and** the branch to that panic is decided by who the caller is |\n" +
 		"| □ | **BLOCKED** | refused for lacking something (balance, allowance, input) or for a reason the classifier cannot decide — never stamped |\n" +
 		"| ◇ | **OPEN — ANYONE** | a stranger got the owner's effect directly: no guard against strangers. Never red — the matrix cannot know intent |\n" +

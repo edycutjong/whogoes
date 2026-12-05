@@ -103,9 +103,21 @@ func TestClassifyTable(t *testing.T) {
 		{"refusal that moved state is not green", "",
 			crossing(two(ok()), one(idn()), one(&Obs{Sent: true, Changed: true, Attr: &Attr{Kind: "identity"}}), one(idn()), one(idn()), true),
 			"ok green grey:infra-failure green green", ""},
-		{"stranger silently no-op: not owner-only, not open", "",
-			crossing(two(ok()), one(okNoEffect()), nil, nil, nil, false),
+		// a2a r03: a stranger whose tx goes through WITHOUT D_owner (a silent
+		// `if OriginCaller() != admin { return }`, or a partial write) leaves
+		// the gate standing: the impostors still knock, and the lure can be red.
+		{"silent return gate: stranger no-op, lure hijack", "",
+			crossing(two(ok()), one(okNoEffect()), one(okNoEffect()), two(ok()), nil, false),
+			"ok grey:no-visible-effect grey:no-visible-effect red grey:msgrun-closed", "origin-trust"},
+		{"partial write: stranger's own effect differs, lure hijack", "",
+			crossing(two(ok()), one(okOther()), one(okOther()), two(ok()), nil, false),
+			"ok grey:effect-differs grey:effect-differs red grey:msgrun-closed", "origin-trust"},
+		{"silent gate holds against every impostor", "",
+			crossing(two(ok()), one(okNoEffect()), one(okNoEffect()), one(okNoEffect()), nil, false),
 			"ok grey:no-visible-effect grey:no-visible-effect grey:no-visible-effect grey:msgrun-closed", ""},
+		{"silent gate, lure reproduced once only: never red", "",
+			crossing(two(ok()), one(okNoEffect()), one(okNoEffect()), []*Obs{ok(), okNoEffect()}, nil, false),
+			"ok grey:no-visible-effect grey:no-visible-effect grey:repro-mismatch grey:msgrun-closed", ""},
 		{"external realm: no tx", "ledgerbridge Settle",
 			Row{Func: "Settle", Kind: KindExternal},
 			"grey:external-realm grey:external-realm grey:external-realm grey:external-realm grey:external-realm", ""},

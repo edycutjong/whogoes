@@ -462,7 +462,12 @@ func (a *auditor) audit(fix bool) error {
 				if b2.OK && b2.EqOwner && !b2.Unstable && b2.Infra == "" { // D_owner reproduced: go on
 					s = cell(classify.P1, 1)
 				}
-				if s.Sent && !s.OK && s.Attr != nil && s.Infra == "" && !s.Unstable && !s.Partial {
+				// the impostors knock when the stranger's direct call did not get
+				// D_owner: refused by the clone (attributed), or went through
+				// without the owner's effect (silent gate, partial write)
+				refusedByClone := !s.OK && s.Attr != nil
+				silentGate := s.OK && !(s.Changed && s.EqOwner)
+				if s.Sent && (refusedByClone || silentGate) && s.Infra == "" && !s.Unstable && !s.Partial {
 					personas := []string{classify.P3, classify.P4}
 					if runOK {
 						personas = append(personas, classify.P2)
