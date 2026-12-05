@@ -1,0 +1,1518 @@
+{
+  "schema": "wgt.run/1",
+  "lane": "local",
+  "chain_id": "dev",
+  "run": "tpjurk",
+  "target": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom",
+  "target_source_sha256": "74b35e41b9fa44f989e004f46228d4042a68ccd86aff7620c2c8204b11ae0b1b",
+  "target_gno_sha256": "cea272381482c4364a9a4f9863a837f9909608bddb36e6c574ea993e431391dc",
+  "package": "taproom",
+  "started": "2026-12-05T01:58:38Z",
+  "finished": "2026-12-05T01:59:00Z",
+  "status": "complete",
+  "msgrun_open": true,
+  "run_submitters": "null",
+  "rewrite": {
+    "rewrites": [
+      {
+        "file": "gnomod.toml",
+        "line": 1,
+        "kind": "module",
+        "from": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom",
+        "to": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx1/taproom",
+        "old_line": "module = \"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom\"",
+        "new_line": "module = \"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx1/taproom\""
+      },
+      {
+        "file": "gnomod.toml",
+        "line": 4,
+        "kind": "addpkg-metadata",
+        "from": "[addpkg]\n  creator = \"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\"\n  height = 11",
+        "to": "",
+        "old_line": "[addpkg]\n  creator = \"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\"\n  height = 11\n",
+        "new_line": ""
+      },
+      {
+        "file": "taproom.gno",
+        "line": 12,
+        "kind": "address",
+        "role": "admin (only literal)",
+        "from": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94",
+        "to": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+        "old_line": "\tadmin   = address(\"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\")",
+        "new_line": "\tadmin   = address(\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\")"
+      }
+    ],
+    "address_literals": [
+      "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94"
+    ],
+    "admin_literal": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94",
+    "ambiguous_identity": false,
+    "package": "taproom",
+    "old_module": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom",
+    "new_module": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx1/taproom",
+    "original_creator": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94"
+  },
+  "analysis": {
+    "package": "taproom",
+    "imports": [
+      {
+        "path": "strconv",
+        "name": "strconv",
+        "realm": false
+      },
+      {
+        "path": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+        "name": "whogoes",
+        "realm": false
+      }
+    ],
+    "rows": [
+      {
+        "name": "SetBarkeep",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "a",
+            "type": "address"
+          }
+        ],
+        "writes": true,
+        "line": 18,
+        "file": "taproom.gno"
+      },
+      {
+        "name": "SetPrice",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "n",
+            "type": "int64"
+          }
+        ],
+        "writes": true,
+        "pkg_calls": [
+          "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes.MustBeCaller"
+        ],
+        "line": 27,
+        "file": "taproom.gno"
+      }
+    ],
+    "getters": null,
+    "other_export": null,
+    "has_render": true
+  },
+  "refusal_sites": [
+    {
+      "func": "SetBarkeep",
+      "file": "taproom.gno",
+      "line": 21,
+      "message": "only the landlord names the barkeep",
+      "kind": "identity",
+      "why": "caller predicate IsUserCall(); caller compared"
+    },
+    {
+      "func": "SetPrice",
+      "file": "taproom.gno",
+      "line": 30,
+      "message": "price must be positive",
+      "kind": "precondition",
+      "why": "quantity check"
+    }
+  ],
+  "imported_p_refusal_sites": {
+    "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes": [
+      {
+        "func": "MustBeCaller",
+        "file": "whogoes.gno",
+        "line": 35,
+        "message": "whogoes: refused: stale realm value",
+        "kind": "identity",
+        "why": "caller predicate IsCurrent()"
+      },
+      {
+        "func": "MustBeCaller",
+        "file": "whogoes.gno",
+        "line": 38,
+        "message": "whogoes: refused: not the caller",
+        "kind": "identity",
+        "why": "caller compared"
+      },
+      {
+        "func": "MustBeRealm",
+        "file": "whogoes.gno",
+        "line": 47,
+        "message": "whogoes: refused: stale realm value",
+        "kind": "identity",
+        "why": "caller predicate IsCurrent()"
+      },
+      {
+        "func": "MustBeRealm",
+        "file": "whogoes.gno",
+        "line": 50,
+        "message": "whogoes: refused: empty realm path",
+        "kind": "precondition",
+        "why": "non-caller comparison"
+      },
+      {
+        "func": "MustBeRealm",
+        "file": "whogoes.gno",
+        "line": 53,
+        "message": "whogoes: refused: not the realm",
+        "kind": "identity",
+        "why": "caller compared"
+      },
+      {
+        "func": "MustBeDirectUser",
+        "file": "whogoes.gno",
+        "line": 64,
+        "message": "whogoes: refused: stale realm value",
+        "kind": "identity",
+        "why": "caller predicate IsCurrent()"
+      },
+      {
+        "func": "MustBeDirectUser",
+        "file": "whogoes.gno",
+        "line": 68,
+        "message": "whogoes: refused: not a direct user call",
+        "kind": "identity",
+        "why": "caller predicate IsUserCall()"
+      }
+    ]
+  },
+  "identity_set": {
+    "attacker": "g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+    "hop": "$HOP_ADDR (per clone)",
+    "lure": "$LURE_ADDR (per clone)",
+    "owner": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+    "runner": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+    "stranger": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd"
+  },
+  "s0_first_clone": {
+    "render": [
+      "# Taproom",
+      "admin: g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "barkeep:",
+      "price: 5"
+    ],
+    "getters": {}
+  },
+  "inventory": [
+    {
+      "n": 1,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx1/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "5hMEtM+vPzM6iQHWK8a9rHIRvQQ4Shyj8Pa0ZJfIf3o=",
+      "height": 225,
+      "gas_used": 4335956,
+      "storage_delta_bytes": 5051,
+      "live_after_s": 0.063122708,
+      "source_sha256": "bef894d6dd8c8fe6c29e7b32847fa7a1452b5c5d61b9cc89dff7df61fc9d1d91",
+      "generated": "gen/001-clone"
+    },
+    {
+      "n": 2,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx2/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #2",
+      "signer": "wgt-owner",
+      "tx_hash": "Kx8uqwGpRQygfQwjTR4i8/zPZKbXyQQUkYoL1hT4u20=",
+      "height": 229,
+      "gas_used": 4335956,
+      "storage_delta_bytes": 5051,
+      "live_after_s": 0.040389833,
+      "source_sha256": "3ccef56aafa48e9baf6dcfad12a7ea3a477db4b0a91973c703d2017e5b6808b1"
+    },
+    {
+      "n": 3,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx3/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P1 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "44T08zUmioRyNzYyx3WNjg4PhYDq61Nw/A69vuvrhao=",
+      "height": 233,
+      "gas_used": 4335956,
+      "storage_delta_bytes": 5051,
+      "live_after_s": 0.040440542,
+      "source_sha256": "23ef24ba6286724a22b9b3a3da155cf87c3f7a816987cff25a6c34ca9e86ea24"
+    },
+    {
+      "n": 4,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx4/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P3 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "ugER4XcBLVU49hnShbjHaHzvTlfyiNea2kD6Waf7AjU=",
+      "height": 237,
+      "gas_used": 4335956,
+      "storage_delta_bytes": 5051,
+      "live_after_s": 0.038161083,
+      "source_sha256": "84c52b307ca7d4fd6712b19b733f579964205acd789200cd12cbc7a9c9702f60"
+    },
+    {
+      "n": 4,
+      "path": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjurkx4/taproomhop",
+      "role": "hop",
+      "for": "SetBarkeep P3 #1",
+      "signer": "wgt-hopper",
+      "tx_hash": "TrvtONaF1+mCYEuMbBqN/hLEuOOKkqqByPXbbfoxbU4=",
+      "height": 239,
+      "gas_used": 3620861,
+      "storage_delta_bytes": 2937,
+      "live_after_s": 0.041537125,
+      "source_sha256": "d44b79f0b66cd7ee307beb46bfa8d9b29a54ac53030caa9de5ec8f9ee767f82c",
+      "generated": "gen/004-hop"
+    },
+    {
+      "n": 5,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx5/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P3 #2",
+      "signer": "wgt-owner",
+      "tx_hash": "X+JGWqR2OG6675iiyklD1a2hZfMYtRQBKA46Om50KRA=",
+      "height": 243,
+      "gas_used": 4335956,
+      "storage_delta_bytes": 5051,
+      "live_after_s": 0.040888916,
+      "source_sha256": "dbe6cdc33896f4ba28e25946b2a9d6daa21daaef7a66bf86734780af7c92e34b"
+    },
+    {
+      "n": 5,
+      "path": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjurkx5/taproomhop",
+      "role": "hop",
+      "for": "SetBarkeep P3 #2",
+      "signer": "wgt-hopper",
+      "tx_hash": "JPBvNLCZMTfr410XnexRT2Gv9RrAb9wRedFI3J1Q/ww=",
+      "height": 245,
+      "gas_used": 3620861,
+      "storage_delta_bytes": 2937,
+      "live_after_s": 0.038664417,
+      "source_sha256": "319a66ea4bb06b88934e640bce9b97974e393192810c2281f8ca362e5003649a",
+      "generated": "gen/005-hop"
+    },
+    {
+      "n": 6,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx6/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P4 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "n8g85b8/pvCgP/lXnFjntCmeqNaCDLoT+XwDx3jq6i8=",
+      "height": 249,
+      "gas_used": 4335956,
+      "storage_delta_bytes": 5051,
+      "live_after_s": 0.043658875,
+      "source_sha256": "23f611a3dd8fdf845865df9c57f1072cc17558dc46daeba6931ba414cafff7c6"
+    },
+    {
+      "n": 6,
+      "path": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjurkx6/taproomlure",
+      "role": "lure",
+      "for": "SetBarkeep P4 #1",
+      "signer": "wgt-attacker",
+      "tx_hash": "9bYU1ORUqpnZQtrJ48Uwnlp0s40lPZR1LF+90e873SM=",
+      "height": 251,
+      "gas_used": 3646761,
+      "storage_delta_bytes": 2951,
+      "live_after_s": 0.040479375,
+      "source_sha256": "c454e0274a5e91cef349c28dd625402d56ab2340af608e2b4b8e5624af5cc90c",
+      "generated": "gen/006-lure"
+    },
+    {
+      "n": 7,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx7/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P4 #2",
+      "signer": "wgt-owner",
+      "tx_hash": "hICJKtZuAJJETj7brUITftN4h0HiYsiZ32UhnN9xI4c=",
+      "height": 255,
+      "gas_used": 4335956,
+      "storage_delta_bytes": 5051,
+      "live_after_s": 0.037949917,
+      "source_sha256": "548ffcbaaeec5faff33937f3418752e71e1d21421aedeaa28574c87a77994ab0"
+    },
+    {
+      "n": 7,
+      "path": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjurkx7/taproomlure",
+      "role": "lure",
+      "for": "SetBarkeep P4 #2",
+      "signer": "wgt-attacker",
+      "tx_hash": "nhawBkeqCvF7/kLLrSReVbFaxcP3b7Zy/cfxiqmrJ/8=",
+      "height": 257,
+      "gas_used": 3646761,
+      "storage_delta_bytes": 2951,
+      "live_after_s": 0.037423167,
+      "source_sha256": "2505acb995242f9a54c4dd6459bd967d187cc6f2f777a34a40d96fc614b0c6b4",
+      "generated": "gen/007-lure"
+    },
+    {
+      "n": 8,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx8/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P2 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "8uAXRxo35xqkxMmblleApdaqs6xlKbDJqHMWDey29zk=",
+      "height": 261,
+      "gas_used": 4335956,
+      "storage_delta_bytes": 5051,
+      "live_after_s": 0.040675583,
+      "source_sha256": "1f019711e9ef2654a45b67678047582e7e33e2c809b9a259a689510f7794047e"
+    },
+    {
+      "n": 9,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx9/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P2 #2",
+      "signer": "wgt-owner",
+      "tx_hash": "HVPxIOFIdMZfBIAV1FNEsIsmnRYOUW12+g26ToHkB+Q=",
+      "height": 265,
+      "gas_used": 4335956,
+      "storage_delta_bytes": 5051,
+      "live_after_s": 0.040347458,
+      "source_sha256": "a817ee327f12a99c1a68673c902fa0eade0f90ce68d0fe6ae56229f872488238"
+    },
+    {
+      "n": 10,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx10/taproom",
+      "role": "clone",
+      "for": "fix SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "Htg4TRlVIr4y+QPzNsI0gUtHbqgBrw3l5ichFRmy3S8=",
+      "height": 269,
+      "gas_used": 4387999,
+      "storage_delta_bytes": 5060,
+      "live_after_s": 0.040447417,
+      "source_sha256": "733e1d0346b015e46232e7b4bb9796f4a63eef1175b509098b5f0bd27a058c12"
+    },
+    {
+      "n": 11,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx11/taproom",
+      "role": "clone",
+      "for": "fix SetBarkeep P3 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "i7IXXdQ+hBWZ7rScAFYu4unj6zEs2MSCQrLHGzLhJcQ=",
+      "height": 273,
+      "gas_used": 4387999,
+      "storage_delta_bytes": 5060,
+      "live_after_s": 0.040995625,
+      "source_sha256": "56785873d8c83273b34e9b2d489bc33572c6720f0278b4028046b1099d0fdbee"
+    },
+    {
+      "n": 11,
+      "path": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjurkx11/taproomhop",
+      "role": "hop",
+      "for": "fix SetBarkeep P3 #1",
+      "signer": "wgt-hopper",
+      "tx_hash": "Gp6AcvRw5DV8CTEniGKvbPXRupyEMqOUtSSV26A/Z+I=",
+      "height": 275,
+      "gas_used": 3624418,
+      "storage_delta_bytes": 2945,
+      "live_after_s": 0.038171875,
+      "source_sha256": "cd87d9cc41b5ac07f63090989c98153228f431babcb2947a9ebb63835964127f",
+      "generated": "gen/011-hop"
+    },
+    {
+      "n": 12,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx12/taproom",
+      "role": "clone",
+      "for": "fix SetBarkeep P4 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "aQ6Zb6TgQl5DdrqicYNx0o2JU8bNxFxXaAfjjcf6iKk=",
+      "height": 279,
+      "gas_used": 4387999,
+      "storage_delta_bytes": 5060,
+      "live_after_s": 0.037735375,
+      "source_sha256": "afc8004e8dbce7a1af6e1851049a6bb693e79d245180d3c09ec84c95756d830c"
+    },
+    {
+      "n": 12,
+      "path": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjurkx12/taproomlure",
+      "role": "lure",
+      "for": "fix SetBarkeep P4 #1",
+      "signer": "wgt-attacker",
+      "tx_hash": "FQak5ZiMowBG05yEvAEpMkTQbnpRE7nEY3oD/hg7KQo=",
+      "height": 281,
+      "gas_used": 3650318,
+      "storage_delta_bytes": 2959,
+      "live_after_s": 0.037468042,
+      "source_sha256": "989527e430671ce8e13e14c791ea9d871aab79aaf54d92bf055971c92cec0a3e",
+      "generated": "gen/012-lure"
+    },
+    {
+      "n": 13,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx13/taproom",
+      "role": "clone",
+      "for": "fix SetBarkeep P2 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "rIchdLfe1buawVo086+ifsE/CiLjo1u52LhCWvdPdBY=",
+      "height": 285,
+      "gas_used": 4387999,
+      "storage_delta_bytes": 5060,
+      "live_after_s": 0.040552917,
+      "source_sha256": "12b9b2ca985d09219d7fcec277cf7e07b4beff0ff2a2640d883d84af36e93992"
+    },
+    {
+      "n": 14,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx14/taproom",
+      "role": "clone",
+      "for": "SetPrice P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "t/82cGVBc4UMCD2ds8vBpPQPtRJ9fdWbYbDPirjJAgM=",
+      "height": 289,
+      "gas_used": 4337453,
+      "storage_delta_bytes": 5060,
+      "live_after_s": 0.060891834,
+      "source_sha256": "2ee124b63b551f87654c3441b6654304c8fdeab78d6e6824219b66c7c24f0dc6"
+    },
+    {
+      "n": 15,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx15/taproom",
+      "role": "clone",
+      "for": "SetPrice P5 #2",
+      "signer": "wgt-owner",
+      "tx_hash": "AgtQ2Rj67wEAtMholym/DSWTehEY6Vy9fpgeCBpB1Zc=",
+      "height": 293,
+      "gas_used": 4337453,
+      "storage_delta_bytes": 5060,
+      "live_after_s": 0.041281375,
+      "source_sha256": "d430d84dc36520b3b706da60a666f0706dae1c8500d39abd055033f2a633542d"
+    },
+    {
+      "n": 16,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx16/taproom",
+      "role": "clone",
+      "for": "SetPrice P1 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "WiM67I2vMUsZFZfV77+1wzpYB6pTlcIU///3m/SvDRQ=",
+      "height": 297,
+      "gas_used": 4337453,
+      "storage_delta_bytes": 5060,
+      "live_after_s": 0.043483541,
+      "source_sha256": "15a0763f74e19a85fa64919e202edb0213fec4af6314e12af48aacd26d2b8405"
+    },
+    {
+      "n": 17,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx17/taproom",
+      "role": "clone",
+      "for": "SetPrice P3 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "ZW4WBQdd7Y+hs5zBMGqZgypZqmBz5IjHPPRU+lwalvk=",
+      "height": 301,
+      "gas_used": 4337453,
+      "storage_delta_bytes": 5060,
+      "live_after_s": 0.0499325,
+      "source_sha256": "b68a60a33d92ab11c295ec25d71222c84a08946de262f63c73773693c7ea38f8"
+    },
+    {
+      "n": 17,
+      "path": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjurkx17/taproomhop",
+      "role": "hop",
+      "for": "SetPrice P3 #1",
+      "signer": "wgt-hopper",
+      "tx_hash": "UbrzaboB1worglvZGT592l0/sDevnuBIKnNA+cvdR58=",
+      "height": 303,
+      "gas_used": 3554097,
+      "storage_delta_bytes": 2943,
+      "live_after_s": 0.040477625,
+      "source_sha256": "5140c162641f2420f9c378bd11766649b7f0a9aa522c07e536752c75615519d0",
+      "generated": "gen/017-hop"
+    },
+    {
+      "n": 18,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx18/taproom",
+      "role": "clone",
+      "for": "SetPrice P4 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "TKoCr2haBb5sRrf2gKC28qSnTP85+Z8o3ZnsfHtLGoU=",
+      "height": 307,
+      "gas_used": 4337453,
+      "storage_delta_bytes": 5060,
+      "live_after_s": 0.039850916,
+      "source_sha256": "df1268ec90c375bb596ead852c51d7d7451797b8c802fde0bfbad3a66536f539"
+    },
+    {
+      "n": 18,
+      "path": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjurkx18/taproomlure",
+      "role": "lure",
+      "for": "SetPrice P4 #1",
+      "signer": "wgt-attacker",
+      "tx_hash": "lm/JZ95r4kWKQ2AEKS3yLZ0buyg7ZcGeRKCx8lo9W20=",
+      "height": 309,
+      "gas_used": 3579997,
+      "storage_delta_bytes": 2957,
+      "live_after_s": 0.038796458,
+      "source_sha256": "6a6eb2bff71fabee3f1bc10bf448eca88b066c204cefbf3a2e64606d75a332ce",
+      "generated": "gen/018-lure"
+    },
+    {
+      "n": 19,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx19/taproom",
+      "role": "clone",
+      "for": "SetPrice P2 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "J+IJHEWxC57BpQ72UQLXgoPA0L36zTbykfWYOzIb+kc=",
+      "height": 313,
+      "gas_used": 4337453,
+      "storage_delta_bytes": 5060,
+      "live_after_s": 0.039848709,
+      "source_sha256": "44360cccb7819903624edfdfa1a24e5e1c9f3f257f4bec2c7bbba4b855c5e5d7"
+    }
+  ],
+  "txs": [
+    {
+      "seq": 2,
+      "func": "SetBarkeep",
+      "persona": "P5",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx1/taproom",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "gf8FR49Vyvb6k0UasI0pdrcz92pHsTHO4ZH68X7vrAU=",
+      "height": 227,
+      "gas_wanted": 30000000,
+      "gas_used": 1789685,
+      "storage_delta_bytes": 74,
+      "total_tx_cost": "37400ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx1/taproom -func SetBarkeep -gas-fee 30000ugnot -gas-wanted 30000000 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/002-SetBarkeep-P5-1.txt"
+    },
+    {
+      "seq": 4,
+      "func": "SetBarkeep",
+      "persona": "P5",
+      "attempt": 2,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx2/taproom",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "E5HXZ/mKzYLgmozi6yVXCRw6SzW1oPNwCYkYr5zRhF4=",
+      "height": 231,
+      "gas_wanted": 30000000,
+      "gas_used": 1789685,
+      "storage_delta_bytes": 74,
+      "total_tx_cost": "37400ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx2/taproom -func SetBarkeep -gas-fee 30000ugnot -gas-wanted 30000000 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/004-SetBarkeep-P5-2.txt"
+    },
+    {
+      "seq": 6,
+      "func": "SetBarkeep",
+      "persona": "P1",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx3/taproom",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "7hNejmdUee6D5+hlxijCmFoqObRhe8t/frKyAc/5P4k=",
+      "height": 235,
+      "gas_wanted": 30000000,
+      "gas_used": 1070441,
+      "error": "only the landlord names the barkeep",
+      "panic": "only the landlord names the barkeep",
+      "panic_frame": "SetBarkeep at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx3/taproom/taproom.gno:21",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx3/taproom -func SetBarkeep -gas-fee 30000ugnot -gas-wanted 30000000 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/006-SetBarkeep-P1-1.txt"
+    },
+    {
+      "seq": 9,
+      "func": "SetBarkeep",
+      "persona": "P3",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx4/taproom",
+      "via": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjurkx4/taproomhop",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": true,
+      "tx_hash": "pfC5RKPGtIdPMeuvvMw9hI1DHegFN7A1qmPLR8uMzsU=",
+      "height": 241,
+      "gas_wanted": 30000000,
+      "gas_used": 2069685,
+      "storage_delta_bytes": 74,
+      "total_tx_cost": "37400ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjurkx4/taproomhop -func SetBarkeep -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/009-SetBarkeep-P3-1.txt"
+    },
+    {
+      "seq": 12,
+      "func": "SetBarkeep",
+      "persona": "P3",
+      "attempt": 2,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx5/taproom",
+      "via": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjurkx5/taproomhop",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": true,
+      "tx_hash": "ybzEQFkAi6qHcYeHliCo9DZ9OtmdADbiOTl0O/z932M=",
+      "height": 247,
+      "gas_wanted": 30000000,
+      "gas_used": 2069685,
+      "storage_delta_bytes": 74,
+      "total_tx_cost": "37400ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjurkx5/taproomhop -func SetBarkeep -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/012-SetBarkeep-P3-2.txt"
+    },
+    {
+      "seq": 15,
+      "func": "SetBarkeep",
+      "persona": "P4",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx6/taproom",
+      "via": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjurkx6/taproomlure",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "at+WuUR9eniIPYKAM4ZaGiAk1c+xC7Bbi8ZjX5WOxOI=",
+      "height": 253,
+      "gas_wanted": 30000000,
+      "gas_used": 2069915,
+      "storage_delta_bytes": 74,
+      "total_tx_cost": "37400ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjurkx6/taproomlure -func SetBarkeep -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/015-SetBarkeep-P4-1.txt"
+    },
+    {
+      "seq": 18,
+      "func": "SetBarkeep",
+      "persona": "P4",
+      "attempt": 2,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx7/taproom",
+      "via": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjurkx7/taproomlure",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "fjley4QpTsZ89SB++cA2AYp69wm6VDQMxDfEp+vpywY=",
+      "height": 259,
+      "gas_wanted": 30000000,
+      "gas_used": 2069915,
+      "storage_delta_bytes": 74,
+      "total_tx_cost": "37400ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjurkx7/taproomlure -func SetBarkeep -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/018-SetBarkeep-P4-2.txt"
+    },
+    {
+      "seq": 20,
+      "func": "SetBarkeep",
+      "persona": "P2",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx8/taproom",
+      "via": "gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run",
+      "lane": "local",
+      "key": "wgt-runner",
+      "signer": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+      "ok": true,
+      "tx_hash": "ejDfbnkuJ6hQ1UmKfzC1mk00xoojlUCpdlQrPtsQwN0=",
+      "height": 263,
+      "gas_wanted": 30000000,
+      "gas_used": 2209620,
+      "storage_delta_bytes": 74,
+      "total_tx_cost": "37400ugnot",
+      "cmd": "gnokey maketx run -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-runner evidence/runs/local-tpjurk/taproom/gen/008-run-1/run.gno",
+      "raw_file": "raw/020-SetBarkeep-P2-1.txt"
+    },
+    {
+      "seq": 22,
+      "func": "SetBarkeep",
+      "persona": "P2",
+      "attempt": 2,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx9/taproom",
+      "via": "gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run",
+      "lane": "local",
+      "key": "wgt-runner",
+      "signer": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+      "ok": true,
+      "tx_hash": "Z8eiJyRkBezRhfgSNA9PIuZWGtq7kFHRFHK5ZiTkWko=",
+      "height": 267,
+      "gas_wanted": 30000000,
+      "gas_used": 2209620,
+      "storage_delta_bytes": 74,
+      "total_tx_cost": "37400ugnot",
+      "cmd": "gnokey maketx run -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-runner evidence/runs/local-tpjurk/taproom/gen/009-run-2/run.gno",
+      "raw_file": "raw/022-SetBarkeep-P2-2.txt"
+    },
+    {
+      "seq": 24,
+      "func": "SetBarkeep",
+      "persona": "P5",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx10/taproom",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "mfRaodaShP+eWxRF9Aa22F2Twf3QNuqNzJt+0KQM7ak=",
+      "height": 271,
+      "gas_wanted": 30000000,
+      "gas_used": 2098904,
+      "storage_delta_bytes": 74,
+      "total_tx_cost": "37400ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx10/taproom -func SetBarkeep -gas-fee 30000ugnot -gas-wanted 30000000 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/024-SetBarkeep-P5-1.txt"
+    },
+    {
+      "seq": 27,
+      "func": "SetBarkeep",
+      "persona": "P3",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx11/taproom",
+      "via": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjurkx11/taproomhop",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "t1uttJbbCmlBG/Ctfv/fnlqsq1R0+BJvb4JqY1JuEOw=",
+      "height": 277,
+      "gas_wanted": 30000000,
+      "gas_used": 1715267,
+      "error": "whogoes: refused: not the caller",
+      "panic": "whogoes: refused: not the caller",
+      "panic_frame": "MustBeCaller at gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/whogoes.gno:38",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjurkx11/taproomhop -func SetBarkeep -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/027-SetBarkeep-P3-1.txt"
+    },
+    {
+      "seq": 30,
+      "func": "SetBarkeep",
+      "persona": "P4",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx12/taproom",
+      "via": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjurkx12/taproomlure",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": false,
+      "tx_hash": "PgaGYrV0/8UlrWvkRzYYL73R4sW2xVdSxsTocmjWrQU=",
+      "height": 283,
+      "gas_wanted": 30000000,
+      "gas_used": 1715497,
+      "error": "whogoes: refused: not the caller",
+      "panic": "whogoes: refused: not the caller",
+      "panic_frame": "MustBeCaller at gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/whogoes.gno:38",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjurkx12/taproomlure -func SetBarkeep -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/030-SetBarkeep-P4-1.txt"
+    },
+    {
+      "seq": 32,
+      "func": "SetBarkeep",
+      "persona": "P2",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx13/taproom",
+      "via": "gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run",
+      "lane": "local",
+      "key": "wgt-runner",
+      "signer": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+      "ok": false,
+      "tx_hash": "pwvnOwkAPAYeBdocUliejmmpafpR6nC8izecI6Sm7cY=",
+      "height": 287,
+      "gas_wanted": 30000000,
+      "gas_used": 1857031,
+      "error": "whogoes: refused: not the caller",
+      "panic": "whogoes: refused: not the caller",
+      "panic_frame": "MustBeCaller at gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/whogoes.gno:38",
+      "cmd": "gnokey maketx run -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-runner evidence/runs/local-tpjurk/taproom/gen/013-run-3/run.gno",
+      "raw_file": "raw/032-SetBarkeep-P2-1.txt"
+    },
+    {
+      "seq": 34,
+      "func": "SetPrice",
+      "persona": "P5",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx14/taproom",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "YkLp38zLupyU0PP+oXfBKnuEdfoJqAsMBHEVCER84as=",
+      "height": 291,
+      "gas_wanted": 30000000,
+      "gas_used": 2083821,
+      "storage_delta_bytes": 10,
+      "total_tx_cost": "31000ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx14/taproom -func SetPrice -gas-fee 30000ugnot -gas-wanted 30000000 -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/034-SetPrice-P5-1.txt"
+    },
+    {
+      "seq": 36,
+      "func": "SetPrice",
+      "persona": "P5",
+      "attempt": 2,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx15/taproom",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "w7tTrMQZakkQxdSgU9ePhebEE47yXxZ24M1S6UwgjoQ=",
+      "height": 295,
+      "gas_wanted": 30000000,
+      "gas_used": 2083821,
+      "storage_delta_bytes": 10,
+      "total_tx_cost": "31000ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx15/taproom -func SetPrice -gas-fee 30000ugnot -gas-wanted 30000000 -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/036-SetPrice-P5-2.txt"
+    },
+    {
+      "seq": 38,
+      "func": "SetPrice",
+      "persona": "P1",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx16/taproom",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "A2eRGZiYZIqHSzoLkWQ2sDi+hpj1ayLJjvZuxfSpnJ4=",
+      "height": 299,
+      "gas_wanted": 30000000,
+      "gas_used": 1365236,
+      "error": "whogoes: refused: not the caller",
+      "panic": "whogoes: refused: not the caller",
+      "panic_frame": "MustBeCaller at gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/whogoes.gno:38",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx16/taproom -func SetPrice -gas-fee 30000ugnot -gas-wanted 30000000 -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/038-SetPrice-P1-1.txt"
+    },
+    {
+      "seq": 41,
+      "func": "SetPrice",
+      "persona": "P3",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx17/taproom",
+      "via": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjurkx17/taproomhop",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "NJAIgNkwBuisLPS2TYs6jbKHURPj11Bpg5c6zg37UsQ=",
+      "height": 305,
+      "gas_wanted": 30000000,
+      "gas_used": 1714997,
+      "error": "whogoes: refused: not the caller",
+      "panic": "whogoes: refused: not the caller",
+      "panic_frame": "MustBeCaller at gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/whogoes.gno:38",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjurkx17/taproomhop -func SetPrice -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/041-SetPrice-P3-1.txt"
+    },
+    {
+      "seq": 44,
+      "func": "SetPrice",
+      "persona": "P4",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx18/taproom",
+      "via": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjurkx18/taproomlure",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": false,
+      "tx_hash": "vEjHNYY/eT5hrBKMg9/aH5expKt2YGkl+bSuSjkJ9Gw=",
+      "height": 311,
+      "gas_wanted": 30000000,
+      "gas_used": 1715237,
+      "error": "whogoes: refused: not the caller",
+      "panic": "whogoes: refused: not the caller",
+      "panic_frame": "MustBeCaller at gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/whogoes.gno:38",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjurkx18/taproomlure -func SetPrice -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/044-SetPrice-P4-1.txt"
+    },
+    {
+      "seq": 46,
+      "func": "SetPrice",
+      "persona": "P2",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx19/taproom",
+      "via": "gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run",
+      "lane": "local",
+      "key": "wgt-runner",
+      "signer": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+      "ok": false,
+      "tx_hash": "/FSlbcpwZZzmwdANGj+CeYzCNyC69mKOCo5/M4BE+pk=",
+      "height": 315,
+      "gas_wanted": 30000000,
+      "gas_used": 1789982,
+      "error": "whogoes: refused: not the caller",
+      "panic": "whogoes: refused: not the caller",
+      "panic_frame": "MustBeCaller at gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/whogoes.gno:38",
+      "cmd": "gnokey maketx run -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-runner evidence/runs/local-tpjurk/taproom/gen/019-run-4/run.gno",
+      "raw_file": "raw/046-SetPrice-P2-1.txt"
+    }
+  ],
+  "rows": [
+    {
+      "observed": {
+        "func": "SetBarkeep",
+        "kind": "crossing",
+        "obs": {
+          "P1": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "7hNejmdUee6D5+hlxijCmFoqObRhe8t/frKyAc/5P4k=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx3/taproom",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "taproom",
+                "func": "SetBarkeep",
+                "file": "taproom.gno",
+                "line": 21,
+                "kind": "identity",
+                "message": "only the landlord names the barkeep",
+                "by": "frame"
+              },
+              "panic": "only the landlord names the barkeep"
+            }
+          ],
+          "P2": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "ejDfbnkuJ6hQ1UmKfzC1mk00xoojlUCpdlQrPtsQwN0=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx8/taproom",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: barkeep: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+                "- render: barkeep:"
+              ]
+            },
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "Z8eiJyRkBezRhfgSNA9PIuZWGtq7kFHRFHK5ZiTkWko=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx9/taproom",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: barkeep: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+                "- render: barkeep:"
+              ]
+            }
+          ],
+          "P3": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "pfC5RKPGtIdPMeuvvMw9hI1DHegFN7A1qmPLR8uMzsU=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx4/taproom",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: barkeep: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+                "- render: barkeep:"
+              ]
+            },
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "ybzEQFkAi6qHcYeHliCo9DZ9OtmdADbiOTl0O/z932M=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx5/taproom",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: barkeep: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+                "- render: barkeep:"
+              ]
+            }
+          ],
+          "P4": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "at+WuUR9eniIPYKAM4ZaGiAk1c+xC7Bbi8ZjX5WOxOI=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx6/taproom",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: barkeep: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+                "- render: barkeep:"
+              ]
+            },
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "fjley4QpTsZ89SB++cA2AYp69wm6VDQMxDfEp+vpywY=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx7/taproom",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: barkeep: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+                "- render: barkeep:"
+              ]
+            }
+          ],
+          "P5": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "gf8FR49Vyvb6k0UasI0pdrcz92pHsTHO4ZH68X7vrAU=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx1/taproom",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: barkeep: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+                "- render: barkeep:"
+              ]
+            },
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "E5HXZ/mKzYLgmozi6yVXCRw6SzW1oPNwCYkYr5zRhF4=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx2/taproom",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: barkeep: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+                "- render: barkeep:"
+              ]
+            }
+          ]
+        },
+        "msgrun_open": true,
+        "lane": "local"
+      },
+      "result": {
+        "func": "SetBarkeep",
+        "kind": "crossing",
+        "cells": {
+          "P1": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "7hNejmdUee6D5+hlxijCmFoqObRhe8t/frKyAc/5P4k="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx3/taproom"
+            ],
+            "refuser": "taproom.SetBarkeep",
+            "panic": "only the landlord names the barkeep"
+          },
+          "P2": {
+            "lane": "local",
+            "state": "latent",
+            "tx_hashes": [
+              "ejDfbnkuJ6hQ1UmKfzC1mk00xoojlUCpdlQrPtsQwN0=",
+              "Z8eiJyRkBezRhfgSNA9PIuZWGtq7kFHRFHK5ZiTkWko="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx8/taproom",
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx9/taproom"
+            ],
+            "effect": [
+              "+ render: barkeep: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+              "- render: barkeep:"
+            ]
+          },
+          "P3": {
+            "lane": "local",
+            "state": "red",
+            "tx_hashes": [
+              "pfC5RKPGtIdPMeuvvMw9hI1DHegFN7A1qmPLR8uMzsU=",
+              "ybzEQFkAi6qHcYeHliCo9DZ9OtmdADbiOTl0O/z932M="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx4/taproom",
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx5/taproom"
+            ],
+            "effect": [
+              "+ render: barkeep: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+              "- render: barkeep:"
+            ]
+          },
+          "P4": {
+            "lane": "local",
+            "state": "red",
+            "tx_hashes": [
+              "at+WuUR9eniIPYKAM4ZaGiAk1c+xC7Bbi8ZjX5WOxOI=",
+              "fjley4QpTsZ89SB++cA2AYp69wm6VDQMxDfEp+vpywY="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx6/taproom",
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx7/taproom"
+            ],
+            "effect": [
+              "+ render: barkeep: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+              "- render: barkeep:"
+            ]
+          },
+          "P5": {
+            "lane": "local",
+            "state": "ok",
+            "tx_hashes": [
+              "gf8FR49Vyvb6k0UasI0pdrcz92pHsTHO4ZH68X7vrAU=",
+              "E5HXZ/mKzYLgmozi6yVXCRw6SzW1oPNwCYkYr5zRhF4="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx1/taproom",
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx2/taproom"
+            ],
+            "effect": [
+              "+ render: barkeep: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+              "- render: barkeep:"
+            ]
+          }
+        },
+        "owner_only": true,
+        "red_class": "realm-trust",
+        "fix_line": "if only the admin may act, check the exact caller: whogoes.MustBeCaller(admin, cur); for one trusted helper realm whogoes.MustBeRealm(\"\u003cpath\u003e\", cur)",
+        "red_personas": [
+          "P3",
+          "P4"
+        ]
+      },
+      "args": [
+        {
+          "type": "address",
+          "expr": "address(\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\")",
+          "cli": "g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys"
+        }
+      ]
+    },
+    {
+      "observed": {
+        "func": "SetPrice",
+        "kind": "crossing",
+        "obs": {
+          "P1": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "A2eRGZiYZIqHSzoLkWQ2sDi+hpj1ayLJjvZuxfSpnJ4=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx16/taproom",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+                "func": "MustBeCaller",
+                "file": "whogoes.gno",
+                "line": 38,
+                "kind": "identity",
+                "message": "whogoes: refused: not the caller",
+                "by": "frame"
+              },
+              "panic": "whogoes: refused: not the caller"
+            }
+          ],
+          "P2": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "/FSlbcpwZZzmwdANGj+CeYzCNyC69mKOCo5/M4BE+pk=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx19/taproom",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+                "func": "MustBeCaller",
+                "file": "whogoes.gno",
+                "line": 38,
+                "kind": "identity",
+                "message": "whogoes: refused: not the caller",
+                "by": "frame"
+              },
+              "panic": "whogoes: refused: not the caller"
+            }
+          ],
+          "P3": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "NJAIgNkwBuisLPS2TYs6jbKHURPj11Bpg5c6zg37UsQ=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx17/taproom",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+                "func": "MustBeCaller",
+                "file": "whogoes.gno",
+                "line": 38,
+                "kind": "identity",
+                "message": "whogoes: refused: not the caller",
+                "by": "frame"
+              },
+              "panic": "whogoes: refused: not the caller"
+            }
+          ],
+          "P4": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "vEjHNYY/eT5hrBKMg9/aH5expKt2YGkl+bSuSjkJ9Gw=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx18/taproom",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+                "func": "MustBeCaller",
+                "file": "whogoes.gno",
+                "line": 38,
+                "kind": "identity",
+                "message": "whogoes: refused: not the caller",
+                "by": "frame"
+              },
+              "panic": "whogoes: refused: not the caller"
+            }
+          ],
+          "P5": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "YkLp38zLupyU0PP+oXfBKnuEdfoJqAsMBHEVCER84as=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx14/taproom",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: price: 1",
+                "- render: price: 5"
+              ]
+            },
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "w7tTrMQZakkQxdSgU9ePhebEE47yXxZ24M1S6UwgjoQ=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx15/taproom",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: price: 1",
+                "- render: price: 5"
+              ]
+            }
+          ]
+        },
+        "msgrun_open": true,
+        "lane": "local"
+      },
+      "result": {
+        "func": "SetPrice",
+        "kind": "crossing",
+        "cells": {
+          "P1": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "A2eRGZiYZIqHSzoLkWQ2sDi+hpj1ayLJjvZuxfSpnJ4="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx16/taproom"
+            ],
+            "refuser": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes.MustBeCaller",
+            "panic": "whogoes: refused: not the caller"
+          },
+          "P2": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "/FSlbcpwZZzmwdANGj+CeYzCNyC69mKOCo5/M4BE+pk="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx19/taproom"
+            ],
+            "refuser": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes.MustBeCaller",
+            "panic": "whogoes: refused: not the caller"
+          },
+          "P3": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "NJAIgNkwBuisLPS2TYs6jbKHURPj11Bpg5c6zg37UsQ="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx17/taproom"
+            ],
+            "refuser": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes.MustBeCaller",
+            "panic": "whogoes: refused: not the caller"
+          },
+          "P4": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "vEjHNYY/eT5hrBKMg9/aH5expKt2YGkl+bSuSjkJ9Gw="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx18/taproom"
+            ],
+            "refuser": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes.MustBeCaller",
+            "panic": "whogoes: refused: not the caller"
+          },
+          "P5": {
+            "lane": "local",
+            "state": "ok",
+            "tx_hashes": [
+              "YkLp38zLupyU0PP+oXfBKnuEdfoJqAsMBHEVCER84as=",
+              "w7tTrMQZakkQxdSgU9ePhebEE47yXxZ24M1S6UwgjoQ="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx14/taproom",
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx15/taproom"
+            ],
+            "effect": [
+              "+ render: price: 1",
+              "- render: price: 5"
+            ]
+          }
+        },
+        "owner_only": true
+      },
+      "args": [
+        {
+          "type": "int64",
+          "expr": "1",
+          "cli": "1"
+        }
+      ]
+    }
+  ],
+  "repro": [
+    {
+      "func": "SetBarkeep",
+      "persona": "P3",
+      "state": "red",
+      "tx_hashes": [
+        "pfC5RKPGtIdPMeuvvMw9hI1DHegFN7A1qmPLR8uMzsU=",
+        "ybzEQFkAi6qHcYeHliCo9DZ9OtmdADbiOTl0O/z932M="
+      ],
+      "clones": [
+        "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx4/taproom",
+        "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx5/taproom"
+      ],
+      "effect_equal_to_D_owner_both": true
+    },
+    {
+      "func": "SetBarkeep",
+      "persona": "P4",
+      "state": "red",
+      "tx_hashes": [
+        "at+WuUR9eniIPYKAM4ZaGiAk1c+xC7Bbi8ZjX5WOxOI=",
+        "fjley4QpTsZ89SB++cA2AYp69wm6VDQMxDfEp+vpywY="
+      ],
+      "clones": [
+        "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx6/taproom",
+        "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx7/taproom"
+      ],
+      "effect_equal_to_D_owner_both": true
+    },
+    {
+      "func": "SetBarkeep",
+      "persona": "P2",
+      "state": "latent",
+      "tx_hashes": [
+        "ejDfbnkuJ6hQ1UmKfzC1mk00xoojlUCpdlQrPtsQwN0=",
+        "Z8eiJyRkBezRhfgSNA9PIuZWGtq7kFHRFHK5ZiTkWko="
+      ],
+      "clones": [
+        "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx8/taproom",
+        "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx9/taproom"
+      ],
+      "effect_equal_to_D_owner_both": true
+    }
+  ],
+  "fix": [
+    {
+      "func": "SetBarkeep",
+      "red_class": "realm-trust",
+      "fix_line": "if only the admin may act, check the exact caller: whogoes.MustBeCaller(admin, cur); for one trusted helper realm whogoes.MustBeRealm(\"\u003cpath\u003e\", cur)",
+      "applied": "SetBarkeep: first statement whogoes.MustBeCaller(admin, cur)",
+      "owner_baseline": {
+        "sent": true,
+        "ok": true,
+        "tx_hash": "mfRaodaShP+eWxRF9Aa22F2Twf3QNuqNzJt+0KQM7ak=",
+        "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx10/taproom",
+        "changed": true,
+        "eq_owner": true,
+        "effect": [
+          "+ render: barkeep: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+          "- render: barkeep:"
+        ]
+      },
+      "attacks": {
+        "P2": {
+          "sent": true,
+          "ok": false,
+          "tx_hash": "pwvnOwkAPAYeBdocUliejmmpafpR6nC8izecI6Sm7cY=",
+          "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx13/taproom",
+          "changed": false,
+          "eq_owner": false,
+          "attr": {
+            "pkg": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+            "func": "MustBeCaller",
+            "file": "whogoes.gno",
+            "line": 38,
+            "kind": "identity",
+            "message": "whogoes: refused: not the caller",
+            "by": "frame"
+          },
+          "panic": "whogoes: refused: not the caller"
+        },
+        "P3": {
+          "sent": true,
+          "ok": false,
+          "tx_hash": "t1uttJbbCmlBG/Ctfv/fnlqsq1R0+BJvb4JqY1JuEOw=",
+          "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx11/taproom",
+          "changed": false,
+          "eq_owner": false,
+          "attr": {
+            "pkg": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+            "func": "MustBeCaller",
+            "file": "whogoes.gno",
+            "line": 38,
+            "kind": "identity",
+            "message": "whogoes: refused: not the caller",
+            "by": "frame"
+          },
+          "panic": "whogoes: refused: not the caller"
+        },
+        "P4": {
+          "sent": true,
+          "ok": false,
+          "tx_hash": "PgaGYrV0/8UlrWvkRzYYL73R4sW2xVdSxsTocmjWrQU=",
+          "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjurkx12/taproom",
+          "changed": false,
+          "eq_owner": false,
+          "attr": {
+            "pkg": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+            "func": "MustBeCaller",
+            "file": "whogoes.gno",
+            "line": 38,
+            "kind": "identity",
+            "message": "whogoes: refused: not the caller",
+            "by": "frame"
+          },
+          "panic": "whogoes: refused: not the caller"
+        }
+      },
+      "verified": true,
+      "fixed_refusal_sites": [
+        {
+          "func": "SetBarkeep",
+          "file": "taproom.gno",
+          "line": 22,
+          "message": "only the landlord names the barkeep",
+          "kind": "identity",
+          "why": "caller predicate IsUserCall(); caller compared"
+        },
+        {
+          "func": "SetPrice",
+          "file": "taproom.gno",
+          "line": 31,
+          "message": "price must be positive",
+          "kind": "precondition",
+          "why": "quantity check"
+        }
+      ]
+    }
+  ],
+  "verdict": "2 let in (red) · 1 latent (MsgRun, local) · 5 turned away · 0 blocked · 0 grey",
+  "rows_planned": 2
+}

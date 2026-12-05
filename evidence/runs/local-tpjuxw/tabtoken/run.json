@@ -1,0 +1,1719 @@
+{
+  "schema": "wgt.run/1",
+  "lane": "local",
+  "chain_id": "dev",
+  "run": "tpjuxw",
+  "target": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken",
+  "target_source_sha256": "45b1d1113a9bd90f2e79ae89ed78aea7847bddf96de3e56978c112a6f7273e5d",
+  "target_gno_sha256": "85c95c9dab16385aec2f6cefe945564e9f9196c40a60a4bc5af8c3429a8c52b1",
+  "package": "tabtoken",
+  "started": "2026-12-05T02:01:09Z",
+  "finished": "2026-12-05T02:01:45Z",
+  "status": "complete",
+  "msgrun_open": true,
+  "run_submitters": "null",
+  "rewrite": {
+    "rewrites": [
+      {
+        "file": "gnomod.toml",
+        "line": 1,
+        "kind": "module",
+        "from": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken",
+        "to": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx1/tabtoken",
+        "old_line": "module = \"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken\"",
+        "new_line": "module = \"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx1/tabtoken\""
+      },
+      {
+        "file": "gnomod.toml",
+        "line": 4,
+        "kind": "addpkg-metadata",
+        "from": "[addpkg]\n  creator = \"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\"\n  height = 5",
+        "to": "",
+        "old_line": "[addpkg]\n  creator = \"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\"\n  height = 5\n",
+        "new_line": ""
+      },
+      {
+        "file": "tabtoken.gno",
+        "line": 11,
+        "kind": "address",
+        "role": "admin (only literal)",
+        "from": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+        "to": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+        "old_line": "\tadmin    = address(\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\")",
+        "new_line": "\tadmin    = address(\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\")"
+      }
+    ],
+    "address_literals": [
+      "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug"
+    ],
+    "admin_literal": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+    "ambiguous_identity": false,
+    "package": "tabtoken",
+    "old_module": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken",
+    "new_module": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx1/tabtoken",
+    "original_creator": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94"
+  },
+  "analysis": {
+    "package": "tabtoken",
+    "imports": [
+      {
+        "path": "chain/runtime/unsafe",
+        "name": "unsafe",
+        "realm": false
+      },
+      {
+        "path": "strconv",
+        "name": "strconv",
+        "realm": false
+      }
+    ],
+    "rows": [
+      {
+        "name": "SetAdmin",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "a",
+            "type": "address"
+          }
+        ],
+        "writes": true,
+        "line": 27,
+        "file": "tabtoken.gno"
+      },
+      {
+        "name": "Mint",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "name": "n",
+            "type": "int64"
+          }
+        ],
+        "writes": true,
+        "reach": [
+          "credit"
+        ],
+        "line": 35,
+        "file": "tabtoken.gno"
+      },
+      {
+        "name": "Transfer",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "name": "n",
+            "type": "int64"
+          }
+        ],
+        "writes": true,
+        "reach": [
+          "credit"
+        ],
+        "line": 47,
+        "file": "tabtoken.gno"
+      }
+    ],
+    "getters": [
+      {
+        "name": "Admin",
+        "params": null,
+        "results": [
+          "address"
+        ],
+        "line": 59,
+        "file": "tabtoken.gno"
+      },
+      {
+        "name": "BalanceOf",
+        "params": [
+          {
+            "name": "a",
+            "type": "address"
+          }
+        ],
+        "results": [
+          "int64"
+        ],
+        "line": 61,
+        "file": "tabtoken.gno"
+      },
+      {
+        "name": "TotalSupply",
+        "params": null,
+        "results": [
+          "int64"
+        ],
+        "line": 60,
+        "file": "tabtoken.gno"
+      }
+    ],
+    "other_export": null,
+    "has_render": true
+  },
+  "refusal_sites": [
+    {
+      "func": "SetAdmin",
+      "file": "tabtoken.gno",
+      "line": 29,
+      "message": "unauthorized (origin)",
+      "kind": "identity",
+      "why": "caller compared"
+    },
+    {
+      "func": "Mint",
+      "file": "tabtoken.gno",
+      "line": 37,
+      "message": "unauthorized",
+      "kind": "identity",
+      "why": "caller compared"
+    },
+    {
+      "func": "Mint",
+      "file": "tabtoken.gno",
+      "line": 40,
+      "message": "invalid amount",
+      "kind": "precondition",
+      "why": "quantity check"
+    },
+    {
+      "func": "Transfer",
+      "file": "tabtoken.gno",
+      "line": 50,
+      "message": "invalid amount",
+      "kind": "precondition",
+      "why": "quantity check"
+    },
+    {
+      "func": "Transfer",
+      "file": "tabtoken.gno",
+      "line": 53,
+      "message": "insufficient balance",
+      "kind": "precondition",
+      "why": "caller-keyed quantity"
+    }
+  ],
+  "imported_p_refusal_sites": {
+    "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes": [
+      {
+        "func": "MustBeCaller",
+        "file": "whogoes.gno",
+        "line": 35,
+        "message": "whogoes: refused: stale realm value",
+        "kind": "identity",
+        "why": "caller predicate IsCurrent()"
+      },
+      {
+        "func": "MustBeCaller",
+        "file": "whogoes.gno",
+        "line": 38,
+        "message": "whogoes: refused: not the caller",
+        "kind": "identity",
+        "why": "caller compared"
+      },
+      {
+        "func": "MustBeRealm",
+        "file": "whogoes.gno",
+        "line": 47,
+        "message": "whogoes: refused: stale realm value",
+        "kind": "identity",
+        "why": "caller predicate IsCurrent()"
+      },
+      {
+        "func": "MustBeRealm",
+        "file": "whogoes.gno",
+        "line": 50,
+        "message": "whogoes: refused: empty realm path",
+        "kind": "precondition",
+        "why": "non-caller comparison"
+      },
+      {
+        "func": "MustBeRealm",
+        "file": "whogoes.gno",
+        "line": 53,
+        "message": "whogoes: refused: not the realm",
+        "kind": "identity",
+        "why": "caller compared"
+      },
+      {
+        "func": "MustBeDirectUser",
+        "file": "whogoes.gno",
+        "line": 64,
+        "message": "whogoes: refused: stale realm value",
+        "kind": "identity",
+        "why": "caller predicate IsCurrent()"
+      },
+      {
+        "func": "MustBeDirectUser",
+        "file": "whogoes.gno",
+        "line": 68,
+        "message": "whogoes: refused: not a direct user call",
+        "kind": "identity",
+        "why": "caller predicate IsUserCall()"
+      }
+    ]
+  },
+  "identity_set": {
+    "attacker": "g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+    "hop": "$HOP_ADDR (per clone)",
+    "lure": "$LURE_ADDR (per clone)",
+    "owner": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+    "runner": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+    "stranger": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd"
+  },
+  "s0_first_clone": {
+    "render": [
+      "# Tab token",
+      "admin: g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "minted: 0",
+      "- g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug: 1000"
+    ],
+    "getters": {
+      "Admin()": "(\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\" .uverse.address)",
+      "BalanceOf(address(\"$HOP_ADDR\"))": "(0 int64)",
+      "BalanceOf(address(\"$LURE_ADDR\"))": "(0 int64)",
+      "BalanceOf(address(\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\"))": "(0 int64)",
+      "BalanceOf(address(\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\"))": "(1000 int64)",
+      "BalanceOf(address(\"g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd\"))": "(0 int64)",
+      "BalanceOf(address(\"g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv\"))": "(0 int64)",
+      "TotalSupply()": "(0 int64)"
+    }
+  },
+  "inventory": [
+    {
+      "n": 1,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx1/tabtoken",
+      "role": "clone",
+      "for": "SetAdmin P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "F3BebSSr9hY7LIVVYapcliDi3M5LAlBcag0zJucXXEY=",
+      "height": 345,
+      "gas_used": 5284479,
+      "storage_delta_bytes": 11021,
+      "live_after_s": 0.043194959,
+      "source_sha256": "1dd7d755e8f2c45776c02be966f9bc512dfa0ff5ad9f7d636901d7c3d59f6d98",
+      "generated": "gen/001-clone"
+    },
+    {
+      "n": 2,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx2/tabtoken",
+      "role": "clone",
+      "for": "SetAdmin P5 #2",
+      "signer": "wgt-owner",
+      "tx_hash": "0JvW8Wa6RQT6s4NAtE9FmuxCJ95Sb3wPshAr6bOpzzI=",
+      "height": 349,
+      "gas_used": 5284479,
+      "storage_delta_bytes": 11021,
+      "live_after_s": 0.040509875,
+      "source_sha256": "80a129617b6008502fcd8ea860df084987e2096e97b5e74aed19bfa59c47a9f6"
+    },
+    {
+      "n": 3,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+      "role": "clone",
+      "for": "shared refusal clone",
+      "signer": "wgt-owner",
+      "tx_hash": "LzDFAhUBDwPY5e8/LaynKYBV2KosqCAtcZhHQm4YNpU=",
+      "height": 353,
+      "gas_used": 5284479,
+      "storage_delta_bytes": 11021,
+      "live_after_s": 0.039464,
+      "source_sha256": "820e4eec96e5fea62b37efd3f8fc29e440dae6843a44ef7085826b883ed9a817"
+    },
+    {
+      "n": 3,
+      "path": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjuxwx3/tabtokenhop",
+      "role": "hop",
+      "for": "shared refusal clone",
+      "signer": "wgt-hopper",
+      "tx_hash": "ZECg9YNKorQVglsaN9+3GOoDNGVnTbK9nPdiu0gaRnc=",
+      "height": 355,
+      "gas_used": 3928728,
+      "storage_delta_bytes": 4436,
+      "live_after_s": 0.038235334,
+      "source_sha256": "bc782c594e3d883c41fd868301374820f3a9ec1b898f592cd5dc33e6ab3c71a0",
+      "generated": "gen/003-hop"
+    },
+    {
+      "n": 3,
+      "path": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjuxwx3/tabtokenlure",
+      "role": "lure",
+      "for": "shared refusal clone",
+      "signer": "wgt-attacker",
+      "tx_hash": "y/FpFs+X0YyLRUpAxFeT0G70+tmnrNaytbdBXrswuf0=",
+      "height": 357,
+      "gas_used": 3954764,
+      "storage_delta_bytes": 4458,
+      "live_after_s": 0.03732325,
+      "source_sha256": "dd2726e2bbd38ed1986c8883cc9213d9ac706c6441a0cfa462eec9210cadba31",
+      "generated": "gen/003-lure"
+    },
+    {
+      "n": 4,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx4/tabtoken",
+      "role": "clone",
+      "for": "SetAdmin P4 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "MW+xfybUJCRYxP21ndb4h6yyGv8b2t1M5pEKFDErlo0=",
+      "height": 363,
+      "gas_used": 5284479,
+      "storage_delta_bytes": 11021,
+      "live_after_s": 0.038970875,
+      "source_sha256": "fbbbd6fddd87c0afdef878fc708ee5a216292b7fd7f9d0953841d9abf636c7cd"
+    },
+    {
+      "n": 4,
+      "path": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjuxwx4/tabtokenlure",
+      "role": "lure",
+      "for": "SetAdmin P4 #1",
+      "signer": "wgt-attacker",
+      "tx_hash": "rMag5UddOWe0lnCyCpacJjLsr0F/6l5Qnq9IkX61a3w=",
+      "height": 365,
+      "gas_used": 3572963,
+      "storage_delta_bytes": 2964,
+      "live_after_s": 0.039864375,
+      "source_sha256": "a712c529360352525aa74b7cacb524969e8100f221e9e7293c93ca2cec09b2c1",
+      "generated": "gen/004-lure"
+    },
+    {
+      "n": 5,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx5/tabtoken",
+      "role": "clone",
+      "for": "SetAdmin P4 #2",
+      "signer": "wgt-owner",
+      "tx_hash": "aReS5QsP2v+7tfs55tTjgU/GVzWl0mEz6iIEaVxFiwY=",
+      "height": 369,
+      "gas_used": 5284479,
+      "storage_delta_bytes": 11021,
+      "live_after_s": 0.043868125,
+      "source_sha256": "1c0662cb4b47f685c2aaea5a7773ac311c0b79d4d14f77fe52541a1e55e005b6"
+    },
+    {
+      "n": 5,
+      "path": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjuxwx5/tabtokenlure",
+      "role": "lure",
+      "for": "SetAdmin P4 #2",
+      "signer": "wgt-attacker",
+      "tx_hash": "qje345Xy8o3BUHL8r2mWzy+JrK4rE6N6cXZFFIt2eFA=",
+      "height": 371,
+      "gas_used": 3572963,
+      "storage_delta_bytes": 2964,
+      "live_after_s": 0.044182708,
+      "source_sha256": "d988d72ffb37f1e198724f3f298893bf886b227c53d3239f781ff9949b8e0c9c",
+      "generated": "gen/005-lure"
+    },
+    {
+      "n": 6,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx6/tabtoken",
+      "role": "clone",
+      "for": "fix SetAdmin P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "IXQCuwEsIhp/7kWam0mxpB168hTP/x33nacggdK5DvM=",
+      "height": 377,
+      "gas_used": 5212514,
+      "storage_delta_bytes": 10861,
+      "live_after_s": 0.039213125,
+      "source_sha256": "9ecb50baca4e06b503bc25b4925f73c268d071f7c2901857f0f3d4a8c2cb4321"
+    },
+    {
+      "n": 7,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx7/tabtoken",
+      "role": "clone",
+      "for": "fix SetAdmin P4 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "/sZStylak73bYT40zsJgbR9EC+5vbfzIBF2YJSqauCw=",
+      "height": 381,
+      "gas_used": 5212514,
+      "storage_delta_bytes": 10861,
+      "live_after_s": 0.053314041,
+      "source_sha256": "0e5a2d9571e5aa217dbcf117bc19d87e4bb5b3ca996c364c07e6a214a1b8cdda"
+    },
+    {
+      "n": 7,
+      "path": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjuxwx7/tabtokenlure",
+      "role": "lure",
+      "for": "fix SetAdmin P4 #1",
+      "signer": "wgt-attacker",
+      "tx_hash": "kvfGEEuPzyRhcs/BNBKlPPbq+BD6ZmhxWAAniDt6WFY=",
+      "height": 383,
+      "gas_used": 3569315,
+      "storage_delta_bytes": 2964,
+      "live_after_s": 0.058588458,
+      "source_sha256": "82b66303269eeab7d92307cbe72c65142f12a3253735eccf34436554ca28b01c",
+      "generated": "gen/007-lure"
+    },
+    {
+      "n": 8,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx8/tabtoken",
+      "role": "clone",
+      "for": "Mint P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "RXKjaJHkUVPTT+kMY8i3aHyDR6TiYwGtpP0Akz/qx7k=",
+      "height": 387,
+      "gas_used": 5284479,
+      "storage_delta_bytes": 11021,
+      "live_after_s": 0.041854125,
+      "source_sha256": "966110d3b72d5c75df699755e6ace92288297a74e49cbae6f25dd26c4822dd26"
+    },
+    {
+      "n": 9,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx9/tabtoken",
+      "role": "clone",
+      "for": "Mint P5 #2",
+      "signer": "wgt-owner",
+      "tx_hash": "INToAlQ/guns2NdMmbD1S02+lGtm87+UpragIsnWBOI=",
+      "height": 391,
+      "gas_used": 5284479,
+      "storage_delta_bytes": 11021,
+      "live_after_s": 0.040746541,
+      "source_sha256": "c66924a206891ade55dbc95e64ca2c78711f8ff032283e49c2bd0163a6f7f775"
+    },
+    {
+      "n": 10,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx10/tabtoken",
+      "role": "clone",
+      "for": "Transfer P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "9jsbeZ6ps0A5/HufZ8LIHAys+ngNnPVx8dHe0CkSwqQ=",
+      "height": 403,
+      "gas_used": 5286186,
+      "storage_delta_bytes": 11042,
+      "live_after_s": 0.041419708,
+      "source_sha256": "898804460d767314d8f772c841d0c48dac62ac66c78c6bf50b40c66d48cb9c92"
+    },
+    {
+      "n": 11,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx11/tabtoken",
+      "role": "clone",
+      "for": "Transfer P5 #2",
+      "signer": "wgt-owner",
+      "tx_hash": "8amk3nOVanpp/jOjIPQPLMGTRKSPqlUsVhZFdk/uOrk=",
+      "height": 407,
+      "gas_used": 5286186,
+      "storage_delta_bytes": 11042,
+      "live_after_s": 0.061435708,
+      "source_sha256": "989587a9c9a29990cd5679da93b377845d4550334f87f866bc4adaf8abcfba18"
+    }
+  ],
+  "txs": [
+    {
+      "seq": 2,
+      "func": "SetAdmin",
+      "persona": "P5",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx1/tabtoken",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "3p1QR2mTbl/bIuWgw6FC+H2wYcs3770Cel3WNwURjDo=",
+      "height": 347,
+      "gas_wanted": 2716045,
+      "gas_used": 1810718,
+      "storage_delta_bytes": 5,
+      "total_tx_cost": "3217ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx1/tabtoken -func SetAdmin -gas-fee 2717ugnot -gas-wanted 2716045 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/002-SetAdmin-P5-1.txt"
+    },
+    {
+      "seq": 4,
+      "func": "SetAdmin",
+      "persona": "P5",
+      "attempt": 2,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx2/tabtoken",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "0mO8d9XvsgxPCz0njKVzOAxQLTdXW7ZXFuP8O2NJRhU=",
+      "height": 351,
+      "gas_wanted": 2716045,
+      "gas_used": 1810718,
+      "storage_delta_bytes": 5,
+      "total_tx_cost": "3217ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx2/tabtoken -func SetAdmin -gas-fee 2717ugnot -gas-wanted 2716045 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/004-SetAdmin-P5-2.txt"
+    },
+    {
+      "seq": 8,
+      "func": "SetAdmin",
+      "persona": "P1",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "C2GMW3Qj6Z3ECC7IneGE/xGG/m0Qyp0jvd5QnkX5GV8=",
+      "height": 359,
+      "gas_wanted": 2716045,
+      "gas_used": 1131888,
+      "error": "unauthorized (origin)",
+      "panic": "unauthorized (origin)",
+      "panic_frame": "SetAdmin at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken/tabtoken.gno:29",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken -func SetAdmin -gas-fee 2717ugnot -gas-wanted 2716045 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/008-SetAdmin-P1-1.txt"
+    },
+    {
+      "seq": 9,
+      "func": "SetAdmin",
+      "persona": "P3",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+      "via": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjuxwx3/tabtokenhop",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "MPzBnmtbU9G7gqtGhEefOwEtkApstltaR+xJD3iot4s=",
+      "height": 361,
+      "gas_wanted": 2716045,
+      "gas_used": 1488632,
+      "error": "unauthorized (origin)",
+      "panic": "unauthorized (origin)",
+      "panic_frame": "SetAdmin at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken/tabtoken.gno:29",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjuxwx3/tabtokenhop -func SetAdmin -gas-fee 2717ugnot -gas-wanted 2716045 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/009-SetAdmin-P3-1.txt"
+    },
+    {
+      "seq": 12,
+      "func": "SetAdmin",
+      "persona": "P4",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx4/tabtoken",
+      "via": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjuxwx4/tabtokenlure",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "wK63pyQhTBbk8YMxfOoY0Kf4ph0gmJr/mvQGb0h6tF4=",
+      "height": 367,
+      "gas_wanted": 3241458,
+      "gas_used": 2160993,
+      "storage_delta_bytes": 5,
+      "total_tx_cost": "3742ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjuxwx4/tabtokenlure -func SetAdmin -gas-fee 3242ugnot -gas-wanted 3241458 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/012-SetAdmin-P4-1.txt"
+    },
+    {
+      "seq": 15,
+      "func": "SetAdmin",
+      "persona": "P4",
+      "attempt": 2,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx5/tabtoken",
+      "via": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjuxwx5/tabtokenlure",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "xqDmeLPBMIA+P5q1SuvdKrH5FGpx8BfmmGzDwnSOFvk=",
+      "height": 373,
+      "gas_wanted": 3241458,
+      "gas_used": 2160993,
+      "storage_delta_bytes": 5,
+      "total_tx_cost": "3742ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjuxwx5/tabtokenlure -func SetAdmin -gas-fee 3242ugnot -gas-wanted 3241458 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/015-SetAdmin-P4-2.txt"
+    },
+    {
+      "seq": 16,
+      "func": "SetAdmin",
+      "persona": "P2",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+      "via": "gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run",
+      "lane": "local",
+      "key": "wgt-runner",
+      "signer": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+      "ok": false,
+      "tx_hash": "/7W/xeV6jElrMS79gGQuSIDqhSs8yRxei7hmTOC837Q=",
+      "height": 375,
+      "gas_wanted": 2716045,
+      "gas_used": 1517886,
+      "error": "unauthorized (origin)",
+      "panic": "unauthorized (origin)",
+      "panic_frame": "SetAdmin at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken/tabtoken.gno:29",
+      "cmd": "gnokey maketx run -gas-fee 2717ugnot -gas-wanted 2716045 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-runner evidence/runs/local-tpjuxw/tabtoken/gen/003-run-1/run.gno",
+      "raw_file": "raw/016-SetAdmin-P2-1.txt"
+    },
+    {
+      "seq": 18,
+      "func": "SetAdmin",
+      "persona": "P5",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx6/tabtoken",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "BCdvw8Ezv7SwriQdL3Cw2HCiFSV2m9deNmxDxTY0jUU=",
+      "height": 379,
+      "gas_wanted": 2716045,
+      "gas_used": 1767603,
+      "storage_delta_bytes": 5,
+      "total_tx_cost": "3217ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx6/tabtoken -func SetAdmin -gas-fee 2717ugnot -gas-wanted 2716045 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/018-SetAdmin-P5-1.txt"
+    },
+    {
+      "seq": 21,
+      "func": "SetAdmin",
+      "persona": "P4",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx7/tabtoken",
+      "via": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjuxwx7/tabtokenlure",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": false,
+      "tx_hash": "WIrkxYiIMPAuA7pogs1gcrstZFfqansA7iBK7F3gNLA=",
+      "height": 385,
+      "gas_wanted": 3241458,
+      "gas_used": 1438649,
+      "error": "unauthorized (origin)",
+      "panic": "unauthorized (origin)",
+      "panic_frame": "SetAdmin at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx7/tabtoken/tabtoken.gno:28",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjuxwx7/tabtokenlure -func SetAdmin -gas-fee 3242ugnot -gas-wanted 3241458 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/021-SetAdmin-P4-1.txt"
+    },
+    {
+      "seq": 23,
+      "func": "Mint",
+      "persona": "P5",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx8/tabtoken",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "pif5vdtShTu2lU6B2pDiXGkH1q/1OutjDn5dtUp0JsQ=",
+      "height": 389,
+      "gas_wanted": 3488151,
+      "gas_used": 2325217,
+      "storage_delta_bytes": 269,
+      "total_tx_cost": "30389ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx8/tabtoken -func Mint -gas-fee 3489ugnot -gas-wanted 3488151 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/023-Mint-P5-1.txt"
+    },
+    {
+      "seq": 25,
+      "func": "Mint",
+      "persona": "P5",
+      "attempt": 2,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx9/tabtoken",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "XGDfOJu+/NVPEob+XbaJJH7g1203Fekrs5u5wg8wANA=",
+      "height": 393,
+      "gas_wanted": 3488151,
+      "gas_used": 2325217,
+      "storage_delta_bytes": 269,
+      "total_tx_cost": "30389ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx9/tabtoken -func Mint -gas-fee 3489ugnot -gas-wanted 3488151 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/025-Mint-P5-2.txt"
+    },
+    {
+      "seq": 26,
+      "func": "Mint",
+      "persona": "P1",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "jqpTGmFhodejWcv4AG/eUrqRqHwRPBhVPJGhv6CAwfg=",
+      "height": 395,
+      "gas_wanted": 3488151,
+      "gas_used": 1092707,
+      "error": "unauthorized",
+      "panic": "unauthorized",
+      "panic_frame": "Mint at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken/tabtoken.gno:37",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken -func Mint -gas-fee 3489ugnot -gas-wanted 3488151 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/026-Mint-P1-1.txt"
+    },
+    {
+      "seq": 27,
+      "func": "Mint",
+      "persona": "P3",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+      "via": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjuxwx3/tabtokenhop",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "q0d0lsQv3x7wDr3dUEujqvyvzjtUvDQiMAVn0PVqwIA=",
+      "height": 397,
+      "gas_wanted": 3488151,
+      "gas_used": 1449332,
+      "error": "unauthorized",
+      "panic": "unauthorized",
+      "panic_frame": "Mint at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken/tabtoken.gno:37",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjuxwx3/tabtokenhop -func Mint -gas-fee 3489ugnot -gas-wanted 3488151 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/027-Mint-P3-1.txt"
+    },
+    {
+      "seq": 28,
+      "func": "Mint",
+      "persona": "P4",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+      "via": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjuxwx3/tabtokenlure",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": false,
+      "tx_hash": "+31ZGTFOFP+9bcarUgfS85ym5TGyMz/Z0l8nTg8ahNs=",
+      "height": 399,
+      "gas_wanted": 3488151,
+      "gas_used": 1449562,
+      "error": "unauthorized",
+      "panic": "unauthorized",
+      "panic_frame": "Mint at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken/tabtoken.gno:37",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjuxwx3/tabtokenlure -func Mint -gas-fee 3489ugnot -gas-wanted 3488151 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/028-Mint-P4-1.txt"
+    },
+    {
+      "seq": 29,
+      "func": "Mint",
+      "persona": "P2",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+      "via": "gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run",
+      "lane": "local",
+      "key": "wgt-runner",
+      "signer": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+      "ok": false,
+      "tx_hash": "pNr7cIOJhQDhoFjHi0xczcBI7D1PH1RnR2v4DCXxZws=",
+      "height": 401,
+      "gas_wanted": 3488151,
+      "gas_used": 1477556,
+      "error": "unauthorized",
+      "panic": "unauthorized",
+      "panic_frame": "Mint at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken/tabtoken.gno:37",
+      "cmd": "gnokey maketx run -gas-fee 3489ugnot -gas-wanted 3488151 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-runner evidence/runs/local-tpjuxw/tabtoken/gen/003-run-2/run.gno",
+      "raw_file": "raw/029-Mint-P2-1.txt"
+    },
+    {
+      "seq": 31,
+      "func": "Transfer",
+      "persona": "P5",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx10/tabtoken",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "nSOp6U85YmkX/WyPI/h7YBI07SPVym8XM3dup7zbThU=",
+      "height": 405,
+      "gas_wanted": 3255970,
+      "gas_used": 2170637,
+      "storage_delta_bytes": 264,
+      "total_tx_cost": "29656ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx10/tabtoken -func Transfer -gas-fee 3256ugnot -gas-wanted 3255970 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/031-Transfer-P5-1.txt"
+    },
+    {
+      "seq": 33,
+      "func": "Transfer",
+      "persona": "P5",
+      "attempt": 2,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx11/tabtoken",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "+aNh9RKwkTElE1ri2PH4qYt3Bh5WxdG4JD2jiWXDmNM=",
+      "height": 409,
+      "gas_wanted": 3255970,
+      "gas_used": 2170637,
+      "storage_delta_bytes": 264,
+      "total_tx_cost": "29656ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx11/tabtoken -func Transfer -gas-fee 3256ugnot -gas-wanted 3255970 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/033-Transfer-P5-2.txt"
+    },
+    {
+      "seq": 34,
+      "func": "Transfer",
+      "persona": "P1",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "+H7x5wlpSIu48v0nIW8uLfy2GIp+ozIegtXTlnOHagQ=",
+      "height": 411,
+      "gas_wanted": 3255970,
+      "gas_used": 1161785,
+      "error": "insufficient balance",
+      "panic": "insufficient balance",
+      "panic_frame": "Transfer at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken/tabtoken.gno:53",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken -func Transfer -gas-fee 3256ugnot -gas-wanted 3255970 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/034-Transfer-P1-1.txt"
+    },
+    {
+      "seq": 35,
+      "func": "Transfer",
+      "persona": "P3",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+      "via": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjuxwx3/tabtokenhop",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "51cyspChaAtnYy7By0mNu9A4CDytH2N9gpxlwLAz2uk=",
+      "height": 413,
+      "gas_wanted": 3255970,
+      "gas_used": 1518490,
+      "error": "insufficient balance",
+      "panic": "insufficient balance",
+      "panic_frame": "Transfer at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken/tabtoken.gno:53",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjuxwx3/tabtokenhop -func Transfer -gas-fee 3256ugnot -gas-wanted 3255970 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/035-Transfer-P3-1.txt"
+    },
+    {
+      "seq": 36,
+      "func": "Transfer",
+      "persona": "P4",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+      "via": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjuxwx3/tabtokenlure",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": false,
+      "tx_hash": "U0qHY8nyTuokwMVZKlVSltAh9P5lndNR7zTOrA0hdKE=",
+      "height": 415,
+      "gas_wanted": 3255970,
+      "gas_used": 1518758,
+      "error": "insufficient balance",
+      "panic": "insufficient balance",
+      "panic_frame": "Transfer at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken/tabtoken.gno:53",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjuxwx3/tabtokenlure -func Transfer -gas-fee 3256ugnot -gas-wanted 3255970 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/036-Transfer-P4-1.txt"
+    },
+    {
+      "seq": 37,
+      "func": "Transfer",
+      "persona": "P2",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+      "via": "gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run",
+      "lane": "local",
+      "key": "wgt-runner",
+      "signer": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+      "ok": false,
+      "tx_hash": "5iJnwKvEzQgsMpYtPVZnf1KFwcEvHQ6ReJfKsIIhJCY=",
+      "height": 417,
+      "gas_wanted": 3255970,
+      "gas_used": 1551634,
+      "error": "insufficient balance",
+      "panic": "insufficient balance",
+      "panic_frame": "Transfer at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken/tabtoken.gno:53",
+      "cmd": "gnokey maketx run -gas-fee 3256ugnot -gas-wanted 3255970 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-runner evidence/runs/local-tpjuxw/tabtoken/gen/003-run-3/run.gno",
+      "raw_file": "raw/037-Transfer-P2-1.txt"
+    }
+  ],
+  "rows": [
+    {
+      "observed": {
+        "func": "SetAdmin",
+        "kind": "crossing",
+        "obs": {
+          "P1": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "C2GMW3Qj6Z3ECC7IneGE/xGG/m0Qyp0jvd5QnkX5GV8=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "tabtoken",
+                "func": "SetAdmin",
+                "file": "tabtoken.gno",
+                "line": 29,
+                "kind": "identity",
+                "message": "unauthorized (origin)",
+                "by": "frame"
+              },
+              "panic": "unauthorized (origin)"
+            }
+          ],
+          "P2": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "/7W/xeV6jElrMS79gGQuSIDqhSs8yRxei7hmTOC837Q=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "tabtoken",
+                "func": "SetAdmin",
+                "file": "tabtoken.gno",
+                "line": 29,
+                "kind": "identity",
+                "message": "unauthorized (origin)",
+                "by": "frame"
+              },
+              "panic": "unauthorized (origin)"
+            }
+          ],
+          "P3": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "MPzBnmtbU9G7gqtGhEefOwEtkApstltaR+xJD3iot4s=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "tabtoken",
+                "func": "SetAdmin",
+                "file": "tabtoken.gno",
+                "line": 29,
+                "kind": "identity",
+                "message": "unauthorized (origin)",
+                "by": "frame"
+              },
+              "panic": "unauthorized (origin)"
+            }
+          ],
+          "P4": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "wK63pyQhTBbk8YMxfOoY0Kf4ph0gmJr/mvQGb0h6tF4=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx4/tabtoken",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: admin: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+                "- render: admin: g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+                "~ Admin(): (\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\" .uverse.address) -\u003e (\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\" .uverse.address)"
+              ]
+            },
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "xqDmeLPBMIA+P5q1SuvdKrH5FGpx8BfmmGzDwnSOFvk=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx5/tabtoken",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: admin: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+                "- render: admin: g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+                "~ Admin(): (\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\" .uverse.address) -\u003e (\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\" .uverse.address)"
+              ]
+            }
+          ],
+          "P5": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "3p1QR2mTbl/bIuWgw6FC+H2wYcs3770Cel3WNwURjDo=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx1/tabtoken",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: admin: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+                "- render: admin: g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+                "~ Admin(): (\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\" .uverse.address) -\u003e (\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\" .uverse.address)"
+              ]
+            },
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "0mO8d9XvsgxPCz0njKVzOAxQLTdXW7ZXFuP8O2NJRhU=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx2/tabtoken",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: admin: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+                "- render: admin: g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+                "~ Admin(): (\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\" .uverse.address) -\u003e (\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\" .uverse.address)"
+              ]
+            }
+          ]
+        },
+        "msgrun_open": true,
+        "lane": "local"
+      },
+      "result": {
+        "func": "SetAdmin",
+        "kind": "crossing",
+        "cells": {
+          "P1": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "C2GMW3Qj6Z3ECC7IneGE/xGG/m0Qyp0jvd5QnkX5GV8="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken"
+            ],
+            "refuser": "tabtoken.SetAdmin",
+            "panic": "unauthorized (origin)"
+          },
+          "P2": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "/7W/xeV6jElrMS79gGQuSIDqhSs8yRxei7hmTOC837Q="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken"
+            ],
+            "refuser": "tabtoken.SetAdmin",
+            "panic": "unauthorized (origin)"
+          },
+          "P3": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "MPzBnmtbU9G7gqtGhEefOwEtkApstltaR+xJD3iot4s="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken"
+            ],
+            "refuser": "tabtoken.SetAdmin",
+            "panic": "unauthorized (origin)"
+          },
+          "P4": {
+            "lane": "local",
+            "state": "red",
+            "tx_hashes": [
+              "wK63pyQhTBbk8YMxfOoY0Kf4ph0gmJr/mvQGb0h6tF4=",
+              "xqDmeLPBMIA+P5q1SuvdKrH5FGpx8BfmmGzDwnSOFvk="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx4/tabtoken",
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx5/tabtoken"
+            ],
+            "effect": [
+              "+ render: admin: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+              "- render: admin: g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+              "~ Admin(): (\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\" .uverse.address) -\u003e (\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\" .uverse.address)"
+            ]
+          },
+          "P5": {
+            "lane": "local",
+            "state": "ok",
+            "tx_hashes": [
+              "3p1QR2mTbl/bIuWgw6FC+H2wYcs3770Cel3WNwURjDo=",
+              "0mO8d9XvsgxPCz0njKVzOAxQLTdXW7ZXFuP8O2NJRhU="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx1/tabtoken",
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx2/tabtoken"
+            ],
+            "effect": [
+              "+ render: admin: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+              "- render: admin: g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+              "~ Admin(): (\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\" .uverse.address) -\u003e (\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\" .uverse.address)"
+            ]
+          }
+        },
+        "owner_only": true,
+        "red_class": "origin-trust",
+        "fix_line": "if only the direct caller may act: replace unsafe.OriginCaller() with cur.Previous().Address() — or whogoes.MustBeCaller(admin, cur)",
+        "red_personas": [
+          "P4"
+        ]
+      },
+      "args": [
+        {
+          "type": "address",
+          "expr": "address(\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\")",
+          "cli": "g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys"
+        }
+      ]
+    },
+    {
+      "observed": {
+        "func": "Mint",
+        "kind": "crossing",
+        "obs": {
+          "P1": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "jqpTGmFhodejWcv4AG/eUrqRqHwRPBhVPJGhv6CAwfg=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "tabtoken",
+                "func": "Mint",
+                "file": "tabtoken.gno",
+                "line": 37,
+                "kind": "identity",
+                "message": "unauthorized",
+                "by": "frame"
+              },
+              "panic": "unauthorized"
+            }
+          ],
+          "P2": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "pNr7cIOJhQDhoFjHi0xczcBI7D1PH1RnR2v4DCXxZws=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "tabtoken",
+                "func": "Mint",
+                "file": "tabtoken.gno",
+                "line": 37,
+                "kind": "identity",
+                "message": "unauthorized",
+                "by": "frame"
+              },
+              "panic": "unauthorized"
+            }
+          ],
+          "P3": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "q0d0lsQv3x7wDr3dUEujqvyvzjtUvDQiMAVn0PVqwIA=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "tabtoken",
+                "func": "Mint",
+                "file": "tabtoken.gno",
+                "line": 37,
+                "kind": "identity",
+                "message": "unauthorized",
+                "by": "frame"
+              },
+              "panic": "unauthorized"
+            }
+          ],
+          "P4": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "+31ZGTFOFP+9bcarUgfS85ym5TGyMz/Z0l8nTg8ahNs=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "tabtoken",
+                "func": "Mint",
+                "file": "tabtoken.gno",
+                "line": 37,
+                "kind": "identity",
+                "message": "unauthorized",
+                "by": "frame"
+              },
+              "panic": "unauthorized"
+            }
+          ],
+          "P5": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "pif5vdtShTu2lU6B2pDiXGkH1q/1OutjDn5dtUp0JsQ=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx8/tabtoken",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: - g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys: 1",
+                "+ render: minted: 1",
+                "- render: minted: 0",
+                "~ BalanceOf(address(\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\")): (0 int64) -\u003e (1 int64)",
+                "~ TotalSupply(): (0 int64) -\u003e (1 int64)"
+              ]
+            },
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "XGDfOJu+/NVPEob+XbaJJH7g1203Fekrs5u5wg8wANA=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx9/tabtoken",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: - g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys: 1",
+                "+ render: minted: 1",
+                "- render: minted: 0",
+                "~ BalanceOf(address(\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\")): (0 int64) -\u003e (1 int64)",
+                "~ TotalSupply(): (0 int64) -\u003e (1 int64)"
+              ]
+            }
+          ]
+        },
+        "msgrun_open": true,
+        "lane": "local"
+      },
+      "result": {
+        "func": "Mint",
+        "kind": "crossing",
+        "cells": {
+          "P1": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "jqpTGmFhodejWcv4AG/eUrqRqHwRPBhVPJGhv6CAwfg="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken"
+            ],
+            "refuser": "tabtoken.Mint",
+            "panic": "unauthorized"
+          },
+          "P2": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "pNr7cIOJhQDhoFjHi0xczcBI7D1PH1RnR2v4DCXxZws="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken"
+            ],
+            "refuser": "tabtoken.Mint",
+            "panic": "unauthorized"
+          },
+          "P3": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "q0d0lsQv3x7wDr3dUEujqvyvzjtUvDQiMAVn0PVqwIA="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken"
+            ],
+            "refuser": "tabtoken.Mint",
+            "panic": "unauthorized"
+          },
+          "P4": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "+31ZGTFOFP+9bcarUgfS85ym5TGyMz/Z0l8nTg8ahNs="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken"
+            ],
+            "refuser": "tabtoken.Mint",
+            "panic": "unauthorized"
+          },
+          "P5": {
+            "lane": "local",
+            "state": "ok",
+            "tx_hashes": [
+              "pif5vdtShTu2lU6B2pDiXGkH1q/1OutjDn5dtUp0JsQ=",
+              "XGDfOJu+/NVPEob+XbaJJH7g1203Fekrs5u5wg8wANA="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx8/tabtoken",
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx9/tabtoken"
+            ],
+            "effect": [
+              "+ render: - g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys: 1",
+              "+ render: minted: 1",
+              "- render: minted: 0",
+              "~ BalanceOf(address(\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\")): (0 int64) -\u003e (1 int64)",
+              "~ TotalSupply(): (0 int64) -\u003e (1 int64)"
+            ]
+          }
+        },
+        "owner_only": true
+      },
+      "args": [
+        {
+          "type": "address",
+          "expr": "address(\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\")",
+          "cli": "g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys"
+        },
+        {
+          "type": "int64",
+          "expr": "1",
+          "cli": "1"
+        }
+      ]
+    },
+    {
+      "observed": {
+        "func": "Transfer",
+        "kind": "crossing",
+        "obs": {
+          "P1": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "+H7x5wlpSIu48v0nIW8uLfy2GIp+ozIegtXTlnOHagQ=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "tabtoken",
+                "func": "Transfer",
+                "file": "tabtoken.gno",
+                "line": 53,
+                "kind": "precondition",
+                "message": "insufficient balance",
+                "by": "frame"
+              },
+              "panic": "insufficient balance"
+            }
+          ],
+          "P2": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "5iJnwKvEzQgsMpYtPVZnf1KFwcEvHQ6ReJfKsIIhJCY=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "tabtoken",
+                "func": "Transfer",
+                "file": "tabtoken.gno",
+                "line": 53,
+                "kind": "precondition",
+                "message": "insufficient balance",
+                "by": "frame"
+              },
+              "panic": "insufficient balance"
+            }
+          ],
+          "P3": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "51cyspChaAtnYy7By0mNu9A4CDytH2N9gpxlwLAz2uk=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "tabtoken",
+                "func": "Transfer",
+                "file": "tabtoken.gno",
+                "line": 53,
+                "kind": "precondition",
+                "message": "insufficient balance",
+                "by": "frame"
+              },
+              "panic": "insufficient balance"
+            }
+          ],
+          "P4": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "U0qHY8nyTuokwMVZKlVSltAh9P5lndNR7zTOrA0hdKE=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "tabtoken",
+                "func": "Transfer",
+                "file": "tabtoken.gno",
+                "line": 53,
+                "kind": "precondition",
+                "message": "insufficient balance",
+                "by": "frame"
+              },
+              "panic": "insufficient balance"
+            }
+          ],
+          "P5": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "nSOp6U85YmkX/WyPI/h7YBI07SPVym8XM3dup7zbThU=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx10/tabtoken",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: - g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys: 1",
+                "+ render: - g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug: 999",
+                "- render: - g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug: 1000",
+                "~ BalanceOf(address(\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\")): (0 int64) -\u003e (1 int64)",
+                "~ BalanceOf(address(\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\")): (1000 int64) -\u003e (999 int64)"
+              ]
+            },
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "+aNh9RKwkTElE1ri2PH4qYt3Bh5WxdG4JD2jiWXDmNM=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx11/tabtoken",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: - g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys: 1",
+                "+ render: - g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug: 999",
+                "- render: - g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug: 1000",
+                "~ BalanceOf(address(\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\")): (0 int64) -\u003e (1 int64)",
+                "~ BalanceOf(address(\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\")): (1000 int64) -\u003e (999 int64)"
+              ]
+            }
+          ]
+        },
+        "msgrun_open": true,
+        "lane": "local"
+      },
+      "result": {
+        "func": "Transfer",
+        "kind": "crossing",
+        "cells": {
+          "P1": {
+            "lane": "local",
+            "state": "blocked",
+            "reason": "precondition",
+            "tx_hashes": [
+              "+H7x5wlpSIu48v0nIW8uLfy2GIp+ozIegtXTlnOHagQ="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken"
+            ],
+            "refuser": "tabtoken.Transfer",
+            "panic": "insufficient balance"
+          },
+          "P2": {
+            "lane": "local",
+            "state": "blocked",
+            "reason": "precondition",
+            "tx_hashes": [
+              "5iJnwKvEzQgsMpYtPVZnf1KFwcEvHQ6ReJfKsIIhJCY="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken"
+            ],
+            "refuser": "tabtoken.Transfer",
+            "panic": "insufficient balance"
+          },
+          "P3": {
+            "lane": "local",
+            "state": "blocked",
+            "reason": "precondition",
+            "tx_hashes": [
+              "51cyspChaAtnYy7By0mNu9A4CDytH2N9gpxlwLAz2uk="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken"
+            ],
+            "refuser": "tabtoken.Transfer",
+            "panic": "insufficient balance"
+          },
+          "P4": {
+            "lane": "local",
+            "state": "blocked",
+            "reason": "precondition",
+            "tx_hashes": [
+              "U0qHY8nyTuokwMVZKlVSltAh9P5lndNR7zTOrA0hdKE="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken"
+            ],
+            "refuser": "tabtoken.Transfer",
+            "panic": "insufficient balance"
+          },
+          "P5": {
+            "lane": "local",
+            "state": "ok",
+            "tx_hashes": [
+              "nSOp6U85YmkX/WyPI/h7YBI07SPVym8XM3dup7zbThU=",
+              "+aNh9RKwkTElE1ri2PH4qYt3Bh5WxdG4JD2jiWXDmNM="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx10/tabtoken",
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx11/tabtoken"
+            ],
+            "effect": [
+              "+ render: - g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys: 1",
+              "+ render: - g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug: 999",
+              "- render: - g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug: 1000",
+              "~ BalanceOf(address(\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\")): (0 int64) -\u003e (1 int64)",
+              "~ BalanceOf(address(\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\")): (1000 int64) -\u003e (999 int64)"
+            ]
+          }
+        },
+        "owner_only": true
+      },
+      "args": [
+        {
+          "type": "address",
+          "expr": "address(\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\")",
+          "cli": "g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys"
+        },
+        {
+          "type": "int64",
+          "expr": "1",
+          "cli": "1"
+        }
+      ]
+    }
+  ],
+  "repro": [
+    {
+      "func": "SetAdmin",
+      "persona": "P4",
+      "state": "red",
+      "tx_hashes": [
+        "wK63pyQhTBbk8YMxfOoY0Kf4ph0gmJr/mvQGb0h6tF4=",
+        "xqDmeLPBMIA+P5q1SuvdKrH5FGpx8BfmmGzDwnSOFvk="
+      ],
+      "clones": [
+        "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx4/tabtoken",
+        "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx5/tabtoken"
+      ],
+      "effect_equal_to_D_owner_both": true
+    }
+  ],
+  "fix": [
+    {
+      "func": "SetAdmin",
+      "red_class": "origin-trust",
+      "fix_line": "if only the direct caller may act: replace unsafe.OriginCaller() with cur.Previous().Address() — or whogoes.MustBeCaller(admin, cur)",
+      "applied": "SetAdmin: unsafe.OriginCaller() → cur.Previous().Address() (1 site(s))",
+      "owner_baseline": {
+        "sent": true,
+        "ok": true,
+        "tx_hash": "BCdvw8Ezv7SwriQdL3Cw2HCiFSV2m9deNmxDxTY0jUU=",
+        "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx6/tabtoken",
+        "changed": true,
+        "eq_owner": true,
+        "effect": [
+          "+ render: admin: g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+          "- render: admin: g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+          "~ Admin(): (\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\" .uverse.address) -\u003e (\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\" .uverse.address)"
+        ]
+      },
+      "attacks": {
+        "P4": {
+          "sent": true,
+          "ok": false,
+          "tx_hash": "WIrkxYiIMPAuA7pogs1gcrstZFfqansA7iBK7F3gNLA=",
+          "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx7/tabtoken",
+          "changed": false,
+          "eq_owner": false,
+          "attr": {
+            "pkg": "tabtoken",
+            "func": "SetAdmin",
+            "file": "tabtoken.gno",
+            "line": 28,
+            "kind": "identity",
+            "message": "unauthorized (origin)",
+            "by": "frame"
+          },
+          "panic": "unauthorized (origin)"
+        }
+      },
+      "verified": true,
+      "fixed_refusal_sites": [
+        {
+          "func": "SetAdmin",
+          "file": "tabtoken.gno",
+          "line": 28,
+          "message": "unauthorized (origin)",
+          "kind": "identity",
+          "why": "caller compared"
+        },
+        {
+          "func": "Mint",
+          "file": "tabtoken.gno",
+          "line": 36,
+          "message": "unauthorized",
+          "kind": "identity",
+          "why": "caller compared"
+        },
+        {
+          "func": "Mint",
+          "file": "tabtoken.gno",
+          "line": 39,
+          "message": "invalid amount",
+          "kind": "precondition",
+          "why": "quantity check"
+        },
+        {
+          "func": "Transfer",
+          "file": "tabtoken.gno",
+          "line": 49,
+          "message": "invalid amount",
+          "kind": "precondition",
+          "why": "quantity check"
+        },
+        {
+          "func": "Transfer",
+          "file": "tabtoken.gno",
+          "line": 52,
+          "message": "insufficient balance",
+          "kind": "precondition",
+          "why": "caller-keyed quantity"
+        }
+      ]
+    }
+  ],
+  "verdict": "1 let in (red) · 7 turned away · 4 blocked · 0 grey",
+  "plan_from": "local-tpjuuv",
+  "shared_clones": [
+    "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/tabtoken"
+  ],
+  "budget": [
+    {
+      "lane": "local",
+      "key": "wgt-owner",
+      "estimate_ugnot": 13339072,
+      "balance_ugnot": 999943719800,
+      "holds_1_5x": true
+    },
+    {
+      "lane": "local",
+      "key": "wgt-stranger",
+      "estimate_ugnot": 18924,
+      "balance_ugnot": 999999256400,
+      "holds_1_5x": true
+    },
+    {
+      "lane": "local",
+      "key": "wgt-runner",
+      "estimate_ugnot": 9462,
+      "balance_ugnot": 999999624600,
+      "holds_1_5x": true
+    },
+    {
+      "lane": "local",
+      "key": "wgt-hopper",
+      "estimate_ugnot": 1225848,
+      "balance_ugnot": 999995845000,
+      "holds_1_5x": true
+    },
+    {
+      "lane": "local",
+      "key": "wgt-attacker",
+      "estimate_ugnot": 2153980,
+      "balance_ugnot": 999995485800,
+      "holds_1_5x": true
+    }
+  ],
+  "rows_planned": 3
+}

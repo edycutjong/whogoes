@@ -1,0 +1,629 @@
+{
+  "schema": "wgt.run/1",
+  "lane": "local",
+  "chain_id": "dev",
+  "run": "tpjuxw",
+  "target": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/ledgerbridge",
+  "target_source_sha256": "26e80383dc8ea4265c3984250d94ed1e8c0c3aa62d78251799728d28a74b0049",
+  "target_gno_sha256": "350ac62e5f84e8ef2bc7cd50e5fb7827a5065d354dea3781e9e7ea02cbfb7204",
+  "package": "ledgerbridge",
+  "started": "2026-12-05T02:02:30Z",
+  "finished": "2026-12-05T02:02:35Z",
+  "status": "complete",
+  "msgrun_open": true,
+  "run_submitters": "null",
+  "rewrite": {
+    "rewrites": [
+      {
+        "file": "gnomod.toml",
+        "line": 1,
+        "kind": "module",
+        "from": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/ledgerbridge",
+        "to": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx1/ledgerbridge",
+        "old_line": "module = \"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/ledgerbridge\"",
+        "new_line": "module = \"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx1/ledgerbridge\""
+      },
+      {
+        "file": "gnomod.toml",
+        "line": 4,
+        "kind": "addpkg-metadata",
+        "from": "[addpkg]\n  creator = \"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\"\n  height = 13",
+        "to": "",
+        "old_line": "[addpkg]\n  creator = \"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\"\n  height = 13\n",
+        "new_line": ""
+      },
+      {
+        "file": "ledgerbridge.gno",
+        "line": 12,
+        "kind": "address",
+        "role": "admin (only literal)",
+        "from": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94",
+        "to": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+        "old_line": "\tadmin         = address(\"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\")",
+        "new_line": "\tadmin         = address(\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\")"
+      }
+    ],
+    "address_literals": [
+      "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94"
+    ],
+    "admin_literal": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94",
+    "ambiguous_identity": false,
+    "package": "ledgerbridge",
+    "old_module": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/ledgerbridge",
+    "new_module": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx1/ledgerbridge",
+    "original_creator": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94"
+  },
+  "analysis": {
+    "package": "ledgerbridge",
+    "imports": [
+      {
+        "path": "strconv",
+        "name": "strconv",
+        "realm": false
+      },
+      {
+        "path": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken",
+        "name": "tabtoken",
+        "realm": true
+      }
+    ],
+    "rows": [
+      {
+        "name": "Settle",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "n",
+            "type": "int64"
+          }
+        ],
+        "external_realms": [
+          "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken"
+        ],
+        "writes": true,
+        "line": 18,
+        "file": "ledgerbridge.gno"
+      },
+      {
+        "name": "SetFee",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "n",
+            "type": "int64"
+          }
+        ],
+        "writes": true,
+        "line": 27,
+        "file": "ledgerbridge.gno"
+      }
+    ],
+    "getters": null,
+    "other_export": null,
+    "has_render": true
+  },
+  "refusal_sites": [
+    {
+      "func": "Settle",
+      "file": "ledgerbridge.gno",
+      "line": 20,
+      "message": "unauthorized",
+      "kind": "identity",
+      "why": "caller compared"
+    },
+    {
+      "func": "SetFee",
+      "file": "ledgerbridge.gno",
+      "line": 29,
+      "message": "unauthorized",
+      "kind": "identity",
+      "why": "caller compared"
+    },
+    {
+      "func": "SetFee",
+      "file": "ledgerbridge.gno",
+      "line": 32,
+      "message": "fee must not be negative",
+      "kind": "precondition",
+      "why": "quantity check"
+    }
+  ],
+  "identity_set": {
+    "attacker": "g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+    "hop": "$HOP_ADDR (per clone)",
+    "lure": "$LURE_ADDR (per clone)",
+    "owner": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+    "runner": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+    "stranger": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd"
+  },
+  "s0_first_clone": {
+    "render": [
+      "# Ledger bridge",
+      "admin: g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "fee: 3",
+      "settled: 0"
+    ],
+    "getters": {}
+  },
+  "inventory": [
+    {
+      "n": 1,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx1/ledgerbridge",
+      "role": "clone",
+      "for": "SetFee P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "/rgyvFexDjL2SZuRkwpbRnAVC+ATly3fo1OdfHrap0g=",
+      "height": 587,
+      "gas_used": 4507898,
+      "storage_delta_bytes": 5116,
+      "live_after_s": 0.040276375,
+      "source_sha256": "148975f7a3156c856e3935fdefd5f45f8956138a3d04c85d7d862c90a6d6eee1",
+      "generated": "gen/001-clone"
+    },
+    {
+      "n": 2,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx2/ledgerbridge",
+      "role": "clone",
+      "for": "SetFee P5 #2",
+      "signer": "wgt-owner",
+      "tx_hash": "sw+T22xTUeut0ThZ2Qr5dllsY/r03e2wmQlVLhuBzBw=",
+      "height": 591,
+      "gas_used": 4507898,
+      "storage_delta_bytes": 5116,
+      "live_after_s": 0.038379958,
+      "source_sha256": "f11605df31f2d7d181fbc90b2a796705c794df9211a7db496daa70fe0d55f961"
+    },
+    {
+      "n": 3,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge",
+      "role": "clone",
+      "for": "shared refusal clone",
+      "signer": "wgt-owner",
+      "tx_hash": "n4hC0D7NBFu3B8IQbC00GSeeM+THEbKDxUe1c9XFs7M=",
+      "height": 595,
+      "gas_used": 4507898,
+      "storage_delta_bytes": 5116,
+      "live_after_s": 0.04010975,
+      "source_sha256": "7c27339ab2d6e983af949167017fc2087b01c458cff120f1e346f50b1dc2736e"
+    },
+    {
+      "n": 3,
+      "path": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjuxwx3/ledgerbridgehop",
+      "role": "hop",
+      "for": "shared refusal clone",
+      "signer": "wgt-hopper",
+      "tx_hash": "TsA6Uok+XGREyyqV/eHuNqJHCgbHvtIpWYisXGnY1gg=",
+      "height": 597,
+      "gas_used": 3562920,
+      "storage_delta_bytes": 3011,
+      "live_after_s": 0.03967225,
+      "source_sha256": "b505713ed7b8b72c3c80f516e7052c2caaa9b18f93514ae3c98be81564ffb9a3",
+      "generated": "gen/003-hop"
+    },
+    {
+      "n": 3,
+      "path": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjuxwx3/ledgerbridgelure",
+      "role": "lure",
+      "for": "shared refusal clone",
+      "signer": "wgt-attacker",
+      "tx_hash": "B1g6Xjr5o21xk2EHJx+0nsN71TcwtQX7J2q2c8CVN50=",
+      "height": 599,
+      "gas_used": 3588820,
+      "storage_delta_bytes": 3025,
+      "live_after_s": 0.037689,
+      "source_sha256": "1f7d6f73d6f12f050d29102f6ccb1267b05fb3a1176d81aaa59fd0aab59f9e22",
+      "generated": "gen/003-lure"
+    }
+  ],
+  "txs": [
+    {
+      "seq": 2,
+      "func": "SetFee",
+      "persona": "P5",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx1/ledgerbridge",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "HeAb8cts8HBFxO2PkHHIlLmhxtHzQgfIeB+UiVV+8dU=",
+      "height": 589,
+      "gas_wanted": 2676465,
+      "gas_used": 1784393,
+      "storage_delta_bytes": 10,
+      "total_tx_cost": "3677ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx1/ledgerbridge -func SetFee -gas-fee 2677ugnot -gas-wanted 2676465 -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/002-SetFee-P5-1.txt"
+    },
+    {
+      "seq": 4,
+      "func": "SetFee",
+      "persona": "P5",
+      "attempt": 2,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx2/ledgerbridge",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "jYImjKkelp833We2ffunPw424HKHvloqL6+EGjlvAb4=",
+      "height": 593,
+      "gas_wanted": 2676465,
+      "gas_used": 1784393,
+      "storage_delta_bytes": 10,
+      "total_tx_cost": "3677ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx2/ledgerbridge -func SetFee -gas-fee 2677ugnot -gas-wanted 2676465 -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/004-SetFee-P5-2.txt"
+    },
+    {
+      "seq": 8,
+      "func": "SetFee",
+      "persona": "P1",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "p/GLAqaAvIF5/IaACTLEk0X1bzM4o73z7/JHc5h8JKw=",
+      "height": 601,
+      "gas_wanted": 2676465,
+      "gas_used": 1065803,
+      "error": "unauthorized",
+      "panic": "unauthorized",
+      "panic_frame": "SetFee at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge/ledgerbridge.gno:29",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge -func SetFee -gas-fee 2677ugnot -gas-wanted 2676465 -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/008-SetFee-P1-1.txt"
+    },
+    {
+      "seq": 9,
+      "func": "SetFee",
+      "persona": "P3",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge",
+      "via": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjuxwx3/ledgerbridgehop",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "fjhZhKv/DKEEPWIb7UzccGoxkug0YP6zAnV++2uvg+s=",
+      "height": 603,
+      "gas_wanted": 2676465,
+      "gas_used": 1416624,
+      "error": "unauthorized",
+      "panic": "unauthorized",
+      "panic_frame": "SetFee at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge/ledgerbridge.gno:29",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjuxwx3/ledgerbridgehop -func SetFee -gas-fee 2677ugnot -gas-wanted 2676465 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/009-SetFee-P3-1.txt"
+    },
+    {
+      "seq": 10,
+      "func": "SetFee",
+      "persona": "P4",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge",
+      "via": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjuxwx3/ledgerbridgelure",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": false,
+      "tx_hash": "wm9OX+B+HxjBpT+8dQwvXM+E5ysA4tEPAnNYOXNSzBY=",
+      "height": 605,
+      "gas_wanted": 2676465,
+      "gas_used": 1416916,
+      "error": "unauthorized",
+      "panic": "unauthorized",
+      "panic_frame": "SetFee at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge/ledgerbridge.gno:29",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpjuxwx3/ledgerbridgelure -func SetFee -gas-fee 2677ugnot -gas-wanted 2676465 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/010-SetFee-P4-1.txt"
+    },
+    {
+      "seq": 11,
+      "func": "SetFee",
+      "persona": "P2",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge",
+      "via": "gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run",
+      "lane": "local",
+      "key": "wgt-runner",
+      "signer": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+      "ok": false,
+      "tx_hash": "PGQTuHfEcv21zwQP4sfSvbSqA8tl4DOBwhs3w9BBdSM=",
+      "height": 607,
+      "gas_wanted": 2676465,
+      "gas_used": 1475299,
+      "error": "unauthorized",
+      "panic": "unauthorized",
+      "panic_frame": "SetFee at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge/ledgerbridge.gno:29",
+      "cmd": "gnokey maketx run -gas-fee 2677ugnot -gas-wanted 2676465 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-runner evidence/runs/local-tpjuxw/ledgerbridge/gen/003-run-1/run.gno",
+      "raw_file": "raw/011-SetFee-P2-1.txt"
+    }
+  ],
+  "rows": [
+    {
+      "observed": {
+        "func": "Settle",
+        "kind": "external",
+        "reason": "reaches gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken",
+        "obs": {},
+        "msgrun_open": true,
+        "lane": "local"
+      },
+      "result": {
+        "func": "Settle",
+        "kind": "external",
+        "cells": {
+          "P1": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "external-realm"
+          },
+          "P2": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "external-realm"
+          },
+          "P3": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "external-realm"
+          },
+          "P4": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "external-realm"
+          },
+          "P5": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "external-realm"
+          }
+        },
+        "owner_only": false
+      }
+    },
+    {
+      "observed": {
+        "func": "SetFee",
+        "kind": "crossing",
+        "obs": {
+          "P1": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "p/GLAqaAvIF5/IaACTLEk0X1bzM4o73z7/JHc5h8JKw=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "ledgerbridge",
+                "func": "SetFee",
+                "file": "ledgerbridge.gno",
+                "line": 29,
+                "kind": "identity",
+                "message": "unauthorized",
+                "by": "frame"
+              },
+              "panic": "unauthorized"
+            }
+          ],
+          "P2": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "PGQTuHfEcv21zwQP4sfSvbSqA8tl4DOBwhs3w9BBdSM=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "ledgerbridge",
+                "func": "SetFee",
+                "file": "ledgerbridge.gno",
+                "line": 29,
+                "kind": "identity",
+                "message": "unauthorized",
+                "by": "frame"
+              },
+              "panic": "unauthorized"
+            }
+          ],
+          "P3": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "fjhZhKv/DKEEPWIb7UzccGoxkug0YP6zAnV++2uvg+s=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "ledgerbridge",
+                "func": "SetFee",
+                "file": "ledgerbridge.gno",
+                "line": 29,
+                "kind": "identity",
+                "message": "unauthorized",
+                "by": "frame"
+              },
+              "panic": "unauthorized"
+            }
+          ],
+          "P4": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "wm9OX+B+HxjBpT+8dQwvXM+E5ysA4tEPAnNYOXNSzBY=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "ledgerbridge",
+                "func": "SetFee",
+                "file": "ledgerbridge.gno",
+                "line": 29,
+                "kind": "identity",
+                "message": "unauthorized",
+                "by": "frame"
+              },
+              "panic": "unauthorized"
+            }
+          ],
+          "P5": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "HeAb8cts8HBFxO2PkHHIlLmhxtHzQgfIeB+UiVV+8dU=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx1/ledgerbridge",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: fee: 1",
+                "- render: fee: 3"
+              ]
+            },
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "jYImjKkelp833We2ffunPw424HKHvloqL6+EGjlvAb4=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx2/ledgerbridge",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: fee: 1",
+                "- render: fee: 3"
+              ]
+            }
+          ]
+        },
+        "msgrun_open": true,
+        "lane": "local"
+      },
+      "result": {
+        "func": "SetFee",
+        "kind": "crossing",
+        "cells": {
+          "P1": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "p/GLAqaAvIF5/IaACTLEk0X1bzM4o73z7/JHc5h8JKw="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge"
+            ],
+            "refuser": "ledgerbridge.SetFee",
+            "panic": "unauthorized"
+          },
+          "P2": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "PGQTuHfEcv21zwQP4sfSvbSqA8tl4DOBwhs3w9BBdSM="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge"
+            ],
+            "refuser": "ledgerbridge.SetFee",
+            "panic": "unauthorized"
+          },
+          "P3": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "fjhZhKv/DKEEPWIb7UzccGoxkug0YP6zAnV++2uvg+s="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge"
+            ],
+            "refuser": "ledgerbridge.SetFee",
+            "panic": "unauthorized"
+          },
+          "P4": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "wm9OX+B+HxjBpT+8dQwvXM+E5ysA4tEPAnNYOXNSzBY="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge"
+            ],
+            "refuser": "ledgerbridge.SetFee",
+            "panic": "unauthorized"
+          },
+          "P5": {
+            "lane": "local",
+            "state": "ok",
+            "tx_hashes": [
+              "HeAb8cts8HBFxO2PkHHIlLmhxtHzQgfIeB+UiVV+8dU=",
+              "jYImjKkelp833We2ffunPw424HKHvloqL6+EGjlvAb4="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx1/ledgerbridge",
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx2/ledgerbridge"
+            ],
+            "effect": [
+              "+ render: fee: 1",
+              "- render: fee: 3"
+            ]
+          }
+        },
+        "owner_only": true
+      },
+      "args": [
+        {
+          "type": "int64",
+          "expr": "1",
+          "cli": "1"
+        }
+      ]
+    }
+  ],
+  "repro": null,
+  "verdict": "0 let in (red) · 4 turned away · 0 blocked · 5 grey",
+  "plan_from": "local-tpjuuv",
+  "shared_clones": [
+    "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjuxwx3/ledgerbridge"
+  ],
+  "budget": [
+    {
+      "lane": "local",
+      "key": "wgt-owner",
+      "estimate_ugnot": 2081479,
+      "balance_ugnot": 999915793989,
+      "holds_1_5x": true
+    },
+    {
+      "lane": "local",
+      "key": "wgt-stranger",
+      "estimate_ugnot": 5354,
+      "balance_ugnot": 999999142812,
+      "holds_1_5x": true
+    },
+    {
+      "lane": "local",
+      "key": "wgt-runner",
+      "estimate_ugnot": 2677,
+      "balance_ugnot": 999999576101,
+      "holds_1_5x": true
+    },
+    {
+      "lane": "local",
+      "key": "wgt-hopper",
+      "estimate_ugnot": 1247156,
+      "balance_ugnot": 999992944777,
+      "holds_1_5x": true
+    },
+    {
+      "lane": "local",
+      "key": "wgt-attacker",
+      "estimate_ugnot": 1253068,
+      "balance_ugnot": 999991921467,
+      "holds_1_5x": true
+    }
+  ],
+  "rows_planned": 2
+}

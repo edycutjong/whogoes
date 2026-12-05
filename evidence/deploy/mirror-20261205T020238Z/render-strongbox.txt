@@ -1,0 +1,9 @@
+height: 0
+data: # Strongbox
+
+keeper: g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94
+
+box: 100
+
+motto: nothing gets out
+

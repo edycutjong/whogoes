@@ -1,0 +1,7 @@
+package main
+
+import target "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjv0nx3/tabtoken"
+
+func main(cur realm) {
+	target.SetAdmin(cross(cur), address("g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys"))
+}

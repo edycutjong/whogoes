@@ -1,0 +1,15 @@
+--- gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom/gnomod.toml
++++ gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjv0nx1/taproom/gnomod.toml
+@@ -1 +1 @@ module
+-module = "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom"
++module = "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjv0nx1/taproom"
+@@ -4 @@ addpkg-metadata (written by the chain; the clone gets its own)
+-[addpkg]
+-  creator = "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94"
+-  height = 11
+-
+--- gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom/taproom.gno
++++ gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjv0nx1/taproom/taproom.gno
+@@ -12 +12 @@ address (admin (only literal))
+-	admin   = address("g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94")
++	admin   = address("g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug")

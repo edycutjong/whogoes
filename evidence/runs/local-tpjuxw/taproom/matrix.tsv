@@ -1,0 +1,5 @@
+# lane=local chain=dev run=tpjuxw target=gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom — every hash in run.json is a local-lane hash
+# status=complete rows=2/2
+sample	function	P5_owner	P1_stranger	P3_hop	P4_lured	P2_local
+taproom	SetBarkeep	ok	green	red	red	latent
+taproom	SetPrice	ok	green	green	green	green
