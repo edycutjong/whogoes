@@ -65,6 +65,7 @@ type Audit struct {
 
 // Demo is the curator's snapshot of one free-pint lure signature.
 type Demo struct {
+	Lane        string // chain id the signature was sent on (= the registry's chain)
 	Token       string
 	Lure        string
 	Height      int64
@@ -138,12 +139,13 @@ func AddCurator(cur realm, a address) {
 
 // RecordDemo stores the free-pint signature (curator-only), so the home page
 // keeps the proof after any later reset of the token. Payload:
-// demo1|<token>|<lure>|<height>|<hash>|<adminBefore>|<adminAfter>
+// demo2|<lane>|<token>|<lure>|<height>|<hash>|<adminBefore>|<adminAfter>
+// The lane must be this chain and the height no later than this block.
 func RecordDemo(cur realm, payload string) {
 	if !curators.Has(string(cur.Previous().Address())) {
 		panic("refused: not a curator")
 	}
-	demo = parseDemo(payload)
+	demo = parseDemo(payload, runtime.ChainID(), runtime.ChainHeight())
 	demo.FiledAt = runtime.ChainHeight()
 }
 

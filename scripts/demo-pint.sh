@@ -50,7 +50,7 @@ addr() { grep -o 'g1[0-9a-z]\{38\}' <<<"$1" | head -1; }
 b=$(addr "$before"); a=$(addr "$after")
 echo "admin before: $b · after: $a · owner ClaimPint $ok at $h2 ($x2) · stranger ClaimPint $bad"
 [ "$ok" = ok ] && [ "$bad" = fail ] && [ "$b" = "$OWN" ] && [ "$a" = "$ATK" ] || { echo "demo did not behave as expected" >&2; exit 1; }
-call record-demo wgt-deployer "$REG" RecordDemo "demo1|$TOKEN|$LURE|$h2|$x2|$b|$a"
+call record-demo wgt-deployer "$REG" RecordDemo "demo2|$CHAIN|$TOKEN|$LURE|$h2|$x2|$b|$a"
 q vm/qrender "$REG:" > "$OUT/registry-home-after.txt"
 grep -q 'the matrix was red before anyone signed the lure' "$OUT/registry-home-after.txt" \
   && echo "registry: filed height H1 < demo height H2 ($h2)" | tee "$OUT/h1-lt-h2.txt" \

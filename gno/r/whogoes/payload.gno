@@ -337,23 +337,28 @@ func closeRow(r *Row, lane string, n int) {
 	}
 }
 
-func parseDemo(payload string) *Demo {
+func parseDemo(payload string, chainID string, height int64) *Demo {
 	f := strings.Split(payload, "|")
-	if len(f) != 7 || f[0] != "demo1" {
-		panic("demo payload must be demo1|token|lure|height|hash|adminBefore|adminAfter")
+	if len(f) != 8 || f[0] != "demo2" {
+		panic("demo payload must be demo2|lane|token|lure|height|hash|adminBefore|adminAfter")
 	}
-	h, err := strconv.ParseInt(f[3], 10, 64)
-	if err != nil || h <= 0 {
-		panic("demo height must be a positive integer")
+	if f[1] != chainID {
+		// the signature's hash and height are only meaningful on the chain that
+		// holds them: a local-lane demo never renders as an onyx-1 link
+		panic("demo lane " + f[1] + " is not this chain (" + chainID + ")")
 	}
-	if !isRealmPath(f[1]) || !isRealmPath(f[2]) || !isHash(f[4]) {
+	h, err := strconv.ParseInt(f[4], 10, 64)
+	if err != nil || h <= 0 || h > height {
+		panic("demo height must be a positive integer no later than this block")
+	}
+	if !isRealmPath(f[2]) || !isRealmPath(f[3]) || !isHash(f[5]) {
 		panic("demo token/lure must be realm paths and the hash 44-char base64")
 	}
-	b, a := address(f[5]), address(f[6])
+	b, a := address(f[6]), address(f[7])
 	if !b.IsValid() || !a.IsValid() {
 		panic("demo admins must be valid addresses")
 	}
-	return &Demo{Token: f[1], Lure: f[2], Height: h, Hash: f[4], AdminBefore: b, AdminAfter: a}
+	return &Demo{Lane: f[1], Token: f[2], Lure: f[3], Height: h, Hash: f[5], AdminBefore: b, AdminAfter: a}
 }
 
 // textC is text when check is set, else a plain decode of an already validated field.

@@ -301,3 +301,22 @@ func TestRulesNameEveryState(t *testing.T) {
 		}
 	}
 }
+
+// A demo signature is pinned to the registry's chain and to a height it has
+// already reached: a local-lane hash never renders as an onyx-1 link (a2a r03).
+func TestDemoLaneAndHeight(t *testing.T) {
+	const tail = "|gno.land/r/a/tok|gno.land/r/b/lure|50|kmf2EYZDsPEWgcrTx+zCfLM+tt6b7WsQ/0HUusm9r+I=|g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd|g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd"
+	if d := parseDemo("demo2|dev"+tail, "dev", 60); d.Lane != "dev" || d.Height != 50 {
+		t.Errorf("valid demo parsed as %+v", d)
+	}
+	cases := []struct{ name, payload, chain string; height int64; want string }{
+		{"local demo on onyx-1", "demo2|dev" + tail, "onyx-1", 60, "demo lane dev is not this chain (onyx-1)"},
+		{"future height", "demo2|dev" + tail, "dev", 49, "no later than this block"},
+		{"old format", "demo1" + tail, "dev", 60, "demo payload must be demo2"},
+	}
+	for _, c := range cases {
+		if got := mustPanic(func() { parseDemo(c.payload, c.chain, c.height) }); !strings.Contains(got, c.want) {
+			t.Errorf("%s: panic %q, want %q", c.name, got, c.want)
+		}
+	}
+}

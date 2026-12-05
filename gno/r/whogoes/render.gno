@@ -1,7 +1,6 @@
 package whogoes
 
 import (
-	"chain/runtime"
 	"net/url"
 	"strconv"
 	"strings"
@@ -521,7 +520,7 @@ func home() string {
 		b.WriteString("## The free pint\n\n")
 		b.WriteString("`owner → " + shortName(demo.Lure) + ".ClaimPint → " + shortName(demo.Token) + ".SetAdmin(attacker)`\n\n")
 		b.WriteString("| | admin |\n|---|---|\n| before the signature | `" + string(demo.AdminBefore) + "` |\n| after (height " + strconv.FormatInt(demo.Height, 10) + ") | `" + string(demo.AdminAfter) + "` |\n\n")
-		b.WriteString("The owner signed one tx on a stranger's tavern page — " + hashLink(runtime.ChainID(), demo.Hash) + " — and lost admin. ")
+		b.WriteString("The owner signed one tx on a stranger's tavern page — " + hashLink(demo.Lane, demo.Hash) + " — and lost admin. ")
 		b.WriteString("Snapshot recorded by the curator at height " + strconv.FormatInt(demo.FiledAt, 10) + ", so it survives any later reset of the token. ")
 		b.WriteString("Live state: [the token](/" + strings.TrimPrefix(demo.Token, "gno.land/") + ") · [the Crooked Latch](/" + strings.TrimPrefix(demo.Lure, "gno.land/") + ")\n\n")
 		b.WriteString("```\ngnokey maketx call \\\n  -pkgpath " + demo.Lure + " \\\n  -func ClaimPint … <the token admin's key>\n```\n\n")

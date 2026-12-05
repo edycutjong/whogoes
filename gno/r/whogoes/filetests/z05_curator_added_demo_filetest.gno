@@ -46,8 +46,8 @@ func main(cur realm) {
 	bump(1)
 	id := whogoes.FileAudit(cross(cur), payload)
 	testing.SetRealm(testing.NewUserRealm(deployer))
-	bump(5)
-	whogoes.RecordDemo(cross(cur), "demo1|gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken|gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/freepint|9999|kmf2EYZDsPEWgcrTx+zCfLM+tt6b7WsQ/0HUusm9r+I=|"+string(owner)+"|"+string(attacker))
+	bump(9999) // the demo height (9999) must be no later than this block
+	whogoes.RecordDemo(cross(cur), "demo2|dev|gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken|gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/freepint|9999|kmf2EYZDsPEWgcrTx+zCfLM+tt6b7WsQ/0HUusm9r+I=|"+string(owner)+"|"+string(attacker))
 	home := whogoes.Render("")
 	println(id, strings.Contains(home, ":a/1)"), strings.Contains(home, "## The free pint"))
 	println(strings.Contains(home, "< demo signature at height **9999**"), strings.Contains(home, "the matrix was red before anyone signed the lure"))
