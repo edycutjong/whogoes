@@ -79,6 +79,7 @@ var (
 	admin    = address("g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94") // wgt-deployer
 	curators = avl.NewTree()                                         // address → true
 	audits   = avl.NewTree()                                         // zero-padded id → *Audit
+	curated  = avl.NewTree()                                         // zero-padded id → *Audit, curator filings only: the home page walks this, so community filings can never raise its gas
 	latest   = avl.NewTree()                                         // target → latest curated id
 	lastID   uint64
 	nCurated int
@@ -102,8 +103,8 @@ func idKey(id uint64) string {
 func FileAudit(cur realm, payload string) uint64 {
 	filer := cur.Previous().Address()
 	a := parse(payload, runtime.ChainID())
-	curated := curators.Has(string(filer))
-	if !curated {
+	isCurated := curators.Has(string(filer))
+	if !isCurated {
 		for _, r := range a.Rows {
 			if r.Note != "" {
 				panic("payload: N lines (open-row notes) are curator-only")
@@ -117,11 +118,12 @@ func FileAudit(cur realm, payload string) uint64 {
 	lastID++
 	a.ID = lastID
 	a.Filer = filer
-	a.Curated = curated
+	a.Curated = isCurated
 	a.Height = runtime.ChainHeight()
 	audits.Set(idKey(a.ID), a)
-	if curated {
+	if isCurated {
 		nCurated++
+		curated.Set(idKey(a.ID), a)
 		latest.Set(a.Target, a.ID)
 	}
 	return a.ID

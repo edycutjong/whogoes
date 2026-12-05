@@ -459,9 +459,9 @@ func featured() (*Audit, *Row) {
 		}
 	}
 	var fa *Audit
-	audits.ReverseIterate("", "", func(_ string, v any) bool {
+	curated.ReverseIterate("", "", func(_ string, v any) bool {
 		a := v.(*Audit)
-		if a.Curated && a.Red > 0 {
+		if a.Red > 0 {
 			fa = a
 			return true
 		}
@@ -530,17 +530,14 @@ func home() string {
 		b.WriteString("```\ngnokey maketx call \\\n  -pkgpath " + demo.Lure + " \\\n  -func ClaimPint … <the token admin's key>\n```\n\n")
 	}
 	seeded, self, third := 0, 0, 0
-	audits.Iterate("", "", func(_ string, v any) bool {
-		x := v.(*Audit)
-		if x.Curated {
-			switch x.Kind {
-			case "seeded":
-				seeded++
-			case "self":
-				self++
-			default:
-				third++
-			}
+	curated.Iterate("", "", func(_ string, v any) bool {
+		switch v.(*Audit).Kind {
+		case "seeded":
+			seeded++
+		case "self":
+			self++
+		default:
+			third++
 		}
 		return false
 	})
@@ -550,11 +547,8 @@ func home() string {
 		b.WriteString(coverage + "\n\n")
 	}
 	// a list, not a table: one line per audit reads at 390 px too
-	audits.ReverseIterate("", "", func(_ string, v any) bool {
+	curated.ReverseIterate("", "", func(_ string, v any) bool {
 		x := v.(*Audit)
-		if !x.Curated {
-			return false
-		}
 		red, green, blocked, open, grey := x.Red, x.Green, x.Blocked, x.Open, x.Grey
 		ids := strconv.FormatUint(x.ID, 10)
 		b.WriteString("- **[" + shortName(x.Target) + "](" + link("a/"+ids) + ")** · audit " + ids + " · " + strconv.Itoa(x.NRows) + " fn — ▲ " + strconv.Itoa(red) +
