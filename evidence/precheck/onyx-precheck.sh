@@ -10,7 +10,7 @@ GNOHOME=${GNOHOME:-$HOME/.config/gno/trespass}
 DEP=g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94
 T=gno.land/r/$DEP/wgtpre/target
 bal=$(gnokey query bank/balances/$DEP -remote $RPC | sed -n 's/^data: "\([0-9]*\)ugnot"/\1/p')
-[ "${bal:-0}" -ge 40000000 ] || { echo "wgt-deployer has ${bal:-0}ugnot; needs >= 40 GNOT (faucet drip, HUMAN-TODO)"; exit 2; }
+[ "${bal:-0}" -ge 40000000 ] || { echo "wgt-deployer has ${bal:-0}ugnot; needs >= 40 GNOT (faucet drip)"; exit 2; }
 gnokey query vm/qpkgmeta_json -data "$T" -remote $RPC | grep -q '"status":"absent"' || { echo "$T already exists on onyx-1; bump the wgtpre path"; exit 3; }
 OUT="$HERE/onyx"; mkdir -p "$OUT/raw"
 for a in g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40 g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys; do

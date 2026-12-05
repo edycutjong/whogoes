@@ -1,0 +1,8 @@
+# Strongbox
+
+keeper: g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug
+
+box: 100
+
+motto: nothing gets out
+

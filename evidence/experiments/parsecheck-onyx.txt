@@ -1,0 +1,7 @@
+# go/parser check on live onyx-1 realms — 2026-12-05, read-only queries (vm/qfile, vm/qfuncs)
+# command: wgt parsecheck <12 pkgpaths> --lane onyx --save <kitchen dir>
+# The 12 paths are third-party realms sampled from onyx-1 (6 that import chain/runtime/unsafe, 6 that do not); per the
+# disclosure rule their paths and sources stay outside this repo. Counts only:
+packages=12 gno_files=26 failures=0
+# plus every .gno file in this repo (precheck fixtures, p/whogoes + filetests, guard test realms, samples):
+# go test ./internal/analyze -run TestParsesRepoGno (count printed with -v)

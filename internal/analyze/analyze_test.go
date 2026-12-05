@@ -78,7 +78,7 @@ func Render(p string) string { return "" }
 	}
 }
 
-// architecture.md [verify P1a]: go/parser parses every gno fixture in this
+// go/parser parses every gno fixture in this
 // repo (the P0a precheck realms, the guard package and its filetests, the
 // samples, the guard test realms).
 func TestParsesRepoGno(t *testing.T) {

@@ -28,7 +28,7 @@ if [ "$LANE" = onyx ]; then
     || { echo "lint/test failed: not broadcasting to Onyx" >&2; exit 1; }
   bal=$(gnokey query "bank/balances/$DEP" -remote "$RPC" 2>&1 | sed -n 's/^data: "\(.*\)ugnot"$/\1/p')
   echo "wgt-deployer balance: ${bal:-0} ugnot"
-  [ "${bal:-0}" -ge 8000000 ] || { echo "wgt-deployer needs >= 8 GNOT on onyx-1 (HUMAN-TODO #2 faucet drip)" >&2; exit 3; }
+  [ "${bal:-0}" -ge 8000000 ] || { echo "wgt-deployer needs >= 8 GNOT on onyx-1 (testnet faucet)" >&2; exit 3; }
 fi
 
 wait_live() {

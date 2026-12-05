@@ -156,8 +156,9 @@ func (c *Client) Tx(key lane.Key, args []string, tail ...string) (Receipt, error
 	cmd.Stdin = bytes.NewReader(pw)
 	out, _ := cmd.CombinedOutput()
 	shown := redactHome(strings.Join(append([]string{"gnokey"}, full...), " "), c.Home)
-	r := ParseReceipt(string(out))
-	r.Raw = "# " + shown + "\n" + string(out)
+	text := redactHome(string(out), c.Home) // VM stack traces carry local paths
+	r := ParseReceipt(text)
+	r.Raw = "# " + shown + "\n" + text
 	r.Cmd, r.Lane, r.Key, r.Signer = shown, c.Lane.Name, key.Name, key.Address
 	if r.Hash == "" && !r.OK {
 		return r, fmt.Errorf("tx not broadcast (%s): %s", key.Name, lastLines(string(out), 6))

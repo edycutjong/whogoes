@@ -357,7 +357,7 @@ func cmdAnalyze(args []string) error {
 }
 
 // cmdParsecheck fetches packages read-only and parses every .gno file with
-// go/parser (architecture.md [verify P1a]). Sources go to --save, which must
+// go/parser. Sources go to --save, which must
 // be outside the public repo (third-party code is never committed).
 func cmdParsecheck(args []string) error {
 	fs := flag.NewFlagSet("parsecheck", flag.ExitOnError)

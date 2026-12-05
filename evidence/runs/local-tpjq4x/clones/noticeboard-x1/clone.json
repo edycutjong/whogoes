@@ -1,0 +1,104 @@
+{
+  "schema": "wgt.clone/1",
+  "lane": "local",
+  "run": "tpjq4x",
+  "n": 1,
+  "target": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard",
+  "target_source_sha256": "b4e2a08854eab816420c7f811f67c98ddfc491611b2d2fd434ad25474eb36553",
+  "target_owned": true,
+  "clone_path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjq4xx1/noticeboard",
+  "clone_source_sha256": "aef5c420a0de5c916b939b19450377f230c4ae07ec37c0db9dd6cd06cac1f038",
+  "status": "live",
+  "rewrite": {
+    "rewrites": [
+      {
+        "file": "gnomod.toml",
+        "line": 1,
+        "kind": "module",
+        "from": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard",
+        "to": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjq4xx1/noticeboard",
+        "old_line": "module = \"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard\"",
+        "new_line": "module = \"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjq4xx1/noticeboard\""
+      },
+      {
+        "file": "gnomod.toml",
+        "line": 4,
+        "kind": "addpkg-metadata",
+        "from": "[addpkg]\n  creator = \"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\"\n  height = 9",
+        "to": "",
+        "old_line": "[addpkg]\n  creator = \"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\"\n  height = 9\n",
+        "new_line": ""
+      }
+    ],
+    "address_literals": null,
+    "ambiguous_identity": false,
+    "package": "noticeboard",
+    "old_module": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard",
+    "new_module": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjq4xx1/noticeboard",
+    "original_creator": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94"
+  },
+  "analysis": {
+    "package": "noticeboard",
+    "imports": null,
+    "rows": [
+      {
+        "name": "Post",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "s",
+            "type": "string"
+          }
+        ],
+        "line": 12,
+        "file": "noticeboard.gno"
+      }
+    ],
+    "getters": null,
+    "other_export": [
+      {
+        "name": "SetNotice",
+        "params": [
+          {
+            "name": "s",
+            "type": "string"
+          }
+        ],
+        "line": 20,
+        "file": "noticeboard.gno"
+      }
+    ],
+    "has_render": true
+  },
+  "refusal_sites": [
+    {
+      "func": "Post",
+      "file": "noticeboard.gno",
+      "line": 14,
+      "message": "post must be 1-140 bytes",
+      "kind": "precondition",
+      "why": "non-caller comparison; quantity check"
+    }
+  ],
+  "addpkg": {
+    "lane": "local",
+    "key": "wgt-owner",
+    "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+    "ok": true,
+    "tx_hash": "8gcz3/6gbVhPLkqdZ0xKTFpdSbcTUA9DtiE7C94jUSU=",
+    "height": 39,
+    "gas_wanted": 50000000,
+    "gas_used": 3585467,
+    "storage_delta_bytes": 4281,
+    "total_tx_cost": "478100ugnot",
+    "cmd": "gnokey maketx addpkg -pkgdir ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpjq4x/clones/noticeboard-x1/src -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjq4xx1/noticeboard -gas-fee 50000ugnot -gas-wanted 50000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner"
+  },
+  "live_status": "live",
+  "live_after_s": 0.050743583,
+  "readback_sha_match": true,
+  "render_sha256": "b59496f9f9b1b7421338bf5af99db878385817004e4e2f86e0430971309f967c",
+  "at": "2026-12-05T00:17:24Z"
+}

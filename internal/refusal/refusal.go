@@ -1,5 +1,5 @@
 // Package refusal decides, before any transaction, what kind of refusal each
-// panic(…) call site in a package is (spec.md "Refusal kind"):
+// panic(…) call site in a package is:
 //
 //   - identity: the branch that reaches the panic is decided by a caller
 //     predicate — a caller value (cur.Previous(), unsafe.OriginCaller(),

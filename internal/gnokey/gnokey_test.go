@@ -1,0 +1,33 @@
+package gnokey
+
+import (
+	"os"
+	"testing"
+)
+
+func read(t *testing.T, f string) string {
+	b, err := os.ReadFile("testdata/" + f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(b)
+}
+
+// Real receipts from the local lane: a p/whogoes refusal of a MsgRun, a
+// successful MsgCall, and the P0a origin-guard refusal.
+func TestParseReceipts(t *testing.T) {
+	r := ParseReceipt(read(t, "refused-guard.txt"))
+	if r.OK || r.Hash != "dPdHLTpZJgjJlgjB8+STGjZUqoYdcaAQ2fat8O7evrE=" || r.PanicMsg != "whogoes: refused: not a direct user call" ||
+		r.PanicFrame != "MustBeDirectUser at gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/whogoes.gno:68" || r.Height == 0 || r.GasUsed == 0 {
+		t.Errorf("guard refusal: %+v", r)
+	}
+	r = ParseReceipt(read(t, "ok-call.txt"))
+	if !r.OK || r.Hash != "O+jeWWfvS7tKKXZYKdG0t982d3b9JBiJumVfBzcxchk=" || r.PanicMsg != "" || r.Height == 0 {
+		t.Errorf("ok call: %+v", r)
+	}
+	r = ParseReceipt(read(t, "refused-origin.txt"))
+	if r.OK || r.PanicMsg != "unauthorized (origin)" || r.ErrorData != "unauthorized (origin)" ||
+		r.PanicFrame != "SetAdminOrigin at gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpre/target/target.gno:42" {
+		t.Errorf("origin refusal: %+v", r)
+	}
+}

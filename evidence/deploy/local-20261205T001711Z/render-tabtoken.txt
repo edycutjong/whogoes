@@ -1,0 +1,9 @@
+height: 0
+data: # Tab token
+
+admin: g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug
+
+minted: 0
+
+- g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug: 1000
+

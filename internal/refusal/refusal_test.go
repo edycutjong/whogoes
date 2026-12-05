@@ -26,7 +26,7 @@ var allowed = map[address]bool{}
 var _ = unsafe.OriginCaller
 `
 
-// A5 locked fixtures (spec.md "Refusal kind"): neither the classifier nor the
+// A5 locked fixtures: neither the classifier nor the
 // blind oracle may relabel these.
 func TestA5Locked(t *testing.T) {
 	cases := []struct{ name, body, want string }{
