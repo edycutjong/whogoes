@@ -42,6 +42,9 @@ func main(cur realm) {
 	}
 	println("stamps:", uses, "red ink:", red)
 	println(strings.Contains(whogoes.Render(""), ":a/1)"), strings.Contains(whogoes.Render("community"), ":a/1)"))
+	// a deep link to one row keeps the banner, and the refuser is marked as filed
+	row := whogoes.Render("a/1/f/SetAdmin")
+	println(strings.Contains(row, "results not reproduced by the curator"), strings.Contains(row, "refused by (as filed, not checked by the curator): `tabtoken.SetAdmin`"))
 }
 
 // Output:
@@ -49,3 +52,4 @@ func main(cur realm) {
 // true
 // stamps: 0 red ink: 0
 // false true
+// true true

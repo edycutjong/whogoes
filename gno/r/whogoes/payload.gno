@@ -319,6 +319,10 @@ func closeRow(r *Row, lane string, n int) {
 	if judged && r.Cells[0].State != "ok" {
 		fail(n, r.Func+": red, green, blocked and latent need the owner baseline (P5 ok)")
 	}
+	if judged && (r.Cells[1].State == "open" || r.Cells[2].State == "open-realm") {
+		// an open row has no owner-only gate to judge: its impostor cells are skip
+		fail(n, r.Func+": an open row carries no red, green, blocked or latent cell")
+	}
 	red := ""
 	for _, c := range r.Cells {
 		if c.State == "red" {

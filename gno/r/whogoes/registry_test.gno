@@ -147,6 +147,7 @@ func TestParseRejects(t *testing.T) {
 		{"grey unknown reason", replaceLine(tt, "X|P1|green", "X|P1|grey|"+b64("because")+"||||||"), "dev", "grey needs a known reason"},
 		{"unknown record", tt + "Z|1\n", "dev", "unknown record Z"},
 		{"note on a closed row", tt + "N|SetAdmin|" + b64("by design") + "\n", "dev", "notes attach to open rows only"},
+		{"open row with a red cell", replaceLine(tt, "X|P1|green", "X|P1|open|||dev|"+strings.Split(green, "|")[6]+"|"+strings.Split(green, "|")[7]+"||"), "dev", "an open row carries no red, green, blocked or latent cell"},
 	}
 	for _, tc := range cases {
 		got := mustPanic(func() { parse(tc.payload, tc.chain) })
@@ -204,7 +205,8 @@ func TestVerdictLine(t *testing.T) {
 		t.Errorf("taproom verdict %q", v)
 	}
 	nb := parse(payload_noticeboard, "dev")
-	if v := verdict(nb); !strings.HasPrefix(v, "Open to anyone: Post, SetNotice — intended?") {
+	// Post is open to a stranger's direct call; SetNotice only to a realm (borrow row)
+	if v := verdict(nb); !strings.HasPrefix(v, "Open to anyone: Post — intended? Open to any realm (writes state without crossing): SetNotice — intended?") {
 		t.Errorf("noticeboard verdict %q", v)
 	}
 }
@@ -274,5 +276,17 @@ func TestReasonIsNotMarkdown(t *testing.T) {
 	short := tableCell(tr.Cells[1])
 	if short != "□ BLOCKED" { // filed free text never reaches the table
 		t.Errorf("table cell not contained: %q", short)
+	}
+}
+
+// Every curated red count has a row to feature: redRow reads the cells, so the
+// home page never dereferences a missing row (a2a r03).
+func TestRedRowMatchesRedCount(t *testing.T) {
+	for _, p := range []string{payload_tabtoken, payload_taproom, payload_strongbox, payload_noticeboard, payload_ledgerbridge} {
+		a := parse(p, "dev")
+		red, _, _, _, _ := counts(a)
+		if (red > 0) != (redRow(a) != nil) {
+			t.Errorf("%s: red count %d but redRow %v", a.Target, red, redRow(a))
+		}
 	}
 }

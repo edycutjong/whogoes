@@ -186,14 +186,18 @@ func bucket(a *Audit, r *Row) string {
 }
 
 func verdict(a *Audit) string {
-	var open []string
+	var open, openRealm []string
 	n := map[string]int{}
 	latent := 0
 	for _, r := range a.Rows {
 		b := bucket(a, r)
 		n[b]++
 		if b == "open" {
-			open = append(open, r.Func)
+			if r.Cells[1].State == "open" { // P1: a stranger's direct MsgCall got in
+				open = append(open, r.Func)
+			} else { // P3 open-realm: a non-crossing writer any realm may call
+				openRealm = append(openRealm, r.Func)
+			}
 		}
 		if r.Cells[4].State == "latent" {
 			latent++ // counted on its own: a red row can also be latent
@@ -208,6 +212,9 @@ func verdict(a *Audit) string {
 	s := "Open to anyone: none."
 	if len(open) > 0 {
 		s = "Open to anyone: " + strings.Join(open, ", ") + " — intended?"
+	}
+	if len(openRealm) > 0 {
+		s += " Open to any realm (writes state without crossing): " + strings.Join(openRealm, ", ") + " — intended?"
 	}
 	s += " " + fn(n["red"]) + " let an impostor in."
 	if a.Lane == "dev" {
@@ -235,6 +242,12 @@ func counts(a *Audit) (red, green, blocked, open, grey int) {
 		}
 	}
 	return
+}
+
+// communityBanner heads every page of a non-curator filing (audit and row
+// pages alike), so a deep link never shows a stranger's cells without it.
+func communityBanner(a *Audit) string {
+	return "> **Filed by `" + string(a.Filer) + "` (signer verified by the chain) — results not reproduced by the curator.** No stamps, muted colours: the registry cannot verify a tx hash on chain, so it never vouches for a stranger's red.\n\n"
 }
 
 func filerLine(a *Audit) string {
@@ -272,7 +285,7 @@ func auditPage(ids string) string {
 	var b strings.Builder
 	b.WriteString("# Who goes there? · " + shortName(a.Target) + "\n\n`" + a.Target + "`\n\n")
 	if !a.Curated {
-		b.WriteString("> **Filed by `" + string(a.Filer) + "` (signer verified by the chain) — results not reproduced by the curator.** No stamps, muted colours: the registry cannot verify a tx hash on chain, so it never vouches for a stranger's red.\n\n")
+		b.WriteString(communityBanner(a))
 	}
 	b.WriteString("Audit " + strconv.FormatUint(a.ID, 10) + " · " + a.Lane + " · gno `" + a.Commit[:9] + "` · run `" + a.Run + "` · filed by " + filerLine(a) + " · height " + strconv.FormatInt(a.Height, 10) + "\n\n")
 	b.WriteString(laneNote(a))
@@ -390,6 +403,9 @@ func rowPage(ids, fn string) string {
 	}
 	var b strings.Builder
 	b.WriteString("# " + r.Func + " · who goes there?\n\n`" + r.Sig + "` in `" + a.Target + "` · [audit " + ids + "](" + link("a/"+ids) + ")\n\n")
+	if !a.Curated {
+		b.WriteString(communityBanner(a))
+	}
 	b.WriteString(laneNote(a))
 	b.WriteString("![gate ledger: " + r.Func + "](" + dataURI(ledger(a, r)) + ")\n\n")
 	if len(r.Effect) > 0 {
@@ -413,7 +429,11 @@ func rowPage(ids, fn string) string {
 			b.WriteString("- " + label + ": `" + c.Reason + "`\n")
 		}
 		if c.Refuser != "" {
-			b.WriteString("- refused by: `" + c.Refuser + "`\n")
+			if a.Curated {
+				b.WriteString("- refused by: `" + c.Refuser + "`\n")
+			} else {
+				b.WriteString("- refused by (as filed, not checked by the curator): `" + c.Refuser + "`\n")
+			}
 		}
 		for i, h := range c.Hashes {
 			b.WriteString("- entry: " + hashFull(a.Lane, h) + " on `" + c.Paths[i] + "`\n")
@@ -430,10 +450,8 @@ func featured() (*Audit, *Row) {
 	if demo != nil {
 		if a := get(Latest(demo.Token)); a != nil && a.Red > 0 {
 			a = full(a)
-			for _, r := range a.Rows {
-				if bucket(a, r) == "red" {
-					return a, r
-				}
+			if r := redRow(a); r != nil {
+				return a, r
 			}
 		}
 	}
@@ -450,13 +468,24 @@ func featured() (*Audit, *Row) {
 		return nil, nil
 	}
 	fa = full(fa)
-	var fr *Row
-	for _, r := range fa.Rows {
-		if fr == nil && bucket(fa, r) == "red" {
-			fr = r
+	if fr := redRow(fa); fr != nil {
+		return fa, fr
+	}
+	return nil, nil
+}
+
+// redRow is the first row with a red cell in a shown column (nil when none).
+// It reads the cells, not bucket(): the home page must never pick an audit
+// whose stored red count has no row to show.
+func redRow(a *Audit) *Row {
+	for _, r := range a.Rows {
+		for _, ci := range cellCols(a)[1:] {
+			if r.Cells[ci].State == "red" {
+				return r
+			}
 		}
 	}
-	return fa, fr
+	return nil
 }
 
 func home() string {
@@ -464,7 +493,7 @@ func home() string {
 	b.WriteString("# Who goes there?\n\n*" + tagline + "*\n\n")
 	b.WriteString("Every exported crossing function of a realm (and every exported function that writes realm state without crossing, marked open to any realm), called on sandbox clones — never on the original — by impostors: a stranger, a stranger through a hop realm, the owner lured through a hostile realm (and, on the local lane, a stranger's MsgRun script), each compared with the owner's own call. A cell is red only when the impostor reproduced the owner's effect on two fresh clones, with both tx hashes.\n\n")
 	a, r := featured()
-	if a != nil {
+	if a != nil && r != nil {
 		ids := strconv.FormatUint(a.ID, 10)
 		b.WriteString("## The gate let this one in\n\n")
 		b.WriteString(laneNote(a))

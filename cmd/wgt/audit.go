@@ -116,7 +116,7 @@ type Repro struct {
 }
 
 type auditor struct {
-	src *gnokey.Client // where the target's source is read from (default: the audit lane)
+	src      *gnokey.Client // where the target's source is read from (default: the audit lane)
 	c        *gnokey.Client
 	l        lane.Lane
 	run, dir string
@@ -856,11 +856,13 @@ func (a *auditor) attribute(r gnokey.Receipt, f analyze.Func, clone, via string)
 }
 
 func verdict(rows []RowRec) string {
-	var open, red, latent, green, blocked, grey []string
+	var open, openRealm, red, latent, green, blocked, grey []string
 	for _, r := range rows {
 		cells := r.Result.Cells
-		if cells[classify.P1].State == classify.Open || cells[classify.P3].State == classify.OpenRealm {
+		if cells[classify.P1].State == classify.Open {
 			open = append(open, r.Result.Func)
+		} else if cells[classify.P3].State == classify.OpenRealm {
+			openRealm = append(openRealm, r.Result.Func)
 		}
 		for _, p := range classify.Personas {
 			switch cells[p].State {
@@ -880,6 +882,9 @@ func verdict(rows []RowRec) string {
 	var parts []string
 	if len(open) > 0 {
 		parts = append(parts, "open to anyone: "+strings.Join(open, ", ")+" — intended?")
+	}
+	if len(openRealm) > 0 {
+		parts = append(parts, "open to any realm (non-crossing writer): "+strings.Join(openRealm, ", ")+" — intended?")
 	}
 	parts = append(parts, fmt.Sprintf("%d let in (red)", len(red)))
 	if len(latent) > 0 {
