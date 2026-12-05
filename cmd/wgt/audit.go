@@ -540,7 +540,10 @@ func (a *auditor) deploy(key lane.Key, role, path, forWhat string, files map[str
 	if err := fetch.WriteDir(dir, files); err != nil {
 		return inv, err
 	}
-	if role != "clone" || a.n <= 1 {
+	// keep the source of the first clone, every helper, and every FIXED clone
+	// (A10: the source behind each "fix verified" hash must be re-derivable)
+	keep := role != "clone" || a.n <= 1 || a.override != nil
+	if keep {
 		inv.Gen = gen
 	}
 	inv.CloneSHA = fetch.SourceSHA(files)
@@ -563,8 +566,8 @@ func (a *auditor) deploy(key lane.Key, role, path, forWhat string, files map[str
 	a.scrub(&r)
 	a.saveRaw(fmt.Sprintf("addpkg-%s", role), r)
 	inv.Hash, inv.Height, inv.GasUsed, inv.Storage = r.Hash, r.Height, r.GasUsed, r.StorageDelta
-	if role == "clone" && a.n > 1 {
-		os.RemoveAll(dir) // identical to the first clone except the module line (sha kept)
+	if !keep {
+		os.RemoveAll(dir) // an unmodified clone: identical to the first except the module line (sha kept)
 	}
 	if err != nil || !r.OK {
 		a.failStreak++
