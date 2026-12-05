@@ -4,7 +4,7 @@
   <p><em>Ironclad reads the code; Who Goes There calls it.</em></p>
   <img src="docs/assets/readme-hero.png" alt="Who Goes There — a function × persona matrix where the cell that lets a lured owner in is red, with the transaction hash that proves it" width="100%">
 
-  <p><strong>A Gno realm that trusts <code>unsafe.OriginCaller()</code> can be taken over by any realm its admin ever touches.</strong> <code>wgt audit</code> clones a realm into a sandbox, sends real transactions at every exported function as five personas (the owner's own call as baseline, plus four impostor paths), and files a <code>Render()</code> matrix where every red cell carries the two transaction hashes that prove it. Everything below ran on a local gnodev chain built from the Onyx commit; nothing is deployed on the Onyx testnet yet (see <a href="#%EF%B8%8F-live-deployment">Live Deployment</a>).</p>
+  <p><strong>A Gno realm that trusts <code>unsafe.OriginCaller()</code> can be taken over by any realm its admin ever touches.</strong> <code>wgt audit</code> clones a realm into a sandbox, sends real transactions at every exported crossing function as five personas (the owner's own call as baseline, plus four impostor paths), and files a <code>Render()</code> matrix where every red cell carries the two transaction hashes that prove it. Everything below ran on a local gnodev chain built from the Onyx commit; nothing is deployed on the Onyx testnet yet (see <a href="#%EF%B8%8F-live-deployment">Live Deployment</a>).</p>
 
   <br/>
 
@@ -56,7 +56,7 @@ Core named the first class itself: at the Onyx commit, `OriginCaller` lives in `
 1. reads the realm's source from chain (`vm/qfile`) and its typed ABI (`vm/qfuncs`);
 2. deploys an identical **clone under our sandbox namespace**, with hard-coded addresses rewritten to sandbox personas, every rewritten line reported;
 3. generates a hop realm and a hostile realm for that clone;
-4. sends **real transactions** at every exported function as five personas;
+4. sends **real transactions** at every exported crossing function as five personas;
 5. classifies each cell by comparing the persona's effect with the owner's own call;
 6. files the result in the registry realm `r/<ns>/whogoes`, whose `Render()` is the function × persona matrix, with a one-line fix per red cell.
 
@@ -118,7 +118,7 @@ The classifier is built on what the Onyx commit does, measured rather than assum
 
 **Landing page + pitch deck:** https://whogoes-ledger.vercel.app (static, on Vercel; the deck is at `/deck/`). The pages are in `site/`; their numbers and hashes come from `evidence/` and are local-lane hashes, like the rest of this repo.
 
-**Not on the Onyx testnet yet.** The Onyx faucet is behind a captcha and the deploy key is unfunded, so every transaction hash in this repo is from a **local gnodev chain built from the Onyx commit `296f29ac3`** (lane `local`) or its mirror on a second port (lane `mirror`, not Onyx). Hashes are tagged by lane and never mixed; `evidence/README.md` says which folder backs which claim. A local-lane hash is never shown as an Onyx hash.
+**Not on the Onyx testnet yet.** The Onyx faucet drip is a manual step that has not been done yet and the deploy key is unfunded, so every transaction hash in this repo is from a **local gnodev chain built from the Onyx commit `296f29ac3`** (lane `local`) or its mirror on a second port (lane `mirror`, not Onyx). Hashes are tagged by lane and never mixed; `evidence/README.md` says which folder backs which claim. A local-lane hash is never shown as an Onyx hash.
 
 What does touch onyx-1 today is read-only: `vm/qfile`, `vm/qfuncs`, `vm/qpkgmeta` and `/status` queries (source and ABI of real realms, block cadence ≈ 3.3 s, `evidence/precheck/onyx-block-time.txt`). The Onyx half is scripted and refuses to send anything before a balance preflight: `scripts/onyx-p1a.sh` then `scripts/registry-onyx.sh --plan evidence/runs/<local-run>`.
 
@@ -179,6 +179,7 @@ The sample matrix is committed in git before the first audit run and changed onl
 ```bash
 git clone https://github.com/edycutjong/whogoes && cd whogoes
 go build -o /tmp/wgtbin/wgt ./cmd/wgt           # the CLI
+go install ./cmd/wgt                            # or: put wgt on your $GOBIN
 scripts/registry-local.sh                       # clean chain → deploy → audit 5 samples → file → demo
 ```
 

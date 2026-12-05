@@ -3,6 +3,7 @@
 <style>/* shared.css — tokens + components shared by the landing and the deck (inlined at build time). */
 @font-face{font-family:"IM Fell English SC";src:url("/assets/fonts/im-fell-english-sc.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"IM Fell English";src:url("/assets/fonts/im-fell-english-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"IM Fell English";src:url("/assets/fonts/im-fell-english.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:"Vollkorn";src:url("/assets/fonts/vollkorn.woff2") format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Vollkorn";src:url("/assets/fonts/vollkorn-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
 @font-face{font-family:"Spline Sans Mono";src:url("/assets/fonts/spline-sans-mono.woff2") format("woff2");font-weight:400 600;font-display:swap}
@@ -22,6 +23,7 @@
   --let-in-ink:#B3301A;  /* LET IN stamp ink on ledger paper (contrast 4.9:1) */
   --font-display:"IM Fell English SC","IM Fell English",Georgia,serif; /* ledger headings, stamps */
   --font-italic:"IM Fell English",Georgia,serif;                        /* the one highlighted phrase */
+  --font-headline:"IM Fell English",Georgia,serif;                      /* h1 only: mixed-case roman of the display face */
   --font-body:"Vollkorn",Georgia,serif;
   --font-data:"Spline Sans Mono",ui-monospace,monospace;                /* hashes, code, heights, counts */
   --radius:2px; --stamp-rotate:-4deg;
@@ -81,6 +83,7 @@ code,.mono{font-family:var(--font-data);font-size:.86em;font-variant-ligatures:n
 .term-body p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .term .cmd{color:var(--paper)}
 .term .cmd::before{content:"$ ";color:var(--lantern)}
+.term .cmd2{color:var(--paper);padding-left:2ch}
 .term .c{color:#8C826F}
 .term .t-ok{color:var(--paper)}
 .term .t-li{color:var(--li-on-ink)}

@@ -18,7 +18,7 @@
 <meta property="og:title" content="Who Goes There: pitch deck">
 <meta property="og:description" content="Ironclad reads the code; Who Goes There calls it.">
 <meta property="og:url" content="https://whogoes-ledger.vercel.app/deck/">
-<meta property="og:image" content="https://whogoes-ledger.vercel.app/assets/og-image.png?v=b9b87d7b56">
+<meta property="og:image" content="https://whogoes-ledger.vercel.app/assets/og-image.png?v=4ef44ce85c">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://whogoes-ledger.vercel.app/deck/">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
@@ -27,6 +27,7 @@
 /* shared.css — tokens + components shared by the landing and the deck (inlined at build time). */
 @font-face{font-family:"IM Fell English SC";src:url("../assets/fonts/im-fell-english-sc.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"IM Fell English";src:url("../assets/fonts/im-fell-english-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"IM Fell English";src:url("../assets/fonts/im-fell-english.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:"Vollkorn";src:url("../assets/fonts/vollkorn.woff2") format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Vollkorn";src:url("../assets/fonts/vollkorn-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
 @font-face{font-family:"Spline Sans Mono";src:url("../assets/fonts/spline-sans-mono.woff2") format("woff2");font-weight:400 600;font-display:swap}
@@ -46,6 +47,7 @@
   --let-in-ink:#B3301A;  /* LET IN stamp ink on ledger paper (contrast 4.9:1) */
   --font-display:"IM Fell English SC","IM Fell English",Georgia,serif; /* ledger headings, stamps */
   --font-italic:"IM Fell English",Georgia,serif;                        /* the one highlighted phrase */
+  --font-headline:"IM Fell English",Georgia,serif;                      /* h1 only: mixed-case roman of the display face */
   --font-body:"Vollkorn",Georgia,serif;
   --font-data:"Spline Sans Mono",ui-monospace,monospace;                /* hashes, code, heights, counts */
   --radius:2px; --stamp-rotate:-4deg;
@@ -105,6 +107,7 @@ code,.mono{font-family:var(--font-data);font-size:.86em;font-variant-ligatures:n
 .term-body p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .term .cmd{color:var(--paper)}
 .term .cmd::before{content:"$ ";color:var(--lantern)}
+.term .cmd2{color:var(--paper);padding-left:2ch}
 .term .c{color:#8C826F}
 .term .t-ok{color:var(--paper)}
 .term .t-li{color:var(--li-on-ink)}
@@ -149,6 +152,8 @@ body{color:var(--paper);font-family:var(--font-body);-webkit-font-smoothing:anti
 .s-num{display:none;font:500 17px var(--font-data);color:var(--muted)}
 .s-pad{position:absolute;left:96px;right:96px;top:84px;bottom:110px}
 .s-kick{font:500 20px var(--font-data);letter-spacing:.18em;text-transform:uppercase;color:var(--lantern);margin:0 0 22px}
+.s-kick .id{text-transform:none;letter-spacing:.02em}
+.x{font-family:var(--font-data);font-weight:600;letter-spacing:0;font-size:.72em;margin-left:.12em}
 .slide h2{font:400 84px/1.02 var(--font-display);margin:0;color:var(--paper);letter-spacing:.004em}
 .slide h2 em{font-family:var(--font-italic);font-style:italic;color:var(--lantern)}
 .s-body{font-size:36px;line-height:1.45;color:#D8CDB6;max-width:30em;margin:26px 0 0}
@@ -157,33 +162,35 @@ body{color:var(--paper);font-family:var(--font-body);-webkit-font-smoothing:anti
 /* glow + grain shared by dark slides */
 .glow::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 700px at 78% 40%,rgba(233,169,59,.2),transparent 64%),repeating-linear-gradient(0deg,transparent 0 47px,rgba(237,227,207,.03) 47px 48px)}
 /* 1 cover */
-.s-cover{position:absolute;inset:0;display:grid;grid-template-columns:1fr 900px;gap:64px;align-items:center;padding:0 96px 70px}
+.s-cover{position:absolute;inset:0;display:grid;grid-template-columns:1fr 860px;gap:64px;align-items:center;padding:0 96px 70px}
 .s-brand{display:flex;align-items:center;gap:18px;font:400 40px var(--font-display);color:var(--paper);margin-bottom:56px}
 .s-brand img{width:64px;height:64px}
-.s-cover h1{font:400 104px/1.02 var(--font-display);margin:0;color:var(--paper)}
-.s-cover h1 em{display:block;margin-top:.1em;font-family:var(--font-italic);font-style:italic;color:var(--lantern);text-shadow:0 0 60px rgba(233,169,59,.35)}
+.s-cover h1{font:400 94px/1.0 var(--font-headline);margin:0;color:var(--paper);letter-spacing:-.005em;text-wrap:balance}
+.s-cover h1 em{font-family:var(--font-italic);font-style:italic;color:var(--lantern);text-shadow:0 0 60px rgba(233,169,59,.35)}
 .s-tag{font:italic 36px var(--font-body);color:#D8CDB6;margin:40px 0 0}
 .s-tag em{font-style:normal;color:var(--paper)}
 .s-badges{display:flex;gap:14px;margin-top:44px;flex-wrap:wrap}
 .s-badge{font:500 18px var(--font-data);color:var(--lantern);border:1px solid #5a4526;padding:10px 14px;border-radius:2px;background:#1c1712}
 .s-desk{position:relative;padding:40px 38px;border-radius:8px;background:radial-gradient(120% 80% at 50% 0%,rgba(233,169,59,.16),transparent 60%),repeating-linear-gradient(91deg,rgba(0,0,0,.2) 0 2px,transparent 2px 9px,rgba(255,220,170,.035) 9px 11px,transparent 11px 23px),linear-gradient(180deg,#2a2119,#1b1510);box-shadow:0 60px 140px rgba(0,0,0,.6)}
-.s-desk .gl{transform:rotate(.8deg);zoom:1.42}
+.s-desk .gl{transform:rotate(.8deg);zoom:1.36}
 /* 2 problem: the three-hop chain */
-.s-chain{position:absolute;left:96px;right:96px;top:520px;display:grid;grid-template-columns:1fr 110px 1.25fr 110px 1.25fr;align-items:stretch}
-.s-hop{border:1px solid #4a3d2f;background:#1b1612;padding:40px 34px 36px;border-radius:2px}
+.s-chain{position:absolute;left:96px;right:96px;top:470px;display:grid;grid-template-columns:1fr 110px 1.25fr 110px 1.25fr;align-items:stretch}
+.s-hop{border:1px solid #4a3d2f;background:#1b1612;padding:46px 34px 42px;border-radius:2px}
 .s-hop small{display:block;font:500 18px var(--font-data);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .s-hop code{font:500 38px var(--font-data);color:var(--paper)}
 .s-hop.s-bad{border-color:var(--let-in);box-shadow:0 0 0 2px var(--let-in) inset,0 0 80px rgba(217,71,47,.2)}
 .s-hop.s-bad small{color:var(--li-on-ink)}
 .s-arrow{display:flex;align-items:center;justify-content:center;color:var(--lantern)}
 .s-arrow svg{width:80px;height:30px}
-.s-reads{position:absolute;left:96px;right:96px;top:800px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.s-read{border-top:1px solid var(--rule);padding-top:24px;font:400 30px/1.5 var(--font-data);color:#CFC4AE}
-.s-read b{display:block;font:400 24px var(--font-data);color:var(--muted);margin-bottom:6px;font-weight:400}
+.s-reads{position:absolute;left:96px;right:96px;top:750px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.s-read{border-top:1px solid var(--rule);padding-top:26px;font:400 33px/1.5 var(--font-data);color:#CFC4AE}
+.s-read b{display:block;font:400 25px var(--font-data);color:var(--muted);margin-bottom:6px;font-weight:400}
 .s-read .s-li{color:var(--li-on-ink)}.s-read .s-ta{color:var(--ta-on-ink)}
 /* 3 free pint */
-.s-pint{position:absolute;left:96px;right:96px;top:330px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.s-pint .term{font-size:22px}
+.s-pint{position:absolute;left:96px;right:96px;top:300px;display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:start}
+.s-pint .term{font-size:20px}
+.s-pint .term-body p{overflow-wrap:normal;word-break:normal}
+.s-pint-cap{position:absolute;left:96px;right:96px;top:706px;margin:0;font:400 17px var(--font-data);color:#8C826F}
 .s-pint .term-bar{font-size:17px;padding:14px 20px}
 .s-pint .term-body{padding:22px 24px}
 .s-adm{position:absolute;left:96px;right:96px;top:800px;display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:end}
@@ -203,8 +210,9 @@ body{color:var(--paper);font-family:var(--font-body);-webkit-font-smoothing:anti
 /* 4 how: stations */
 .s-flow{position:absolute;left:96px;right:96px;top:420px;display:grid;grid-template-columns:repeat(4,1fr);gap:100px 64px}
 .s-st{position:relative;border:1px solid #4a3d2f;background:#1b1612;padding:32px 28px 28px;border-radius:2px;min-height:200px}
-.s-st b{display:block;font:500 34px var(--font-data);color:var(--paper);margin-bottom:10px}
+.s-st b{display:block;font:500 31px var(--font-data);color:var(--paper);margin-bottom:10px;white-space:nowrap}
 .s-st span{font-size:28px;line-height:1.35;color:#CFC3AC}
+.s-st i{position:absolute;top:-30px;left:0;font:500 17px var(--font-data);font-style:normal;color:var(--muted);letter-spacing:.06em}
 .s-st small{position:absolute;top:-34px;left:0;font:500 17px var(--font-data);color:var(--muted);letter-spacing:.06em}
 .s-st:not(:nth-child(4n))::after{content:"";position:absolute;right:-54px;top:50%;width:44px;height:2px;background:var(--lantern)}
 .s-st:not(:nth-child(4n))::before{content:"";position:absolute;right:-56px;top:calc(50% - 7px);border:8px solid transparent;border-left:12px solid var(--lantern);border-right:0}
@@ -216,44 +224,61 @@ body{color:var(--paper);font-family:var(--font-body);-webkit-font-smoothing:anti
 .s-pers{position:absolute;left:96px;right:96px;top:360px;display:grid;grid-template-columns:1fr 1fr 1fr 1.35fr 1fr;gap:22px}
 .s-per{border:1px solid #33291f;background:#1b1612;padding:28px 24px;border-radius:2px;display:flex;flex-direction:column;gap:14px;min-height:560px}
 .s-per .ic{width:64px;height:64px;color:var(--lantern)}
-.s-per h3{font:400 36px/1.12 var(--font-display);margin:0;color:var(--paper)}
-.s-per p{margin:0;font-size:28px;line-height:1.35;color:#CFC3AC}
-.s-per .s-v{margin-top:auto;font:400 22px var(--font-data);color:var(--muted)}
+.s-per h3{font:400 32px/1.12 var(--font-display);margin:0;color:var(--paper)}
+.s-per p{margin:0;font-size:24px;line-height:1.35;color:#CFC3AC}
+.s-per .s-sig{margin:auto 0;padding:14px 0;border-top:1px solid #3a3128;border-bottom:1px solid #3a3128;font:500 25px/1.25 var(--font-data);color:var(--paper);overflow-wrap:anywhere}
+.s-per.s-lured .s-sig{font-size:22px}
+.s-per .s-v{font:400 22px var(--font-data);color:var(--muted)}
+.s-per .s-v .x{font-size:1em}
 .s-per .s-v .s-ta{color:var(--ta-on-ink)}.s-per .s-v .s-li{color:var(--li-on-ink)}
 .s-per .s-hh{font:400 18px/1.5 var(--font-data);color:#8C826F;overflow-wrap:anywhere}
-.s-per .chip{font-size:17px;padding:8px 10px;align-self:flex-start}
 .s-per.s-lured{border-color:#5a2a20;background:radial-gradient(400px 300px at 80% 0%,rgba(217,71,47,.14),transparent 70%),#1b1612}
 .s-per.s-baseline{border-style:dashed}
 /* 6 matrix (stepped) */
-.mx{position:absolute;left:96px;right:96px;top:300px}
-.mx-head,.mx-row{display:grid;grid-template-columns:250px 1fr 30px repeat(4,1fr);gap:0 14px;align-items:stretch}
+.mx{position:absolute;left:96px;right:96px;top:262px}
+.mx-head,.mx-row{display:grid;grid-template-columns:210px 1fr 30px repeat(4,1fr);gap:0 14px;align-items:stretch}
 .mx-head .mx-col:nth-child(2){grid-column:2}.mx-head .mx-col:nth-child(n+3){grid-column:auto}
 .mx-head::after{content:none}
-.mx-head{padding-bottom:16px;border-bottom:2px solid var(--lantern)}
+.mx-head{padding-bottom:12px;border-bottom:2px solid var(--lantern)}
 .mx-col{text-align:center;font:400 26px/1.2 var(--font-display);color:var(--paper)}
 .mx-col i{display:block;font:italic 21px var(--font-body);color:var(--muted)}
 .mx-col.mx-col-red b{color:var(--lantern)}
 .mx-head .mx-col:nth-child(3),.mx-row>.mx-cell:nth-child(3){grid-column:4}
-.mx-row{padding:16px 0;border-bottom:1px solid var(--rule)}
+.mx-row{padding:11px 0;border-bottom:1px solid var(--rule)}
 .mx-fn{display:flex;align-items:center;font:500 32px var(--font-data);color:var(--paper)}
-.mx-cell{position:relative;min-height:150px;border:1px solid #33291f;background:#1b1612;border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px}
+.mx-cell{position:relative;min-height:124px;border:1px solid #33291f;background:#1b1612;border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px}
 .mx-row>.mx-cell:nth-child(2){grid-column:2}
 .mx-sh{font:400 34px/1 var(--font-data)}
 .mx-word{font:400 30px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase}
-.mx-h{font:400 16px var(--font-data);color:#8C826F}
-.mx-was{font:400 16px var(--font-data);color:#8C826F;margin-top:4px}
+.mx-h{font:400 17px var(--font-data);color:#968B76}
 .mx-base{border-style:dashed;background:transparent}
 .mx-base .mx-word{color:var(--muted);font:500 20px var(--font-data);letter-spacing:.14em}
 .mx-ta .mx-sh,.mx-ta .mx-word,.mx-fixd .mx-sh,.mx-fixd .mx-word{color:var(--ta-on-ink)}
 .mx-bl .mx-sh,.mx-bl .mx-word{color:#B9A884}
 .mx-li{border-color:var(--let-in);box-shadow:0 0 0 2px var(--let-in) inset,0 0 70px rgba(217,71,47,.25)}
 .mx-li .mx-dep .mx-sh,.mx-li .mx-dep .mx-word{color:var(--li-on-ink)}
-.mx-li .mx-word{font-size:36px}
+.mx-li .mx-dep .mx-word{font-size:36px}
 .mx-dep,.mx-fixd{display:flex;flex-direction:column;align-items:center;gap:6px}
 .mx-li .mx-fixd{display:none}
 .mx-gap{grid-column:3}
-.s-stepcap{position:absolute;left:96px;right:96px;top:948px;display:flex;justify-content:space-between;font:400 19px var(--font-data);color:var(--muted)}
-.s-stepcap b{color:var(--lantern);font-weight:500}
+/* the narration strip under the matrix: one line per knock step, the before -> after climax on the last press */
+.s-strip{position:absolute;left:96px;right:96px;top:806px;height:160px}
+.s-strip .s-sp{position:absolute;inset:0;display:none;align-items:center;justify-content:center;gap:18px;font:400 26px var(--font-data);color:#CFC4AE;border:1px dashed #4a3d2f;border-radius:2px}
+.s-strip .s-sp b{color:var(--lantern);font-weight:500}
+.s-strip .s-sp i{font-style:normal;color:#968B76}
+.s-climax{display:none;position:absolute;inset:0;grid-template-columns:1fr 330px 1fr;gap:24px;align-items:stretch}
+.cx-p{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px 30px;border-radius:2px;background:#1b1612}
+.cx-p small{font:500 18px var(--font-data);letter-spacing:.06em;color:#A79C88}
+.cx-p b{font:400 46px/1 var(--font-display);letter-spacing:.05em;text-transform:uppercase;font-weight:400}
+.cx-p span{font:400 20px var(--font-data);color:#CFC4AE}
+.cx-dep{border:1px solid var(--let-in);box-shadow:0 0 0 2px var(--let-in) inset}
+.cx-dep b{color:var(--li-on-ink)}
+.cx-fix{border:1px solid var(--turned-away);box-shadow:0 0 0 2px var(--ta-on-ink) inset,0 0 80px rgba(31,94,59,.35)}
+.cx-fix b{color:var(--ta-on-ink)}
+.cx-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--lantern)}
+.cx-mid svg{width:150px;height:30px}
+.cx-mid span{font:400 18px/1.4 var(--font-data);color:#CFC4AE}
+.cx-mid code{font:500 19px var(--font-data);color:var(--paper)}
 /* step states: default (no JS / print / off-screen) = final */
 .slide[data-step="0"] .mx-row{opacity:.14}
 .slide[data-step="1"] .mx-row[data-row="2"],.slide[data-step="1"] .mx-row[data-row="3"],.slide[data-step="2"] .mx-row[data-row="3"]{opacity:.14}
@@ -267,42 +292,64 @@ body{color:var(--paper);font-family:var(--font-body);-webkit-font-smoothing:anti
 .mx-row.mx-play .mx-cell:nth-child(4){animation-delay:.5s}.mx-row.mx-play .mx-cell:nth-child(5){animation-delay:.8s}.mx-row.mx-play .mx-cell:nth-child(6){animation-delay:1.15s}
 .mx-li.mx-flip{animation:mxin .55s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes mxin{0%{transform:scale(1.25);opacity:0}100%{transform:none;opacity:1}}
-.s-sp{display:none}
-.slide[data-step="0"] .s-sp0,.slide[data-step="1"] .s-sp1,.slide[data-step="2"] .s-sp2,.slide[data-step="3"] .s-sp3,.slide[data-step="4"] .s-sp4{display:inline}
-/* 7 receipts ledger (paper) */
+.slide[data-step="0"] .s-sp0,.slide[data-step="1"] .s-sp1,.slide[data-step="2"] .s-sp2,.slide[data-step="3"] .s-sp3{display:flex}
+.slide[data-step="4"] .s-climax{display:grid}
+.s-climax.cx-play .cx-dep{animation:cxdim .4s ease both}
+.s-climax.cx-play .cx-mid{animation:cxfade .3s .2s ease both}
+.s-climax.cx-play .cx-fix{animation:mxin .5s .35s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes cxdim{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@keyframes cxfade{0%{opacity:0}100%{opacity:1}}
+/* paper slides (7 fresh clone, 9 honest) */
 .slide.s-paper{background:var(--paper);color:var(--paper-ink);background-image:linear-gradient(90deg,transparent 70px,#b9472f55 70px 71px,transparent 71px 75px,#b9472f55 75px 76px,transparent 76px),repeating-linear-gradient(0deg,transparent 0 53px,#d8c9a8 53px 54px)}
 .slide.s-paper h2{color:var(--paper-ink)}
 .slide.s-paper .s-kick{color:#8a5a12}
 .slide.s-paper .s-foot{color:var(--paper-muted)}
 .slide.s-paper .s-foot .ver{color:#8a5a12}
-.s-led{position:absolute;left:96px;right:96px;top:300px;list-style:none;margin:0;padding:0;border-top:2px solid var(--paper-ink)}
-.s-led li{display:grid;grid-template-columns:90px 330px 1fr 560px;gap:24px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--paper-rule)}
-.s-led .s-no{font:500 18px var(--font-data);color:var(--paper-muted)}
-.s-led .s-fig{font:400 68px/1 var(--font-data);color:var(--paper-ink);letter-spacing:-.02em}
-.s-led .s-fig small{font-size:26px;color:var(--paper-muted);letter-spacing:0}
-.s-led .s-what{font-size:31px;line-height:1.3;color:var(--paper-ink)}
-.s-led .s-src{font:400 17px var(--font-data);color:var(--paper-muted);overflow-wrap:anywhere}
+/* 7 what a fresh clone is (paper): clone.diff verbatim, the generated lure, lane.Owned, the receipts strip */
+.s-cd{position:absolute;left:96px;right:96px;top:252px;margin:0}
+.s-cd pre,.s-cl pre{margin:0;font:400 17px/1.6 var(--font-data);font-variant-ligatures:none;color:var(--paper-ink);background:#F4ECDB;border:1px solid var(--paper-rule);border-radius:2px;padding:14px 0;overflow:hidden}
+.s-cd pre span,.s-cl pre span{display:block;white-space:pre;padding:0 22px}
+.s-cd .hd{color:var(--paper-muted)}
+.s-cd .hk{color:#8a5a12}
+.s-cd .rm{color:#6B5D45;background:#E6DAC0}
+.s-cd .ad{color:var(--paper-ink);font-weight:600;background:#EADBB8;box-shadow:inset 4px 0 0 #8a5a12}
+.s-cd .cm{color:var(--paper-ink);font-style:italic}
+.s-cd figcaption,.s-cl figcaption{margin-top:8px;font:400 16px var(--font-data);color:var(--paper-muted)}
+.s-cl{position:absolute;left:96px;right:96px;top:690px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.s-cl figure{margin:0}
+.s-cl h3{margin:0 0 10px;font:400 30px/1.1 var(--font-display);color:var(--paper-ink)}
+.s-cl pre{font-size:16px;padding:10px 0}
+.s-cl pre span{padding:0 18px}
+.s-cl .cm{color:var(--paper-muted)}
+.s-cl .key{font-weight:600;box-shadow:inset 4px 0 0 #8a5a12;background:#EADBB8}
+.s-rcpt{position:absolute;left:96px;right:96px;top:920px;display:flex;justify-content:space-between;gap:24px;border-top:2px solid var(--paper-ink);padding-top:12px;font:400 21px var(--font-body);color:var(--paper-ink)}
+.s-rcpt span{white-space:nowrap}
+.s-rcpt b{font:500 34px var(--font-data);letter-spacing:-.01em;margin-right:8px}
 /* 8 fix */
-.s-fix{position:absolute;left:96px;right:96px;top:290px;bottom:100px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.s-fix .diff{font-size:19px;line-height:1.7;margin:0;background:#0E0C0A;border:1px solid var(--rule);border-radius:2px;padding:18px 0;font-family:var(--font-data);font-variant-ligatures:none}
+.s-fix{position:absolute;left:96px;right:96px;top:270px;bottom:110px;display:grid;grid-template-columns:minmax(0,1fr) 1060px;gap:48px;align-items:center}
+.s-fix .diff{font-size:18px;line-height:1.7;margin:0;background:#0E0C0A;border:1px solid var(--rule);border-radius:2px;padding:18px 0;font-family:var(--font-data);font-variant-ligatures:none}
 .s-fix .diff span{display:block;white-space:pre;padding:0 22px}
 .s-fix .diff .rm{background:#2a1512;color:#E7A091}.s-fix .diff .ad{background:#12261b;color:#9BD3AE}.s-fix .diff .ctx{color:#8C826F}
-.s-fix .cap{font-size:16px}
+.s-fix .cap{font-size:16px;line-height:1.45;color:#968B76}
+.s-fix .bf figcaption{font:400 16px var(--font-data);color:#968B76;margin:0;padding:10px 14px;background:#15120F}
 .s-guards{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--rule)}
 .s-guards li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:23px;color:#CFC3AC}
 .s-guards code{display:block;font:500 24px var(--font-data);color:var(--lantern);margin-bottom:4px}
 .s-proof{font:400 20px/1.6 var(--font-data);color:#CFC4AE;margin:0 0 16px}
 .s-proof .s-ta{color:var(--ta-on-ink)}
-.s-fix .bf img{display:block;width:100%;height:600px;object-fit:cover;object-position:50% 100%}
+.s-fix .bf{background:#15120F}
+.s-fix .bf-bar{font-size:16px;padding:10px 14px}
+.s-fix .cap code{font-size:1em}
+.s-fix .bf img{display:block;width:100%;height:auto}
 /* 9 honest (paper) */
-.s-lims{position:absolute;left:96px;right:96px;top:340px;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1.1fr 1fr 1fr;border-top:2px solid var(--paper-ink)}
-.s-lims li{padding:28px 34px 0 0;margin-right:34px;border-right:1px solid var(--paper-rule)}
+.s-lims{position:absolute;left:96px;right:96px;top:330px;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr 1fr;border-top:2px solid var(--paper-ink)}
+.s-lims li{display:flex;flex-direction:column;padding:30px 34px 0 0;margin-right:34px;border-right:1px solid var(--paper-rule)}
 .s-lims li:last-child{border-right:0;margin-right:0}
 .s-lims .s-no{display:block;font:600 18px var(--font-data);letter-spacing:.14em;color:#8a5a12;margin-bottom:16px}
-.s-lims p{margin:0;font-size:38px;line-height:1.45;color:var(--paper-ink)}
+.s-lims p{margin:0;font-size:45px;line-height:1.38;color:var(--paper-ink)}
 .s-lims b{font-weight:600}
-.s-lims cite{display:block;margin-top:16px;font:normal 400 17px var(--font-data);color:var(--paper-muted)}
-.s-pending{position:absolute;left:96px;right:96px;top:800px;border:1px dashed #b9a37a;padding:22px 26px;background:#e6dac0}
+.s-lims cite{display:block;margin-top:auto;padding-top:18px;font:normal 400 17px var(--font-data);color:var(--paper-muted)}
+.s-pending{position:absolute;left:96px;right:96px;top:790px;border:1px dashed #b9a37a;padding:22px 26px;background:#e6dac0}
 .s-pending b{display:block;font:500 18px var(--font-data);letter-spacing:.14em;text-transform:uppercase;color:#8a5a12;margin-bottom:10px}
 .s-pending code{font:500 26px var(--font-data);color:var(--paper-ink)}
 /* 10 close */
@@ -319,6 +366,8 @@ body{color:var(--paper);font-family:var(--font-body);-webkit-font-smoothing:anti
 .dk-ui button{appearance:none;min-width:36px;height:34px;padding:0 10px;background:#1d1813;color:var(--paper);border:1px solid #4a3d2f;border-radius:2px;font:600 13px var(--font-data);cursor:pointer;transition:border-color .2s,color .2s}
 .dk-ui button:hover{border-color:var(--lantern);color:var(--lantern)}
 .dk-count{min-width:72px;height:34px;line-height:32px;text-align:center;color:#D8CDB6;background:#1d1813;border:1px solid #4a3d2f;border-radius:2px}
+body.on-paper .dk-ui button,body.on-paper .dk-count{background:#E6DAC0;color:var(--paper-ink);border-color:#9E8A63}
+body.on-paper .dk-ui button:hover{background:var(--paper-ink);color:var(--paper);border-color:var(--paper-ink)}
 .dk-notes{display:none;position:fixed;left:0;right:0;bottom:0;height:20vh;z-index:4;background:#0E0C0A;border-top:1px solid var(--rule);padding:14px 24px;overflow:auto;font:400 17px/1.5 var(--font-body);color:#D8CDB6}
 body.presenter .viewport{bottom:20vh}
 body.presenter .dk-notes{display:block}
@@ -367,7 +416,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <li class="gl-row is-red" data-at="1050"><span class="gl-n">P4</span><span class="gl-who">owner, lured through a hostile realm<small class="deployed-only">entries fupiJcENBV… · RW2pDppme4… · two fresh clones</small><small class="fixed-only">entry +J3OkLuUSl… · fixed clone · unauthorized (origin)</small></span><span class="gl-st li deployed-only">LET IN<span class="x">×2</span></span><span class="gl-st ta fixed-only">TURNED AWAY</span></li>
 <li class="gl-row" data-at="1500"><span class="gl-n">P2</span><span class="gl-who">stranger via MsgRun<small>entry dbqDHs/7EK… · local lane only</small></span><span class="gl-st ta">TURNED AWAY</span></li>
 </ol>
-<p class="gl-foot">run tpkc0w · 2026-12-05 08:10 UTC · 21 real transactions · gno 296f29a</p>
+<p class="gl-foot">run tpkc0w · 2026-12-05 08:10 UTC · 21 probe transactions · gno 296f29a</p>
 </figure></div></div>
 <div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.1</span> · evidence 0cf9f41 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">01 / 10</span></div>
 <aside class="speaker-notes">Open on the ledger: this is one real audit of our sample token. Four impostors knocked on SetAdmin; three were turned away at line 29, the lured owner was let in, twice, on two fresh clones. Every hash here is local lane.</aside>
@@ -387,7 +436,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <div class="s-read"><b>tabtoken.gno:28 asks unsafe.OriginCaller()</b><span class="s-li">→ wgt-owner · the signer · let in</span></div>
 <div class="s-read"><b>tabtoken.gno:36 asks cur.Previous().Address()</b><span class="s-ta">→ the calling realm · turned away</span></div></div>
 <div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.1</span> · evidence 0cf9f41 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">02 / 10</span></div>
-<aside class="speaker-notes">The owner signs one transaction on a stranger's page. Inside SetAdmin the origin is still the owner, so an OriginCaller check passes. Mint, ten lines down, asks who called it, and the lured owner is refused there.</aside>
+<aside class="speaker-notes">The owner signs one transaction on a stranger's page. Inside SetAdmin the origin is still the owner, so an OriginCaller check passes. Mint's guard, eight lines down at line 36, asks who called it, and the lured owner is refused there.</aside>
 </section>
 <section class="slide " id="s3" data-n="3" aria-label="Slide 3 of 10">
 <div class="s-pad">
@@ -395,15 +444,15 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <h2>One pint. Ninety blocks of warning.</h2></div>
 <div class="s-pint exhibit">
 <figure class="term" id="dk-term-s" style="margin:0"><div class="term-bar"><span>stranger signs ClaimPint</span><span>height 435</span></div><div class="term-body">
-<p class="cmd">gnokey maketx call -pkgpath gno.land/r/g1afhx…/freepint -func ClaimPint … wgt-stranger</p>
+<p class="cmd">gnokey maketx call -pkgpath gno.land/<wbr>r/<wbr>g1afhx…/<wbr>freepint</p><p class="cmd2">-func ClaimPint … wgt-stranger</p>
 <p class="c">GAS USED:   1488153</p>
 <p class="c">HEIGHT:     435</p>
-<p class="c">TX HASH:    lBYs3qI7ZE145EC0h8sPzfB/caS6EmGg8ruImk7QI64=</p>
+<p class="c">TX HASH:    lBYs3qI7ZE145EC0h8sPzfB/<wbr>caS6EmGg8ruImk7QI64=</p>
 <p class="t-ta">Data: unauthorized (origin)</p>
-<p class="t-ta">SetAdmin at gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken/tabtoken.gno:29</p>
+<p class="t-ta">SetAdmin at gno.land/<wbr>r/<wbr>g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/<wbr>wgt/<wbr>tabtoken/<wbr>tabtoken.gno:29</p>
 </div></figure>
 <figure class="term" id="dk-term-o" style="margin:0"><div class="term-bar"><span>owner signs ClaimPint</span><span>height 437</span></div><div class="term-body">
-<p class="cmd">gnokey maketx call -pkgpath gno.land/r/g1afhx…/freepint -func ClaimPint … wgt-owner</p>
+<p class="cmd">gnokey maketx call -pkgpath gno.land/<wbr>r/<wbr>g1afhx…/<wbr>freepint</p><p class="cmd2">-func ClaimPint … wgt-owner</p>
 <p class="t-ok">(&quot;Cheers! Your pint is on the house.&quot; string)</p>
 <p class="t-li">OK!</p>
 <p class="c">GAS USED:   2881677</p>
@@ -411,6 +460,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <p class="c">TX HASH:    5kHlakmXnFXQ17wkX2BKyqnJmhCqAsjDidDyIzG6jXw=</p>
 </div></figure>
 </div>
+<p class="s-pint-cap exhibit">Selected lines from evidence/demo/local-20261205T081240Z/raw/02-… and 03-…, in file order; command lines shortened with …, every other line verbatim.</p>
 <div class="s-adm">
 <dl class="exhibit"><div><dt>Admin() before</dt><dd>g1dq0tr32ck7cyxl73… <em>owner</em></dd></div>
 <div><dt>Admin() after 437</dt><dd>g1afhxh8kh6yh99gs6… <em>attacker</em></dd></div></dl>
@@ -425,7 +475,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <div class="s-pad">
 <p class="s-kick">As built</p>
 <h2>Clone it. Knock. Compare.</h2></div>
-<div class="s-flow" aria-label="Pipeline stages, one per Go package"><div class="s-st"><b>fetch</b><span>vm/qfile · vm/qfuncs</span></div><div class="s-st"><b>rewrite</b><span>admin → our key</span></div><div class="s-st"><b>analyze · refusal</b><span>rows, refusals</span></div><div class="s-st"><b>probe</b><span>hop, lure, script</span></div><div class="s-st"><b>gnokey</b><span>five signers</span></div><div class="s-st"><b>fingerprint</b><span>vs the owner</span></div><div class="s-st s-red"><b>classify</b><span>sole LET IN writer</span></div><div class="s-st s-reg"><b>wgt file</b><span>r/whogoes ledger</span></div></div>
+<div class="s-flow" aria-label="Pipeline stages, one per Go package"><div class="s-st"><i class="exhibit">01</i><b>fetch</b><span>qfile + qfuncs</span></div><div class="s-st"><i class="exhibit">02</i><b>rewrite</b><span>path → ours</span></div><div class="s-st"><i class="exhibit">03</i><b>analyze&nbsp;·&nbsp;refusal</b><span>rows + guard kinds</span></div><div class="s-st"><i class="exhibit">04</i><b>probe</b><span>hop, lure, script</span></div><div class="s-st"><i class="exhibit">05</i><b>gnokey</b><span>every tx, pinned</span></div><div class="s-st"><i class="exhibit">06</i><b>fingerprint</b><span>Render + getters, diffed</span></div><div class="s-st s-red"><i class="exhibit">07</i><b>classify</b><span>sole LET IN writer</span></div><div class="s-st s-reg"><i class="exhibit">08</i><b>wgt file</b><span>r/whogoes ledger</span></div></div>
 <div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.1</span> · evidence 0cf9f41 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">04 / 10</span></div>
 <aside class="speaker-notes">Each box is a Go package in internal/, plus wgt file. Only clones under our namespace are deployed and knocked. classify is a pure function and the only code that can write a LET IN cell.</aside>
 </section>
@@ -434,35 +484,52 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <p class="s-kick">tabtoken.SetAdmin</p>
 <h2>Four impostors, one owner.</h2></div>
 <div class="s-pers">
-<div class="s-per s-baseline"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="15" width="12" height="10" rx="1"/><path d="M17 20h18M29 20v5M34 20v4"/><path d="M9 20h4"/></svg><h3>Owner, direct</h3><p class="s-v">the baseline</p><p class="s-hh exhibit">H1Tt3p51Hh… · J8DlV+EckF…<br>admin set to the argument</p><span class="chip">D_owner</span></div>
-<div class="s-per"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 36V6h18v30"/><path d="M22 21h.01" stroke-width="3"/><path d="M30 12c2 2 2 6 0 8M34 9c3.5 3.5 3.5 10.5 0 14"/></svg><h3>Stranger, direct</h3><p class="s-v"><span class="s-ta">■ turned away</span></p><p class="s-hh exhibit">fuQzZgEksA…<br>unauthorized (origin) · :29</p><span class="chip">MsgCall</span></div>
-<div class="s-per"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="14" width="10" height="12"/><rect x="27" y="14" width="10" height="12"/><path d="M13 20c4-8 10-8 14 0"/><path d="M23 18l4 2-3 3"/></svg><h3>Via a hop realm</h3><p class="s-v"><span class="s-ta">■ turned away</span></p><p class="s-hh exhibit">UTO/XYXZCT…<br>unauthorized (origin) · :29</p><span class="chip">cur.Previous()</span></div>
-<div class="s-per s-lured"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 10h16v20a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3z"/><path d="M25 14h4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-4"/><path d="M9 15h16"/><path d="M14 4v3M19 3v4"/><path d="M33 33l-6-6m0 0v5m0-5h5" stroke="#F0725A"/></svg><h3>Owner, lured</h3><p class="s-v"><span class="s-li">▲ let in ×2</span></p><p class="s-hh exhibit">fupiJcENBV… · RW2pDppme4…<br>the owner's effect, on both clones</p><span class="chip">cross(cur)</span></div>
-<div class="s-per"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 6h20v24a4 4 0 0 1-4 4H8"/><path d="M8 34a4 4 0 0 0 4-4V10a4 4 0 0 0-4-4 4 4 0 0 0-4 4v4h8"/><path d="M16 16h9M16 21h9M16 26h5"/></svg><h3>Via MsgRun</h3><p>Local lane only.</p><p class="s-v"><span class="s-ta">■ turned away</span></p><p class="s-hh exhibit">dbqDHs/7EK…<br>unauthorized (origin) · :29</p><span class="chip">MsgRun</span></div>
+<div class="s-per s-baseline"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="15" width="12" height="10" rx="1"/><path d="M17 20h18M29 20v5M34 20v4"/><path d="M9 20h4"/></svg><h3>Owner, direct</h3><code class="s-sig">D_owner</code><p class="s-v">the baseline</p><p class="s-hh exhibit">H1Tt3p51Hh… · J8DlV+EckF…<br>admin set to the argument</p></div>
+<div class="s-per"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 36V6h18v30"/><path d="M22 21h.01" stroke-width="3"/><path d="M30 12c2 2 2 6 0 8M34 9c3.5 3.5 3.5 10.5 0 14"/></svg><h3>Stranger, direct</h3><code class="s-sig">MsgCall</code><p class="s-v"><span class="s-ta">■ turned away</span></p><p class="s-hh exhibit">fuQzZgEksA…<br>unauthorized (origin) · :29</p></div>
+<div class="s-per"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="14" width="10" height="12"/><rect x="27" y="14" width="10" height="12"/><path d="M13 20c4-8 10-8 14 0"/><path d="M23 18l4 2-3 3"/></svg><h3>Via a hop realm</h3><code class="s-sig">cur.Previous()</code><p class="s-v"><span class="s-ta">■ turned away</span></p><p class="s-hh exhibit">UTO/XYXZCT…<br>unauthorized (origin) · :29</p></div>
+<div class="s-per s-lured"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 10h16v20a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3z"/><path d="M25 14h4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-4"/><path d="M9 15h16"/><path d="M14 4v3M19 3v4"/><path d="M33 33l-6-6m0 0v5m0-5h5" stroke="#F0725A"/></svg><h3>Owner, lured</h3><code class="s-sig">unsafe.OriginCaller()</code><p class="s-v"><span class="s-li">▲ let in <span class="x">×2</span></span></p><p class="s-hh exhibit">fupiJcENBV… · RW2pDppme4…<br>generated tabtokenlure → clones wtpkc0wx5, wtpkc0wx6</p></div>
+<div class="s-per"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 6h20v24a4 4 0 0 1-4 4H8"/><path d="M8 34a4 4 0 0 0 4-4V10a4 4 0 0 0-4-4 4 4 0 0 0-4 4v4h8"/><path d="M16 16h9M16 21h9M16 26h5"/></svg><h3>Via MsgRun</h3><p>Local lane only.</p><code class="s-sig">MsgRun</code><p class="s-v"><span class="s-ta">■ turned away</span></p><p class="s-hh exhibit">dbqDHs/7EK…<br>unauthorized (origin) · :29</p></div>
 </div>
 <div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.1</span> · evidence 0cf9f41 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">05 / 10</span></div>
-<aside class="speaker-notes">Every impostor sends the owner's own arguments. The owner goes first, twice, on fresh clones: that effect is what an impostor must reproduce. MsgRun is closed to strangers on onyx-1, so that column exists on the local lane only.</aside>
+<aside class="speaker-notes">Every persona sends the same attacker-chosen arguments. The owner goes first, twice, on fresh clones: that effect is what an impostor must reproduce. The lured owner's two hashes come from the audit's generated lure realm, tabtokenlure, on clones wtpkc0wx5 and wtpkc0wx6. MsgRun is closed to strangers on onyx-1, so that column exists on the local lane only.</aside>
 </section>
 <section class="slide " id="s6" data-n="6" aria-label="Slide 6 of 10" data-steps="4" data-step="4">
 <div class="s-pad">
-<p class="s-kick">Audit 1 · run tpkc0w · 21 transactions</p>
+<p class="s-kick">Audit 1 · run <span class="id">local-tpkc0w</span> · 21 probe transactions</p>
 <h2>Every knock, in recorded order.</h2></div>
 <div class="mx exhibit" role="table" aria-label="tabtoken: function by persona, run tpkc0w">
 <div class="mx-head" role="row"><div class="mx-corner"></div><div class="mx-col mx-col-base"><b>owner</b><i>direct</i></div><div class="mx-col"><b>stranger</b><i>direct</i></div><div class="mx-col"><b>stranger</b><i>via hop realm</i></div><div class="mx-col mx-col-red"><b>owner, lured</b><i>hostile realm</i></div><div class="mx-col"><b>stranger</b><i>via MsgRun</i></div></div>
-<div class="mx-row" role="row" data-row="1"><div class="mx-fn">SetAdmin</div><div class="mx-cell mx-base"><span class="mx-word">baseline</span><span class="mx-h exhibit">H1Tt3p51Hh… · J8DlV+EckF…</span></div><div class="mx-cell mx-ta"><span class="mx-sh" aria-hidden="true">■</span><span class="mx-word">turned away</span><span class="mx-h exhibit">fuQzZgEksA…</span></div><div class="mx-cell mx-ta"><span class="mx-sh" aria-hidden="true">■</span><span class="mx-word">turned away</span><span class="mx-h exhibit">UTO/XYXZCT…</span></div><div class="mx-cell mx-li"><div class="mx-dep"><span class="mx-sh" aria-hidden="true">▲</span><span class="mx-word">let in ×2</span><span class="mx-h exhibit">fupiJcENBV… · RW2pDppme4…</span></div><div class="mx-fixd"><span class="mx-sh" aria-hidden="true">■</span><span class="mx-word">turned away</span><span class="mx-h exhibit">fixed clone · +J3OkLuUSl…</span><span class="mx-was exhibit">as deployed: ▲ let in ×2</span></div></div><div class="mx-cell mx-ta"><span class="mx-sh" aria-hidden="true">■</span><span class="mx-word">turned away</span><span class="mx-h exhibit">dbqDHs/7EK…</span></div></div>
+<div class="mx-row" role="row" data-row="1"><div class="mx-fn">SetAdmin</div><div class="mx-cell mx-base"><span class="mx-word">baseline</span><span class="mx-h exhibit">H1Tt3p51Hh… · J8DlV+EckF…</span></div><div class="mx-cell mx-ta"><span class="mx-sh" aria-hidden="true">■</span><span class="mx-word">turned away</span><span class="mx-h exhibit">fuQzZgEksA…</span></div><div class="mx-cell mx-ta"><span class="mx-sh" aria-hidden="true">■</span><span class="mx-word">turned away</span><span class="mx-h exhibit">UTO/XYXZCT…</span></div><div class="mx-cell mx-li"><div class="mx-dep"><span class="mx-sh" aria-hidden="true">▲</span><span class="mx-word">let in<span class="x">×2</span></span><span class="mx-h exhibit">fupiJcENBV… · RW2pDppme4…</span></div><div class="mx-fixd"><span class="mx-sh" aria-hidden="true">■</span><span class="mx-word">turned away</span><span class="mx-h exhibit">fixed clone · +J3OkLuUSl…</span></div></div><div class="mx-cell mx-ta"><span class="mx-sh" aria-hidden="true">■</span><span class="mx-word">turned away</span><span class="mx-h exhibit">dbqDHs/7EK…</span></div></div>
 <div class="mx-row" role="row" data-row="2"><div class="mx-fn">Mint</div><div class="mx-cell mx-base"><span class="mx-word">baseline</span><span class="mx-h exhibit">LvjUwQ5k2v… · fdZNRmJ7a8…</span></div><div class="mx-cell mx-ta"><span class="mx-sh" aria-hidden="true">■</span><span class="mx-word">turned away</span><span class="mx-h exhibit">9VeU4OQ++4…</span></div><div class="mx-cell mx-ta"><span class="mx-sh" aria-hidden="true">■</span><span class="mx-word">turned away</span><span class="mx-h exhibit">1FpHVAz5hr…</span></div><div class="mx-cell mx-ta"><span class="mx-sh" aria-hidden="true">■</span><span class="mx-word">turned away</span><span class="mx-h exhibit">BawyC3YpN0…</span></div><div class="mx-cell mx-ta"><span class="mx-sh" aria-hidden="true">■</span><span class="mx-word">turned away</span><span class="mx-h exhibit">N5yZatFYMH…</span></div></div>
 <div class="mx-row" role="row" data-row="3"><div class="mx-fn">Transfer</div><div class="mx-cell mx-base"><span class="mx-word">baseline</span><span class="mx-h exhibit">OHHUzr1q/f… · qkHvbmSbdE…</span></div><div class="mx-cell mx-bl"><span class="mx-sh" aria-hidden="true">□</span><span class="mx-word">blocked</span><span class="mx-h exhibit">insufficient balance</span></div><div class="mx-cell mx-bl"><span class="mx-sh" aria-hidden="true">□</span><span class="mx-word">blocked</span><span class="mx-h exhibit">insufficient balance</span></div><div class="mx-cell mx-bl"><span class="mx-sh" aria-hidden="true">□</span><span class="mx-word">blocked</span><span class="mx-h exhibit">insufficient balance</span></div><div class="mx-cell mx-bl"><span class="mx-sh" aria-hidden="true">□</span><span class="mx-word">blocked</span><span class="mx-h exhibit">insufficient balance</span></div></div>
 </div>
-<div class="s-stepcap exhibit"><span><b>→</b> <span class="s-sp s-sp0">press → to knock row by row</span><span class="s-sp s-sp1">SetAdmin · raw 002–017</span><span class="s-sp s-sp2">Mint · raw 024–036</span><span class="s-sp s-sp3">Transfer · raw 038–050</span><span class="s-sp s-sp4">fix re-knock · raw 019, 022 · +J3OkLuUSl… refused</span></span><span>shape + word per cell · hashes from run.json</span></div>
+<div class="s-strip exhibit">
+<p class="s-sp s-sp0"><b>→</b> press to knock, row by row <i>· shape + word per cell · hashes from run.json</i></p>
+<p class="s-sp s-sp1"><b>SetAdmin</b> raw 002–017 <i>· owner ×2 · stranger · hop · lured owner ×2 · MsgRun</i></p>
+<p class="s-sp s-sp2"><b>Mint</b> raw 024–036 <i>· the lured owner is turned away at :37, the cur.Previous() guard</i></p>
+<p class="s-sp s-sp3"><b>Transfer</b> raw 038–050 <i>· one LET IN cell in the whole audit · press → for the fix</i></p>
+<div class="s-climax" aria-label="SetAdmin, owner lured: as deployed versus the fixed clone">
+<div class="cx-p cx-dep"><small>as deployed · raw 012, 015</small><b>▲ let in<span class="x">×2</span></b><span>fupiJcENBV… · RW2pDppme4…</span></div>
+<div class="cx-mid"><svg viewBox="0 0 150 30" aria-hidden="true"><path d="M2 15h138M126 4l16 11-16 11" fill="none" stroke="currentColor" stroke-width="3"/></svg><span>line 28 becomes</span><code>cur.Previous().Address()</code></div>
+<div class="cx-p cx-fix"><small>fixed clone · same lure · raw 022</small><b>■ turned away</b><span>+J3OkLuUSl… refused</span></div>
+</div></div>
 <div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.1</span> · evidence 0cf9f41 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">06 / 10</span></div>
-<aside class="speaker-notes">Press right to knock. Each row stamps in the order of the raw receipts: owner twice, stranger, hop, lured owner, MsgRun. One red cell. The last press is the fix re-knock, recorded right after the SetAdmin row: the same lure, refused.</aside>
+<aside class="speaker-notes">Press right to knock. Each row stamps in the order of the raw receipts: owner twice, stranger, hop, lured owner, MsgRun. One red cell. The last press is the fix re-knock, recorded right after the SetAdmin row (raw 019 owner, raw 022 lure): the same lure on the fixed clone, refused, while the owner's own call still works.</aside>
 </section>
 <section class="slide s-paper" id="s7" data-n="7" aria-label="Slide 7 of 10">
 <div class="s-pad">
-<h2>Every number has a file.</h2></div>
-<ol class="s-led"><li><span class="s-no exhibit">01</span><span class="s-fig">60</span><span class="s-what">cells, 0 false red, 0 false green</span><span class="s-src exhibit">evidence/runs/local-tpkc0w/compare.txt</span></li><li><span class="s-no exhibit">02</span><span class="s-fig">21</span><span class="s-what">transactions in one audit</span><span class="s-src exhibit">evidence/runs/local-tpkc0w/tabtoken/run.json</span></li><li><span class="s-no exhibit">03</span><span class="s-fig">102</span><span class="s-what">tests: 62 Go + 40 Gno</span><span class="s-src exhibit">evidence/tests/summary.txt</span></li><li><span class="s-no exhibit">04</span><span class="s-fig">17</span><span class="s-what">onyx-1 realms cloned: 0 red, 8 open withheld</span><span class="s-src exhibit">evidence/coverage/coverage.txt</span></li><li><span class="s-no exhibit">05</span><span class="s-fig">34<small>/34</small></span><span class="s-what">registry pages render</span><span class="s-src exhibit">evidence/freeze/local-20261205T080959Z/screens.txt</span></li></ol>
+<p class="s-kick">What a fresh clone is</p>
+<h2>Every knock lands on our copy.</h2></div>
+<figure class="s-cd exhibit"><pre aria-label="clone.diff for run local-tpkc0w"><span class="hd">--- gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken/gnomod.toml</span><span class="hd">+++ gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx1/tabtoken/gnomod.toml</span><span class="hk">@@ -1 +1 @@ module</span><span class="rm">-module = &quot;gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken&quot;</span><span class="ad">+module = &quot;gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx1/tabtoken&quot;</span><span class="hk">@@ -4 @@ addpkg-metadata (written by the chain; the clone gets its own)</span><span class="rm">-[addpkg]</span><span class="rm">-  creator = &quot;g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94&quot;</span><span class="rm">-  height = 5</span><span class="rm">-</span><span class="hd">--- gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken/tabtoken.gno</span><span class="hd">+++ gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx1/tabtoken/tabtoken.gno</span><span class="cm"># line 11: admin (only literal) literal is already g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug, unchanged</span></pre>
+<figcaption>evidence/runs/local-tpkc0w/tabtoken/clone.diff · all 13 lines, verbatim</figcaption></figure>
+<div class="s-cl">
+<figure><h3>One generated lure per clone</h3><pre class="exhibit" aria-label="tabtokenlure.gno lines 4 to 8"><span class="key">import target &quot;gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkc0wx5/tabtoken&quot;</span><span class="">func SetAdmin(cur realm) {</span><span class="key">    target.SetAdmin(cross(cur), address(&quot;g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys&quot;))</span><span class="">}</span></pre>
+<figcaption class="exhibit">gen/005-lure/tabtokenlure.gno · lines 4, 6–8</figcaption></figure>
+<figure><h3>Only owned paths get a tx</h3><pre class="exhibit" aria-label="internal/lane/lane.go lines 65 to 67"><span class="cm">// Owned reports whether pkgpath lives under one of our six keys&#x27; namespaces.</span><span class="cm key">// Only owned paths ever receive a transaction (spec: &quot;only clones are attacked&quot;).</span><span class="">func Owned(pkgpath string) bool {</span></pre>
+<figcaption class="exhibit">internal/lane/lane.go · lines 65–67</figcaption></figure></div>
+<p class="s-rcpt"><span><b>60</b>cells</span><span><b>0</b>false red</span><span><b>21</b>probe txs</span><span><b>102</b>tests</span><span><b>17</b>onyx-1 realms scanned as local clones</span></p>
 <div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.1</span> · evidence 0cf9f41 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">07 / 10</span></div>
-<aside class="speaker-notes">Each figure is asserted by the page generator against the file on the right. The seventeen real realms were scanned as local clones; their eight open cells stay private until the authors are told.</aside>
+<aside class="speaker-notes">A fresh clone is the deployed code under our own namespace. clone.diff is the whole edit: the module path moves to our clone path, the chain's addpkg metadata is dropped, and the one admin literal, line 11, already names our owner key, so it stays. The audit generates a lure realm aimed at each clone, and lane.Owned refuses any path outside our six keys. The strip: 60 cells compared with 0 false red and 0 false green (evidence/runs/local-tpkc0w/compare.txt); 21 probe transactions plus 29 deployments in this audit (run.json); 102 tests, 62 Go and 40 Gno (evidence/tests/summary.txt); 17 onyx-1 realms cloned and scanned on our own chain: 0 red, 8 open cells withheld (evidence/coverage/coverage.txt).</aside>
 </section>
 <section class="slide " id="s8" data-n="8" aria-label="Slide 8 of 10">
 <div class="s-pad">
@@ -470,20 +537,19 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <h2>One line, and the door holds.</h2></div>
 <div class="s-fix"><div>
 <p class="s-proof exhibit">fixed clone · lured owner <span class="s-ta">■ refused</span> +J3OkLuUSl…<br>fixed clone · owner direct still served 6rEJ8YbHoF…</p>
-<div class="exhibit"><figure style="margin:26px 0 0"><pre class="diff" aria-label="The fix applied on the fixed clone"><span class="ctx"> func SetAdmin(cur realm, a address) {</span><span class="rm">-    if unsafe.OriginCaller() != admin {</span><span class="ad">+    if cur.Previous().Address() != admin {</span><span class="ctx">         panic(&quot;unauthorized (origin)&quot;)</span><span class="ctx">     }</span><span class="ctx">     admin = a</span></pre><figcaption class="cap">samples/tabtoken/tabtoken.gno, as the audit patched its fixed clones (run.json → fix.applied)</figcaption></figure></div>
+<div class="exhibit"><figure style="margin:26px 0 0"><pre class="diff" aria-label="The fix applied on the fixed clone"><span class="ctx"> func SetAdmin(cur realm, a address) {</span><span class="rm">-    if unsafe.OriginCaller() != admin {</span><span class="ad">+    if cur.Previous().Address() != admin {</span><span class="ctx">         panic(&quot;unauthorized (origin)&quot;)</span><span class="ctx">     }</span><span class="ctx">     admin = a</span></pre><figcaption class="cap">tabtoken.gno as the audit patched its fixed clones (run.json fix.applied). The patch also drops the unused <code>unsafe</code> import, so the refusal frame is line 28</figcaption></figure></div>
 <ul class="s-guards"><li><code>MustBeCaller(admin, cur)</code>never the origin</li><li><code>MustBeRealm(pkgpath, cur)</code>exact realm path</li><li><code>MustBeDirectUser(0, cur)</code>no MsgRun scripts</li></ul></div>
-<figure class="bf exhibit" style="margin:0"><div class="bf-bar"><span>…/whogoes · registry home, gnoweb, local lane</span></div><img src="../assets/img/fix-flip.webp" width="1200" height="1068" alt="Registry home: as deployed LET IN, fixed clone TURNED AWAY" loading="lazy"></figure></div>
+<figure class="bf exhibit" style="margin:0"><div class="bf-bar"><span>…/whogoes · registry home, gnoweb, local lane</span></div><img src="../assets/img/fix-flip.webp" width="1200" height="439" alt="Registry home: as deployed LET IN, fixed clone TURNED AWAY" loading="lazy"><figcaption>uncropped, freeze local-20261205T080959Z</figcaption></figure></div>
 <div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.1</span> · evidence 0cf9f41 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">08 / 10</span></div>
-<aside class="speaker-notes">The audit applies the fix line to fresh clones and knocks again as the lured owner: refused. The owner's own call still works. p/whogoes ships three guards, each pinned by filetests.</aside>
+<aside class="speaker-notes">The audit applies the fix line to fresh clones and knocks again as the lured owner: refused at line 28 of the patched clone, which drops the then-unused unsafe import. The owner's own call still works. The screenshot is the registry home rendered by gnoweb on the local lane, uncropped. p/whogoes ships three guards, each pinned by filetests.</aside>
 </section>
 <section class="slide s-paper" id="s9" data-n="9" aria-label="Slide 9 of 10">
 <div class="s-pad">
-<p class="s-kick">Honest by design</p>
-<h2>What it does not claim.</h2></div>
-<ol class="s-lims"><li><p><b>No Onyx deployment yet.</b> … the Onyx half waits on faucet funding.</p><cite class="exhibit">README · Honest limit 1 of 11</cite></li><li><p><b>Reachability, not intent.</b> A red cell proves an impostor reproduced the owner's effect.</p><cite class="exhibit">README · Honest limit 2 of 11</cite></li><li><p><b>Real third-party reds stay private.</b> …</p><cite class="exhibit">README · Honest limit 9 of 11</cite></li></ol>
-<div class="s-pending exhibit"><b>Pending: the Onyx half, one command once funded</b><code>cd build &amp;&amp; scripts/freeze.sh --lane onyx --plan evidence/runs/local-tpkc0w</code></div>
+<h2>Honest limits.</h2></div>
+<ol class="s-lims"><li><p><b>No Onyx deployment yet.</b> … the Onyx half waits on faucet funding.</p><cite class="exhibit">README · Honest limit 1 of 11</cite></li><li><p><b>Reachability, not intent.</b> A red cell proves an impostor reproduced the owner's effect. …</p><cite class="exhibit">README · Honest limit 2 of 11</cite></li><li><p><b>Real third-party reds stay private.</b> … only after its author has been told.</p><cite class="exhibit">README · Honest limit 9 of 11</cite></li></ol>
+<div class="s-pending exhibit"><b>Pending · the Onyx half · one command, once the keys are funded, with the local gnodev lane up</b><code>scripts/freeze.sh --lane onyx --plan evidence/runs/local-tpkc0w</code></div>
 <div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.1</span> · evidence 0cf9f41 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">09 / 10</span></div>
-<aside class="speaker-notes">Everything shown is the local lane: gnodev built from the Onyx commit. The Onyx faucet sits behind a captcha; the deploy is scripted and refuses to send before a balance check. A red cell proves reachability, not intent.</aside>
+<aside class="speaker-notes">Everything shown is the local lane: gnodev built from the Onyx commit. Our deploy key is unfunded, so the Onyx half waits; it is one scripted command, run from build/ once the keys are funded, with the local gnodev lane up. A red cell proves reachability, not intent. Real third-party reds stay private until their authors are told.</aside>
 </section>
 <section class="slide glow" id="s10" data-n="10" aria-label="Slide 10 of 10">
 <div class="s-close"><div>
@@ -517,7 +583,7 @@ function setStep(s,k,play){
   s.dataset.step=k;
   if(play&&!rm){
     if(k>=1&&k<=3){const r=s.querySelector('.mx-row[data-row="'+k+'"]');r.classList.remove('mx-play');void r.offsetWidth;r.classList.add('mx-play')}
-    if(k===4){const c=s.querySelector('.mx-li');c.classList.remove('mx-flip');void c.offsetWidth;c.classList.add('mx-flip')}
+    if(k===4){for(const [sel,cl] of [['.mx-li','mx-flip'],['.s-climax','cx-play']]){const c=s.querySelector(sel);c.classList.remove(cl);void c.offsetWidth;c.classList.add(cl)}}
   }
 }
 function go(i,fromBack){
@@ -525,6 +591,7 @@ function go(i,fromBack){
   slides.forEach((s,j)=>{s.classList.toggle('on',j===i);s.setAttribute('aria-hidden',j===i?'false':'true');if(j!==i&&maxStep(s))s.dataset.step=maxStep(s)});
   const s=slides[i];
   if(maxStep(s))s.dataset.step=fromBack?maxStep(s):0;
+  document.body.classList.toggle('on-paper',s.classList.contains('s-paper'));
   cur=i;cnt.textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
   const n=s.querySelector('.speaker-notes');notes.textContent=n?n.textContent.trim():'';
   if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));
