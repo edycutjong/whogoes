@@ -1,0 +1,15 @@
+# gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx2/whogoes -func AddCurator -gas-fee 30000ugnot -gas-wanted 30000000 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   5403789
+HEIGHT:     397
+STORAGE DELTA:  2047 bytes
+STORAGE FEE:    204700ugnot
+TOTAL TX COST:  234700ugnot
+EVENTS:     [{"bytes_delta":2047,"fee_delta":{"denom":"ugnot","amount":204700},"pkg_path":"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx2/whogoes"}]
+INFO:       
+TX HASH:    4DL32fh3uudh9ZIgYnF7LJ99hhWP5hoqYF7HxsDEPaI=

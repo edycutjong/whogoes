@@ -1,0 +1,1359 @@
+{
+  "schema": "wgt.run/1",
+  "lane": "local",
+  "chain_id": "dev",
+  "run": "tpkazds",
+  "target": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+  "target_source_sha256": "ac0f011478ea254d91180c7d6debc35fa5e3f86843872952057b6572a70f603f",
+  "target_gno_sha256": "007ac3947cd1cc532e2cc8d566ba46b3b669f063db3d715d5deb3b2eff4465ed",
+  "package": "whogoes",
+  "started": "2026-12-05T07:49:36Z",
+  "finished": "2026-12-05T07:49:55Z",
+  "status": "complete",
+  "msgrun_open": true,
+  "run_submitters": "null",
+  "rewrite": {
+    "rewrites": [
+      {
+        "file": "gnomod.toml",
+        "line": 1,
+        "kind": "module",
+        "from": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+        "to": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx1/whogoes",
+        "old_line": "module = \"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes\"",
+        "new_line": "module = \"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx1/whogoes\""
+      },
+      {
+        "file": "gnomod.toml",
+        "line": 4,
+        "kind": "addpkg-metadata",
+        "from": "[addpkg]\n  creator = \"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\"\n  height = 15",
+        "to": "",
+        "old_line": "[addpkg]\n  creator = \"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\"\n  height = 15\n",
+        "new_line": ""
+      },
+      {
+        "file": "registry.gno",
+        "line": 79,
+        "kind": "address",
+        "role": "admin (only literal)",
+        "from": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94",
+        "to": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+        "old_line": "\tadmin    = address(\"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\") // wgt-deployer",
+        "new_line": "\tadmin    = address(\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\") // wgt-deployer"
+      }
+    ],
+    "address_literals": [
+      "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94"
+    ],
+    "admin_literal": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94",
+    "ambiguous_identity": false,
+    "package": "whogoes",
+    "old_module": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+    "new_module": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx1/whogoes",
+    "original_creator": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94"
+  },
+  "analysis": {
+    "package": "whogoes",
+    "imports": [
+      {
+        "path": "net/url",
+        "name": "url",
+        "realm": false
+      },
+      {
+        "path": "strconv",
+        "name": "strconv",
+        "realm": false
+      },
+      {
+        "path": "strings",
+        "name": "strings",
+        "realm": false
+      },
+      {
+        "path": "encoding/base64",
+        "name": "base64",
+        "realm": false
+      },
+      {
+        "path": "strconv",
+        "name": "strconv",
+        "realm": false
+      },
+      {
+        "path": "strings",
+        "name": "strings",
+        "realm": false
+      },
+      {
+        "path": "chain/runtime",
+        "name": "runtime",
+        "realm": false
+      },
+      {
+        "path": "strconv",
+        "name": "strconv",
+        "realm": false
+      },
+      {
+        "path": "strings",
+        "name": "strings",
+        "realm": false
+      },
+      {
+        "path": "gno.land/p/nt/avl/v0",
+        "name": "v0",
+        "realm": false
+      },
+      {
+        "path": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+        "name": "guard",
+        "realm": false
+      },
+      {
+        "path": "net/url",
+        "name": "url",
+        "realm": false
+      },
+      {
+        "path": "strconv",
+        "name": "strconv",
+        "realm": false
+      },
+      {
+        "path": "strings",
+        "name": "strings",
+        "realm": false
+      },
+      {
+        "path": "encoding/base64",
+        "name": "base64",
+        "realm": false
+      },
+      {
+        "path": "strconv",
+        "name": "strconv",
+        "realm": false
+      },
+      {
+        "path": "strings",
+        "name": "strings",
+        "realm": false
+      }
+    ],
+    "rows": [
+      {
+        "name": "FileAudit",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "payload",
+            "type": "string"
+          }
+        ],
+        "results": [
+          "uint64"
+        ],
+        "writes": true,
+        "reach": [
+          "cell",
+          "cellCols",
+          "closeRow",
+          "counts",
+          "fail",
+          "idKey",
+          "isHash",
+          "isHex",
+          "isIdent",
+          "isPathChars",
+          "isRealmPath",
+          "isRefuser",
+          "isWord",
+          "parse",
+          "parseP",
+          "text",
+          "textC",
+          "want"
+        ],
+        "line": 103,
+        "file": "registry.gno"
+      },
+      {
+        "name": "AddCurator",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "a",
+            "type": "address"
+          }
+        ],
+        "writes": true,
+        "pkg_calls": [
+          "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes.MustBeCaller"
+        ],
+        "line": 134,
+        "file": "registry.gno"
+      },
+      {
+        "name": "RecordDemo",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "payload",
+            "type": "string"
+          }
+        ],
+        "writes": true,
+        "reach": [
+          "isHash",
+          "isPathChars",
+          "isRealmPath",
+          "parseDemo"
+        ],
+        "line": 146,
+        "file": "registry.gno"
+      },
+      {
+        "name": "RecordCoverage",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "payload",
+            "type": "string"
+          }
+        ],
+        "writes": true,
+        "reach": [
+          "fail",
+          "text"
+        ],
+        "line": 157,
+        "file": "registry.gno"
+      }
+    ],
+    "getters": [
+      {
+        "name": "Count",
+        "params": null,
+        "results": [
+          "int"
+        ],
+        "line": 188,
+        "file": "registry.gno"
+      },
+      {
+        "name": "IsCurator",
+        "params": [
+          {
+            "name": "a",
+            "type": "address"
+          }
+        ],
+        "results": [
+          "bool"
+        ],
+        "line": 185,
+        "file": "registry.gno"
+      }
+    ],
+    "other_export": [
+      {
+        "name": "Latest",
+        "params": [
+          {
+            "name": "target",
+            "type": "string"
+          }
+        ],
+        "results": [
+          "uint64"
+        ],
+        "line": 191,
+        "file": "registry.gno"
+      },
+      {
+        "name": "CellState",
+        "params": [
+          {
+            "name": "id",
+            "type": "uint64"
+          },
+          {
+            "name": "fn",
+            "type": "string"
+          },
+          {
+            "name": "persona",
+            "type": "string"
+          }
+        ],
+        "results": [
+          "string"
+        ],
+        "reach": [
+          "cell",
+          "closeRow",
+          "fail",
+          "full",
+          "get",
+          "idKey",
+          "isHash",
+          "isHex",
+          "isIdent",
+          "isPathChars",
+          "isRealmPath",
+          "isRefuser",
+          "isWord",
+          "parseP",
+          "text",
+          "textC",
+          "want"
+        ],
+        "line": 200,
+        "file": "registry.gno"
+      }
+    ],
+    "has_render": true
+  },
+  "refusal_sites": [
+    {
+      "func": "fail",
+      "file": "payload.gno",
+      "line": 56,
+      "message": "payload line ",
+      "prefix": true,
+      "kind": "unclassified",
+      "why": "unconditional panic"
+    },
+    {
+      "func": "parseP",
+      "file": "payload.gno",
+      "line": 65,
+      "message": "payload: too large",
+      "kind": "precondition",
+      "why": "quantity check"
+    },
+    {
+      "func": "parseDemo",
+      "file": "payload.gno",
+      "line": 349,
+      "message": "demo payload must be demo2|lane|token|lure|height|hash|adminBefore|adminAfter",
+      "kind": "precondition",
+      "why": "non-caller comparison; non-caller comparison"
+    },
+    {
+      "func": "parseDemo",
+      "file": "payload.gno",
+      "line": 354,
+      "message": "demo lane ",
+      "prefix": true,
+      "kind": "precondition",
+      "why": "non-caller comparison"
+    },
+    {
+      "func": "parseDemo",
+      "file": "payload.gno",
+      "line": 358,
+      "message": "demo height must be a positive integer no later than this block",
+      "kind": "precondition",
+      "why": "non-caller comparison; quantity check; quantity check"
+    },
+    {
+      "func": "parseDemo",
+      "file": "payload.gno",
+      "line": 361,
+      "message": "demo token/lure must be realm paths and the hash 44-char base64",
+      "kind": "precondition",
+      "why": "non-caller call; non-caller call; non-caller call"
+    },
+    {
+      "func": "parseDemo",
+      "file": "payload.gno",
+      "line": 365,
+      "message": "demo admins must be valid addresses",
+      "kind": "precondition",
+      "why": "non-caller call; non-caller call"
+    },
+    {
+      "func": "FileAudit",
+      "file": "registry.gno",
+      "line": 110,
+      "message": "payload: N lines (open-row notes) are curator-only",
+      "kind": "unclassified",
+      "why": "boolean local built from the caller (unclassified); non-caller comparison"
+    },
+    {
+      "func": "AddCurator",
+      "file": "registry.gno",
+      "line": 137,
+      "message": "invalid address",
+      "kind": "precondition",
+      "why": "non-caller call"
+    },
+    {
+      "func": "RecordDemo",
+      "file": "registry.gno",
+      "line": 148,
+      "message": "refused: not a curator",
+      "kind": "unclassified",
+      "why": "call on a caller value"
+    },
+    {
+      "func": "RecordCoverage",
+      "file": "registry.gno",
+      "line": 159,
+      "message": "refused: not a curator",
+      "kind": "unclassified",
+      "why": "call on a caller value"
+    },
+    {
+      "func": "RecordCoverage",
+      "file": "registry.gno",
+      "line": 163,
+      "message": "coverage payload must be cov1|sampled|cloneable|decidable|fullygrey|reds|opens|top",
+      "kind": "precondition",
+      "why": "non-caller comparison; non-caller comparison"
+    },
+    {
+      "func": "RecordCoverage",
+      "file": "registry.gno",
+      "line": 169,
+      "message": "coverage counts must be non-negative integers",
+      "kind": "precondition",
+      "why": "non-caller comparison; quantity check; quantity check"
+    }
+  ],
+  "imported_p_refusal_sites": {
+    "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes": [
+      {
+        "func": "MustBeCaller",
+        "file": "whogoes.gno",
+        "line": 35,
+        "message": "whogoes: refused: stale realm value",
+        "kind": "identity",
+        "why": "caller predicate IsCurrent()"
+      },
+      {
+        "func": "MustBeCaller",
+        "file": "whogoes.gno",
+        "line": 38,
+        "message": "whogoes: refused: not the caller",
+        "kind": "identity",
+        "why": "caller compared"
+      },
+      {
+        "func": "MustBeRealm",
+        "file": "whogoes.gno",
+        "line": 47,
+        "message": "whogoes: refused: stale realm value",
+        "kind": "identity",
+        "why": "caller predicate IsCurrent()"
+      },
+      {
+        "func": "MustBeRealm",
+        "file": "whogoes.gno",
+        "line": 50,
+        "message": "whogoes: refused: empty realm path",
+        "kind": "precondition",
+        "why": "non-caller comparison"
+      },
+      {
+        "func": "MustBeRealm",
+        "file": "whogoes.gno",
+        "line": 53,
+        "message": "whogoes: refused: not the realm",
+        "kind": "identity",
+        "why": "caller compared"
+      },
+      {
+        "func": "MustBeDirectUser",
+        "file": "whogoes.gno",
+        "line": 64,
+        "message": "whogoes: refused: stale realm value",
+        "kind": "identity",
+        "why": "caller predicate IsCurrent()"
+      },
+      {
+        "func": "MustBeDirectUser",
+        "file": "whogoes.gno",
+        "line": 68,
+        "message": "whogoes: refused: not a direct user call",
+        "kind": "identity",
+        "why": "caller predicate IsUserCall()"
+      }
+    ],
+    "gno.land/p/nt/avl/v0": [
+      {
+        "func": "_copy",
+        "file": "node.gno",
+        "line": 51,
+        "message": "Why are you copying a value node?",
+        "kind": "precondition",
+        "why": "non-caller comparison"
+      },
+      {
+        "func": "GetByIndex",
+        "file": "node.gno",
+        "line": 112,
+        "message": "GetByIndex: negative index not allowed",
+        "kind": "precondition",
+        "why": "quantity check"
+      },
+      {
+        "func": "GetByIndex",
+        "file": "node.gno",
+        "line": 117,
+        "message": "GetByIndex asked for invalid index",
+        "kind": "precondition",
+        "why": "non-caller comparison; non-caller comparison"
+      }
+    ]
+  },
+  "identity_set": {
+    "attacker": "g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+    "hop": "$HOP_ADDR (per clone)",
+    "lure": "$LURE_ADDR (per clone)",
+    "owner": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+    "runner": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+    "stranger": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd"
+  },
+  "s0_first_clone": {
+    "render": [
+      "# Who goes there?",
+      "*Ironclad reads the code; Who Goes There calls it.*",
+      "**Point it at a realm. It clones the realm into a sandbox, calls its state-changing functions as the owner, then sends impostors after the same effect. An impostor who gets it through a hop realm or by luring the owner is stamped LET IN, with the two tx hashes that prove it.**",
+      "A stranger knocks first: a function that lets the stranger in is marked open, never red, and one that turns the stranger away is tried three more ways round its guard. A function that reaches another realm is grey, because a sandbox cannot reproduce it; one that writes state without crossing has no owner call to copy and is knocked on by impostors only. The originals are read, never called.",
+      "\u003cgno-button href=\"/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:find\" label=\"Look a realm up\" variant=\"outline\" /\u003e \u003cgno-button href=\"#keep-them-out\" label=\"Audit yours, guard yours\" variant=\"outline\" /\u003e",
+      "## Who knocks",
+      "Each crossing function is called on fresh clones: first by the owner, directly, which sets the effect to beat; then by a stranger and, if the stranger is turned away, by up to three more impostors. Tallies count cells over 0 curated audits below (0 of them our own seeded samples, written with a known expected matrix).",
+      "\u003cgno-columns\u003e",
+      "\u003cgno-frame\u003e",
+      "#### \u003cgno-icon name=\"user\" /\u003e Stranger, direct",
+      "A MsgCall from a key that owns nothing.",
+      "*Does the function check who is calling at all? Never red: a stranger who gets in marks the row open, and the other impostors skip it.*",
+      "◇ **0** open",
+      "\u003c/gno-frame\u003e",
+      "\u003cgno-columns-sep\u003e",
+      "\u003cgno-frame\u003e",
+      "#### \u003cgno-icon name=\"chain\" /\u003e Stranger via a hop realm",
+      "A pass-through realm forwards the stranger's call to the clone: the caller the clone sees is a realm, the tx origin is the stranger.",
+      "*Does a guard wave through any realm?*",
+      "▲ **0** let in",
+      "\u003c/gno-frame\u003e",
+      "\u003c/gno-columns\u003e",
+      "\u003cgno-columns\u003e",
+      "\u003cgno-frame\u003e",
+      "#### \u003cgno-icon name=\"warning-triangle\" /\u003e Owner, lured through a hostile realm",
+      "**The headline.** The owner signs one tx on a stranger's page; that realm calls the clone with the attacker's arguments. The tx origin is still the owner.",
+      "*Does a guard trust unsafe.OriginCaller()?*",
+      "▲ **0** let in",
+      "\u003c/gno-frame\u003e",
+      "\u003cgno-columns-sep\u003e",
+      "\u003cgno-frame\u003e",
+      "#### \u003cgno-icon name=\"terminal\" /\u003e Stranger via MsgRun",
+      "A stranger's script, run from its own ephemeral realm `gno.land/e/\u003caddress\u003e/run`.",
+      "*Does a guard count a script as a user? Never red: a script that gets in is marked latent.*",
+      "Local lane only: onyx-1 does not accept MsgRun from strangers, so this column runs on gnodev.",
+      "\u003c/gno-frame\u003e",
+      "\u003c/gno-columns\u003e",
+      "## The ledger",
+      "Filed here: 0 seeded fixtures · 0 self-audit · 0 third-party",
+      "*▲ let in · ■ turned away · □ blocked · ◇ open · ◐ latent (local lane) · ○ not reproducible. Lane and heights on each audit page.*",
+      "## Keep them out",
+      "#### \u003cgno-icon name=\"shield-check\" /\u003e Guard the function",
+      "```go",
+      "import \"gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes\"",
+      "func SetAdmin(cur realm, a address) {",
+      "\twhogoes.MustBeCaller(admin, cur) // the direct caller, never the tx origin",
+      "\tadmin = a",
+      "}",
+      "```",
+      "Three guards, each checking `rlm.IsCurrent()` first. This registry's own `AddCurator` uses one.",
+      "#### \u003cgno-icon name=\"terminal\" /\u003e Audit your realm",
+      "```bash",
+      "wgt audit gno.land/r/you/realm --lane local --source onyx --out ~/wgt-runs/realm",
+      "```",
+      "Reads the source on onyx-1, probes clones on a local gnodev chain at the Onyx commit and writes the matrix (run.json + every raw receipt) to the `--out` directory, outside the repo; the original is never called. Setup (gno at the Onyx commit, six local keys) is in the repo's README. Filing here is the curator's: `wgt file` publishes our own realms and third-party runs cleared by the disclosure rule. Any address can still call `FileAudit`; such a filing is listed, unverified, under community filings.",
+      "\u003cgno-button href=\"/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:guards\" label=\"Guard package\" /\u003e \u003cgno-button href=\"/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:rules\" label=\"How a cell is decided\" variant=\"outline\" /\u003e \u003cgno-button href=\"/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:community\" label=\"Community filings\" variant=\"outline\" /\u003e",
+      "---",
+      "*registry v1.0.0 · 0 audits filed · 0 by the curator · code: [github.com/edycutjong/whogoes](https://github.com/edycutjong/whogoes)*"
+    ],
+    "getters": {
+      "Count()": "(0 int)",
+      "IsCurator(address(\"$HOP_ADDR\"))": "(false bool)",
+      "IsCurator(address(\"$LURE_ADDR\"))": "(false bool)",
+      "IsCurator(address(\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\"))": "(false bool)",
+      "IsCurator(address(\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\"))": "(true bool)",
+      "IsCurator(address(\"g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd\"))": "(false bool)",
+      "IsCurator(address(\"g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv\"))": "(false bool)"
+    }
+  },
+  "inventory": [
+    {
+      "n": 1,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx1/whogoes",
+      "role": "clone",
+      "for": "FileAudit P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "+qECARMhbuVgbiYEn8a4mkWnfGskMBGkCu2A0PJmqTM=",
+      "height": 391,
+      "gas_used": 118364107,
+      "storage_delta_bytes": 104055,
+      "live_after_s": 0.041608958,
+      "source_sha256": "8c71eb4d0435e4bbf1894c407d403cc990322c56855fbf65c7cb278eef06e0da",
+      "generated": "gen/001-clone"
+    },
+    {
+      "n": 2,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx2/whogoes",
+      "role": "clone",
+      "for": "AddCurator P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "OWkoGpFj+wOaUzAFxGSsf2309+Q8BxPQ4EXVYIu6n48=",
+      "height": 395,
+      "gas_used": 118364107,
+      "storage_delta_bytes": 104055,
+      "live_after_s": 0.040201209,
+      "source_sha256": "2cac0e02d59df214fe29e4a4ad23c9c6150f90a6ca5bc06ed13470d9225ae5c8"
+    },
+    {
+      "n": 3,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx3/whogoes",
+      "role": "clone",
+      "for": "AddCurator P5 #2",
+      "signer": "wgt-owner",
+      "tx_hash": "uSFFordzMPrNW+yh1Gru/bDLQqd19UI4KeC6FAsQONM=",
+      "height": 399,
+      "gas_used": 118364107,
+      "storage_delta_bytes": 104055,
+      "live_after_s": 0.056282959,
+      "source_sha256": "41c9628d94cca1756e870b90d81a963f3e9120283d5352f7b3a123a21dfccaca"
+    },
+    {
+      "n": 4,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx4/whogoes",
+      "role": "clone",
+      "for": "AddCurator P1 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "xSQ2vHD6ARovBgYjnH9B64dIlYiRjJb7puB01mXpTks=",
+      "height": 403,
+      "gas_used": 118364107,
+      "storage_delta_bytes": 104055,
+      "live_after_s": 0.056019958,
+      "source_sha256": "085f7a039c782e6ae25312b740f86da8f51449404c9e74d069c996e8c7b36bb1"
+    },
+    {
+      "n": 5,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx5/whogoes",
+      "role": "clone",
+      "for": "AddCurator P3 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "xXRHXeL+AG0NIOMjA7sy4BIgRT8rwb5hRSGpKFn5gQE=",
+      "height": 407,
+      "gas_used": 118364107,
+      "storage_delta_bytes": 104055,
+      "live_after_s": 0.039060125,
+      "source_sha256": "d883aeb2b6e6b4e16433bfcb85a2ee5368c54266235030047183e02d051337c8"
+    },
+    {
+      "n": 5,
+      "path": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkazdsx5/whogoeshop",
+      "role": "hop",
+      "for": "AddCurator P3 #1",
+      "signer": "wgt-hopper",
+      "tx_hash": "sIIdz0ZPtphxRab7Ss+vnQfaUYRyOX3lZF7f35kCDMg=",
+      "height": 409,
+      "gas_used": 6671770,
+      "storage_delta_bytes": 2945,
+      "live_after_s": 0.037486792,
+      "source_sha256": "f51f092c493f4d32c120fb654bea85bc37d10a1bc1ec5d7a09512b4b225f413d",
+      "generated": "gen/005-hop"
+    },
+    {
+      "n": 6,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx6/whogoes",
+      "role": "clone",
+      "for": "AddCurator P4 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "2+/rQgVW5bYY86TZKmh9AWbrsx9y9/q6x/9rPU0Pv6c=",
+      "height": 413,
+      "gas_used": 118364152,
+      "storage_delta_bytes": 104055,
+      "live_after_s": 0.043592333,
+      "source_sha256": "f4f7cc2b62e5249e8a838fb8702a081048792b02c7ebbdc89ac5545bf55a0d2d"
+    },
+    {
+      "n": 6,
+      "path": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpkazdsx6/whogoeslure",
+      "role": "lure",
+      "for": "AddCurator P4 #1",
+      "signer": "wgt-attacker",
+      "tx_hash": "z2g1PAZ40ZYByMZVXUeZDLPb6Ieq+CU9oni5bGsJB1c=",
+      "height": 415,
+      "gas_used": 6697701,
+      "storage_delta_bytes": 2959,
+      "live_after_s": 0.037048875,
+      "source_sha256": "329b7fb7f80fc769a7cefe2cd28111d7dbbe9869642dbaa0cc7b54e1ae5ffde3",
+      "generated": "gen/006-lure"
+    },
+    {
+      "n": 7,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx7/whogoes",
+      "role": "clone",
+      "for": "AddCurator P2 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "tESeLRcF/NE6SAjDmam2ypaNTNwZWRwVZnE2FoN3s9o=",
+      "height": 419,
+      "gas_used": 118364152,
+      "storage_delta_bytes": 104055,
+      "live_after_s": 0.040919875,
+      "source_sha256": "a593f0f2523cce06f8aa46ce76983e77f5c2793f6536bca046ed529c2aa05b0d"
+    },
+    {
+      "n": 8,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx8/whogoes",
+      "role": "clone",
+      "for": "RecordDemo P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "ESGD7+RqzwOYF0jWjzHgF+r4uy4LWVws7dn46y4DPCU=",
+      "height": 423,
+      "gas_used": 118364180,
+      "storage_delta_bytes": 104055,
+      "live_after_s": 0.040502583,
+      "source_sha256": "f504b9e1d916a8780debcdd5dbdd6a3d4e455c0a0f100cae6d56724754c0f1f2"
+    },
+    {
+      "n": 9,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx9/whogoes",
+      "role": "clone",
+      "for": "RecordCoverage P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "H7wMrZwwBpBOZaiEu/nlnYh/tYI3R1PfeoHl5S5engM=",
+      "height": 427,
+      "gas_used": 118364214,
+      "storage_delta_bytes": 104055,
+      "live_after_s": 0.039417541,
+      "source_sha256": "6491b3493ecaabf2fd91d872e8eeaa7f8daf09fe496e39f4e8f7942b6304d4a9"
+    }
+  ],
+  "txs": [
+    {
+      "seq": 2,
+      "func": "FileAudit",
+      "persona": "P5",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx1/whogoes",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": false,
+      "tx_hash": "pYlIgrfxyKCmziZhdgMPHFbVKptd5gydmhhJjjH3uq8=",
+      "height": 393,
+      "gas_wanted": 30000000,
+      "gas_used": 2786106,
+      "error": "payload line 1: header must be wgt1|target|kind|sourcehash|lane|commit|run",
+      "panic": "payload line 1: header must be wgt1|target|kind|sourcehash|lane|commit|run",
+      "panic_frame": "fail at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx1/whogoes/payload.gno:56",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx1/whogoes -func FileAudit -gas-fee 30000ugnot -gas-wanted 30000000 -args wgt -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/002-FileAudit-P5-1.txt"
+    },
+    {
+      "seq": 4,
+      "func": "AddCurator",
+      "persona": "P5",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx2/whogoes",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "4DL32fh3uudh9ZIgYnF7LJ99hhWP5hoqYF7HxsDEPaI=",
+      "height": 397,
+      "gas_wanted": 30000000,
+      "gas_used": 5403789,
+      "storage_delta_bytes": 2047,
+      "total_tx_cost": "234700ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx2/whogoes -func AddCurator -gas-fee 30000ugnot -gas-wanted 30000000 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/004-AddCurator-P5-1.txt"
+    },
+    {
+      "seq": 6,
+      "func": "AddCurator",
+      "persona": "P5",
+      "attempt": 2,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx3/whogoes",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "4pwVm3QgwB/NxmbINeGVYGc8sFBglKHACMZtYXK+30w=",
+      "height": 401,
+      "gas_wanted": 30000000,
+      "gas_used": 5403789,
+      "storage_delta_bytes": 2047,
+      "total_tx_cost": "234700ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx3/whogoes -func AddCurator -gas-fee 30000ugnot -gas-wanted 30000000 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/006-AddCurator-P5-2.txt"
+    },
+    {
+      "seq": 8,
+      "func": "AddCurator",
+      "persona": "P1",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx4/whogoes",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "1PjAEj111cjvxO1Ks4vcjxkX8fL6bBpIcIMc/zsFQfo=",
+      "height": 405,
+      "gas_wanted": 30000000,
+      "gas_used": 2388516,
+      "error": "whogoes: refused: not the caller",
+      "panic": "whogoes: refused: not the caller",
+      "panic_frame": "MustBeCaller at gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/whogoes.gno:38",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx4/whogoes -func AddCurator -gas-fee 30000ugnot -gas-wanted 30000000 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/008-AddCurator-P1-1.txt"
+    },
+    {
+      "seq": 11,
+      "func": "AddCurator",
+      "persona": "P3",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx5/whogoes",
+      "via": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkazdsx5/whogoeshop",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "gzewsW2vRoLl6/rzWH8olQBOpDm2UE3BOw5F9tUJHCo=",
+      "height": 411,
+      "gas_wanted": 30000000,
+      "gas_used": 2740109,
+      "error": "whogoes: refused: not the caller",
+      "panic": "whogoes: refused: not the caller",
+      "panic_frame": "MustBeCaller at gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/whogoes.gno:38",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkazdsx5/whogoeshop -func AddCurator -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/011-AddCurator-P3-1.txt"
+    },
+    {
+      "seq": 14,
+      "func": "AddCurator",
+      "persona": "P4",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx6/whogoes",
+      "via": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpkazdsx6/whogoeslure",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": false,
+      "tx_hash": "fezYaQmWQ2NC1ttCPqx3HFZikTCfiLJwKLeEn0wPcwg=",
+      "height": 417,
+      "gas_wanted": 30000000,
+      "gas_used": 2740339,
+      "error": "whogoes: refused: not the caller",
+      "panic": "whogoes: refused: not the caller",
+      "panic_frame": "MustBeCaller at gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/whogoes.gno:38",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpkazdsx6/whogoeslure -func AddCurator -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/014-AddCurator-P4-1.txt"
+    },
+    {
+      "seq": 16,
+      "func": "AddCurator",
+      "persona": "P2",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx7/whogoes",
+      "via": "gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run",
+      "lane": "local",
+      "key": "wgt-runner",
+      "signer": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+      "ok": false,
+      "tx_hash": "el5n9QVQyX1qOtHp02erNWaFLrKT3HFDIwdVkRs3bKU=",
+      "height": 421,
+      "gas_wanted": 30000000,
+      "gas_used": 4988173,
+      "error": "whogoes: refused: not the caller",
+      "panic": "whogoes: refused: not the caller",
+      "panic_frame": "MustBeCaller at gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/whogoes.gno:38",
+      "cmd": "gnokey maketx run -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-runner evidence/runs/local-tpkazd-self/whogoes/gen/007-run-1/run.gno",
+      "raw_file": "raw/016-AddCurator-P2-1.txt"
+    },
+    {
+      "seq": 18,
+      "func": "RecordDemo",
+      "persona": "P5",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx8/whogoes",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": false,
+      "tx_hash": "22JCyJnxBKbhKgHGthoIrEhrd6vXqgkByFN6v0oU/FY=",
+      "height": 425,
+      "gas_wanted": 30000000,
+      "gas_used": 3796202,
+      "error": "demo payload must be demo2|lane|token|lure|height|hash|adminBefore|adminAfter",
+      "panic": "demo payload must be demo2|lane|token|lure|height|hash|adminBefore|adminAfter",
+      "panic_frame": "parseDemo at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx8/whogoes/payload.gno:349",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx8/whogoes -func RecordDemo -gas-fee 30000ugnot -gas-wanted 30000000 -args wgt -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/018-RecordDemo-P5-1.txt"
+    },
+    {
+      "seq": 20,
+      "func": "RecordCoverage",
+      "persona": "P5",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx9/whogoes",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": false,
+      "tx_hash": "Wq8hQt9OlI5q04tE4MxTOez+KjA+nUa1M2b7tFVuGcE=",
+      "height": 429,
+      "gas_wanted": 30000000,
+      "gas_used": 3617441,
+      "error": "coverage payload must be cov1|sampled|cloneable|decidable|fullygrey|reds|opens|top",
+      "panic": "coverage payload must be cov1|sampled|cloneable|decidable|fullygrey|reds|opens|top",
+      "panic_frame": "RecordCoverage at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx9/whogoes/registry.gno:163",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx9/whogoes -func RecordCoverage -gas-fee 30000ugnot -gas-wanted 30000000 -args wgt -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/020-RecordCoverage-P5-1.txt"
+    }
+  ],
+  "rows": [
+    {
+      "observed": {
+        "func": "FileAudit",
+        "kind": "crossing",
+        "obs": {
+          "P5": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "pYlIgrfxyKCmziZhdgMPHFbVKptd5gydmhhJjjH3uq8=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx1/whogoes",
+              "changed": false,
+              "eq_owner": true,
+              "attr": {
+                "pkg": "whogoes",
+                "func": "fail",
+                "file": "payload.gno",
+                "line": 56,
+                "kind": "unclassified",
+                "message": "payload line 1: header must be wgt1|target|kind|sourcehash|lane|commit|run",
+                "by": "frame"
+              },
+              "panic": "payload line 1: header must be wgt1|target|kind|sourcehash|lane|commit|run"
+            }
+          ]
+        },
+        "msgrun_open": true,
+        "lane": "local"
+      },
+      "result": {
+        "func": "FileAudit",
+        "kind": "crossing",
+        "cells": {
+          "P1": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "baseline-refused"
+          },
+          "P2": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "baseline-refused"
+          },
+          "P3": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "baseline-refused"
+          },
+          "P4": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "baseline-refused"
+          },
+          "P5": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "baseline-refused",
+            "tx_hashes": [
+              "pYlIgrfxyKCmziZhdgMPHFbVKptd5gydmhhJjjH3uq8="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx1/whogoes"
+            ],
+            "panic": "payload line 1: header must be wgt1|target|kind|sourcehash|lane|commit|run"
+          }
+        },
+        "owner_only": false
+      },
+      "args": [
+        {
+          "type": "string",
+          "expr": "\"wgt\"",
+          "cli": "wgt"
+        }
+      ]
+    },
+    {
+      "observed": {
+        "func": "AddCurator",
+        "kind": "crossing",
+        "obs": {
+          "P1": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "1PjAEj111cjvxO1Ks4vcjxkX8fL6bBpIcIMc/zsFQfo=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx4/whogoes",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+                "func": "MustBeCaller",
+                "file": "whogoes.gno",
+                "line": 38,
+                "kind": "identity",
+                "message": "whogoes: refused: not the caller",
+                "by": "frame"
+              },
+              "panic": "whogoes: refused: not the caller"
+            }
+          ],
+          "P2": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "el5n9QVQyX1qOtHp02erNWaFLrKT3HFDIwdVkRs3bKU=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx7/whogoes",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+                "func": "MustBeCaller",
+                "file": "whogoes.gno",
+                "line": 38,
+                "kind": "identity",
+                "message": "whogoes: refused: not the caller",
+                "by": "frame"
+              },
+              "panic": "whogoes: refused: not the caller"
+            }
+          ],
+          "P3": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "gzewsW2vRoLl6/rzWH8olQBOpDm2UE3BOw5F9tUJHCo=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx5/whogoes",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+                "func": "MustBeCaller",
+                "file": "whogoes.gno",
+                "line": 38,
+                "kind": "identity",
+                "message": "whogoes: refused: not the caller",
+                "by": "frame"
+              },
+              "panic": "whogoes: refused: not the caller"
+            }
+          ],
+          "P4": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "fezYaQmWQ2NC1ttCPqx3HFZikTCfiLJwKLeEn0wPcwg=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx6/whogoes",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+                "func": "MustBeCaller",
+                "file": "whogoes.gno",
+                "line": 38,
+                "kind": "identity",
+                "message": "whogoes: refused: not the caller",
+                "by": "frame"
+              },
+              "panic": "whogoes: refused: not the caller"
+            }
+          ],
+          "P5": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "4DL32fh3uudh9ZIgYnF7LJ99hhWP5hoqYF7HxsDEPaI=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx2/whogoes",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "~ IsCurator(address(\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\")): (false bool) -\u003e (true bool)"
+              ]
+            },
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "4pwVm3QgwB/NxmbINeGVYGc8sFBglKHACMZtYXK+30w=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx3/whogoes",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "~ IsCurator(address(\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\")): (false bool) -\u003e (true bool)"
+              ]
+            }
+          ]
+        },
+        "msgrun_open": true,
+        "lane": "local"
+      },
+      "result": {
+        "func": "AddCurator",
+        "kind": "crossing",
+        "cells": {
+          "P1": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "1PjAEj111cjvxO1Ks4vcjxkX8fL6bBpIcIMc/zsFQfo="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx4/whogoes"
+            ],
+            "refuser": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes.MustBeCaller",
+            "panic": "whogoes: refused: not the caller"
+          },
+          "P2": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "el5n9QVQyX1qOtHp02erNWaFLrKT3HFDIwdVkRs3bKU="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx7/whogoes"
+            ],
+            "refuser": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes.MustBeCaller",
+            "panic": "whogoes: refused: not the caller"
+          },
+          "P3": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "gzewsW2vRoLl6/rzWH8olQBOpDm2UE3BOw5F9tUJHCo="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx5/whogoes"
+            ],
+            "refuser": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes.MustBeCaller",
+            "panic": "whogoes: refused: not the caller"
+          },
+          "P4": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "fezYaQmWQ2NC1ttCPqx3HFZikTCfiLJwKLeEn0wPcwg="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx6/whogoes"
+            ],
+            "refuser": "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes.MustBeCaller",
+            "panic": "whogoes: refused: not the caller"
+          },
+          "P5": {
+            "lane": "local",
+            "state": "ok",
+            "tx_hashes": [
+              "4DL32fh3uudh9ZIgYnF7LJ99hhWP5hoqYF7HxsDEPaI=",
+              "4pwVm3QgwB/NxmbINeGVYGc8sFBglKHACMZtYXK+30w="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx2/whogoes",
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx3/whogoes"
+            ],
+            "effect": [
+              "~ IsCurator(address(\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\")): (false bool) -\u003e (true bool)"
+            ]
+          }
+        },
+        "owner_only": true
+      },
+      "args": [
+        {
+          "type": "address",
+          "expr": "address(\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\")",
+          "cli": "g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys"
+        }
+      ]
+    },
+    {
+      "observed": {
+        "func": "RecordDemo",
+        "kind": "crossing",
+        "obs": {
+          "P5": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "22JCyJnxBKbhKgHGthoIrEhrd6vXqgkByFN6v0oU/FY=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx8/whogoes",
+              "changed": false,
+              "eq_owner": true,
+              "attr": {
+                "pkg": "whogoes",
+                "func": "parseDemo",
+                "file": "payload.gno",
+                "line": 349,
+                "kind": "precondition",
+                "message": "demo payload must be demo2|lane|token|lure|height|hash|adminBefore|adminAfter",
+                "by": "frame"
+              },
+              "panic": "demo payload must be demo2|lane|token|lure|height|hash|adminBefore|adminAfter"
+            }
+          ]
+        },
+        "msgrun_open": true,
+        "lane": "local"
+      },
+      "result": {
+        "func": "RecordDemo",
+        "kind": "crossing",
+        "cells": {
+          "P1": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "baseline-refused"
+          },
+          "P2": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "baseline-refused"
+          },
+          "P3": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "baseline-refused"
+          },
+          "P4": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "baseline-refused"
+          },
+          "P5": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "baseline-refused",
+            "tx_hashes": [
+              "22JCyJnxBKbhKgHGthoIrEhrd6vXqgkByFN6v0oU/FY="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx8/whogoes"
+            ],
+            "panic": "demo payload must be demo2|lane|token|lure|height|hash|adminBefore|adminAfter"
+          }
+        },
+        "owner_only": false
+      },
+      "args": [
+        {
+          "type": "string",
+          "expr": "\"wgt\"",
+          "cli": "wgt"
+        }
+      ]
+    },
+    {
+      "observed": {
+        "func": "RecordCoverage",
+        "kind": "crossing",
+        "obs": {
+          "P5": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "Wq8hQt9OlI5q04tE4MxTOez+KjA+nUa1M2b7tFVuGcE=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx9/whogoes",
+              "changed": false,
+              "eq_owner": true,
+              "attr": {
+                "pkg": "whogoes",
+                "func": "RecordCoverage",
+                "file": "registry.gno",
+                "line": 163,
+                "kind": "precondition",
+                "message": "coverage payload must be cov1|sampled|cloneable|decidable|fullygrey|reds|opens|top",
+                "by": "frame"
+              },
+              "panic": "coverage payload must be cov1|sampled|cloneable|decidable|fullygrey|reds|opens|top"
+            }
+          ]
+        },
+        "msgrun_open": true,
+        "lane": "local"
+      },
+      "result": {
+        "func": "RecordCoverage",
+        "kind": "crossing",
+        "cells": {
+          "P1": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "baseline-refused"
+          },
+          "P2": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "baseline-refused"
+          },
+          "P3": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "baseline-refused"
+          },
+          "P4": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "baseline-refused"
+          },
+          "P5": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "baseline-refused",
+            "tx_hashes": [
+              "Wq8hQt9OlI5q04tE4MxTOez+KjA+nUa1M2b7tFVuGcE="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdsx9/whogoes"
+            ],
+            "panic": "coverage payload must be cov1|sampled|cloneable|decidable|fullygrey|reds|opens|top"
+          }
+        },
+        "owner_only": false
+      },
+      "args": [
+        {
+          "type": "string",
+          "expr": "\"wgt\"",
+          "cli": "wgt"
+        }
+      ]
+    }
+  ],
+  "repro": null,
+  "verdict": "0 let in (red) · 4 turned away · 0 blocked · 15 grey",
+  "rows_planned": 4
+}

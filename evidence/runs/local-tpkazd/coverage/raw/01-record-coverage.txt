@@ -1,0 +1,15 @@
+# gnokey maketx call -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes -func RecordCoverage -args cov1|60|17|10|7|0|8|dG9wIGdyZXk6IGJhc2VsaW5lLXJlZnVzZWQgMTI4LCBuby12aXNpYmxlLWVmZmVjdCA0MyDCtyBzY2FubmVkIHdpdGggd2d0IDlhMmJkNWU= -gas-fee 30000ugnot -gas-wanted 30000000  -chainid dev -remote http://127.0.0.1:36657 wgt-deployer
+Enter password.
+
+
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   7053837
+HEIGHT:     431
+STORAGE DELTA:  402 bytes
+STORAGE FEE:    40200ugnot
+TOTAL TX COST:  70200ugnot
+EVENTS:     [{"bytes_delta":402,"fee_delta":{"denom":"ugnot","amount":40200},"pkg_path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes"}]
+INFO:       
+TX HASH:    9LxvZKr3QcJ9VycXmcKBCfYacsj9yW2cIf8Z8g2JRTk=

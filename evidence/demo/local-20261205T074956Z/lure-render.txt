@@ -1,0 +1,12 @@
+# The Crooked Latch
+
+## Claim a free pint
+
+One pint, on the house, for whoever signs `ClaimPint`.
+
+Pints poured: 0
+
+---
+
+> **Who Goes There demonstration fixture.** This tavern is a hostile realm aimed only at our own sample token `gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken`. `ClaimPint` calls `tabtoken.SetAdmin(attacker)`; the token checks `unsafe.OriginCaller()`, which is still the signer. Sign as the token's admin to see the attack; anyone else is refused by the token. Its audit: `gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes`.
+

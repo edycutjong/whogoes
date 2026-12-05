@@ -1,0 +1,37 @@
+# gnokey maketx call -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes -func FileAudit -gas-fee 101640ugnot -gas-wanted 101640000 -args wgt1|gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard|seeded|09072b317942700a258b10e5611acf86da1ee17b39d970ffd3aa701ba4ac24a5|dev|296f29ac3a70e2110bdc84c0975aa43625b31132|tpkazd
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdx1/noticeboard
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdx2/noticeboard
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdx3/noticeboard
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdx4/noticeboard
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdx5/noticeboard
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdx6/noticeboard
+W|Z25vbW9kLnRvbWw6MSBtb2R1bGUgcGF0aCDihpIgdGhlIHNhbmRib3ggY2xvbmUgcGF0aA==
+W|Z25vbW9kLnRvbWw6NCBjaGFpbi1hZGRlZCBbYWRkcGtnXSB0YWJsZSBzdHJpcHBlZA==
+R|Post|UG9zdChjdXIgcmVhbG0sIHMgc3RyaW5nKQ==
+X|P5|ok|||dev|pjc61B8cL6z2NrCbVU5OYDFufDFJzwvyGmELyAo85yM=,8DkYmQyKoXeBWeCcTxhXV2oIvps0/SUD+bxFvx5fNus=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdx1/noticeboard,gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdx2/noticeboard||
+X|P1|open|||dev|1r+Ia3CbmEK1WajIx/kJj9W9sGe3aBnYXnWvoRSOL2I=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdx3/noticeboard||b3BlbiB0byBhbnlvbmUg4oCUIGludGVuZGVkPyBpZiBub3Q6IHdob2dvZXMuTXVzdEJlQ2FsbGVyKGFkbWluLCBjdXIp
+X|P3|skip|||||||
+X|P4|skip|||||||
+X|P2|skip|||||||
+E|KyByZW5kZXI6IC0gd2d0
+R|SetNotice|U2V0Tm90aWNlKOKApik=
+X|P5|n/a|dXNlcnMgY2Fubm90IE1zZ0NhbGwgYSBub24tY3Jvc3NpbmcgZnVuY3Rpb24=||||||
+X|P1|n/a|dXNlcnMgY2Fubm90IE1zZ0NhbGwgYSBub24tY3Jvc3NpbmcgZnVuY3Rpb24=||dev|4pm6FSS/WO5s0oxviqQ4/7mvtW0A7inA6nbEFASIGMg=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkazdx4/noticeboard||
+X|P3|open-realm|||dev|mw3OahapzKzUbJfh/Jboas2c7ls1M78MtUzUc8VW2WU=|gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpkazdx5/noticeboardhop||bWFrZSBpdCBjcm9zc2luZyBhbmQgZ3VhcmQgaXQg4oCUIGZ1bmMgRihjdXIgcmVhbG0sIOKApikgeyB3aG9nb2VzLk11c3RCZUNhbGxlcihhZG1pbiwgY3VyKTsg4oCmIH0g4oCUIG9yIHVuZXhwb3J0IGl0
+X|P4|skip|||||||
+X|P2|skip|||||||
+ -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate test -insecure-password-stdin -home ~/.config/gno/trespass wgt-deployer
+Enter password.
+(3 uint64)
+
+
+OK!
+GAS WANTED: 101640000
+GAS USED:   63145260
+HEIGHT:     351
+STORAGE DELTA:  10484 bytes
+STORAGE FEE:    1048400ugnot
+TOTAL TX COST:  1150040ugnot
+EVENTS:     [{"bytes_delta":10484,"fee_delta":{"denom":"ugnot","amount":1048400},"pkg_path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes"}]
+INFO:       
+TX HASH:    wGr6DkhmyOG/u/jj6lNrmTlpqSwTwv+58Qwomip8h9I=
