@@ -1,0 +1,30 @@
+# gnokey maketx run -gas-fee 30000ugnot -gas-wanted 30000000 evidence/experiments/guard-msgrun-20261205T001655Z/gen/run-direct/run.gno -chainid dev -remote http://127.0.0.1:36657 wgt-runner
+Enter password.
+GAS WANTED: 30000000
+GAS USED:   1815419
+HEIGHT:     29
+EVENTS:     []
+INFO:       vm.version=develop
+TX HASH:    QASND+rv002HdDsppccno9kM4mGIXFzJq1SmUeq3Axw=
+--= Error =--
+Data: whogoes: refused: not a direct user call
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"whogoes: refused: not a direct user call", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: whogoes: refused: not a direct user call
+Stacktrace:
+panic: whogoes: refused: not a direct user call
+MustBeDirectUser at gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/whogoes.gno:68
+SetDirect at gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtguard1796429815/guarded/guarded.gno:36
+main at gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run/run.gno:6
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+... 30 more lines elided,events:[]
+--= /Error =--
+

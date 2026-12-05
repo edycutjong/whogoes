@@ -37,6 +37,15 @@ func SetDirect(cur realm, n int) {
 	byUser = n
 }
 
+// SetIfUser admits any user, including a MsgRun script's ephemeral realm:
+// IsUser() is the check MustBeDirectUser replaces.
+func SetIfUser(cur realm, n int) {
+	if !cur.Previous().IsUser() {
+		panic("users only")
+	}
+	byUser = n
+}
+
 // SetOriginAdmin trusts the transaction origin: the pattern the guards replace.
 func SetOriginAdmin(cur realm, a address) {
 	if unsafe.OriginCaller() != byOrigin {
