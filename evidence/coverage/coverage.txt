@@ -1,0 +1,10 @@
+# A15 coverage · 60 sampled live onyx-1 user realms · counts only (rule 5)
+sampled: 60
+cloneable (no r/ import, p/ deps on the local lane, <= 20 KB, >= 1 crossing fn): 17
+not cloneable: imports an r/ realm 31 · imports a user p/ package 7 · no crossing function 4 · source > 20 KB 1
+scanned as local-lane clones: 17 (of which clone failed / aborted: 0)
+with >= 1 decidable attack cell: 10
+fully grey: 7 (top grey cell reasons: baseline-refused 128, no-visible-effect 43)
+classifier: wgt 2997f57 (run local-r04final)
+red cells found: 0 · latent: 0 · open cells: 8 — withheld from every public surface until the authors are told
+cov1|60|17|10|7|0|8|dG9wIGdyZXk6IGJhc2VsaW5lLXJlZnVzZWQgMTI4LCBuby12aXNpYmxlLWVmZmVjdCA0MyDCtyBzY2FubmVkIHdpdGggd2d0IDI5OTdmNTc=

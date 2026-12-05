@@ -5,4 +5,5 @@ __pycache__/
 .next/
 dist/
 coverage/
+!evidence/coverage/
 .DS_Store
