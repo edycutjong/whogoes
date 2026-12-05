@@ -159,3 +159,34 @@ func TestEqualAsCaller(t *testing.T) {
 		t.Fatal("a third address is not the caller")
 	}
 }
+
+// Two same-shape rows whose clock moved: only the clock run is masked, never
+// the row id, so different new rows never compare equal (a2a r04 QA).
+func TestMaskKeepsRowIDs(t *testing.T) {
+	a := State{Render: []string{"- entry 1: 5", "- entry 2: 5"}}
+	b := State{Render: []string{"- entry 1: 6", "- entry 2: 6"}}
+	drop, _ := Volatile(a, b)
+	if drop[MaskKey("- entry #: #", 0)] || !drop[MaskKey("- entry #: #", 1)] {
+		t.Fatalf("drop %v", drop)
+	}
+	owner := Diff(a, State{Render: []string{"- entry 1: 7", "- entry 2: 7", "- entry 3: 7"}}, drop)
+	imp := Diff(a, State{Render: []string{"- entry 1: 8", "- entry 2: 8", "- entry 9: 8"}}, drop)
+	if Equal(owner, imp) || len(owner) != 1 || owner[0] != "+ render: - entry 3: #" {
+		t.Fatalf("owner %q impostor %q", owner, imp)
+	}
+}
+
+// The short-address form only matches a whole token, and a stranger effect
+// that already names the owner refuses the substitution.
+func TestAsCallerBoundaries(t *testing.T) {
+	const own = "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug"
+	const str = "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd"
+	if got := asCaller("log1lgzh4y…wmrdx", str, own); got != "log1lgzh4y…wmrdx" {
+		t.Fatalf("matched inside a longer token: %q", got)
+	}
+	a := []string{"+ render: donor " + str + " beneficiary " + own}
+	b := []string{"+ render: donor " + own + " beneficiary " + own}
+	if EqualAsCaller(a, b, str, own) {
+		t.Fatal("a stranger effect naming the owner must not merge identities")
+	}
+}

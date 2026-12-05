@@ -116,6 +116,12 @@ func Volatile(a, b State) (drop map[string]bool, volatile []string) {
 		return m
 	}
 	sa, sb := byShape(onlyA), byShape(onlyB)
+	// Pair each moved line with the same-shape line it differs from in the
+	// FEWEST digit runs (a tie pairs nothing): two rows "entry 1: 5" / "entry 2: 5"
+	// whose clock moved pair with their own successors, so only the clock run is
+	// masked, never the row id (a2a r04 QA).
+	pairedA, pairedB := map[string]bool{}, map[string]bool{}
+	maskedShape := map[string]bool{}
 	var shapes []string
 	for sh, as := range sa {
 		bs := sb[sh]
@@ -123,23 +129,38 @@ func Volatile(a, b State) (drop map[string]bool, volatile []string) {
 			continue
 		}
 		for _, la := range as {
-			for _, lb := range bs {
-				ra, rb := digitRun.FindAllString(la, -1), digitRun.FindAllString(lb, -1)
-				for i := range ra {
-					if i < len(rb) && ra[i] != rb[i] {
-						drop[MaskKey(sh, i)] = true
-					}
+			best, bestN, tie := -1, 1<<30, false
+			for j, lb := range bs {
+				n := len(movedRuns(la, lb))
+				if n == 0 {
+					continue
+				}
+				if n < bestN {
+					best, bestN, tie = j, n, false
+				} else if n == bestN {
+					tie = true
 				}
 			}
+			if best < 0 || tie {
+				continue
+			}
+			for _, i := range movedRuns(la, bs[best]) {
+				drop[MaskKey(sh, i)] = true
+			}
+			pairedA[la], pairedB[bs[best]] = true, true
+			if !maskedShape[sh] {
+				maskedShape[sh] = true
+				shapes = append(shapes, sh)
+			}
 		}
-		shapes = append(shapes, sh)
 	}
-	masked := map[string]bool{}
-	for _, sh := range shapes {
-		masked[sh] = true
+	for _, l := range onlyA {
+		if !pairedA[l] {
+			drop[l] = true
+		}
 	}
-	for _, l := range append(onlyA, onlyB...) {
-		if !masked[shape(l)] {
+	for _, l := range onlyB {
+		if !pairedB[l] {
 			drop[l] = true
 		}
 	}
@@ -169,6 +190,21 @@ func Volatile(a, b State) (drop map[string]bool, volatile []string) {
 		volatile = append(volatile, "render: "+sh)
 	}
 	return drop, volatile
+}
+
+// movedRuns lists the digit-run positions where two same-shape lines differ.
+func movedRuns(a, b string) []int {
+	ra, rb := digitRun.FindAllString(a, -1), digitRun.FindAllString(b, -1)
+	if len(ra) != len(rb) {
+		return nil
+	}
+	var out []int
+	for i := range ra {
+		if ra[i] != rb[i] {
+			out = append(out, i)
+		}
+	}
+	return out
 }
 
 // digitRun is one run of decimal digits: a height, a time field, a counter.
@@ -281,7 +317,7 @@ func Equal(a, b []string) bool {
 }
 
 // shortAddr is the abbreviated address a Render often prints (g1lgzh4y…wmrd).
-var shortAddr = regexp.MustCompile(`g1[0-9a-z]{2,37}(?:…|\.\.\.)[0-9a-z]{2,37}`)
+var shortAddr = regexp.MustCompile(`\bg1[0-9a-z]{2,37}(?:…|\.\.\.)[0-9a-z]{2,37}\b`)
 
 // asCaller reads every mention of address from — whole, or abbreviated as a
 // prefix of it, an ellipsis and a suffix of it — as address to.
@@ -312,6 +348,13 @@ func EqualAsCaller(a, b []string, from, to string) bool {
 	}
 	for _, l := range b {
 		if asCaller(l, from, to) != l {
+			return false
+		}
+	}
+	// and when the stranger's own effect already names the owner, the
+	// substitution would merge two identities: refuse (a2a r04 QA)
+	for _, l := range a {
+		if asCaller(l, to, from) != l {
 			return false
 		}
 	}
