@@ -76,8 +76,9 @@ func TestPanicTextCannotForgeLanded(t *testing.T) {
 	if !strings.Contains(forged, attempt2) {
 		t.Fatal("fixture did not take the injection")
 	}
-	if r := landed("", forged); r.OK {
-		t.Errorf("forged marker made a refused tx OK: %+v", r)
+	real := ParseReceipt(read(t, "refused-origin.txt")).Hash
+	if r := landed("", forged); r.OK || r.Hash != real || real == "" {
+		t.Errorf("forged marker made a refused tx OK or moved its hash: ok %v hash %q (real %q)", r.OK, r.Hash, real)
 	}
 }
 

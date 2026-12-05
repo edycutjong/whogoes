@@ -680,7 +680,8 @@ func (a *auditor) prepare(roles []string, calls []probe.Call, label string) *box
 	b.spec = a.spec(b.n)
 	s0a, err1 := fingerprint.Read(a.c, b.spec)
 	if a.l.Name == lane.Onyx.Name && err1 == nil {
-		// onyx-1 makes a block every ~3 s with no tx: two back-to-back reads
+		// onyx-1 makes a block every ~3.3 s with no tx (evidence/precheck/
+		// onyx-block-time.txt, read-only /status): two back-to-back reads
 		// straddle one only sometimes, so a clock would be caught as volatile on
 		// one clone and not the next (a2a r04). Read again only after the
 		// height moved, so every clone sets aside the same reads.

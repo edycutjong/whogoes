@@ -1,7 +1,7 @@
 # Evidence
 
 ## Start here (canonical evidence, one line each)
-- **The matrix:** `runs/local-tpk3dm/` — five sample audits, 12/12 rows vs `samples/expected.tsv`, 60 cells, 0 false red, 0 false green (`wgt expect`). Re-derivable from a clean chain with `scripts/registry-local.sh` (≈ 2.5 min).
+- **The matrix:** `runs/local-tpk3dm/` — five sample audits, 12/12 rows vs `samples/expected.tsv`, 60 cells, 0 false red, 0 false green (`wgt expect`). Re-derivable from a clean chain with `scripts/registry-local.sh` (≈ 2.5 min). Its `run.txt` says `wgt built from 9a2bd5e+dirty`: the only uncommitted change at build time was `.gitignore` (`git diff 9a2bd5e 7dbb838 -- cmd internal` is empty).
 - **The headline demo:** `demo/local-20261205T050546Z/` (free pint) and `screens/local-20261205T050551Z/` (22 gnoweb screenshots).
 - **Tests:** `tests/summary.txt` (go 62, gno 33, lint 0).
 - Every other `runs/` and `deploy/` folder below is an earlier step of the same pipeline (clone fidelity, two-clean-chain comparison, the cell planner, the mirror lane); the table says which claim each one backs.
@@ -15,7 +15,7 @@ here claims an Onyx deploy. `scripts/onyx-p1a.sh` then `scripts/onyx-audit.sh` r
 
 | Folder | What it proves |
 |---|---|
-| `precheck/` | the chain primitives (addpkg, qfile, qfuncs, MsgRun, hop realm, hostile lure) — see its README |
+| `precheck/` | the chain primitives (addpkg, qfile, qfuncs, MsgRun, hop realm, hostile lure) — see its README; `onyx-block-time.txt` = onyx-1 block cadence from read-only `/status` polls (≈ 3.3 s/block), the reason the second idle read on onyx-1 waits for a new block |
 | `deploy/local-20261205T003029Z`, `deploy/local-20261205T003048Z` | `p/whogoes` + the five sample originals deployed by wgt-deployer, each polled until `live`; two clean chains, identical heights, gas and storage |
 | `runs/local-tpjqr1`, `runs/local-tpjqrk` | `wgt clone` of each sample: source read back with `vm/qfile`, address literals rewritten to the sandbox owner (`clone.diff`), addpkg by wgt-owner, live, read back byte-identical (`clone.json`); the two runs are a deterministic replay on two clean chains |
 | `runs/local-tpjurk`, `runs/local-tpjuuv` | `wgt audit` of all five samples as five personas (`scripts/audit-samples.sh --lane local`), each run on a freshly reset chain, built from commit 1a99f4b: one fresh clone per cell, generated hop/lure/MsgRun sources under `<sample>/gen/`, one raw receipt per tx under `<sample>/raw/`, `run.json` (observations, effects, refusal attributions, `repro[]`, A10 `fix[]`), `matrix.tsv` (first line names the lane). `compare.txt` = `wgt expect` vs `samples/expected.tsv`: 12/12 rows, 60 cells, 0 false red, 0 false green. `runs/compare-local-tpjurk-tpjuuv.txt` = `scripts/compare-runs.py`: the two clean-chain runs agree on 70 txs (outcome + gas), 64 observations, 3 reds, 2 verified fixes |
