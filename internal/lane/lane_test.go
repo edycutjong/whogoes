@@ -32,3 +32,11 @@ func TestFee(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+func TestFeeRoundsUp(t *testing.T) {
+	for gas, want := range map[int64]string{2_716_045: "2717ugnot", 3_000_000: "3000ugnot", 1: "1ugnot", 30_000_000: "30000ugnot"} {
+		if got := Onyx.Fee(gas); got != want {
+			t.Errorf("Fee(%d) = %s, want %s", gas, got, want)
+		}
+	}
+}

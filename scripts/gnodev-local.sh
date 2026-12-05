@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Local lane: gnodev built from the Onyx commit (296f29ac3), fresh state, the six
-# Who Goes There testnet keys premined. RPC 127.0.0.1:36657, gnoweb 127.0.0.1:8898.
+# Who Goes There testnet keys premined. RPC 127.0.0.1:36657, gnoweb 127.0.0.1:8898
+# (RPC_PORT=46657 WEB_PORT=8899 = the "mirror" lane, a stand-in for Onyx in tests).
 # GNOROOT must point at a gno checkout of the Onyx commit.
 set -euo pipefail
 : "${GNOROOT:=$HOME/src/gno-onyx}"
@@ -18,4 +19,4 @@ export GNOROOT
 # Start from an empty directory: gnodev lazy-loads any gno workspace in its cwd,
 # which would put packages on chain without a signed addpkg.
 EMPTY=$(mktemp -d); cd "$EMPTY"
-exec "$GNODEV" local -node-rpc-listener 127.0.0.1:36657 -web-listener 127.0.0.1:8898 -no-watch "${ACC[@]}"
+exec "$GNODEV" local -node-rpc-listener 127.0.0.1:${RPC_PORT:-36657} -web-listener 127.0.0.1:${WEB_PORT:-8898} -no-watch "${ACC[@]}"

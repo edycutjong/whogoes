@@ -1,0 +1,30 @@
+# gnokey maketx run -gas-fee 1998ugnot -gas-wanted 1997206 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-runner evidence/runs/local-tpjs5s/strongbox/gen/003-run-3/run.gno
+Enter password.
+GAS WANTED: 1997206
+GAS USED:   1330072
+HEIGHT:     759
+EVENTS:     []
+INFO:       vm.version=develop
+TX HASH:    XRbvDw2x3ioZhR9g7v7DjtW8OsIUxZdba1+VLiA304w=
+--= Error =--
+Data: keeper only, signing directly
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"keeper only, signing directly", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: keeper only, signing directly
+Stacktrace:
+panic: keeper only, signing directly
+SetMotto at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjs5sx3/strongbox/strongbox.gno:41
+main at gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run/run.gno:6
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+    4  toolchain/runtime/panic.go:783
+... 29 more lines elided,events:[]
+--= /Error =--
+

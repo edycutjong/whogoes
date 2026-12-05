@@ -1,0 +1,30 @@
+# gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjsd0x3/taproom -func SetBarkeep -gas-fee 1606ugnot -gas-wanted 1605708 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -chainid dev -remote http://127.0.0.1:46657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger
+Enter password.
+GAS WANTED: 1605708
+GAS USED:   1070431
+HEIGHT:     187
+EVENTS:     []
+INFO:       vm.version=develop
+TX HASH:    KoDLSTkWbqn+ZSXGqUzsMFZBDcDwN9Q8gRWETsbDTcI=
+--= Error =--
+Data: only the landlord names the barkeep
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"only the landlord names the barkeep", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: only the landlord names the barkeep
+Stacktrace:
+panic: only the landlord names the barkeep
+SetBarkeep at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjsd0x3/taproom/taproom.gno:21
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+    4  toolchain/runtime/panic.go:783
+    5  gno/gnovm/pkg/gnolang/machine.go:1891
+... 26 more lines elided,events:[]
+--= /Error =--
+

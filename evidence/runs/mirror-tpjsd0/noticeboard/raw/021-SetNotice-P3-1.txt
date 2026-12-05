@@ -1,0 +1,15 @@
+# gnokey maketx call -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjsd0x7/noticeboardhop -func SetNotice -gas-fee 3066ugnot -gas-wanted 3065071 -chainid dev -remote http://127.0.0.1:46657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger
+Enter password.
+
+
+
+OK!
+GAS WANTED: 3065071
+GAS USED:   2043309
+HEIGHT:     167
+STORAGE DELTA:  6 bytes
+STORAGE FEE:    600ugnot
+TOTAL TX COST:  3666ugnot
+EVENTS:     [{"bytes_delta":6,"fee_delta":{"denom":"ugnot","amount":600},"pkg_path":"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjsd0x7/noticeboard"}]
+INFO:       
+TX HASH:    9psz4KPOz+ub//lGYVFX7bhsE1fU4y4n2LFkQetoSQs=

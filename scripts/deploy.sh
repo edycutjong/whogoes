@@ -12,7 +12,8 @@ while [ $# -gt 0 ]; do case "$1" in --lane) LANE=$2; shift 2;; *) echo "usage: $
 case "$LANE" in
   local) RPC=http://127.0.0.1:36657; CHAIN=dev;;
   onyx)  RPC=https://rpc.onyx.testnets.gno.land:443; CHAIN=onyx-1;;
-  *) echo "lane must be local or onyx" >&2; exit 2;;
+  mirror) RPC=http://127.0.0.1:46657; CHAIN=dev;;
+  *) echo "lane must be local, onyx or mirror" >&2; exit 2;;
 esac
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 GNOHOME=${GNOHOME:-$HOME/.config/gno/trespass}

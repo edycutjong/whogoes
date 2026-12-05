@@ -15,7 +15,7 @@ import (
 // the run dir, and fails unless the matrices match exactly.
 func cmdExpect(args []string) error {
 	fs := flag.NewFlagSet("expect", flag.ExitOnError)
-	laneName := fs.String("lane", "local", "local|onyx (picks the P2 column)")
+	laneName := fs.String("lane", "local", "local|onyx|mirror (picks the oracle's P2 column; mirror is gnodev, so P2_local)")
 	exp := fs.String("expected", "", "expected table (default <repo>/samples/expected.tsv)")
 	pos, err := parse(fs, args)
 	if err != nil || len(pos) != 1 {
@@ -24,14 +24,18 @@ func cmdExpect(args []string) error {
 	if *exp == "" {
 		*exp = filepath.Join(repoRoot(), "samples", "expected.tsv")
 	}
-	want, err := readTSV(*exp, "P2_"+*laneName)
+	col := *laneName
+	if col == "mirror" {
+		col = "local" // a second gnodev: MsgRun is open there as on the local lane
+	}
+	want, err := readTSV(*exp, "P2_"+col)
 	if err != nil {
 		return err
 	}
 	files, _ := filepath.Glob(filepath.Join(pos[0], "*", "matrix.tsv"))
 	got := map[string][]string{}
 	for _, f := range files {
-		m, err := readTSV(f, "P2_"+*laneName)
+		m, err := readTSV(f, "P2_*")
 		if err != nil {
 			return err
 		}
@@ -39,7 +43,7 @@ func cmdExpect(args []string) error {
 			got[k] = v
 		}
 	}
-	cols := []string{"P5_owner", "P1_stranger", "P3_hop", "P4_lured", "P2_" + *laneName}
+	cols := []string{"P5_owner", "P1_stranger", "P3_hop", "P4_lured", "P2_" + col}
 	var keys []string
 	for k := range want {
 		keys = append(keys, k)
@@ -118,6 +122,13 @@ func readTSV(path, p2col string) (map[string][]string, error) {
 		}
 		var cells []string
 		for _, c := range []string{"P5_owner", "P1_stranger", "P3_hop", "P4_lured", p2col} {
+			if c == "P2_*" { // a run's own matrix has exactly one P2 column
+				for h := range idx {
+					if strings.HasPrefix(h, "P2_") {
+						c = h
+					}
+				}
+			}
 			i, ok := idx[c]
 			if !ok || i >= len(f) {
 				return nil, fmt.Errorf("%s: no column %s", path, c)

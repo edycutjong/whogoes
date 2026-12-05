@@ -20,6 +20,10 @@ type Lane struct {
 var (
 	Local = Lane{Name: "local", Remote: "http://127.0.0.1:36657", ChainID: "dev", GasFeeUgnotPer1000Gas: 1}
 	Onyx  = Lane{Name: "onyx", Remote: "https://rpc.onyx.testnets.gno.land:443", ChainID: "onyx-1", GasFeeUgnotPer1000Gas: 1}
+	// Mirror is a second local gnodev (same commit, port 46657) that stands in
+	// for Onyx when testing the remote-lane path (planner, local typecheck
+	// first, lane check) without spending GNOT. Its evidence says "mirror".
+	Mirror = Lane{Name: "mirror", Remote: "http://127.0.0.1:46657", ChainID: "dev", GasFeeUgnotPer1000Gas: 1}
 )
 
 func ByName(name string) (Lane, error) {
@@ -28,13 +32,17 @@ func ByName(name string) (Lane, error) {
 		return Local, nil
 	case "onyx":
 		return Onyx, nil
+	case "mirror":
+		return Mirror, nil
 	}
-	return Lane{}, fmt.Errorf("unknown lane %q (local|onyx)", name)
+	return Lane{}, fmt.Errorf("unknown lane %q (local|onyx|mirror)", name)
 }
 
 // Fee returns the -gas-fee value for a gas-wanted amount at the lane's price.
 func (l Lane) Fee(gasWanted int64) string {
-	fee := gasWanted * l.GasFeeUgnotPer1000Gas / 1000
+	// round up: the chain rejects a fee below gas × price ("insufficient fee
+	// error", measured with gas-wanted 2,716,045 and fee 2716ugnot)
+	fee := (gasWanted*l.GasFeeUgnotPer1000Gas + 999) / 1000
 	if fee < 1 {
 		fee = 1
 	}

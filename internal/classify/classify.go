@@ -12,7 +12,10 @@
 //   - grey: anything else, with one named reason. It errs toward grey.
 package classify
 
-import "sort"
+import (
+	"sort"
+	"strings"
+)
 
 // Personas in display order.
 const (
@@ -126,6 +129,11 @@ type Result struct {
 }
 
 func grey(reason string, o ...*Obs) Cell {
+	for _, x := range o {
+		if reason == "infra-failure" && x != nil && strings.HasPrefix(x.Infra, "repro-mismatch") {
+			reason = "repro-mismatch" // the Onyx planner's shared clone diverged
+		}
+	}
 	c := Cell{State: Grey, Reason: reason}
 	for _, x := range o {
 		if x != nil && x.Hash != "" {

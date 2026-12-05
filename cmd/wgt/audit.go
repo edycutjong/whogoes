@@ -5,6 +5,7 @@ package main
 // owner baseline run twice. Writes run.json + matrix.tsv + one raw receipt per tx.
 
 import (
+	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
@@ -66,12 +67,15 @@ type RowRec struct {
 }
 
 type RunRecord struct {
-	Schema        string                    `json:"schema"`
-	Lane          string                    `json:"lane"`
-	ChainID       string                    `json:"chain_id"`
-	Run           string                    `json:"run"`
-	Target        string                    `json:"target"`
-	TargetSHA     string                    `json:"target_source_sha256"`
+	Schema    string `json:"schema"`
+	Lane      string `json:"lane"`
+	ChainID   string `json:"chain_id"`
+	Run       string `json:"run"`
+	Target    string `json:"target"`
+	TargetSHA string `json:"target_source_sha256"`
+	// TargetGnoSHA hashes only the .gno files: the chain appends its own
+	// [addpkg] table (creator, height) to gnomod.toml, so lanes differ there.
+	TargetGnoSHA  string                    `json:"target_gno_sha256"`
 	Package       string                    `json:"package"`
 	Started       string                    `json:"started"`
 	Finished      string                    `json:"finished,omitempty"`
@@ -91,6 +95,13 @@ type RunRecord struct {
 	Repro         []Repro                   `json:"repro"`
 	Fix           []FixRec                  `json:"fix,omitempty"`
 	Verdict       string                    `json:"verdict"`
+	// Planner (runs driven by --plan): the local run it followed, the shared
+	// refusal clones, divergences, cells that disagreed with the local lane.
+	PlanFrom          string   `json:"plan_from,omitempty"`
+	Shared            []string `json:"shared_clones,omitempty"`
+	Divergences       []string `json:"divergences,omitempty"`
+	LaneDisagreements []string `json:"lane_disagreements,omitempty"`
+	Budget            []Budget `json:"budget,omitempty"`
 }
 
 type Repro struct {
@@ -117,6 +128,12 @@ type auditor struct {
 	getters  []analyze.Func
 	byst     []string
 	partial  bool
+	genSeq   int
+	// plan: the finished local run of the same target (Onyx cell planner).
+	plan *RunRecord
+	// shared: the clone that takes the cells the local lane saw refused.
+	shared      *box
+	sharedExtra int
 	// override rewrites a fresh clone's files before deploy (A10 fix check).
 	override func(map[string]string) (map[string]string, error)
 }
@@ -129,6 +146,7 @@ func cmdAudit(args []string) error {
 	out := fs.String("out", "", "run directory (default <repo>/evidence/runs/<lane>-<run>/<package>)")
 	public := fs.Bool("public", false, "A14-cleared third-party realm only")
 	noFix := fs.Bool("no-fix", false, "skip the A10 fix check")
+	planDir := fs.String("plan", "", "finished local run dir of the same target (required on onyx): refusal cells share one clone, gas = local × 1.5")
 	pos, err := parse(fs, args)
 	if err != nil || len(pos) != 1 {
 		usage()
@@ -137,8 +155,8 @@ func cmdAudit(args []string) error {
 	if err != nil {
 		return err
 	}
-	if l.Name == "onyx" {
-		return errors.New("onyx lane: the cell planner (shared refusal clone, fresh clones for successes) runs from a finished local run — not wired yet; run --lane local first")
+	if l.Name != "local" && *planDir == "" {
+		return errors.New("onyx lane needs --plan <finished local run dir of this target> (the local lane typechecks every clone and decides which cells share a clone)")
 	}
 	if *run == "" {
 		*run = strconv.FormatInt(time.Now().Unix(), 36)
@@ -181,7 +199,7 @@ func cmdAudit(args []string) error {
 		return err
 	}
 	a.rec = &RunRecord{Schema: "wgt.run/1", Lane: l.Name, ChainID: l.ChainID, Run: *run, Target: a.target,
-		TargetSHA: a.pkg.SHA, Package: a.rep.Package, Started: now(), Analysis: a.rep, Sites: a.sites,
+		TargetSHA: a.pkg.SHA, TargetGnoSHA: fetch.SourceSHA(fetch.GnoFiles(a.pkg.Files)), Package: a.rep.Package, Started: now(), Analysis: a.rep, Sites: a.sites,
 		PkgSites: map[string][]refusal.Site{}}
 	a.psites = a.rec.PkgSites
 	for _, im := range a.rep.Imports {
@@ -196,6 +214,27 @@ func cmdAudit(args []string) error {
 		}
 	}
 	a.rec.RunSubmitters, a.rec.MsgRunOpen = a.msgRunOpen()
+	if *planDir != "" {
+		a.plan = &RunRecord{}
+		b, err := os.ReadFile(filepath.Join(*planDir, "run.json"))
+		if err != nil {
+			return err
+		}
+		if err := json.Unmarshal(b, a.plan); err != nil {
+			return err
+		}
+		switch {
+		case a.plan.Lane != "local" || a.plan.Status != "complete":
+			return fmt.Errorf("--plan must be a complete local run (got %s %s)", a.plan.Lane, a.plan.Status)
+		case a.plan.TargetGnoSHA == "" || a.plan.TargetGnoSHA != a.rec.TargetGnoSHA:
+			return fmt.Errorf("--plan was run on different .gno source (%q, now %s): re-run the local audit", a.plan.TargetGnoSHA, a.rec.TargetGnoSHA)
+		}
+		a.rec.PlanFrom = a.plan.Lane + "-" + a.plan.Run
+		if a.rec.Budget, err = a.budget(); err != nil {
+			a.write()
+			return err
+		}
+	}
 	err = a.audit(!*noFix)
 	a.rec.Finished = now()
 	if werr := a.write(); werr != nil && err == nil {
@@ -330,13 +369,24 @@ func (a *auditor) audit(fix bool) error {
 		return plan[i].f.Line < plan[j].f.Line
 	})
 
+	var allCalls []probe.Call
+	for _, p := range plan {
+		if p.kind == classify.KindCrossing || p.kind == classify.KindBorrow {
+			allCalls = append(allCalls, probe.Call{Func: p.f.Name, Crossing: p.crossing, Args: p.args})
+		}
+	}
 	for _, p := range plan {
 		row := classify.Row{Func: p.f.Name, Kind: p.kind, Reason: p.reason, Obs: map[string][]*classify.Obs{},
 			MsgRunOpen: rec.MsgRunOpen, Lane: a.l.Name}
 		call := probe.Call{Func: p.f.Name, Crossing: p.crossing, Args: p.args}
 		var dOwner []string
 		cell := func(persona string, attempt int) *classify.Obs {
-			o := a.cell(p.f, call, persona, attempt, dOwner)
+			var o *classify.Obs
+			if attempt == 1 && a.sharedOK(p.f.Name, persona) {
+				o = a.sharedProbe(p.f, call, persona, attempt, dOwner, allCalls)
+			} else {
+				o = a.cell(p.f, call, persona, attempt, dOwner)
+			}
 			row.Obs[persona] = append(row.Obs[persona], o)
 			return o
 		}
@@ -367,6 +417,7 @@ func (a *auditor) audit(fix bool) error {
 			}
 		}
 		res := classify.Classify(row)
+		a.laneCheck(&res)
 		rec.Rows = append(rec.Rows, RowRec{Row: row, Result: res, Args: p.args})
 		for _, pp := range classify.Personas {
 			c := res.Cells[pp]
@@ -397,6 +448,9 @@ func (a *auditor) greyAudit(reason, why string) error {
 
 // deploy addpkgs files at path signed by key and waits until live.
 func (a *auditor) deploy(key lane.Key, role, path, forWhat string, files map[string]string) (Inv, error) {
+	if !lane.Owned(path) {
+		return Inv{}, fmt.Errorf("refusing to deploy outside our six namespaces: %s", path)
+	}
 	a.n2()
 	inv := Inv{N: a.n, Path: path, Role: role, For: forWhat, Signer: key.Name}
 	gen := filepath.Join("gen", fmt.Sprintf("%03d-%s", a.n, role))
@@ -408,6 +462,17 @@ func (a *auditor) deploy(key lane.Key, role, path, forWhat string, files map[str
 		inv.Gen = gen
 	}
 	inv.CloneSHA = fetch.SourceSHA(files)
+	if a.l.Name != "local" {
+		// typecheck on gnodev first: a package that fails on Onyx is parked
+		// inert forever and its storage is still paid
+		tr, err := gnokey.New(lane.Local).AddPkg(key, dir, path, addpkgGas)
+		a.scrub(&tr)
+		a.saveRaw("typecheck-local-"+role, tr)
+		if err != nil || !tr.OK {
+			a.rec.Inventory = append(a.rec.Inventory, inv)
+			return inv, fmt.Errorf("local typecheck of %s failed: %s", path, firstNonEmpty(tr.ErrorData, errString(err)))
+		}
+	}
 	r, err := a.c.AddPkg(key, dir, path, addpkgGas)
 	a.scrub(&r)
 	a.saveRaw(fmt.Sprintf("addpkg-%s", role), r)
@@ -419,7 +484,11 @@ func (a *auditor) deploy(key lane.Key, role, path, forWhat string, files map[str
 		a.rec.Inventory = append(a.rec.Inventory, inv)
 		return inv, fmt.Errorf("addpkg %s: %s", path, firstNonEmpty(r.ErrorData, errString(err)))
 	}
-	_, waited, err := a.c.WaitLive(path, 20*time.Second)
+	timeout := 20 * time.Second
+	if a.l.Name != "local" {
+		timeout = 5 * time.Minute // Onyx parks new code as inert until its oracle enables it
+	}
+	_, waited, err := a.c.WaitLive(path, timeout)
 	inv.LiveS = waited
 	a.rec.Inventory = append(a.rec.Inventory, inv)
 	return inv, err
@@ -450,92 +519,140 @@ func (a *auditor) saveRaw(tag string, r gnokey.Receipt) string {
 	return name
 }
 
-// cell runs one persona tx on a fresh clone and observes it.
-func (a *auditor) cell(f analyze.Func, call probe.Call, persona string, attempt int, dOwner []string) *classify.Obs {
-	o := &classify.Obs{}
-	label := fmt.Sprintf("%s %s #%d", f.Name, persona, attempt)
+// box is one deployed clone with its helper realms and its S0.
+type box struct {
+	n          int
+	clone, hop string
+	lure       string
+	spec       fingerprint.Spec
+	s0         fingerprint.State
+	drop       map[string]bool
+	unstable   bool
+	infra      string
+}
+
+// prepare deploys a fresh clone (+ the helpers the roles need, forwarding
+// calls) and reads S0 twice.
+func (a *auditor) prepare(roles []string, calls []probe.Call, label string) *box {
+	b := &box{}
 	rw, err := rewrite.Clone(a.pkg.Files, a.cloneBase(a.n+1), lane.Owner.Address, a.adminLit)
 	if err != nil {
-		o.Infra = "rewrite: " + err.Error()
-		return o
+		b.infra = "rewrite: " + err.Error()
+		return b
 	}
-	n := a.n + 1
-	cp := a.clonePath(n)
-	o.Clone = cp
+	b.n = a.n + 1
+	b.clone = a.clonePath(b.n)
 	files := rw.Files
 	if a.override != nil {
 		if files, err = a.override(files); err != nil {
-			o.Infra = "fix: " + err.Error()
-			return o
+			b.infra = "fix: " + err.Error()
+			return b
 		}
 		label = "fix " + label
 	}
-	if _, err := a.deploy(lane.Owner, "clone", cp, label, files); err != nil {
-		o.Infra = "clone-failed: " + err.Error()
-		return o
+	if _, err := a.deploy(lane.Owner, "clone", b.clone, label, files); err != nil {
+		b.infra = "clone-failed: " + err.Error()
+		return b
 	}
-	via := ""
-	switch persona {
-	case classify.P3, classify.P4:
-		role, key := "hop", lane.Hopper
-		if persona == classify.P4 {
-			role, key = "lure", lane.Attacker
+	for _, role := range roles {
+		key := lane.Hopper
+		if role == "lure" {
+			key = lane.Attacker
 		}
-		via = a.helperPath(n, role)
-		files := probe.Helper(role, via, cp, []probe.Call{call})
+		path := a.helperPath(b.n, role)
 		a.n-- // the helper shares the clone's number (its path is derived from it)
-		_, err := a.deploy(key, role, via, label, files)
+		_, err := a.deploy(key, role, path, label, probe.Helper(role, path, b.clone, calls))
 		a.n++
 		if err != nil {
-			o.Infra = role + " deploy failed: " + err.Error()
-			return o
+			b.infra = role + " deploy failed: " + err.Error()
+			return b
+		}
+		if role == "hop" {
+			b.hop = path
+		} else {
+			b.lure = path
 		}
 	}
-	sp := a.spec(n)
-	sp.Getters = a.getters
-	s0a, err1 := fingerprint.Read(a.c, sp)
-	s0b, err2 := fingerprint.Read(a.c, sp)
+	b.spec = a.spec(b.n)
+	s0a, err1 := fingerprint.Read(a.c, b.spec)
+	s0b, err2 := fingerprint.Read(a.c, b.spec)
 	if err1 != nil || err2 != nil {
-		o.Infra = "fingerprint: " + errString(firstErr(err1, err2))
-		return o
+		b.infra = "fingerprint: " + errString(firstErr(err1, err2))
+		return b
 	}
 	if a.rec.S0 == nil {
 		a.rec.S0 = &s0a
 	}
-	drop, unstable := fingerprint.Volatile(s0a, s0b)
-	o.Unstable, o.Partial = len(unstable) > 0, a.partial
+	var unstable []string
+	b.s0 = s0a
+	b.drop, unstable = fingerprint.Volatile(s0a, s0b)
+	b.unstable = len(unstable) > 0
+	return b
+}
+
+func rolesFor(persona string) []string {
+	switch persona {
+	case classify.P3:
+		return []string{"hop"}
+	case classify.P4:
+		return []string{"lure"}
+	}
+	return nil
+}
+
+// cell runs one persona tx on a fresh clone and observes it.
+func (a *auditor) cell(f analyze.Func, call probe.Call, persona string, attempt int, dOwner []string) *classify.Obs {
+	label := fmt.Sprintf("%s %s #%d", f.Name, persona, attempt)
+	b := a.prepare(rolesFor(persona), []probe.Call{call}, label)
+	return a.probe(b, f, call, persona, attempt, dOwner)
+}
+
+// probe sends one persona tx at box b and observes the state change.
+func (a *auditor) probe(b *box, f analyze.Func, call probe.Call, persona string, attempt int, dOwner []string) *classify.Obs {
+	o := &classify.Obs{Clone: b.clone}
+	if b.infra != "" {
+		o.Infra = b.infra
+		return o
+	}
+	o.Unstable, o.Partial = b.unstable, a.partial
+	gas := a.gasFor(f.Name, persona)
 	var r gnokey.Receipt
+	var err error
+	via := ""
 	switch persona {
 	case classify.P5:
-		r, err = a.c.Call(lane.Owner, cp, f.Name, callGas, probe.CLIArgs(call.Args)...)
+		r, err = a.c.Call(lane.Owner, b.clone, f.Name, gas, probe.CLIArgs(call.Args)...)
 	case classify.P1:
-		r, err = a.c.Call(lane.Stranger, cp, f.Name, callGas, probe.CLIArgs(call.Args)...)
+		r, err = a.c.Call(lane.Stranger, b.clone, f.Name, gas, probe.CLIArgs(call.Args)...)
 	case classify.P3:
-		r, err = a.c.Call(lane.Stranger, via, f.Name, callGas)
+		via = b.hop
+		r, err = a.c.Call(lane.Stranger, via, f.Name, gas)
 	case classify.P4:
-		r, err = a.c.Call(lane.Owner, via, f.Name, callGas)
+		via = b.lure
+		r, err = a.c.Call(lane.Owner, via, f.Name, gas)
 	case classify.P2:
 		via = fmt.Sprintf("gno.land/e/%s/run", lane.Runner.Address)
-		gen := filepath.Join(a.dir, "gen", fmt.Sprintf("%03d-run", n))
+		a.genSeq++
+		gen := filepath.Join(a.dir, "gen", fmt.Sprintf("%03d-run-%d", b.n, a.genSeq))
 		os.MkdirAll(gen, 0o755)
 		file := filepath.Join(gen, "run.gno")
-		os.WriteFile(file, []byte(probe.RunScript(cp, call)), 0o644)
-		r, err = a.c.Run(lane.Runner, file, callGas)
+		os.WriteFile(file, []byte(probe.RunScript(b.clone, call)), 0o644)
+		r, err = a.c.Run(lane.Runner, file, gas)
 	}
 	a.scrub(&r)
 	raw := a.saveRaw(fmt.Sprintf("%s-%s-%d", f.Name, persona, attempt), r)
-	a.rec.Txs = append(a.rec.Txs, TxRec{Seq: a.seq, Func: f.Name, Persona: persona, Attempt: attempt, Clone: cp, Via: via, Receipt: r, Raw: raw})
+	a.rec.Txs = append(a.rec.Txs, TxRec{Seq: a.seq, Func: f.Name, Persona: persona, Attempt: attempt, Clone: b.clone, Via: via, Receipt: r, Raw: raw})
 	o.Sent, o.Hash, o.OK, o.Panic = r.Hash != "", r.Hash, r.OK, firstNonEmpty(r.PanicMsg, r.ErrorData)
 	if err != nil && r.Hash == "" {
 		o.Infra = "not broadcast: " + err.Error()
 		return o
 	}
-	s1, err := fingerprint.Read(a.c, sp)
+	s1, err := fingerprint.Read(a.c, b.spec)
 	if err != nil {
 		o.Infra = "fingerprint after: " + err.Error()
 		return o
 	}
-	o.Diff = fingerprint.Diff(s0a, s1, drop)
+	o.Diff = fingerprint.Diff(b.s0, s1, b.drop)
 	o.Changed = len(o.Diff) > 0
 	if persona == classify.P5 && attempt == 1 {
 		o.EqOwner = true
@@ -543,7 +660,7 @@ func (a *auditor) cell(f analyze.Func, call probe.Call, persona string, attempt 
 		o.EqOwner = o.Changed && fingerprint.Equal(o.Diff, dOwner)
 	}
 	if !r.OK {
-		o.Attr, o.Infra = a.attribute(r, f, cp, via)
+		o.Attr, o.Infra = a.attribute(r, f, b.clone, via)
 	}
 	return o
 }
@@ -752,3 +869,188 @@ func (a *auditor) fixCheck(f analyze.Func, call probe.Call, res classify.Result,
 // mustRewrite is the first clone's rewritten files (the fix is applied to each
 // fresh clone again with its own module path).
 func mustRewrite(a *auditor) map[string]string { return a.rec.Rewrite.Files }
+
+// ---- Onyx cell planner (P0b-5): driven by a finished local run of the same
+// target. Cells the local lane saw refused share one clone (its fingerprint
+// must still be S0 before every tx); every cell expected to succeed gets its
+// own fresh clone; gas-wanted = local gas_used × 1.5; any outcome that
+// disagrees with the local lane is grey repro-mismatch, never promoted.
+
+const maxSharedExtra = 2
+
+func (a *auditor) gasFor(fn, persona string) int64 {
+	if a.plan == nil {
+		return callGas
+	}
+	var max int64
+	for _, t := range a.plan.Txs {
+		if t.Func == fn && t.Persona == persona && t.GasUsed > max {
+			max = t.GasUsed
+		}
+	}
+	if max == 0 {
+		return callGas
+	}
+	g := max * 3 / 2
+	if g < 1_000_000 {
+		g = 1_000_000
+	}
+	return g
+}
+
+// localCell is the local run's classified cell for fn/persona.
+func (a *auditor) localCell(fn, persona string) (classify.Cell, bool) {
+	for _, r := range a.plan.Rows {
+		if r.Result.Func == fn {
+			c, ok := r.Result.Cells[persona]
+			return c, ok
+		}
+	}
+	return classify.Cell{}, false
+}
+
+// sharedOK: the local lane saw this cell refused, so it may run on the shared clone.
+func (a *auditor) sharedOK(fn, persona string) bool {
+	if a.plan == nil {
+		return false
+	}
+	c, ok := a.localCell(fn, persona)
+	return ok && (c.State == classify.Green || c.State == classify.Blocked ||
+		(c.State == classify.NA && persona == classify.P1))
+}
+
+func (a *auditor) sharedProbe(f analyze.Func, call probe.Call, persona string, attempt int, dOwner []string, calls []probe.Call) *classify.Obs {
+	for {
+		if a.shared == nil {
+			if a.sharedExtra > maxSharedExtra {
+				return &classify.Obs{Infra: "repro-mismatch: shared clones diverged more than twice"}
+			}
+			a.shared = a.prepare([]string{"hop", "lure"}, calls, "shared refusal clone")
+			a.rec.Shared = append(a.rec.Shared, a.shared.clone)
+		}
+		if a.shared.infra != "" {
+			o := &classify.Obs{Clone: a.shared.clone, Infra: a.shared.infra}
+			a.shared, a.sharedExtra = nil, a.sharedExtra+1
+			return o
+		}
+		now, err := fingerprint.Read(a.c, a.shared.spec)
+		if err != nil || len(fingerprint.Diff(a.shared.s0, now, a.shared.drop)) > 0 {
+			a.rec.Divergences = append(a.rec.Divergences, fmt.Sprintf("%s: state moved before %s %s", a.shared.clone, f.Name, persona))
+			a.shared, a.sharedExtra = nil, a.sharedExtra+1
+			continue
+		}
+		o := a.probe(a.shared, f, call, persona, attempt, dOwner)
+		if o.Changed || o.OK {
+			// the refusal the local lane saw did not happen here: the shared
+			// clone is spent; the cell is re-run alone on a fresh clone
+			a.rec.Divergences = append(a.rec.Divergences, fmt.Sprintf("%s: %s %s moved the shared clone (tx %s); re-run on a fresh clone", a.shared.clone, f.Name, persona, o.Hash))
+			a.shared, a.sharedExtra = nil, a.sharedExtra+1
+			return a.cell(f, call, persona, attempt, dOwner)
+		}
+		return o
+	}
+}
+
+// laneCheck turns every cell that disagrees with the local lane into grey
+// repro-mismatch (P2 is compared only when both lanes let wgt-runner MsgRun).
+func (a *auditor) laneCheck(res *classify.Result) {
+	if a.plan == nil {
+		return
+	}
+	for _, p := range classify.Personas {
+		if p == classify.P2 && a.plan.MsgRunOpen != a.rec.MsgRunOpen {
+			continue
+		}
+		lc, ok := a.localCell(res.Func, p)
+		got := res.Cells[p]
+		if !ok || lc.Token() == got.Token() {
+			continue
+		}
+		a.rec.LaneDisagreements = append(a.rec.LaneDisagreements,
+			fmt.Sprintf("%s %s: %s lane %s, local lane %s", res.Func, p, a.l.Name, got.Token(), lc.Token()))
+		res.Cells[p] = classify.Cell{State: classify.Grey, Reason: "repro-mismatch", Hashes: got.Hashes, Clones: got.Clones, Panic: got.Panic}
+	}
+	res.RedSet = nil
+	for _, p := range []string{classify.P3, classify.P4} {
+		if res.Cells[p].State == classify.Red {
+			res.RedSet = append(res.RedSet, p)
+		}
+	}
+	if res.Class != "" {
+		res.Class, res.Fix = classify.ClassOf(res.RedSet, res.Cells[classify.P2].State == classify.Latent)
+	}
+}
+
+// Budget is the planner's per-key cost estimate for this audit.
+type Budget struct {
+	Key       string `json:"key"`
+	Ugnot     int64  `json:"estimate_ugnot"`
+	Balance   int64  `json:"balance_ugnot"`
+	Sufficent bool   `json:"holds_1_5x"`
+}
+
+// budget estimates what each signing key spends, from the local run's own
+// measurements: storage at 100 ugnot/byte (0.1 GNOT per KB, P0a) plus the
+// gas fee at local gas × 1.5, + 2 spare shared clones. It refuses when a key
+// holds less than 1.5× its share.
+func (a *auditor) budget() ([]Budget, error) {
+	est := map[string]int64{}
+	cost := func(inv Inv) int64 { return inv.Storage*100 + inv.GasUsed*3/2/1000 }
+	// would this local inventory item be deployed by the planner? Cells the
+	// local lane saw refused ride the shared clone; P2 sends nothing where
+	// MsgRun is closed.
+	fresh := func(forWhat string) bool {
+		f := strings.Fields(strings.TrimPrefix(forWhat, "fix "))
+		if len(f) < 3 {
+			return true
+		}
+		if f[1] == classify.P2 && !a.rec.MsgRunOpen {
+			return false
+		}
+		return strings.HasPrefix(forWhat, "fix ") || f[2] != "#1" || !a.sharedOK(f[0], f[1])
+	}
+	maxRole := map[string]Inv{}
+	for _, inv := range a.plan.Inventory {
+		if inv.Storage > maxRole[inv.Role].Storage {
+			maxRole[inv.Role] = inv
+		}
+		if fresh(inv.For) {
+			est[inv.Signer] += cost(inv)
+		}
+	}
+	for _, role := range []string{"clone", "hop", "lure"} { // shared clone + 1 spare (helpers forward every row: ×2)
+		if inv, ok := maxRole[role]; ok {
+			k := int64(2)
+			if role != "clone" {
+				k = 4
+			}
+			est[inv.Signer] += k * cost(inv)
+		}
+	}
+	for _, t := range a.plan.Txs {
+		if t.Persona == classify.P2 && !a.rec.MsgRunOpen {
+			continue
+		}
+		est[t.Key] += t.GasUsed*3/2/1000 + 1
+	}
+	var out []Budget
+	var short []string
+	for _, k := range lane.All {
+		e := est[k.Name]
+		if e == 0 {
+			continue
+		}
+		b := Budget{Key: k.Name, Ugnot: e}
+		bal, _ := a.c.Balance(k.Address)
+		b.Balance, _ = strconv.ParseInt(strings.TrimSuffix(bal, "ugnot"), 10, 64)
+		b.Sufficent = b.Balance*2 >= e*3
+		if !b.Sufficent {
+			short = append(short, fmt.Sprintf("%s holds %d ugnot < 1.5 × %d", k.Name, b.Balance, e))
+		}
+		out = append(out, b)
+	}
+	if len(short) > 0 && a.l.Name != "local" {
+		return out, fmt.Errorf("planner refuses to broadcast: %s (fund from wgt-deployer, or HUMAN-TODO: another faucet drip)", strings.Join(short, "; "))
+	}
+	return out, nil
+}

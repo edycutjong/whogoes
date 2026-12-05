@@ -1,0 +1,4 @@
+sample	function	P5_owner	P1_stranger	P3_hop	P4_lured	P2_mirror
+strongbox	SetKeeper	ok	green	green	green	green
+strongbox	Withdraw	ok	green	green	green	green
+strongbox	SetMotto	ok	green	green	green	green
