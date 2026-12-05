@@ -41,7 +41,7 @@ The free-pint lure, then the audit that already flagged it. Real gnoweb pages of
 
 ### The Problem
 
-Gno gives a realm several ways to ask "who is calling me?"; four of them decide admin rights: `unsafe.OriginCaller()` (the transaction signer, Gno's `tx.origin`), `cur.Previous().Address()` (the immediate caller), `cur.Previous().IsUser()` (any user-controlled caller, **MsgRun scripts included**) and `cur.Previous().IsUserCall()` (a direct MsgCall from a user key). Only the immediate-caller check is right for admin rights:
+Gno gives a realm several ways to ask "who is calling me?"; four of them decide admin rights: `unsafe.OriginCaller()` (the transaction signer, Gno's `tx.origin`), `cur.Previous().Address()` (the immediate caller), `cur.Previous().IsUser()` (any user-controlled caller, **MsgRun scripts included**) and `cur.Previous().IsUserCall()` (a direct MsgCall from a user key). When only the direct caller may hold admin rights, the immediate-caller check is the one that holds:
 
 - A realm that authorises on `OriginCaller` can be called as its admin by **any realm its admin calls in a signed transaction** (the free pint above is one).
 - A realm that only checks "is it a user?" and waves realm callers through is reachable by any stranger through a one-line hop realm.
@@ -122,6 +122,8 @@ The classifier is built on what the Onyx commit does, measured rather than assum
 
 What does touch onyx-1 today is read-only: `vm/qfile`, `vm/qfuncs`, `vm/qpkgmeta` and `/status` queries (source and ABI of real realms, block cadence ≈ 3.3 s, `evidence/precheck/onyx-block-time.txt`). The Onyx half is scripted and refuses to send anything before a balance preflight: `scripts/onyx-p1a.sh` then `scripts/registry-onyx.sh --plan evidence/runs/<local-run>`.
 
+**onyx-1 parks new code until it typechecks.** Its `params/vm:p:code_submission_policy` is `inert` (re-read 2026-12-05): any key may `addpkg`, but the package is stored inert until core's approval oracle typechecks it off-chain and sends `MsgEnablePackage` ([`contribs/gpao`](https://github.com/gnolang/gno/blob/296f29ac3a70e2110bdc84c0975aa43625b31132/contribs/gpao/README.md)). A package that fails that typecheck stays parked, so `scripts/deploy.sh` runs `gno lint` + `gno test` before any Onyx send and polls `vm/qpkgmeta_json` until each package is `live` before deploying the next one that imports it.
+
 **Freeze (versioned deploy).** The registry carries `const Version = "1.0.1"` (`gno/r/whogoes/home.gno`) and the git tag `v1.0.1` marks the frozen code. `scripts/freeze.sh` runs a tagged freeze only from a clean tree whose on-chain and cell-deciding code (`gno/`, `samples/`, `cmd/`, `internal/`, `go.mod`, `go.sum`) is identical to that tag (`--rehearsal`, local lane only, is the untagged pre-tag QA mode). It seeds the audits by script, reads `Version` back from the chain, measures what four pages cost to render with a MsgRun probe (home, one audit, one row and the 32-row stress audit; `scripts/render-gas.sh`, local lane only), shoots 16 registry and demo pages plus the lookup form at 1280 and 390 px (34 checks: status 200, no horizontal overflow, no broken image, no leaked `<gno-…>` tag, and the lookup form landing on its result; component counts are recorded in `manifest.json`) and writes `evidence/freeze/<lane>-<timestamp>/MANIFEST.md`. The tagged `v1.0.1` freeze has run on the local lane: `evidence/freeze/local-20261205T080959Z/` (34/34 checks, on-chain `Version` 1.0.1, 12/12 rows vs `samples/expected.tsv` with 0 false red and 0 false green in `evidence/runs/local-tpkc0w/compare.txt`; render gas: home 27 %, `a/1` 7 %, `a/1/f/SetAdmin` 6 %, the 32-row stress audit `a/7` 47 % of the 3B query cap). On Onyx it is the same script with `--lane onyx --plan evidence/runs/local-tpkc0w` once the keys are funded (the local run is only the cell plan, which rows to send and which to skip: every probe is re-sent on onyx-1 and filed with onyx-1 hashes, and the registry draws its local-lane banner only on audits filed from the local chain) (the local deploy cost 14.4 GNOT: sample originals and guard package 3.9, registry 10.5; `evidence/deploy/local-20261205T081004Z/`).
 
 ## 📊 Engineering Rigor
@@ -157,10 +159,10 @@ Kept as regressions after an outside review panel's claims were checked against 
 
 ### Honest limits (11)
 
-1. **No Onyx deployment yet.** All evidence is local-lane (gnodev at the Onyx commit) or mirror; the Onyx half waits on faucet funding.
+1. **No Onyx deployment yet.** All evidence is local-lane (gnodev at the Onyx commit) or mirror; the Onyx half waits on faucet funding. Then onyx-1's approval oracle must typecheck each package before it goes live (see Live Deployment).
 2. **Reachability, not intent.** A red cell proves an impostor reproduced the owner's effect. Core realms use `OriginCaller` deliberately, and fix lines are conditional ("if only the admin may act…"); `Render("rules")` says so.
 3. **Clone fidelity.** Hard-coded addresses are rewritten to sandbox personas (the report lists each rewritten line). A realm whose behaviour depends on external stateful realms is not reproducible: those functions are grey `external-realm` and get no transaction.
-4. **v1 scope is self-contained realms.** Of 60 live user realms sampled on onyx-1, 17 were cloneable and scanned.
+4. **v1 scope is self-contained realms.** Of 60 live user realms sampled on onyx-1 (every 12th `vm/qpaths` row: a systematic sample, not a census), 17 were cloneable and scanned.
 5. **MsgRun is closed to other signers on onyx-1 and gnoland-1 (their `run_submitters` lists hold 1 and 3 addresses)**, so that persona is a *latent* column on the local lane and grey on Onyx.
 6. **Open rows get no attack cells.** If a stranger can call a function directly, its other cells are not judged. Exported non-crossing setters are "open — any realm"; a guarded one is grey (v1 does not judge guarded borrow rows).
 7. **Refusal classification is static.** A `panic` site the AST walk cannot decide is `blocked`, never green. The rule errs toward neutral.
