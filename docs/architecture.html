@@ -219,7 +219,7 @@ td{border:0;padding:.1rem 0}td.n{white-space:normal}td:last-child{grid-column:2}
 <div class="diagram-container" tabindex="0" role="region" aria-label="Figure 2, scrolls sideways on narrow screens">
 <svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-pipeline-title architecture-pipeline-desc" data-fig="pipeline" style="min-width:960px">
 <title id="architecture-pipeline-title">Inside wgt audit: nine stages, one fresh clone per cell</title>
-<desc id="architecture-pipeline-desc">Fetch, Analyze and Refusal sites run once per target and only read; for every cell wgt rewrites a fresh clone, generates the hop, lure and MsgRun probes, deploys and sends one transaction, fingerprints the resulting state and classifies the cell; a red or latent result is re-run on a second fresh clone, and every row is checkpointed into run.json evidence.</desc>
+<desc id="architecture-pipeline-desc">Fetch, Analyze and Refusal sites run before any cell and only read; for every cell wgt rewrites a fresh clone, generates the hop, lure and MsgRun probes, deploys and sends one transaction, fingerprints the resulting state and classifies the cell; a red or latent result is re-run on a second fresh clone, and every row is checkpointed into run.json evidence.</desc>
 <defs><marker id="pipeline-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#A79C88"/></marker><marker id="pipeline-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#E9A93B"/></marker><marker id="pipeline-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8BA6C1"/></marker></defs>
 <rect width="100%" height="100%" fill="#15120F"/>
 <rect x="24" y="32" width="684" height="124" rx="8" fill="rgba(237,227,207,0.02)" stroke="rgba(237,227,207,0.14)" stroke-width="0.8"/><rect x="275" y="26" width="182" height="12" rx="2" fill="#15120F"/><text x="366" y="35" fill="#948A76" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">BEFORE ANY CELL · READS ONLY</text>
@@ -370,7 +370,7 @@ td{border:0;padding:.1rem 0}td.n{white-space:normal}td:last-child{grid-column:2}
 <text x="609" y="518" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">re-run on a fresh clone</text>
 </svg>
 </div>
-<figcaption><span class="fig">Fig. 2</span>Inside <code>wgt audit</code>. Stages 01–03 run once per target and send nothing. Stages 04–08 repeat for every cell on a fresh clone, so no cell inherits another's state. A red or latent result counts only after the same result on a second fresh clone; the red row's fix line is then applied and attacked again.</figcaption>
+<figcaption><span class="fig">Fig. 2</span>Inside <code>wgt audit</code>. Stages 01–03 run before any cell and send nothing. Stages 04–08 repeat for every cell on a fresh clone, so no cell inherits another's state. A red or latent result counts only after the same result on a second fresh clone; the red row's fix line is then applied and attacked again.</figcaption>
 <p class="measured" data-box="page-measured" data-code="evidence/runs/local-tpk3dm/compare.txt::12/12 rows match · 60 cells compared · 0 false red · 0 false green">wgt expect · run local-tpk3dm · <span>evidence/runs/local-tpk3dm/compare.txt</span><br>12/12 rows match · 60 cells compared · 0 false red · 0 false green</p>
 </figure>
 
