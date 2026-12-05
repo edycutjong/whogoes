@@ -144,10 +144,24 @@ func Volatile(a, b State) (drop map[string]bool, volatile []string) {
 		}
 	}
 	for k, v := range a.Getters {
-		if b.Getters[k] != v {
-			drop[GetterKey(k)] = true
-			volatile = append(volatile, k)
+		w := b.Getters[k]
+		if w == v {
+			continue
 		}
+		// a getter that moved only in digit runs ("(10 int)", "h=10 motto=x")
+		// keeps the rest of its value in every diff; any other move drops it
+		ra, rb := digitRun.FindAllString(v, -1), digitRun.FindAllString(w, -1)
+		if shape(v) == shape(w) && len(ra) > 0 && len(ra) == len(rb) {
+			for i := range ra {
+				if ra[i] != rb[i] {
+					drop[getterMaskKey(k, i)] = true
+				}
+			}
+			volatile = append(volatile, k+" (digits masked)")
+			continue
+		}
+		drop[GetterKey(k)] = true
+		volatile = append(volatile, k)
 	}
 	sort.Strings(volatile)
 	sort.Strings(shapes)
@@ -177,6 +191,24 @@ func mask(l string, drop map[string]bool) string {
 	return digitRun.ReplaceAllStringFunc(l, func(m string) string {
 		i++
 		if drop[MaskKey(sh, i)] {
+			return "#"
+		}
+		return m
+	})
+}
+
+// getterMaskKey masks digit run i of getter k's value.
+func getterMaskKey(k string, i int) string { return "\x00gmask " + k + "\x00" + fmt.Sprint(i) }
+
+// maskGetter replaces the digit runs of getter k's value that moved with no tx.
+func maskGetter(k, v string, drop map[string]bool) string {
+	if len(drop) == 0 || !digitRun.MatchString(v) {
+		return v
+	}
+	i := -1
+	return digitRun.ReplaceAllStringFunc(v, func(m string) string {
+		i++
+		if drop[getterMaskKey(k, i)] {
 			return "#"
 		}
 		return m
@@ -227,8 +259,9 @@ func Diff(a, b State, drop map[string]bool) []string {
 		keys[k] = true
 	}
 	for k := range keys {
-		if !drop[GetterKey(k)] && a.Getters[k] != b.Getters[k] {
-			out = append(out, fmt.Sprintf("~ %s: %s -> %s", k, a.Getters[k], b.Getters[k]))
+		va, vb := maskGetter(k, a.Getters[k], drop), maskGetter(k, b.Getters[k], drop)
+		if !drop[GetterKey(k)] && va != vb {
+			out = append(out, fmt.Sprintf("~ %s: %s -> %s", k, va, vb))
 		}
 	}
 	sort.Strings(out)
