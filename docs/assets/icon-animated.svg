@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Who Goes There — calls every exported function as five impostors. The owner signs one free pint; the gate that turned away every stranger in green stamps LET IN in red.">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Who Goes There — calls every exported function as four impostors against the owner's own call. The owner's call, lured through a hostile realm, gets in: strangers stay TURNED AWAY in green; LET IN stamps red.">
 <!-- STORYBOARD (dur 6s — must equal this file's single master dur)
   0-10%   steady state: wood plate, lantern rim, ledger rules, three green turned-away cells, an empty dashed stamp slot (poster = the mark minus the verdict)
   10-25%  trigger:      the watchman's lamp knocks along the three cells; each flashes and stays green (turned away)      data-story="beat-2"
-  25-55%  mechanism:    The owner signs one free pint; the gate that turned away every stranger in green stamps LET IN in red.      data-story="beat-3"
+  25-55%  mechanism:    The owner's call, lured through a hostile realm, gets in: strangers stay TURNED AWAY in green; LET IN stamps red.      data-story="beat-3"
   55-80%  resolution:   the LET IN stamp stays inked; a red glow breathes under it (held state persists)               data-story="beat-4"
   80-100% breathe + seam fade (story layer out 93-99%, back to the poster)
 -->
