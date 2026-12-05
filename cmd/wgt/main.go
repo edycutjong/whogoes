@@ -133,6 +133,9 @@ func inRepo(path string) bool {
 // a14Cleared reports whether target is listed in evidence/a14-cleared.txt (the
 // only third-party realms that may run under the public repo or on Onyx).
 func a14Cleared(root, target string) bool {
+	if root == "" { // outside a checkout: never read an allowlist relative to the working directory
+		return false
+	}
 	b, err := os.ReadFile(filepath.Join(root, "evidence", "a14-cleared.txt"))
 	if err != nil {
 		return false
