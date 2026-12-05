@@ -31,3 +31,15 @@ func TestRejects(t *testing.T) {
 		}
 	}
 }
+
+// The hop realm's address as the chain reported it in the P0a precheck
+// (evidence/precheck/gnodev/results.tsv, p3-stranger-hop-whoami, h19).
+func TestRealmAddress(t *testing.T) {
+	got := RealmAddress("gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wgtpre/hop")
+	if want := "g10er5jxuu9q94me20lyze80qx9t75qxeqmaqpc0"; got != want {
+		t.Fatalf("RealmAddress = %s, want %s", got, want)
+	}
+	if got := RealmAddress("gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run"); got != "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv" {
+		t.Fatalf("run path = %s", got)
+	}
+}

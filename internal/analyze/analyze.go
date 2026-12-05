@@ -32,9 +32,14 @@ type Func struct {
 	// Writes: the body (or a package function it reaches) may write package
 	// state — a static over-approximation. A non-crossing exported function
 	// that writes is a borrow candidate, never a getter.
-	Writes bool   `json:"writes,omitempty"`
-	Line   int    `json:"line"`
-	File   string `json:"file"`
+	Writes bool `json:"writes,omitempty"`
+	// Reach: package functions reachable from here (the refusal attributor
+	// matches panic text only against sites in Reach + PkgCalls).
+	Reach []string `json:"reach,omitempty"`
+	// PkgCalls: imported gno.land/p/ functions reachable from here, "path.Func".
+	PkgCalls []string `json:"pkg_calls,omitempty"`
+	Line     int      `json:"line"`
+	File     string   `json:"file"`
 }
 
 type Import struct {
@@ -116,6 +121,7 @@ func Analyze(files map[string]string) (*Report, error) {
 	}
 	r := &Report{}
 	realmAlias := map[string]string{} // local import name -> r/ path
+	pureAlias := map[string]string{}  // local import name -> p/ path
 	type node struct {
 		decl *ast.FuncDecl
 		file string
@@ -140,6 +146,9 @@ func Analyze(files map[string]string) (*Report, error) {
 			r.Imports = append(r.Imports, Import{Path: p, Name: name, Realm: isRealm})
 			if isRealm {
 				realmAlias[name] = p
+			}
+			if strings.HasPrefix(p, "gno.land/p/") {
+				pureAlias[name] = p
 			}
 		}
 		for _, d := range f.Decls {
@@ -172,8 +181,9 @@ func Analyze(files map[string]string) (*Report, error) {
 	writes := map[string]bool{}
 	direct := map[string]map[string]bool{}
 	edges := map[string]map[string]bool{}
+	pcalls := map[string]map[string]bool{}
 	scan := func(key string, n ast.Node) {
-		direct[key], edges[key] = map[string]bool{}, map[string]bool{}
+		direct[key], edges[key], pcalls[key] = map[string]bool{}, map[string]bool{}, map[string]bool{}
 		// state = package vars, the method receiver (a method that writes its
 		// receiver counts as a write wherever it is called from), and locals
 		// aliasing package state (p := &v, c := m) — over-approximation.
@@ -219,6 +229,9 @@ func Analyze(files map[string]string) (*Report, error) {
 				if id, ok := x.X.(*ast.Ident); ok {
 					if p, ok := realmAlias[id.Name]; ok {
 						direct[key][p] = true
+					}
+					if p, ok := pureAlias[id.Name]; ok {
+						pcalls[key][p+"."+x.Sel.Name] = true
 					}
 				}
 				for _, m := range methodNames[x.Sel.Name] { // over-approximate: any same-named method
@@ -274,6 +287,26 @@ func Analyze(files map[string]string) (*Report, error) {
 		walk(start)
 		return sortedKeys(ext)
 	}
+	reachAll := func(start string) (fns, pk []string) {
+		seen := map[string]bool{}
+		pc := map[string]bool{}
+		var walk func(string)
+		walk = func(k string) {
+			if seen[k] {
+				return
+			}
+			seen[k] = true
+			for p := range pcalls[k] {
+				pc[p] = true
+			}
+			for e := range edges[k] {
+				walk(e)
+			}
+		}
+		walk(start)
+		delete(seen, start)
+		return sortedKeys(seen), sortedKeys(pc)
+	}
 	reachWrites := func(start string) bool {
 		seen := map[string]bool{}
 		var walk func(string) bool
@@ -306,6 +339,7 @@ func Analyze(files map[string]string) (*Report, error) {
 		}
 		f := Func{Name: d.Name.Name, Params: params(fset, d.Type.Params), External: reach(k),
 			Writes: reachWrites(k), Line: fset.Position(d.Pos()).Line, File: n.file}
+		f.Reach, f.PkgCalls = reachAll(k)
 		for _, p := range params(fset, d.Type.Results) {
 			f.Results = append(f.Results, p.Type)
 		}

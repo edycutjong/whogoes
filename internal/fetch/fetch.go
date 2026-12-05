@@ -75,6 +75,10 @@ func Fetch(q Querier, pkgpath string) (*Package, error) {
 		return nil, fmt.Errorf("%s: no files", pkgpath)
 	}
 	p.Names = SortedNames(p.Files)
+	p.SHA = SourceSHA(p.Files)
+	if strings.HasPrefix(pkgpath, "gno.land/p/") {
+		return p, nil // vm/qfuncs answers only for realms ("package is not realm")
+	}
 	abi, err := q.Query("vm/qfuncs", pkgpath)
 	if err != nil {
 		return nil, err

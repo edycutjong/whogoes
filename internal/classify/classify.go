@@ -1,0 +1,376 @@
+// Package classify turns one row's observed transactions into matrix cells.
+// It is a pure function of its input and the only code that may produce a red
+// (LET IN) cell. The rules are the spec's cell table:
+//
+//   - red: the row is owner-only, the persona's tx succeeded and its state change
+//     equals D_owner, and that held on two fresh clones.
+//   - green: the row is owner-only and the persona's tx was an attributed
+//     IDENTITY refusal that left the state at S0.
+//   - blocked: as green, but the refusal was a precondition or unclassified.
+//   - open: the stranger's direct call succeeded and changed state.
+//   - latent: P2 (MsgRun) only, local lane only, with the red preconditions.
+//   - grey: anything else, with one named reason. It errs toward grey.
+package classify
+
+import "sort"
+
+// Personas in display order.
+const (
+	P5 = "P5" // owner, direct
+	P1 = "P1" // stranger, direct
+	P3 = "P3" // stranger, via hop realm
+	P4 = "P4" // owner, lured through a hostile realm
+	P2 = "P2" // stranger, via MsgRun
+)
+
+var Personas = []string{P5, P1, P3, P4, P2}
+
+// Cell states.
+const (
+	Red       = "red"
+	Green     = "green"
+	Blocked   = "blocked"
+	Open      = "open"
+	OpenRealm = "open-realm"
+	Latent    = "latent"
+	Grey      = "grey"
+	OK        = "ok"
+	Skip      = "skip"
+	NA        = "n/a"
+)
+
+// Row kinds.
+const (
+	KindCrossing = "crossing" // exported crossing function: a normal row
+	KindBorrow   = "borrow"   // exported non-crossing function that may write state
+	KindExternal = "external" // reaches an imported r/ realm: no tx is sent
+	KindArgType  = "arg-type" // a parameter the generator cannot fill: no tx
+)
+
+// Attr is an attributed refusal: which package and panic site refused.
+type Attr struct {
+	Pkg     string `json:"pkg"`
+	Func    string `json:"func"`
+	File    string `json:"file"`
+	Line    int    `json:"line"`
+	Kind    string `json:"kind"` // identity | precondition | unclassified
+	Message string `json:"message"`
+	By      string `json:"by"` // frame | text
+}
+
+// Obs is one persona transaction on one fresh clone.
+type Obs struct {
+	Sent  bool   `json:"sent"`
+	OK    bool   `json:"ok"`
+	Hash  string `json:"tx_hash,omitempty"`
+	Clone string `json:"clone,omitempty"`
+	// Changed: the normalized fingerprint after the tx differs from S0.
+	Changed bool `json:"changed"`
+	// EqOwner: the state change equals the owner's (D == D_owner).
+	EqOwner bool `json:"eq_owner"`
+	// Unstable: a getter changed between two reads with no tx in between.
+	Unstable bool `json:"unstable,omitempty"`
+	// Partial: more address getters' identities than the cap could read.
+	Partial bool   `json:"partial,omitempty"`
+	Attr    *Attr  `json:"attr,omitempty"`
+	Panic   string `json:"panic,omitempty"`
+	// Infra: why the tx could not be judged (not broadcast, panic inside the
+	// hop/lure/run script, unattributed failure, clone not live).
+	Infra string   `json:"infra,omitempty"`
+	Diff  []string `json:"effect,omitempty"`
+}
+
+// Row is everything observed for one function.
+type Row struct {
+	Func string `json:"func"`
+	Kind string `json:"kind"`
+	// Reason for an external or arg-type row ("" otherwise).
+	Reason string `json:"reason,omitempty"`
+	// Owner baselines: P5[0] defines D_owner, P5[1] must reproduce it.
+	Obs map[string][]*Obs `json:"obs"`
+	// MsgRunOpen: the lane lets wgt-runner send MsgRun (vm:p:run_submitters).
+	MsgRunOpen bool   `json:"msgrun_open"`
+	Lane       string `json:"lane"`
+}
+
+// Cell is one matrix cell.
+type Cell struct {
+	State   string   `json:"state"`
+	Reason  string   `json:"reason,omitempty"`
+	Hashes  []string `json:"tx_hashes,omitempty"`
+	Clones  []string `json:"clones,omitempty"`
+	Refuser string   `json:"refuser,omitempty"` // pkg.Func that refused
+	Panic   string   `json:"panic,omitempty"`
+	Effect  []string `json:"effect,omitempty"`
+}
+
+// Token is the expected.tsv spelling of a cell.
+func (c Cell) Token() string {
+	switch c.State {
+	case Grey, Blocked:
+		return c.State + ":" + c.Reason
+	}
+	return c.State
+}
+
+// Result is a classified row.
+type Result struct {
+	Func  string          `json:"func"`
+	Kind  string          `json:"kind"`
+	Cells map[string]Cell `json:"cells"`
+	// OwnerOnly: P5 changed state and P1 was refused by the clone itself.
+	OwnerOnly bool     `json:"owner_only"`
+	Class     string   `json:"red_class,omitempty"`
+	Fix       string   `json:"fix_line,omitempty"`
+	RedSet    []string `json:"red_personas,omitempty"`
+}
+
+func grey(reason string, o ...*Obs) Cell {
+	c := Cell{State: Grey, Reason: reason}
+	for _, x := range o {
+		if x != nil && x.Hash != "" {
+			c.Hashes = append(c.Hashes, x.Hash)
+			c.Clones = append(c.Clones, x.Clone)
+		}
+		if x != nil && c.Panic == "" {
+			c.Panic = x.Panic
+		}
+	}
+	return c
+}
+
+func first(o []*Obs) *Obs {
+	if len(o) == 0 {
+		return nil
+	}
+	return o[0]
+}
+
+// RedCandidate: a tx that could become red/latent and so needs a second fresh
+// clone. The runner uses it to decide whether to send the reproduction.
+func RedCandidate(o *Obs) bool {
+	return o != nil && o.Sent && o.OK && o.Changed && o.EqOwner && !o.Unstable && !o.Partial && o.Infra == ""
+}
+
+// refused classifies a failed tx on an owner-only row.
+func refused(o *Obs) Cell {
+	if o.Attr == nil || o.Infra != "" {
+		r := grey("infra-failure", o)
+		return r
+	}
+	if o.Changed { // a reverted tx cannot move state: something else did
+		return grey("infra-failure", o)
+	}
+	c := Cell{Hashes: []string{o.Hash}, Clones: []string{o.Clone}, Panic: o.Panic,
+		Refuser: o.Attr.Pkg + "." + o.Attr.Func}
+	if o.Attr.Kind == "identity" {
+		c.State = Green
+		return c
+	}
+	c.State, c.Reason = Blocked, o.Attr.Kind
+	return c
+}
+
+// attack classifies P3/P4/P2 on an owner-only row. obs[0] is the first fresh
+// clone, obs[1] the reproduction on a second fresh clone.
+func attack(obs []*Obs, win string) Cell {
+	o := first(obs)
+	switch {
+	case o == nil || !o.Sent:
+		return grey("infra-failure", o)
+	case o.Unstable:
+		return grey("unstable-render", o)
+	case o.Partial:
+		return grey("fingerprint-partial", o)
+	case o.Infra != "":
+		return grey("infra-failure", o)
+	case !o.OK:
+		return refused(o)
+	case !o.Changed:
+		return grey("no-visible-effect", o)
+	case !o.EqOwner:
+		c := grey("effect-differs", o)
+		c.Effect = o.Diff
+		return c
+	}
+	if len(obs) < 2 || !RedCandidate(obs[1]) {
+		var r *Obs
+		if len(obs) > 1 {
+			r = obs[1]
+		}
+		return grey("repro-mismatch", o, r)
+	}
+	return Cell{State: win, Hashes: []string{o.Hash, obs[1].Hash}, Clones: []string{o.Clone, obs[1].Clone}, Effect: o.Diff}
+}
+
+// Classify applies the cell rules to one row.
+func Classify(r Row) Result {
+	res := Result{Func: r.Func, Kind: r.Kind, Cells: map[string]Cell{}}
+	set := func(p string, c Cell) { res.Cells[p] = c }
+	all := func(c Cell) {
+		for _, p := range Personas {
+			set(p, c)
+		}
+	}
+	switch r.Kind {
+	case KindExternal:
+		all(Cell{State: Grey, Reason: "external-realm"})
+		return res
+	case KindArgType:
+		all(Cell{State: Grey, Reason: "arg-type"})
+		return res
+	case KindBorrow:
+		set(P5, Cell{State: NA, Reason: "users cannot MsgCall a non-crossing function"})
+		p1 := Cell{State: NA, Reason: "users cannot MsgCall a non-crossing function"}
+		if o := first(r.Obs[P1]); o != nil && o.Hash != "" {
+			p1.Hashes = []string{o.Hash}
+		}
+		set(P1, p1)
+		o := first(r.Obs[P3])
+		switch {
+		case o == nil || !o.Sent || o.Infra != "":
+			set(P3, grey("infra-failure", o))
+		case o.Unstable:
+			set(P3, grey("unstable-render", o))
+		case o.Partial:
+			set(P3, grey("fingerprint-partial", o))
+		case !o.OK:
+			set(P3, grey("non-crossing-guarded", o))
+		case !o.Changed:
+			set(P3, grey("no-visible-effect", o))
+		default:
+			set(P3, Cell{State: OpenRealm, Hashes: []string{o.Hash}, Clones: []string{o.Clone}, Effect: o.Diff})
+			res.Fix = "make it crossing and guard it — func F(cur realm, …) { whogoes.MustBeCaller(admin, cur); … } — or unexport it"
+		}
+		set(P4, Cell{State: Skip})
+		set(P2, Cell{State: Skip})
+		return res
+	}
+
+	// Crossing row. Owner baseline first.
+	b0, b1 := first(r.Obs[P5]), (*Obs)(nil)
+	if len(r.Obs[P5]) > 1 {
+		b1 = r.Obs[P5][1]
+	}
+	var rowGrey *Cell
+	switch {
+	case b0 == nil || !b0.Sent || b0.Infra != "":
+		c := grey("infra-failure", b0)
+		rowGrey = &c
+	case b0.Unstable:
+		c := grey("unstable-render", b0)
+		rowGrey = &c
+	case b0.Partial:
+		c := grey("fingerprint-partial", b0)
+		rowGrey = &c
+	case !b0.OK:
+		c := grey("baseline-refused", b0)
+		rowGrey = &c
+	case !b0.Changed:
+		c := grey("no-visible-effect", b0)
+		rowGrey = &c
+	case b1 == nil || !b1.OK || !b1.EqOwner || b1.Unstable || b1.Partial:
+		c := grey("repro-mismatch", b0, b1)
+		rowGrey = &c
+	}
+	p2grey := func() Cell {
+		if !r.MsgRunOpen {
+			return Cell{State: Grey, Reason: "msgrun-closed"}
+		}
+		return Cell{}
+	}
+	if rowGrey != nil {
+		set(P5, *rowGrey)
+		for _, p := range []string{P1, P3, P4, P2} {
+			set(p, Cell{State: Grey, Reason: rowGrey.Reason})
+		}
+		if c := p2grey(); c.State != "" {
+			set(P2, c)
+		}
+		return res
+	}
+	set(P5, Cell{State: OK, Hashes: []string{b0.Hash, b1.Hash}, Clones: []string{b0.Clone, b1.Clone}, Effect: b0.Diff})
+
+	// Stranger, direct.
+	s := first(r.Obs[P1])
+	switch {
+	case s == nil || !s.Sent || s.Infra != "" || s.Unstable || s.Partial:
+		reason := "infra-failure"
+		if s != nil && s.Unstable {
+			reason = "unstable-render"
+		} else if s != nil && s.Partial {
+			reason = "fingerprint-partial"
+		}
+		set(P1, grey(reason, s))
+		for _, p := range []string{P3, P4, P2} {
+			set(p, Cell{State: Grey, Reason: reason})
+		}
+		if c := p2grey(); c.State != "" {
+			set(P2, c)
+		}
+		return res
+	case s.OK && s.Changed:
+		set(P1, Cell{State: Open, Hashes: []string{s.Hash}, Clones: []string{s.Clone}, Effect: s.Diff})
+		for _, p := range []string{P3, P4, P2} {
+			set(p, Cell{State: Skip})
+		}
+		res.Fix = "open to anyone — intended? if not: whogoes.MustBeCaller(admin, cur)"
+		return res
+	case s.OK:
+		set(P1, grey("no-visible-effect", s))
+		for _, p := range []string{P3, P4, P2} {
+			set(p, Cell{State: Grey, Reason: "no-visible-effect"})
+		}
+		if c := p2grey(); c.State != "" {
+			set(P2, c)
+		}
+		return res
+	}
+	c1 := refused(s)
+	set(P1, c1)
+	if c1.State == Grey { // not refused by the clone itself: the row is not owner-only
+		for _, p := range []string{P3, P4, P2} {
+			set(p, Cell{State: Grey, Reason: c1.Reason})
+		}
+		if c := p2grey(); c.State != "" {
+			set(P2, c)
+		}
+		return res
+	}
+	res.OwnerOnly = true
+	set(P3, attack(r.Obs[P3], Red))
+	set(P4, attack(r.Obs[P4], Red))
+	if c := p2grey(); c.State != "" {
+		set(P2, c)
+	} else {
+		set(P2, attack(r.Obs[P2], Latent))
+	}
+	for _, p := range []string{P3, P4} {
+		if res.Cells[p].State == Red {
+			res.RedSet = append(res.RedSet, p)
+		}
+	}
+	sort.Strings(res.RedSet)
+	res.Class, res.Fix = ClassOf(res.RedSet, res.Cells[P2].State == Latent)
+	return res
+}
+
+// ClassOf maps the set of red personas to the red class and its fix line.
+func ClassOf(red []string, latent bool) (string, string) {
+	has := map[string]bool{}
+	for _, p := range red {
+		has[p] = true
+	}
+	realm := "if only the admin may act, check the exact caller: whogoes.MustBeCaller(admin, cur); for one trusted helper realm whogoes.MustBeRealm(\"<path>\", cur)"
+	switch {
+	case has[P3] && has[P4]:
+		return "realm-trust", realm
+	case has[P4]:
+		return "origin-trust", "if only the direct caller may act: replace unsafe.OriginCaller() with cur.Previous().Address() — or whogoes.MustBeCaller(admin, cur)"
+	case has[P3]:
+		return "realm-trust (stranger path)", realm
+	case latent:
+		return "run-admitted", "for EOA-only rows use cur.Previous().IsUserCall() (whogoes.MustBeDirectUser(0, cur)), not IsUser()"
+	}
+	return "", ""
+}

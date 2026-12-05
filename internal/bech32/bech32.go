@@ -4,6 +4,7 @@
 package bech32
 
 import (
+	"crypto/sha256"
 	"errors"
 	"strings"
 )
@@ -115,4 +116,19 @@ func convert(data []byte, from, to uint, pad bool) ([]byte, error) {
 func IsAddress(s string) bool {
 	hrp, payload, err := Decode(s)
 	return err == nil && hrp == "g" && len(payload) == 20
+}
+
+// RealmAddress is the address the chain derives for a package path
+// (gnovm DerivePkgCryptoAddr at the Onyx commit): a MsgRun path
+// gno.land/e/<addr>/run is that address; any other path is the first 20 bytes
+// of SHA-256("pkgPath:" + path).
+func RealmAddress(pkgpath string) string {
+	if strings.HasPrefix(pkgpath, "gno.land/e/") {
+		if parts := strings.Split(pkgpath, "/"); len(parts) >= 3 && IsAddress(parts[2]) {
+			return parts[2]
+		}
+	}
+	h := sha256.Sum256([]byte("pkgPath:" + pkgpath))
+	a, _ := Encode("g", h[:20])
+	return a
 }

@@ -1,8 +1,9 @@
 // Command wgt is Who Goes There's CLI. It clones a deployed realm under our
-// sandbox namespace and (P1b) calls every exported function as five
-// impostors. This file wires the stages; the work lives in internal/.
+// sandbox namespace and calls every exported function as five impostors. This file wires the stages; the work lives in internal/.
 //
 //	wgt clone <pkgpath> --lane local|onyx   fetch → rewrite → typecheck → addpkg → live
+//	wgt audit <pkgpath> --lane local        clone → five personas → classify → run.json + matrix.tsv
+//	wgt expect <run-dir>                    compare a run's matrices with samples/expected.tsv
 //	wgt analyze <dir|pkgpath>               rows, getters, external-realm tags, refusal kinds
 //	wgt parsecheck <pkgpath>... --save DIR  read-only: fetch and parse live packages
 package main
@@ -33,6 +34,10 @@ func main() {
 	switch os.Args[1] {
 	case "clone":
 		err = cmdClone(os.Args[2:])
+	case "audit":
+		err = cmdAudit(os.Args[2:])
+	case "expect":
+		err = cmdExpect(os.Args[2:])
 	case "analyze":
 		err = cmdAnalyze(os.Args[2:])
 	case "parsecheck":
@@ -49,6 +54,8 @@ func main() {
 func usage() {
 	fmt.Fprintln(os.Stderr, `usage:
   wgt clone <pkgpath> [--lane local|onyx] [--run ID] [--n N] [--admin-literal g1…] [--out DIR] [--public]
+  wgt audit <pkgpath> [--lane local] [--run ID] [--admin-literal g1…] [--out DIR] [--public] [--no-fix]
+  wgt expect <run-dir> [--lane local|onyx] [--expected samples/expected.tsv]
   wgt analyze <dir|pkgpath> [--lane local|onyx]
   wgt parsecheck <pkgpath>... [--lane onyx] --save DIR`)
 	os.Exit(2)
