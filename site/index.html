@@ -464,7 +464,7 @@ footer a:hover{color:var(--lantern)}
         <div><dt>Admin() after, height 437</dt><dd>g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys <em>the attacker</em></dd></div>
       </dl>
       <div class="heights" aria-label="Block heights on the registry chain">
-        <span class="gapl">filed before the signature</span>
+        <span class="gapl">filed before the tavern existed</span>
         <div class="track"><span class="mk a"><span>height 347</span><i>audit filed:<br>LET IN ×2</i></span><span class="mk b"><span>height 437</span><i>owner signs<br>ClaimPint</i></span></div>
       </div>
     </div>
@@ -493,7 +493,7 @@ footer a:hover{color:var(--lantern)}
     <figure class="bf" style="margin:0"><div class="bf-bar"><span>…/wgt/tabtoken · after</span></div><img src="assets/img/token-after.webp" width="880" height="337" alt="The tab token page after the pint: admin is now the attacker's address" loading="lazy"></figure>
     </div>
   </div>
-  <p class="cap">Real gnoweb captures from the frozen v1.0.1 registry chain (local lane), 2026-12-05. Left: the registry's page for audit 1, filed at height 347, before the owner signed (on gnodev a block follows each transaction, so the heights prove order, not time). Right: the Crooked Latch, and the token after the pint.</p>
+  <p class="cap">Real gnoweb captures from the frozen v1.0.1 registry chain (local lane), 2026-12-05. Left: the registry's page for audit 1, filed at height 347, before the Crooked Latch was deployed (height 433) and before the owner signed (height 437) (on gnodev a block follows each transaction, so the heights prove order, not time). Right: the Crooked Latch, and the token after the pint.</p>
 </div></section>
 
 <section class="knocks" id="knocks" aria-labelledby="h-knocks"><div class="wrap">
@@ -549,7 +549,7 @@ footer a:hover{color:var(--lantern)}
     <div>
       <h2 id="h-fix">One line, and the door holds.</h2>
       <p class="lede">The audit writes the fix line, applies it to fresh clones, and knocks again as the lured owner. Refused: <code>+J3OkLuUSl…</code>. The owner's own call still works: <code>6rEJ8YbHoF…</code>.</p>
-<figure style="margin:26px 0 0"><pre class="diff" aria-label="The fix applied on the fixed clone"><span class="ctx"> func SetAdmin(cur realm, a address) {</span><span class="rm">-    if unsafe.OriginCaller() != admin {</span><span class="ad">+    if cur.Previous().Address() != admin {</span><span class="ctx">         panic(&quot;unauthorized (origin)&quot;)</span><span class="ctx">     }</span><span class="ctx">     admin = a</span></pre><figcaption class="cap">samples/tabtoken/tabtoken.gno, as the audit patched its fixed clones (run.json → fix.applied); the patched clone also drops the then-unused <code>unsafe</code> import, so its refusal frame is line 28</figcaption></figure>
+<figure style="margin:26px 0 0"><pre class="diff" aria-label="The fix applied on the fixed clone"><span class="ctx"> func SetAdmin(cur realm, a address) {</span><span class="rm">-    if unsafe.OriginCaller() != admin {</span><span class="ad">+    if cur.Previous().Address() != admin {</span><span class="ctx">         panic(&quot;unauthorized (origin)&quot;)</span><span class="ctx">     }</span><span class="ctx">     admin = a</span></pre><figcaption class="cap">samples/tabtoken/tabtoken.gno, as the audit patched its fixed clones (run.json → fix.applied); the patched clone also drops the now-unused <code>unsafe</code> import, so its refusal frame is line 28</figcaption></figure>
     </div>
     <div>
       <ul class="guards">

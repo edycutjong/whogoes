@@ -493,7 +493,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <span class="s-mid">audit filed first</span>
 <span class="s-sub" style="left:0">LET IN ×2 on the ledger</span><span class="s-sub s-b">owner signs ClaimPint</span></div></div>
 <div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.1</span> · evidence fea0ffd · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">03 / 10</span></div>
-<aside class="speaker-notes">Same lure, two signers. The stranger is refused by the token itself at line 29. The owner gets a pint and loses admin at height 437. The audit had filed LET IN at height 347, before the signature, on the same chain (on gnodev a block follows each transaction, so the heights prove order, not time).</aside>
+<aside class="speaker-notes">Same lure, two signers. The stranger is refused by the token itself at line 29. The owner gets a pint and loses admin at height 437. The audit had filed LET IN at height 347, before the tavern was even deployed (height 433), on the same chain (on gnodev a block follows each transaction, so the heights prove order, not time).</aside>
 </section>
 <section class="slide " id="s4" data-n="4" aria-label="Slide 4 of 10">
 <div class="s-pad">
@@ -565,7 +565,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <p class="s-proof exhibit">fixed clone · lured owner <span class="s-ta">refused</span> +J3OkLuUSl…<br>owner direct, still served 6rEJ8YbHoF…</p>
 </div></div>
 <div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.1</span> · evidence fea0ffd · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">08 / 10</span></div>
-<aside class="speaker-notes">Line 28 is the whole fix. Through the hostile realm the origin is still the owner, so OriginCaller lets the lure in; the previous realm is the hostile realm, so cur.Previous().Address() refuses it. The audit applied this line to fresh clones and knocked again: the lured owner was refused at line 28 and the owner's own call was still served. The patch also drops the then-unused unsafe import. For new code, p/whogoes ships three guards, each pinned by filetests: MustBeCaller(admin, cur) checks the immediate caller, never the origin; MustBeRealm(pkgpath, cur) wants an exact realm path; MustBeDirectUser(0, cur) refuses MsgRun scripts.</aside>
+<aside class="speaker-notes">Line 28 is the fix. Through the hostile realm the origin is still the owner, so OriginCaller lets the lure in; the previous realm is the hostile realm, so cur.Previous().Address() refuses it. The audit applied this line to fresh clones and knocked again: the lured owner was refused at line 28 and the owner's own call was still served. The patch also drops the now-unused unsafe import. For new code, p/whogoes ships three guards, each pinned by filetests: MustBeCaller(admin, cur) checks the immediate caller, never the origin; MustBeRealm(pkgpath, cur) wants an exact realm path; MustBeDirectUser(0, cur) refuses MsgRun scripts.</aside>
 </section>
 <section class="slide s-paper" id="s9" data-n="9" aria-label="Slide 9 of 10">
 <div class="s-hon"><div>

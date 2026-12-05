@@ -35,7 +35,7 @@ The free-pint lure, then the audit that already flagged it. Real gnoweb pages of
 |---|---|
 | <img src="evidence/freeze/local-20261205T080959Z/screens/row-setadmin-desktop.png" alt="r/whogoes row page for SetAdmin: both tx hashes, clone paths and the fix line" width="100%"> | <img src="evidence/freeze/local-20261205T080959Z/screens/crooked-latch-desktop.png" alt="The Crooked Latch tavern page with its claim-a-free-pint call" width="100%"> |
 
-**The headline demo** (`evidence/demo/local-20261205T081240Z/`, the run on the frozen registry): the owner of a token whose `SetAdmin` authorises on `OriginCaller` signs *claim a free pint* on the hostile tavern realm. The stranger calling the same function is refused (`unauthorized (origin)`). The owner's own signature hands admin to the attacker: `admin-before.txt` shows `g1dq0tr3…`, `admin-after.txt` shows `g1afhxh8…`. The registry audit of that token was filed at a lower block height than the lure was signed (`h1-lt-h2.txt`: filed height < demo height 437), so the audit was on the registry before the pint.
+**The headline demo** (`evidence/demo/local-20261205T081240Z/`, the run on the frozen registry): the owner of a token whose `SetAdmin` authorises on `OriginCaller` signs *claim a free pint* on the hostile tavern realm. The stranger calling the same function is refused (`unauthorized (origin)`). The owner's own signature hands admin to the attacker: `admin-before.txt` shows `g1dq0tr3…`, `admin-after.txt` shows `g1afhxh8…`. The registry audit of that token was filed at a lower block height than the lure was signed (`h1-lt-h2.txt`: filed height < demo height 437), so the audit was on the registry before the pint, and before the tavern itself existed: `results.tsv` row `addpkg-freepint` deploys the Crooked Latch at height 433 (filed 347 < tavern 433 < signed 437; on gnodev a block follows each transaction, so these heights prove order, not time).
 
 ## 💡 The Problem & Solution
 
@@ -47,7 +47,7 @@ Gno gives a realm several ways to ask "who is calling me?"; four of them decide 
 - A realm that only checks "is it a user?" and waves realm callers through is reachable by any stranger through a one-line hop realm.
 - `IsUser()` admits MsgRun scripts.
 
-Core named the first class itself: at the Onyx commit, [`chain/runtime/unsafe`](https://github.com/gnolang/gno/blob/296f29ac3a70e2110bdc84c0975aa43625b31132/gnovm/stdlibs/chain/runtime/unsafe/unsafe.gno) quarantines `OriginCaller`, because forcing call sites to name the package "makes the bug class greppable", and its doc warns that "A malicious realm called by the EOA can act AS the EOA against any other realm relying on OriginCaller as auth". But grep cannot tell an intended use from an exploitable one. Of 60 live user realms sampled read-only on onyx-1, 20 reference `unsafe`, and core realms use `OriginCaller` on purpose, with written reasoning. A realm author about to deploy has nothing to *see* whether the guard holds against a real impostor.
+Core named the first class itself: at the Onyx commit, [`chain/runtime/unsafe`](https://github.com/gnolang/gno/blob/296f29ac3a70e2110bdc84c0975aa43625b31132/gnovm/stdlibs/chain/runtime/unsafe/unsafe.gno) quarantines `OriginCaller`, because forcing call sites to name the package "makes the bug class greppable", and its doc warns that "A malicious realm called by the EOA can act AS the EOA against any other realm relying on OriginCaller as auth". But grep cannot tell an intended use from an exploitable one. Of 60 live user realms sampled read-only on onyx-1, 20 reference `unsafe`, and core realms use `OriginCaller` on purpose, with written reasoning (for example the operator-slot squat guard in [`r/gnops/valopers`](https://github.com/gnolang/gno/blob/296f29ac3a70e2110bdc84c0975aa43625b31132/examples/gno.land/r/gnops/valopers/valopers.gno#L160-L167)). A realm author about to deploy has nothing to *see* whether the guard holds against a real impostor.
 
 ### The Solution
 
@@ -134,7 +134,7 @@ What does touch onyx-1 today is read-only: `vm/qfile`, `vm/qfuncs`, `vm/qpkgmeta
 | Gno tests, `p/` + `r/` unit and filetests | 40 / 0 | `evidence/tests/summary.txt` |
 | `gno lint` | exit 0 | `evidence/tests/summary.txt` |
 | Sample matrix vs written oracle | 12 / 12 rows, 60 cells (12 rows × 5 personas) as written; of the 24 hop and lured-owner cells (the only columns that can turn red) 16 were decidable: the 3 expected reds and 13 greens, **0 false red, 0 false green** | `evidence/runs/local-tpkc0w/compare.txt` (the frozen v1.0.1 run), `wgt expect` |
-| Two clean chains | identical matrices, outcomes, gas and panics (70 txs, 64 observations, 0 differences); originals deploy with identical tx hashes (`evidence/deploy/local-20261205T003029Z`, `…T003048Z`) | `evidence/runs/compare-local-tpjurk-tpjuuv.txt` |
+| Two clean chains | identical matrices, outcomes, gas and panics (70 txs, 64 observations, 0 differences; measured with wgt `1a99f4b`, before the P1e classifier fixes — the frozen v1.0.1 matrix itself is checked against the written oracle above); originals deploy with identical tx hashes (`evidence/deploy/local-20261205T003029Z`, `…T003048Z`) | `evidence/runs/compare-local-tpjurk-tpjuuv.txt` |
 | Real realms scanned as local clones | 17 of 17 cloneable (of 60 sampled), 0 red; 10 had a decidable attack cell, 7 were fully grey | `evidence/coverage/coverage.txt` (counts only) |
 | Rendered pages | 34 / 34 checks (16 pages plus the lookup form, at 1280 and 390 px): HTTP 200, 0 overflow, 0 broken images | `evidence/freeze/local-20261205T080959Z/MANIFEST.md` |
 | Registry stress | 32-row, 57 KB audit renders without running out of gas on the local gnodev query path (47 % of the 3B query cap, measured at the freeze) | `evidence/runs/local-tpkc0w/stress/`, `evidence/freeze/local-20261205T080959Z/MANIFEST.md` |
@@ -197,7 +197,9 @@ wgt expect evidence/runs/<run>                  # compare a run with samples/exp
 wgt analyze gno.land/r/alice/token              # static read only: which rows would be probed, which are external
 ```
 
-The local lane needs no testnet GNOT (the six addresses are premined on gnodev), but it does need those six local keys. The Onyx lane needs funded testnet keys and is scripted (`scripts/onyx-audit.sh`), not yet run: the planner dry-run measured the cost in `evidence/`.
+The local lane needs no testnet GNOT (the six addresses are premined on gnodev), but it does need those six local keys. The Onyx lane needs funded testnet keys and is scripted, not yet run: the planner dry-run measured the cost in `evidence/`. `scripts/freeze.sh --lane onyx` wraps the whole Onyx half: `scripts/onyx-p1a.sh` (balance preflight, then `deploy.sh`), then `scripts/registry-onyx.sh` (sample audits via `scripts/onyx-audit.sh`, filings, coverage, then the free-pint demo on onyx-1 via `scripts/demo-pint.sh`, then screenshots).
+
+**Before you deploy:** load your realm on the local gnodev chain and run `wgt audit gno.land/r/<you>/realm --lane local --out ~/wgt-runs/realm`; `--source` defaults to the audit lane, so the source and ABI are read from that same local chain. That is how the five seeded samples are audited.
 
 ### Use the guard package
 
