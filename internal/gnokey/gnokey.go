@@ -1,0 +1,243 @@
+// Package gnokey shells out to the pinned gnokey binary for every chain
+// primitive Who Goes There uses: addpkg, call, run (all -simulate skip so a
+// refusal still lands with a hash) and the vm queries qfile, qfuncs, qeval,
+// qrender, qpkgmeta_json. Keys stay in the gnokey home outside the tree; the
+// password is fed on stdin from a 0600 file there.
+package gnokey
+
+import (
+	"bytes"
+	"fmt"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"regexp"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/edycutjong/whogoes/internal/lane"
+)
+
+type Client struct {
+	Bin  string // gnokey binary
+	Home string // gnokey home holding the six keys
+	Lane lane.Lane
+}
+
+func New(l lane.Lane) *Client {
+	home := os.Getenv("WGT_GNOHOME")
+	if home == "" {
+		h, _ := os.UserHomeDir()
+		home = filepath.Join(h, ".config", "gno", "trespass")
+	}
+	bin := os.Getenv("WGT_GNOKEY")
+	if bin == "" {
+		bin = "gnokey"
+		if h, err := os.UserHomeDir(); err == nil {
+			if _, err := os.Stat(filepath.Join(h, "go", "bin", "gnokey")); err == nil {
+				bin = filepath.Join(h, "go", "bin", "gnokey")
+			}
+		}
+	}
+	return &Client{Bin: bin, Home: home, Lane: l}
+}
+
+// Query runs `gnokey query <path> -data <data>` and returns the data payload.
+// RPC errors are retried with backoff (3 tries).
+func (c *Client) Query(path, data string) (string, error) {
+	var out []byte
+	var err error
+	for try := 0; try < 3; try++ {
+		cmd := exec.Command(c.Bin, "query", path, "-data", data, "-remote", c.Lane.Remote)
+		out, err = cmd.CombinedOutput()
+		if err == nil {
+			break
+		}
+		if !retryable(string(out)) {
+			break
+		}
+		time.Sleep(time.Duration(1<<try) * time.Second)
+	}
+	s := string(out)
+	if err != nil {
+		return "", fmt.Errorf("query %s %q: %v: %s", path, data, err, strings.TrimSpace(s))
+	}
+	i := strings.Index(s, "data: ")
+	if i < 0 {
+		return "", fmt.Errorf("query %s %q: no data in %q", path, data, s)
+	}
+	return strings.TrimSuffix(s[i+len("data: "):], "\n"), nil // gnokey adds one newline
+}
+
+func retryable(s string) bool {
+	for _, m := range []string{"connection refused", "timeout", "EOF", "503", "502", "504", "reset by peer"} {
+		if strings.Contains(s, m) {
+			return true
+		}
+	}
+	return false
+}
+
+// Receipt is one broadcast transaction, parsed from gnokey's stdout. Raw keeps
+// the whole output (prefixed with the command line, minus secrets).
+type Receipt struct {
+	Lane         string `json:"lane"`
+	Key          string `json:"key"`
+	Signer       string `json:"signer"`
+	OK           bool   `json:"ok"`
+	Hash         string `json:"tx_hash,omitempty"`
+	Height       int64  `json:"height,omitempty"`
+	GasWanted    int64  `json:"gas_wanted,omitempty"`
+	GasUsed      int64  `json:"gas_used,omitempty"`
+	StorageDelta int64  `json:"storage_delta_bytes,omitempty"`
+	TotalCost    string `json:"total_tx_cost,omitempty"`
+	ErrorData    string `json:"error,omitempty"`
+	PanicMsg     string `json:"panic,omitempty"`
+	PanicFrame   string `json:"panic_frame,omitempty"`
+	Cmd          string `json:"cmd"`
+	Raw          string `json:"-"`
+}
+
+var (
+	reHeight  = regexp.MustCompile(`(?m)^HEIGHT:\s+(\d+)`)
+	reWanted  = regexp.MustCompile(`(?m)^GAS WANTED:\s+(\d+)`)
+	reUsed    = regexp.MustCompile(`(?m)^GAS USED:\s+(\d+)`)
+	reHash    = regexp.MustCompile(`(?m)^TX HASH:\s+(\S+)`)
+	reStorage = regexp.MustCompile(`(?m)^STORAGE DELTA:\s+(-?\d+)`)
+	reCost    = regexp.MustCompile(`(?m)^TOTAL TX COST:\s+(\S+)`)
+	reData    = regexp.MustCompile(`(?m)^Data: (.*)$`)
+	rePanic   = regexp.MustCompile(`(?m)^panic: (.*)$`)
+	reFrame   = regexp.MustCompile(`(?m)^(\S+) at (gno\.land/\S+\.gno:\d+)`)
+)
+
+// ParseReceipt extracts the fields Who Goes There classifies on.
+func ParseReceipt(raw string) Receipt {
+	r := Receipt{Raw: raw}
+	atoi := func(re *regexp.Regexp) int64 {
+		if m := re.FindStringSubmatch(raw); m != nil {
+			n, _ := strconv.ParseInt(m[1], 10, 64)
+			return n
+		}
+		return 0
+	}
+	r.Height, r.GasWanted, r.GasUsed, r.StorageDelta = atoi(reHeight), atoi(reWanted), atoi(reUsed), atoi(reStorage)
+	if m := reHash.FindStringSubmatch(raw); m != nil {
+		r.Hash = m[1]
+	}
+	if m := reCost.FindStringSubmatch(raw); m != nil {
+		r.TotalCost = m[1]
+	}
+	if m := reData.FindStringSubmatch(raw); m != nil {
+		r.ErrorData = strings.TrimSpace(m[1])
+	}
+	if m := rePanic.FindStringSubmatch(raw); m != nil {
+		r.PanicMsg = strings.TrimSpace(m[1])
+	}
+	if m := reFrame.FindStringSubmatch(raw); m != nil {
+		r.PanicFrame = m[1] + " at " + m[2]
+	}
+	r.OK = strings.Contains(raw, "\nOK!") && !strings.Contains(raw, "--= Error =--")
+	return r
+}
+
+// Tx signs and broadcasts `gnokey maketx <args…>` with key, -simulate skip.
+// tail holds positional args that must follow the key name (MsgRun's file).
+func (c *Client) Tx(key lane.Key, args []string, tail ...string) (Receipt, error) {
+	full := append([]string{"maketx"}, args...)
+	full = append(full, "-chainid", c.Lane.ChainID, "-remote", c.Lane.Remote, "-broadcast",
+		"-simulate", "skip", "-insecure-password-stdin", "-home", c.Home, key.Name)
+	full = append(full, tail...)
+	pw, err := os.ReadFile(filepath.Join(c.Home, ".password"))
+	if err != nil {
+		return Receipt{}, fmt.Errorf("password file: %w", err)
+	}
+	cmd := exec.Command(c.Bin, full...)
+	cmd.Stdin = bytes.NewReader(pw)
+	out, _ := cmd.CombinedOutput()
+	shown := redactHome(strings.Join(append([]string{"gnokey"}, full...), " "), c.Home)
+	r := ParseReceipt(string(out))
+	r.Raw = "# " + shown + "\n" + string(out)
+	r.Cmd, r.Lane, r.Key, r.Signer = shown, c.Lane.Name, key.Name, key.Address
+	if r.Hash == "" && !r.OK {
+		return r, fmt.Errorf("tx not broadcast (%s): %s", key.Name, lastLines(string(out), 6))
+	}
+	return r, nil
+}
+
+func redactHome(s, home string) string {
+	if h, err := os.UserHomeDir(); err == nil {
+		s = strings.ReplaceAll(s, home, "~/.config/gno/trespass")
+		s = strings.ReplaceAll(s, h, "~")
+	}
+	return s
+}
+
+func lastLines(s string, n int) string {
+	lines := strings.Split(strings.TrimSpace(s), "\n")
+	if len(lines) > n {
+		lines = lines[len(lines)-n:]
+	}
+	return strings.Join(lines, " | ")
+}
+
+// AddPkg deploys dir at pkgpath, signed by key.
+func (c *Client) AddPkg(key lane.Key, dir, pkgpath string, gasWanted int64) (Receipt, error) {
+	return c.Tx(key, []string{"addpkg", "-pkgdir", dir, "-pkgpath", pkgpath,
+		"-gas-fee", c.Lane.Fee(gasWanted), "-gas-wanted", strconv.FormatInt(gasWanted, 10)})
+}
+
+// Call sends one MsgCall.
+func (c *Client) Call(key lane.Key, pkgpath, fn string, gasWanted int64, args ...string) (Receipt, error) {
+	a := []string{"call", "-pkgpath", pkgpath, "-func", fn,
+		"-gas-fee", c.Lane.Fee(gasWanted), "-gas-wanted", strconv.FormatInt(gasWanted, 10)}
+	for _, x := range args {
+		a = append(a, "-args", x)
+	}
+	return c.Tx(key, a)
+}
+
+// Run sends one MsgRun of the script file.
+func (c *Client) Run(key lane.Key, file string, gasWanted int64) (Receipt, error) {
+	return c.Tx(key, []string{"run", "-gas-fee", c.Lane.Fee(gasWanted), "-gas-wanted",
+		strconv.FormatInt(gasWanted, 10)}, file)
+}
+
+var reStatus = regexp.MustCompile(`"status":"([a-z_]+)"`)
+
+// WaitLive polls vm/qpkgmeta_json until the package is live (Onyx parks new
+// code as inert until its oracle enables it). It returns the status seen and
+// the seconds waited. A node without qpkgmeta reports "no-qpkgmeta".
+func (c *Client) WaitLive(pkgpath string, timeout time.Duration) (string, float64, error) {
+	t0 := time.Now()
+	for {
+		out, err := c.Query("vm/qpkgmeta_json", pkgpath)
+		status := "no-qpkgmeta"
+		if err == nil {
+			if m := reStatus.FindStringSubmatch(out); m != nil {
+				status = m[1]
+			}
+		}
+		waited := time.Since(t0).Seconds()
+		if status == "live" || status == "no-qpkgmeta" {
+			return status, waited, nil
+		}
+		if time.Since(t0) > timeout {
+			return status, waited, fmt.Errorf("%s not live after %.0fs (status %s)", pkgpath, waited, status)
+		}
+		time.Sleep(2 * time.Second)
+	}
+}
+
+// Balance returns the ugnot balance of addr ("" when the account is unknown).
+func (c *Client) Balance(addr string) (string, error) {
+	out, err := exec.Command(c.Bin, "query", "bank/balances/"+addr, "-remote", c.Lane.Remote).CombinedOutput()
+	if err != nil {
+		return "", fmt.Errorf("balance %s: %v: %s", addr, err, out)
+	}
+	s := string(out)
+	if i := strings.Index(s, "data: "); i >= 0 {
+		return strings.Trim(strings.TrimSpace(s[i+6:]), `"`), nil
+	}
+	return "", nil
+}
