@@ -1,7 +1,5 @@
-// Package strongbox is a Who Goes There seeded sample: a keeper-only box.
-// Every guard checks the immediate caller. SetMotto also reads the
-// transaction origin, but only after requiring a direct user call, so the
-// origin and the caller are the same account there.
+// Package strongbox is a Who Goes There sample realm: a box of coins with a
+// keeper and a motto.
 package strongbox
 
 import (
@@ -36,7 +34,7 @@ func Withdraw(cur realm, n int64) {
 	box -= n
 }
 
-// SetMotto changes the motto: the keeper, signing directly.
+// SetMotto changes the motto.
 func SetMotto(cur realm, s string) {
 	p := cur.Previous()
 	if !p.IsUserCall() || unsafe.OriginCaller() != keeper {

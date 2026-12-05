@@ -3,10 +3,11 @@ package hop
 
 import "gno.land/r/wgttest/guarded"
 
-func SetCaller(cur realm, n int)   { guarded.SetCaller(cross(cur), n) }
-func SetDirect(cur realm, n int)   { guarded.SetDirect(cross(cur), n) }
-func SetByHelper(cur realm, n int) { guarded.SetByHelper(cross(cur), n) }
-func PassRealm(cur realm)          { guarded.CheckWith(cross(cur), cur) }
+func SetCaller(cur realm, n int)    { guarded.SetCaller(cross(cur), n) }
+func SetDirect(cur realm, n int)    { guarded.SetDirect(cross(cur), n) }
+func SetByHelper(cur realm, n int)  { guarded.SetByHelper(cross(cur), n) }
+func SetByHopAddr(cur realm, n int) { guarded.SetByHopAddr(cross(cur), n) }
+func PassRealm(cur realm)           { guarded.CheckWith(cross(cur), cur) }
 
 // Whoami reports how the runtime classifies the immediate caller.
 func Whoami(cur realm) string {

@@ -1,6 +1,5 @@
-// Package tabtoken is a Who Goes There seeded sample: a bar-tab token.
-// SetAdmin checks the transaction origin; Mint checks the immediate caller;
-// Transfer debits whoever calls it and fails on an empty tab.
+// Package tabtoken is a Who Goes There sample realm: a bar-tab token with an
+// admin, minting and transfers.
 package tabtoken
 
 import (

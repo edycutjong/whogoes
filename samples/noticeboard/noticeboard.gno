@@ -1,6 +1,5 @@
-// Package noticeboard is a Who Goes There seeded sample: a public board.
-// Post is a crossing function with no caller check. SetNotice is exported but
-// not crossing, and has no check either.
+// Package noticeboard is a Who Goes There sample realm: a board with a notice
+// and posts.
 package noticeboard
 
 var (

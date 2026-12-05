@@ -4,6 +4,7 @@
 package guarded
 
 import (
+	"chain"
 	"chain/runtime/unsafe"
 
 	"gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes"
@@ -35,6 +36,18 @@ func SetByHelper(cur realm, n int) {
 func SetDirect(cur realm, n int) {
 	lastUser = whogoes.MustBeDirectUser(0, cur)
 	byUser = n
+}
+
+// SetByHopAddr: MustBeCaller with a realm's derived address as the wanted caller.
+func SetByHopAddr(cur realm, n int) {
+	whogoes.MustBeCaller(chain.PackageAddress("gno.land/r/wgttest/hop"), cur)
+	byCaller = n
+}
+
+// SetEmptyRealm: MustBeRealm with an empty path is an input error.
+func SetEmptyRealm(cur realm, n int) {
+	whogoes.MustBeRealm("", cur)
+	byRealm = n
 }
 
 // SetIfUser admits any user, including a MsgRun script's ephemeral realm:

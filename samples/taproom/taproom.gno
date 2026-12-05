@@ -1,6 +1,5 @@
-// Package taproom is a Who Goes There seeded sample. SetBarkeep refuses user
-// calls from anyone but the admin and lets every realm caller through (it was
-// meant to admit the tavern's own helper realm). SetPrice uses p/whogoes.
+// Package taproom is a Who Goes There sample realm: a tavern with a landlord,
+// a barkeep and a pint price.
 package taproom
 
 import (

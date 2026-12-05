@@ -1,5 +1,5 @@
 # Who Goes There — expected matrix for the seeded samples (the A6 oracle).
-# Written in P1a (2026-12-05) from specs before any probe ran; changed only with evidence (a hash), never to make a run pass.
+# Written 2026-12-05 before any probe ran; changed only with evidence (a hash), never to make a run pass.
 # Onyx lane = judged evidence; the local lane (gnodev at the Onyx commit) differs only in the P2 column.
 # Cells: ok · green (TURNED AWAY) · red (LET IN) · latent (local P2 only) · open (ANYONE) · open-realm (ANY REALM, borrow row)
 #        · blocked:precondition · skip · n/a · grey:<reason>.  Args: address = wgt-attacker, string = "wgt", ints = 1.

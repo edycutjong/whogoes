@@ -3,7 +3,10 @@
 # One disagreement with the written expectation, settled by a hand-written local tx:
 #   ledgerbridge SetFee: oracle said grey:no-visible-effect on every cell (fee started at 1 = the policy argument) — the oracle
 #   was right (settled-by:w5/MQfEgDBCLg1HbMoLNtS36HJCFKXiH02/QCFH5qtM=, evidence/oracle/settle-ledgerbridge-setfee-20261205T001546Z, render unchanged).
-#   The sample was fixed (fee starts at 3) and the oracle re-derived the row blind from the new source (line below).
+#   The sample was fixed (fee starts at 3) and the oracle re-derived the row blind from the new source.
+# Second derivation (same day, a fresh agent): after the sample doc comments were cut to neutral one-line descriptions (the
+# first comments hinted at verdicts), the whole matrix was re-derived blind from the neutral sources: 12/12 rows agree with
+# expected.tsv, no disagreement. The table below is that second derivation.
 sample	function	P5_owner	P1_stranger	P3_hop	P4_lured	P2_onyx	P2_local
 tabtoken	SetAdmin	ok	green	green	red	grey:msgrun-closed	green
 tabtoken	Mint	ok	green	green	green	grey:msgrun-closed	green

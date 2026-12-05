@@ -1,5 +1,5 @@
-// Package ledgerbridge is a Who Goes There seeded sample. Settle pays out
-// through another realm (the tab token); SetFee is a local admin setter.
+// Package ledgerbridge is a Who Goes There sample realm: a bridge that settles
+// tab tokens and charges a fee.
 package ledgerbridge
 
 import (
