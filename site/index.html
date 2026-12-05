@@ -578,7 +578,7 @@ footer a:hover{color:var(--lantern)}
   <div class="grid2">
     <div><p class="folio">Questions a judge would ask</p><h2 id="h-faq">Before you sign anything.</h2></div>
     <div>
-      <details open><summary>Is this running on the Onyx testnet?</summary><p>Not yet (as of 2026-12-05). Our deploy key is unfunded, so every hash here is from gnodev built from the Onyx commit <code>296f29a</code>, chain <code>dev</code>. Source and ABI of real realms are read from <span class="o1">onyx-1</span>. The deploy is one script that refuses to send before a balance check.</p></details>
+      <details open><summary>Is this running on the Onyx testnet?</summary><p>Not yet (as of 2026-12-05). Our deploy key is unfunded, so every hash here is from gnodev built from the Onyx commit <code>296f29a</code>, chain <code>dev</code>. Source and ABI of real realms are read from <span class="o1">onyx-1</span>. The deploy is one script that refuses to send before a balance check, then polls until <span class="o1">onyx-1</span>'s approval oracle has typechecked and enabled each package.</p></details>
       <details><summary>Do you attack other people's realms?</summary><p>Never. A realm's source is read with <code>vm/qfile</code>, cloned under our namespace, and only the clone is knocked. A red on someone else's realm stays private until its author has been told.</p></details>
       <details><summary>How do you avoid false reds?</summary><p>Red needs the owner's exact effect from an impostor on two fresh clones, both hashes kept. Five seeded samples have a written expectation committed before the first run: 60 cells, 0 false red, 0 false green. 16 of those cells could decide (the hop and lured-owner columns, red or green), and all 3 planted reds were found.</p></details>
       <details><summary>Isn't <code>OriginCaller</code> sometimes what the author meant?</summary><p>Sometimes. A red cell proves reachability, not intent, so fix lines are conditional: "if only the direct caller may act".</p></details>
@@ -602,7 +602,7 @@ footer a:hover{color:var(--lantern)}
 <footer><div class="wrap">
   <span>Who Goes There · MIT · built for the Gnome Tavern hackathon</span>
   <span><a href="https://github.com/edycutjong/whogoes">GitHub</a> · <a href="deck/">Deck</a> · <a href="https://github.com/edycutjong/whogoes/blob/main/docs/architecture.html">Architecture</a> · <a href="https://github.com/edycutjong/whogoes/tree/main/evidence">Evidence</a></span>
-  <span>page figures from evidence at <code>179e309</code> · tag v1.0.1</span>
+  <span>page figures from evidence at <code>fea0ffd</code> · tag v1.0.1</span>
 </div></footer>
 <script>
 (()=>{
