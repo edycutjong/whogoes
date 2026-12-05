@@ -66,8 +66,15 @@ func Encode(rec *RunRecord, kind, commit string) (string, error) {
 		return "", fmt.Errorf("kind must be seeded, self or third-party")
 	}
 	chain := rec.ChainID
+	// the source field is the path-independent code identity: the sha256 over
+	// the .gno files only (gnomod.toml carries the module path and the chain's
+	// [addpkg] creator/height, so a hash over it changes with every redeploy)
+	src := rec.TargetGnoSHA
+	if src == "" { // run files from before target_gno_sha256 existed
+		src = rec.TargetSHA
+	}
 	var b strings.Builder
-	fmt.Fprintf(&b, "wgt1|%s|%s|%s|%s|%s|%s\n", rec.Target, kind, rec.TargetSHA, chain, commit, rec.Run)
+	fmt.Fprintf(&b, "wgt1|%s|%s|%s|%s|%s|%s\n", rec.Target, kind, src, chain, commit, rec.Run)
 
 	// hash → the pkgpath that tx called (clone, hop or lure); MsgRun → its clone
 	called := map[string]string{}

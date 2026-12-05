@@ -1,7 +1,10 @@
 // Package fetch reads a deployed package back from the chain: the file list
-// and every file via vm/qfile, the typed ABI via vm/qfuncs. The SHA-256 over
-// the sorted files is the audit's identity: two audits of the same source
-// have the same sha whatever path it was deployed at.
+// and every file via vm/qfile, the typed ABI via vm/qfuncs. SourceSHA hashes
+// the files it is given, in sorted order. Over the whole package (gnomod.toml
+// included) it pins one deployment: the module path and the chain's [addpkg]
+// creator/height are in it. Over GnoFiles it is the code identity filed to the
+// registry: the same .gno files have the same sha whatever path they were
+// deployed at.
 package fetch
 
 import (

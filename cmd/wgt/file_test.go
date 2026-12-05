@@ -70,3 +70,30 @@ func TestFileRefusesChainMismatch(t *testing.T) {
 		t.Fatal("payload written despite the chain mismatch")
 	}
 }
+
+// Outside a checkout the A14 allowlist is never read relative to the working
+// directory, even when one sits there (a2a r04).
+func TestA14GateFailsClosedOutsideRepo(t *testing.T) {
+	dir := t.TempDir()
+	os.MkdirAll(filepath.Join(dir, "evidence"), 0o755)
+	os.WriteFile(filepath.Join(dir, "evidence", "a14-cleared.txt"), []byte("gno.land/r/x/y\n"), 0o644)
+	wd, _ := os.Getwd()
+	defer os.Chdir(wd)
+	os.Chdir(dir)
+	if a14Cleared(repoRoot(), "gno.land/r/x/y") {
+		t.Fatal("allowlist read from the working directory")
+	}
+}
+
+// The filed source hash is the .gno-only (path-independent) identity.
+func TestEncodeFilesGnoSHA(t *testing.T) {
+	gno := strings.Repeat("a", 64)
+	rec := RunRecord{Lane: "local", ChainID: "dev", Run: "r1", Target: "gno.land/r/x/y", TargetSHA: strings.Repeat("b", 64), TargetGnoSHA: gno, Status: "complete"}
+	p, err := Encode(&rec, "seeded", "296f29a")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.HasPrefix(p, "wgt1|gno.land/r/x/y|seeded|"+gno+"|dev|") {
+		t.Fatalf("header: %q", strings.SplitN(p, "\n", 2)[0])
+	}
+}
