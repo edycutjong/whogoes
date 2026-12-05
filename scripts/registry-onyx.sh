@@ -19,7 +19,7 @@ export PATH=$HOME/go/bin:$PATH
 BIN=${TMPDIR:-/tmp}/wgtbin
 # onyx-p1a.sh usually deployed everything already (deploy.sh includes the
 # registry); deploy.sh skips live packages, and is skipped whole once the
-# registry is live (its 14 GNOT gate is for a first deploy)
+# registry is live (its 16 GNOT gate is for a first deploy)
 if gnokey query vm/qpkgmeta_json -data "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes" \
      -remote https://rpc.onyx.testnets.gno.land:443 2>&1 | grep -q '"status":"live"'; then
   echo "registry already live on onyx-1: deploy step skipped"

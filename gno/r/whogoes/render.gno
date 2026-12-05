@@ -18,12 +18,15 @@ var personaNames = [5]string{"owner, direct", "stranger, direct", "stranger via 
 var colNames = [5]string{"owner", "stranger", "via hop realm", "owner, lured", "via MsgRun"}
 
 // Render serves the gate ledger: "" home · a/<id> · a/<id>/f/<func> ·
-// community · rules · guards.
+// community · rules · guards · find?target=<realm path> (the home form).
 func Render(path string) string {
+	path, q, _ := strings.Cut(path, "?")
 	parts := strings.Split(strings.Trim(path, "/"), "/")
 	switch {
 	case path == "":
 		return home()
+	case strings.Trim(path, "/") == "find":
+		return find(q)
 	case parts[0] == "a" && len(parts) == 2:
 		return auditPage(parts[1])
 	case parts[0] == "a" && len(parts) == 4 && parts[2] == "f":
@@ -491,78 +494,6 @@ func redRow(a *Audit) *Row {
 		}
 	}
 	return nil
-}
-
-func home() string {
-	var b strings.Builder
-	b.WriteString("# Who goes there?\n\n*" + tagline + "*\n\n")
-	b.WriteString("Every exported crossing function of a realm (and every exported non-crossing function the static pass finds writing realm state, marked open to any realm), called on sandbox clones — never on the original — by impostors: a stranger, a stranger through a hop realm, the owner lured through a hostile realm (and, on the local lane, a stranger's MsgRun script), each compared with the owner's own call. A cell is red only when the impostor reproduced the owner's effect on two fresh clones, with both tx hashes.\n\n")
-	a, r := featured()
-	if a != nil && r != nil {
-		ids := strconv.FormatUint(a.ID, 10)
-		b.WriteString("## The gate let this one in\n\n")
-		b.WriteString(laneNote(a))
-		b.WriteString("![gate ledger: " + r.Func + "](" + dataURI(ledger(a, r)) + ")\n\n")
-		for _, ci := range cellCols(a)[1:] {
-			c := r.Cells[ci]
-			if c.State == "red" {
-				b.WriteString("- **" + r.Func + "** in `" + a.Target + "` — " + personaNames[ci] + ": " + cellText(a, c) + "\n")
-				b.WriteString("- fix (" + c.Class + "): `" + c.Fix + "`\n")
-			}
-		}
-		if r.FixProof != "" {
-			b.WriteString("- fix verified: the same attack is refused on a fixed clone, " + hashLink(a.Lane, r.FixProof) + "\n")
-		}
-		b.WriteString("- filed at height **" + strconv.FormatInt(a.Height, 10) + "**")
-		if demo != nil && demo.Token == a.Target {
-			b.WriteString(" < demo signature at height **" + strconv.FormatInt(demo.Height, 10) + "**")
-			if a.Height < demo.Height {
-				b.WriteString(" — the matrix was red before anyone signed the lure")
-			}
-		}
-		b.WriteString("\n- [the whole matrix →](" + link("a/"+ids) + ")\n\n")
-	}
-	if demo != nil {
-		b.WriteString("## The free pint\n\n")
-		b.WriteString("`owner → " + shortName(demo.Lure) + ".ClaimPint → " + shortName(demo.Token) + ".SetAdmin(attacker)`\n\n")
-		b.WriteString("| | admin |\n|---|---|\n| before the signature | `" + string(demo.AdminBefore) + "` |\n| after (height " + strconv.FormatInt(demo.Height, 10) + ") | `" + string(demo.AdminAfter) + "` |\n\n")
-		b.WriteString("The owner signed one tx on a stranger's tavern page — " + hashLink(demo.Lane, demo.Hash) + " — and lost admin. ")
-		b.WriteString("Snapshot recorded by the curator at height " + strconv.FormatInt(demo.FiledAt, 10) + ", so it survives any later reset of the token. ")
-		b.WriteString("Live state: [the token](/" + strings.TrimPrefix(demo.Token, "gno.land/") + ") · [the Crooked Latch](/" + strings.TrimPrefix(demo.Lure, "gno.land/") + ")\n\n")
-		b.WriteString("```\ngnokey maketx call \\\n  -pkgpath " + demo.Lure + " \\\n  -func ClaimPint … <the token admin's key>\n```\n\n")
-	}
-	seeded, self, third := 0, 0, 0
-	curated.Iterate("", "", func(_ string, v any) bool {
-		switch v.(*Audit).Kind {
-		case "seeded":
-			seeded++
-		case "self":
-			self++
-		default:
-			third++
-		}
-		return false
-	})
-	b.WriteString("## The ledger\n\n")
-	b.WriteString("Filed here: " + strconv.Itoa(seeded) + " seeded fixtures · " + strconv.Itoa(self) + " self-audit · " + strconv.Itoa(third) + " third-party\n\n")
-	if coverage != "" {
-		b.WriteString(coverage + "\n\n")
-	}
-	// a list, not a table: one line per audit reads at 390 px too
-	curated.ReverseIterate("", "", func(_ string, v any) bool {
-		x := v.(*Audit)
-		red, green, blocked, open, grey := x.Red, x.Green, x.Blocked, x.Open, x.Grey
-		ids := strconv.FormatUint(x.ID, 10)
-		lat := ""
-		if x.Latent > 0 { // local lane only: the parser refuses latent on a public chain
-			lat = " · ◐ " + strconv.Itoa(x.Latent)
-		}
-		b.WriteString("- **[" + shortName(x.Target) + "](" + link("a/"+ids) + ")** · audit " + ids + " · " + strconv.Itoa(x.NRows) + " fn — ▲ " + strconv.Itoa(red) +
-			" · ■ " + strconv.Itoa(green) + " · □ " + strconv.Itoa(blocked) + " · ◇ " + strconv.Itoa(open) + lat + " · ○ " + strconv.Itoa(grey) + "\n")
-		return false
-	})
-	b.WriteString("\n*Cells per audit: ▲ let in · ■ turned away · □ blocked · ◇ open · ◐ latent (local lane) · ○ not reproducible. Lane and heights on each audit page.*\n\n" + strconv.Itoa(Count()) + " audits filed · " + strconv.Itoa(nCurated) + " by the curator · [community filings](" + link("community") + ") · [how a cell is decided](" + link("rules") + ") · [guard package](" + link("guards") + ")\n")
-	return b.String()
 }
 
 // shortName is a realm path's last element (the package name).
