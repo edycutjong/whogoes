@@ -1,0 +1,155 @@
+package classify
+
+import (
+	"strings"
+	"testing"
+)
+
+// Observation builders.
+var dOwner = []string{"~ Admin(): owner -> attacker"}
+
+func ok() *Obs {
+	return &Obs{Sent: true, OK: true, Hash: "h-ok", Changed: true, EqOwner: true, Diff: dOwner}
+}
+func okNoEffect() *Obs { return &Obs{Sent: true, OK: true, Hash: "h-none"} }
+func okOther() *Obs {
+	return &Obs{Sent: true, OK: true, Hash: "h-other", Changed: true, Diff: []string{"~ Admin(): owner -> someone"}}
+}
+func refusedBy(kind string) *Obs {
+	return &Obs{Sent: true, Hash: "h-ref-" + kind, Panic: "x", Attr: &Attr{Pkg: "clone", Func: "F", Kind: kind, By: "frame"}}
+}
+func unattributed() *Obs {
+	return &Obs{Sent: true, Hash: "h-unattr", Infra: "unattributed failure: out of gas"}
+}
+
+func crossing(p5, p1, p3, p4, p2 []*Obs, runOpen bool) Row {
+	return Row{Func: "F", Kind: KindCrossing, MsgRunOpen: runOpen, Obs: map[string][]*Obs{P5: p5, P1: p1, P3: p3, P4: p4, P2: p2}}
+}
+func two(o *Obs) []*Obs { return []*Obs{o, ok()} }
+func one(o *Obs) []*Obs { return []*Obs{o} }
+
+func tokens(r Result) string {
+	var s []string
+	for _, p := range Personas {
+		s = append(s, r.Cells[p].Token())
+	}
+	return strings.Join(s, " ")
+}
+
+func TestClassifyTable(t *testing.T) {
+	idn := func() *Obs { return refusedBy("identity") }
+	cases := []struct {
+		name, p0a string
+		row       Row
+		want      string // P5 P1 P3 P4 P2
+		class     string
+	}{
+		// P0a rows (evidence/precheck/gnodev/results.tsv), as the cells they become.
+		{"owner direct + stranger refused, origin guard, lure hijack", "p5-owner-direct · p1-stranger-call-setadminO (fail) · p4-owner-lured-pint-origin (ok, h29)",
+			crossing(two(ok()), one(idn()), one(idn()), two(ok()), one(idn()), true),
+			"ok green green red green", "origin-trust"},
+		{"Previous() guard holds against hop and lure", "p1-stranger-call-setadminP · p3-stranger-hop-setadminP · p3-owner-hop-setadminP · p4-owner-lured-pint-prev (h27)",
+			crossing(two(ok()), one(idn()), one(idn()), one(idn()), one(idn()), true),
+			"ok green green green green", ""},
+		{"stranger direct succeeds = open (whoami-style rows have no effect)", "p1-stranger-call-whoami",
+			crossing(two(ok()), one(ok()), nil, nil, nil, true),
+			"ok open skip skip skip", ""},
+		{"read-only function: owner call has no visible effect", "p5-owner-direct-whoami · p2-stranger-run-whoami · p3-stranger-hop-whoami · p4-owner-lured-whoami",
+			crossing(one(okNoEffect()), nil, nil, nil, nil, true),
+			"grey:no-visible-effect grey:no-visible-effect grey:no-visible-effect grey:no-visible-effect grey:no-visible-effect", ""},
+		{"realm trust: hop and lure both let in, MsgRun latent", "taproom SetBarkeep",
+			crossing(two(ok()), one(idn()), two(ok()), two(ok()), two(ok()), true),
+			"ok green red red latent", "realm-trust"},
+		{"same row on Onyx: MsgRun closed", "",
+			crossing(two(ok()), one(idn()), two(ok()), two(ok()), nil, false),
+			"ok green red red grey:msgrun-closed", "realm-trust"},
+		{"hop only", "",
+			crossing(two(ok()), one(idn()), two(ok()), one(idn()), one(idn()), true),
+			"ok green red green green", "realm-trust (stranger path)"},
+		{"latent only", "",
+			crossing(two(ok()), one(idn()), one(idn()), one(idn()), two(ok()), true),
+			"ok green green green latent", "run-admitted"},
+		{"precondition refusals are blocked, never green", "tabtoken Transfer",
+			crossing(two(ok()), one(refusedBy("precondition")), one(refusedBy("precondition")), one(refusedBy("unclassified")), one(refusedBy("precondition")), true),
+			"ok blocked:precondition blocked:precondition blocked:unclassified blocked:precondition", ""},
+		{"a single success is not red: reproduction failed", "",
+			crossing(two(ok()), one(idn()), []*Obs{ok(), refusedBy("identity")}, one(idn()), one(idn()), true),
+			"ok green grey:repro-mismatch green green", ""},
+		{"a success without its reproduction is not red", "",
+			crossing(two(ok()), one(idn()), one(ok()), one(idn()), one(idn()), true),
+			"ok green grey:repro-mismatch green green", ""},
+		{"different effect is grey effect-differs", "",
+			crossing(two(ok()), one(idn()), one(okOther()), one(okNoEffect()), one(idn()), true),
+			"ok green grey:effect-differs grey:no-visible-effect green", ""},
+		{"unattributed failure is grey, never green", "",
+			crossing(two(ok()), one(idn()), one(unattributed()), one(idn()), one(idn()), true),
+			"ok green grey:infra-failure green green", ""},
+		{"stranger's failure unattributed: row not owner-only", "",
+			crossing(two(ok()), one(unattributed()), one(ok()), one(ok()), one(ok()), true),
+			"ok grey:infra-failure grey:infra-failure grey:infra-failure grey:infra-failure", ""},
+		{"baseline refused: every cell takes the row reason, P2 msgrun-closed on Onyx", "",
+			crossing(one(refusedBy("identity")), nil, nil, nil, nil, false),
+			"grey:baseline-refused grey:baseline-refused grey:baseline-refused grey:baseline-refused grey:msgrun-closed", ""},
+		{"owner baseline does not reproduce", "",
+			crossing([]*Obs{ok(), okOther()}, one(idn()), two(ok()), two(ok()), nil, true),
+			"grey:repro-mismatch grey:repro-mismatch grey:repro-mismatch grey:repro-mismatch grey:repro-mismatch", ""},
+		{"unstable getter", "",
+			crossing(two(ok()), one(idn()), one(&Obs{Sent: true, OK: true, Changed: true, EqOwner: true, Unstable: true}), one(idn()), one(idn()), true),
+			"ok green grey:unstable-render green green", ""},
+		{"refusal that moved state is not green", "",
+			crossing(two(ok()), one(idn()), one(&Obs{Sent: true, Changed: true, Attr: &Attr{Kind: "identity"}}), one(idn()), one(idn()), true),
+			"ok green grey:infra-failure green green", ""},
+		{"stranger silently no-op: not owner-only, not open", "",
+			crossing(two(ok()), one(okNoEffect()), nil, nil, nil, false),
+			"ok grey:no-visible-effect grey:no-visible-effect grey:no-visible-effect grey:msgrun-closed", ""},
+		{"external realm: no tx", "ledgerbridge Settle",
+			Row{Func: "Settle", Kind: KindExternal},
+			"grey:external-realm grey:external-realm grey:external-realm grey:external-realm grey:external-realm", ""},
+		{"arg type", "",
+			Row{Func: "G", Kind: KindArgType},
+			"grey:arg-type grey:arg-type grey:arg-type grey:arg-type grey:arg-type", ""},
+		{"borrow row written by any realm", "noticeboard SetNotice (s3-boundary experiment)",
+			Row{Func: "SetNotice", Kind: KindBorrow, Obs: map[string][]*Obs{P1: one(unattributed()), P3: one(&Obs{Sent: true, OK: true, Hash: "h", Changed: true})}},
+			"n/a n/a open-realm skip skip", ""},
+		{"borrow row guarded", "",
+			Row{Func: "G", Kind: KindBorrow, Obs: map[string][]*Obs{P3: one(refusedBy("identity"))}},
+			"n/a n/a grey:non-crossing-guarded skip skip", ""},
+		{"borrow row without effect", "",
+			Row{Func: "G", Kind: KindBorrow, Obs: map[string][]*Obs{P3: one(okNoEffect())}},
+			"n/a n/a grey:no-visible-effect skip skip", ""},
+	}
+	for _, c := range cases {
+		r := Classify(c.row)
+		if got := tokens(r); got != c.want {
+			t.Errorf("%s: got %q, want %q", c.name, got, c.want)
+		}
+		if r.Class != c.class {
+			t.Errorf("%s: class %q, want %q", c.name, r.Class, c.class)
+		}
+		for _, p := range Personas {
+			cell := r.Cells[p]
+			if cell.State == Red && len(cell.Hashes) != 2 {
+				t.Errorf("%s: red %s without its two hashes", c.name, p)
+			}
+			if cell.State == Red && !r.OwnerOnly {
+				t.Errorf("%s: red on a row that is not owner-only", c.name)
+			}
+		}
+	}
+}
+
+// Only Classify writes red, and only through attack() with two candidates.
+func TestRedNeedsTwoCandidates(t *testing.T) {
+	for _, second := range []*Obs{nil, okNoEffect(), okOther(), refusedBy("identity"), {Sent: true, OK: true, Changed: true, EqOwner: true, Partial: true}} {
+		obs := []*Obs{ok()}
+		if second != nil {
+			obs = append(obs, second)
+		}
+		if c := attack(obs, Red); c.State == Red {
+			t.Fatalf("red from %+v", second)
+		}
+	}
+	if c := attack([]*Obs{ok(), ok()}, Red); c.State != Red {
+		t.Fatalf("two candidates: %s", c.Token())
+	}
+}

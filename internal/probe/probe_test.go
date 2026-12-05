@@ -1,0 +1,95 @@
+package probe
+
+import (
+	"os"
+	"strings"
+	"testing"
+
+	"github.com/edycutjong/whogoes/internal/analyze"
+	"github.com/edycutjong/whogoes/internal/lane"
+)
+
+func TestArgPolicy(t *testing.T) {
+	f := analyze.Func{Name: "Mint", Params: []analyze.Param{{Name: "cur", Type: "realm"}, {Name: "to", Type: "address"}, {Name: "n", Type: "int64"}, {Name: "s", Type: "string"}, {Name: "b", Type: "bool"}, {Name: "u", Type: "uint8"}}}
+	args, _, ok := Args(f, true)
+	if !ok || len(args) != 5 {
+		t.Fatalf("args %v ok=%v", args, ok)
+	}
+	if args[0].CLI != lane.Attacker.Address || args[1].CLI != "1" || args[2].CLI != "wgt" || args[3].CLI != "true" || args[4].Expr != "1" {
+		t.Fatalf("policy: %+v", args)
+	}
+	if _, bad, ok := Args(analyze.Func{Params: []analyze.Param{{Name: "cur", Type: "realm"}, {Name: "m", Type: "map[string]int"}}}, true); ok || bad != "map[string]int" {
+		t.Fatalf("map param must be arg-type, got ok=%v bad=%q", ok, bad)
+	}
+}
+
+func TestHelperAndRunScript(t *testing.T) {
+	clone := "gno.land/r/g1x/w1x2/tabtoken"
+	args, _, _ := Args(analyze.Func{Params: []analyze.Param{{Name: "cur", Type: "realm"}, {Name: "a", Type: "address"}}}, true)
+	files := Helper("lure", "gno.land/r/g1y/w1x2/tabtokenlure", clone, []Call{{Func: "SetAdmin", Crossing: true, Args: args}, {Func: "SetNotice", Args: []Arg{{Type: "string", Expr: `"wgt"`}}}})
+	src := files["tabtokenlure.gno"]
+	for _, want := range []string{"package tabtokenlure", `import target "` + clone + `"`,
+		"func SetAdmin(cur realm) {\n\ttarget.SetAdmin(cross(cur), address(\"" + lane.Attacker.Address + "\"))",
+		"func SetNotice(cur realm) {\n\ttarget.SetNotice(\"wgt\")"} {
+		if !strings.Contains(src, want) {
+			t.Errorf("lure missing %q:\n%s", want, src)
+		}
+	}
+	if !strings.Contains(files["gnomod.toml"], `module = "gno.land/r/g1y/w1x2/tabtokenlure"`) {
+		t.Errorf("gnomod: %s", files["gnomod.toml"])
+	}
+	run := RunScript(clone, Call{Func: "SetAdmin", Crossing: true, Args: args})
+	if !strings.Contains(run, "func main(cur realm) {\n\ttarget.SetAdmin(cross(cur), address(") {
+		t.Errorf("run script:\n%s", run)
+	}
+}
+
+func read(t *testing.T, p string) map[string]string {
+	b, err := os.ReadFile(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return map[string]string{"x.gno": string(b)}
+}
+
+func TestFixOriginTrust(t *testing.T) {
+	files := read(t, "../../samples/tabtoken/tabtoken.gno")
+	out, desc, err := Fix(files, "SetAdmin", "origin-trust", "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug", "gno.land/p/g1z/whogoes")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := out["x.gno"]
+	if strings.Contains(s, "OriginCaller") || strings.Contains(s, `"chain/runtime/unsafe"`) || !strings.Contains(s, "if cur.Previous().Address() != admin {") {
+		t.Fatalf("origin fix not applied (%s):\n%s", desc, s)
+	}
+	if _, _, err := analyze.Parse(out); err != nil {
+		t.Fatalf("fixed source does not parse: %v", err)
+	}
+}
+
+func TestFixRealmTrust(t *testing.T) {
+	files := read(t, "../../samples/taproom/taproom.gno")
+	// the clone rewriter turns the admin literal into the owner's address
+	owner := "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug"
+	files["x.gno"] = strings.Replace(files["x.gno"], `address("g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94")`, `address("`+owner+`")`, 1)
+	out, _, err := Fix(files, "SetBarkeep", "realm-trust", owner, "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := out["x.gno"]
+	if !strings.Contains(s, "func SetBarkeep(cur realm, a address) {\n\twhogoes.MustBeCaller(admin, cur)") {
+		t.Fatalf("guard not first statement:\n%s", s)
+	}
+	if strings.Count(s, `"gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes"`) != 1 {
+		t.Fatalf("guard import duplicated or missing")
+	}
+	// a file without the guard import gets one
+	tb := read(t, "../../samples/tabtoken/tabtoken.gno")
+	out2, _, err := Fix(tb, "Mint", "realm-trust", owner, "gno.land/p/g1z/whogoes")
+	if err != nil || !strings.Contains(out2["x.gno"], "import \"gno.land/p/g1z/whogoes\"") {
+		t.Fatalf("import not added: %v\n%s", err, out2["x.gno"])
+	}
+	if _, _, err := analyze.Parse(out2); err != nil {
+		t.Fatalf("parse: %v", err)
+	}
+}

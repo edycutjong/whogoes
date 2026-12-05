@@ -1,0 +1,66 @@
+package fingerprint
+
+import (
+	"fmt"
+	"strings"
+	"testing"
+
+	"github.com/edycutjong/whogoes/internal/analyze"
+)
+
+type fakeQ map[string]string
+
+func (f fakeQ) Query(path, data string) (string, error) {
+	v, ok := f[path+" "+data]
+	if !ok {
+		return "", fmt.Errorf("no %s %s", path, data)
+	}
+	return v, nil
+}
+
+func TestReadNormalizeDiff(t *testing.T) {
+	clone := "gno.land/r/g1o/w1x3/tok"
+	q := fakeQ{
+		"vm/qrender " + clone + ":":                        "# Tok\n\nadmin: g1owner\n\nhome: " + clone + "\n",
+		"vm/qeval " + clone + ".Admin()":                   `("g1owner" .uverse.address)`,
+		"vm/qeval " + clone + `.BalanceOf(address("g1a"))`: "(0 int64)",
+		"vm/qeval " + clone + `.BalanceOf(address("g1h"))`: "(0 int64)",
+	}
+	sp := Spec{Path: clone, HasRender: true,
+		Getters: []analyze.Func{{Name: "Admin"}, {Name: "BalanceOf", Params: []analyze.Param{{Name: "a", Type: "address"}}}},
+		IDs:     []string{"g1a", "g1h"}, Norm: map[string]string{clone: "$CLONE", "g1h": "$HOP_ADDR"}}
+	s0, err := Read(q, sp)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Join(s0.Render, "|") != "# Tok|admin: g1owner|home: $CLONE" {
+		t.Fatalf("render %q", s0.Render)
+	}
+	if _, ok := s0.Getters[`BalanceOf(address("$HOP_ADDR"))`]; !ok {
+		t.Fatalf("getter keys not normalized: %v", s0.Getters)
+	}
+	q["vm/qrender "+clone+":"] = "# Tok\n\nadmin: g1atk\n\nhome: " + clone + "\n"
+	q["vm/qeval "+clone+".Admin()"] = `("g1atk" .uverse.address)`
+	s1, _ := Read(q, sp)
+	d := Diff(s0, s1, nil)
+	want := []string{"+ render: admin: g1atk", "- render: admin: g1owner", `~ Admin(): ("g1owner" .uverse.address) -> ("g1atk" .uverse.address)`}
+	if !Equal(d, want) {
+		t.Fatalf("diff %q", d)
+	}
+	if len(Diff(s0, s0, nil)) != 0 || SHA(s0) == SHA(s1) {
+		t.Fatal("identity diff or sha")
+	}
+}
+
+func TestVolatile(t *testing.T) {
+	a := State{Render: []string{"x", "height: 5"}, Getters: map[string]string{"N()": "1", "T()": "5"}}
+	b := State{Render: []string{"x", "height: 6"}, Getters: map[string]string{"N()": "1", "T()": "6"}}
+	lines, unstable := Volatile(a, b)
+	if !lines["height: 5"] || !lines["height: 6"] || lines["x"] || len(unstable) != 1 || unstable[0] != "T()" {
+		t.Fatalf("lines %v unstable %v", lines, unstable)
+	}
+	c := State{Render: []string{"x", "height: 7", "new"}, Getters: a.Getters}
+	if d := Diff(a, c, lines); len(d) != 2 { // "+ new" and "+ height: 7" (not in the drop set)
+		t.Fatalf("diff with drop: %q", d)
+	}
+}
