@@ -93,3 +93,15 @@ func TestFixRealmTrust(t *testing.T) {
 		t.Fatalf("parse: %v", err)
 	}
 }
+
+func TestFixOriginTrustAliased(t *testing.T) {
+	files := read(t, "../../samples/tabtoken/tabtoken.gno")
+	files["x.gno"] = strings.Replace(strings.Replace(files["x.gno"], `"chain/runtime/unsafe"`, `rt "chain/runtime/unsafe"`, 1), "unsafe.OriginCaller()", "rt.OriginCaller()", 1)
+	out, _, err := Fix(files, "SetAdmin", "origin-trust", "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug", "gno.land/p/g1z/whogoes")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if s := out["x.gno"]; strings.Contains(s, "OriginCaller") || strings.Contains(s, "chain/runtime/unsafe") {
+		t.Fatalf("aliased origin fix not applied:\n%s", s)
+	}
+}

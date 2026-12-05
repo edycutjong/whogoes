@@ -46,11 +46,20 @@ func Fix(files map[string]string, fn, class, owner, guardPath string) (map[strin
 	off := func(p token.Pos) int { return fset.Position(p).Offset }
 	switch {
 	case class == "origin-trust":
+		alias := ""
+		for _, im := range parsed[file].Imports {
+			if p, _ := strconv.Unquote(im.Path.Value); p == "chain/runtime/unsafe" {
+				alias = "unsafe"
+				if im.Name != nil {
+					alias = im.Name.Name
+				}
+			}
+		}
 		var spans [][2]int
 		ast.Inspect(decl.Body, func(n ast.Node) bool {
 			if c, ok := n.(*ast.CallExpr); ok && len(c.Args) == 0 {
 				if s, ok := c.Fun.(*ast.SelectorExpr); ok && s.Sel.Name == "OriginCaller" {
-					if id, ok := s.X.(*ast.Ident); ok && id.Name == "unsafe" {
+					if id, ok := s.X.(*ast.Ident); ok && alias != "" && id.Name == alias {
 						spans = append(spans, [2]int{off(c.Pos()), off(c.End())})
 					}
 				}
@@ -64,8 +73,8 @@ func Fix(files map[string]string, fn, class, owner, guardPath string) (map[strin
 		for _, sp := range spans {
 			src = src[:sp[0]] + cur + ".Previous().Address()" + src[sp[1]:]
 		}
-		if !strings.Contains(src, "unsafe.") {
-			src = dropImport(src, "chain/runtime/unsafe")
+		if !strings.Contains(src, alias+".") {
+			src = dropImport(src, alias, "chain/runtime/unsafe")
 		}
 		out[file] = src
 		return out, fmt.Sprintf("%s: unsafe.OriginCaller() → %s.Previous().Address() (%d site(s))", fn, cur, len(spans)), nil
@@ -120,13 +129,13 @@ func Fix(files map[string]string, fn, class, owner, guardPath string) (map[strin
 	return nil, "", fmt.Errorf("fix: no automatic fix for class %q", class)
 }
 
-func dropImport(src, path string) string {
+func dropImport(src, alias, path string) string {
 	q := strconv.Quote(path)
 	lines := strings.Split(src, "\n")
 	var keep []string
 	for _, l := range lines {
 		t := strings.TrimSpace(l)
-		if t == q || t == "import "+q {
+		if t == q || t == "import "+q || t == alias+" "+q || t == "import "+alias+" "+q {
 			continue
 		}
 		keep = append(keep, l)

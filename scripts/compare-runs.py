@@ -12,7 +12,8 @@ diffs = []
 for s in targets:
     a = json.load(open(os.path.join(a_dir, s, "run.json")))
     b = json.load(open(os.path.join(b_dir, s, "run.json")))
-    if open(os.path.join(a_dir, s, "matrix.tsv")).read() != open(os.path.join(b_dir, s, "matrix.tsv")).read():
+    body = lambda d: [l for l in open(os.path.join(d, s, "matrix.tsv")) if not l.startswith("#")]  # header names the run id
+    if body(a_dir) != body(b_dir):
         diffs.append(f"{s}: matrix")
     n["matrices"] += 1
     key = lambda t: (t["func"], t["persona"], t["attempt"], t["ok"], t.get("gas_used"), t.get("panic"))

@@ -23,7 +23,11 @@ func unattributed() *Obs {
 }
 
 func crossing(p5, p1, p3, p4, p2 []*Obs, runOpen bool) Row {
-	return Row{Func: "F", Kind: KindCrossing, MsgRunOpen: runOpen, Obs: map[string][]*Obs{P5: p5, P1: p1, P3: p3, P4: p4, P2: p2}}
+	l := "onyx" // MsgRun closed
+	if runOpen {
+		l = "local"
+	}
+	return Row{Func: "F", Kind: KindCrossing, MsgRunOpen: runOpen, Lane: l, Obs: map[string][]*Obs{P5: p5, P1: p1, P3: p3, P4: p4, P2: p2}}
 }
 func two(o *Obs) []*Obs { return []*Obs{o, ok()} }
 func one(o *Obs) []*Obs { return []*Obs{o} }
@@ -106,8 +110,17 @@ func TestClassifyTable(t *testing.T) {
 			Row{Func: "Settle", Kind: KindExternal},
 			"grey:external-realm grey:external-realm grey:external-realm grey:external-realm grey:external-realm", ""},
 		{"arg type", "",
-			Row{Func: "G", Kind: KindArgType},
+			Row{Func: "G", Kind: KindArgType, Lane: "local", MsgRunOpen: true},
 			"grey:arg-type grey:arg-type grey:arg-type grey:arg-type grey:arg-type", ""},
+		{"arg type on Onyx: P2 msgrun-closed", "",
+			Row{Func: "G", Kind: KindArgType, Lane: "onyx"},
+			"grey:arg-type grey:arg-type grey:arg-type grey:arg-type grey:msgrun-closed", ""},
+		{"Onyx never files latent, even if run_submitters opened", "",
+			Row{Func: "F", Kind: KindCrossing, Lane: "onyx", MsgRunOpen: true, Obs: map[string][]*Obs{P5: two(ok()), P1: one(refusedBy("identity")), P3: two(ok()), P4: two(ok()), P2: two(ok())}},
+			"ok green red red grey:msgrun-closed", "realm-trust"},
+		{"clone that never went live is grey clone-failed", "",
+			crossing(two(ok()), one(refusedBy("identity")), one(&Obs{Infra: "clone-failed: not live"}), one(refusedBy("identity")), nil, false),
+			"ok green grey:clone-failed green grey:msgrun-closed", ""},
 		{"borrow row written by any realm", "noticeboard SetNotice (s3-boundary experiment)",
 			Row{Func: "SetNotice", Kind: KindBorrow, Obs: map[string][]*Obs{P1: one(unattributed()), P3: one(&Obs{Sent: true, OK: true, Hash: "h", Changed: true})}},
 			"n/a n/a open-realm skip skip", ""},
@@ -128,6 +141,9 @@ func TestClassifyTable(t *testing.T) {
 		}
 		for _, p := range Personas {
 			cell := r.Cells[p]
+			if cell.Lane != c.row.Lane {
+				t.Errorf("%s: cell %s lane %q, want %q", c.name, p, cell.Lane, c.row.Lane)
+			}
 			if cell.State == Red && len(cell.Hashes) != 2 {
 				t.Errorf("%s: red %s without its two hashes", c.name, p)
 			}

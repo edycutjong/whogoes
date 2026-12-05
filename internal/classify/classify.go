@@ -98,6 +98,9 @@ type Row struct {
 
 // Cell is one matrix cell.
 type Cell struct {
+	// Lane tags every hash in the cell (local · mirror · onyx): a local-lane
+	// hash is never shown as an Onyx hash.
+	Lane    string   `json:"lane,omitempty"`
 	State   string   `json:"state"`
 	Reason  string   `json:"reason,omitempty"`
 	Hashes  []string `json:"tx_hashes,omitempty"`
@@ -132,6 +135,9 @@ func grey(reason string, o ...*Obs) Cell {
 	for _, x := range o {
 		if reason == "infra-failure" && x != nil && strings.HasPrefix(x.Infra, "repro-mismatch") {
 			reason = "repro-mismatch" // the Onyx planner's shared clone diverged
+		}
+		if reason == "infra-failure" && x != nil && strings.HasPrefix(x.Infra, "clone-failed") {
+			reason = "clone-failed" // the clone did not typecheck or go live
 		}
 	}
 	c := Cell{State: Grey, Reason: reason}
@@ -211,8 +217,25 @@ func attack(obs []*Obs, win string) Cell {
 	return Cell{State: win, Hashes: []string{o.Hash, obs[1].Hash}, Clones: []string{o.Clone, obs[1].Clone}, Effect: o.Diff}
 }
 
+// LatentLane: MsgRun results may be filed as latent only on a gnodev lane
+// (local, or its mirror in tests). On Onyx the P2 cell is grey msgrun-closed
+// whatever run_submitters says (spec: latent is local-lane only).
+func LatentLane(lane string) bool { return lane == "local" || lane == "mirror" }
+
 // Classify applies the cell rules to one row.
 func Classify(r Row) Result {
+	res := classify(r)
+	for p, c := range res.Cells {
+		c.Lane = r.Lane
+		res.Cells[p] = c
+	}
+	return res
+}
+
+func classify(r Row) Result {
+	if !LatentLane(r.Lane) {
+		r.MsgRunOpen = false
+	}
 	res := Result{Func: r.Func, Kind: r.Kind, Cells: map[string]Cell{}}
 	set := func(p string, c Cell) { res.Cells[p] = c }
 	all := func(c Cell) {
@@ -226,6 +249,9 @@ func Classify(r Row) Result {
 		return res
 	case KindArgType:
 		all(Cell{State: Grey, Reason: "arg-type"})
+		if !r.MsgRunOpen {
+			set(P2, Cell{State: Grey, Reason: "msgrun-closed"})
+		}
 		return res
 	case KindBorrow:
 		set(P5, Cell{State: NA, Reason: "users cannot MsgCall a non-crossing function"})

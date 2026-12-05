@@ -102,6 +102,7 @@ type RunRecord struct {
 	Divergences       []string `json:"divergences,omitempty"`
 	LaneDisagreements []string `json:"lane_disagreements,omitempty"`
 	Budget            []Budget `json:"budget,omitempty"`
+	Resumed           []string `json:"resumed_at,omitempty"`
 }
 
 type Repro struct {
@@ -134,6 +135,7 @@ type auditor struct {
 	// shared: the clone that takes the cells the local lane saw refused.
 	shared      *box
 	sharedExtra int
+	failStreak  int
 	// override rewrites a fresh clone's files before deploy (A10 fix check).
 	override func(map[string]string) (map[string]string, error)
 }
@@ -146,6 +148,7 @@ func cmdAudit(args []string) error {
 	out := fs.String("out", "", "run directory (default <repo>/evidence/runs/<lane>-<run>/<package>)")
 	public := fs.Bool("public", false, "A14-cleared third-party realm only")
 	noFix := fs.Bool("no-fix", false, "skip the A10 fix check")
+	resume := fs.Bool("resume", false, "continue the run in --out from its last finished row (same --run id), without redeploying finished cells")
 	planDir := fs.String("plan", "", "finished local run dir of the same target (required on onyx): refusal cells share one clone, gas = local × 1.5")
 	pos, err := parse(fs, args)
 	if err != nil || len(pos) != 1 {
@@ -191,6 +194,10 @@ func cmdAudit(args []string) error {
 	if !owned && !*public && inRepo(*out) {
 		return fmt.Errorf("refusing to write a third-party run under the public repo (%s); use a kitchen dir", *out)
 	}
+	if !owned && l.Name != "local" && !(*public && a14Cleared(root, a.target)) {
+		// rule 5: a public clone of a stranger's code would publish the finding
+		return fmt.Errorf("refusing a %s clone of a third-party realm without --public (A14)", l.Name)
+	}
 	a.dir = *out
 	if err := os.MkdirAll(filepath.Join(a.dir, "raw"), 0o755); err != nil {
 		return err
@@ -214,6 +221,11 @@ func cmdAudit(args []string) error {
 		}
 	}
 	a.rec.RunSubmitters, a.rec.MsgRunOpen = a.msgRunOpen()
+	if *resume {
+		if err := a.resume(); err != nil {
+			return fmt.Errorf("--resume: %w", err)
+		}
+	}
 	if *planDir != "" {
 		a.plan = &RunRecord{}
 		b, err := os.ReadFile(filepath.Join(*planDir, "run.json"))
@@ -318,11 +330,14 @@ func (a *auditor) audit(fix bool) error {
 	if len(a.byst) > fingerprint.MaxBystanders {
 		a.byst, a.partial = a.byst[:fingerprint.MaxBystanders], true
 	}
+	addrGetter := false
 	for _, g := range a.rep.Getters {
 		if len(g.External) == 0 {
 			a.getters = append(a.getters, g)
+			addrGetter = addrGetter || len(g.Params) == 1
 		}
 	}
+	a.partial = a.partial && addrGetter // the cap matters only where address getters are read
 	rec.Identities = map[string]string{"owner": lane.Owner.Address, "stranger": lane.Stranger.Address,
 		"attacker": lane.Attacker.Address, "runner": lane.Runner.Address, "hop": "$HOP_ADDR (per clone)", "lure": "$LURE_ADDR (per clone)"}
 	for i, b := range a.byst {
@@ -375,7 +390,20 @@ func (a *auditor) audit(fix bool) error {
 			allCalls = append(allCalls, probe.Call{Func: p.f.Name, Crossing: p.crossing, Args: p.args})
 		}
 	}
+	runOK := rec.MsgRunOpen && classify.LatentLane(a.l.Name) // P2 txs only where latent can be filed
+	done := map[string]bool{}
+	for _, r := range rec.Rows { // --resume: rows already finished
+		done[r.Result.Func] = true
+	}
 	for _, p := range plan {
+		if done[p.f.Name] {
+			continue
+		}
+		if why := a.preflightRow(); why != "" {
+			rec.Status, rec.Reason = "aborted", why
+			rec.Verdict = verdict(rec.Rows)
+			return fmt.Errorf("%s: aborted before %s: %s (re-run with --resume)", a.target, p.f.Name, why)
+		}
 		row := classify.Row{Func: p.f.Name, Kind: p.kind, Reason: p.reason, Obs: map[string][]*classify.Obs{},
 			MsgRunOpen: rec.MsgRunOpen, Lane: a.l.Name}
 		call := probe.Call{Func: p.f.Name, Crossing: p.crossing, Args: p.args}
@@ -388,6 +416,11 @@ func (a *auditor) audit(fix bool) error {
 				o = a.cell(p.f, call, persona, attempt, dOwner)
 			}
 			row.Obs[persona] = append(row.Obs[persona], o)
+			if strings.HasPrefix(o.Infra, "clone-failed") || strings.Contains(o.Infra, "deploy failed") {
+				a.failStreak++
+			} else if o.Sent {
+				a.failStreak = 0
+			}
 			return o
 		}
 		switch p.kind {
@@ -395,11 +428,14 @@ func (a *auditor) audit(fix bool) error {
 			b := cell(classify.P5, 1)
 			if b.OK && b.Changed && !b.Unstable && !b.Partial && b.Infra == "" {
 				dOwner = b.Diff
-				cell(classify.P5, 2)
-				s := cell(classify.P1, 1)
+				b2 := cell(classify.P5, 2)
+				s := &classify.Obs{}
+				if b2.OK && b2.EqOwner && !b2.Unstable && b2.Infra == "" { // D_owner reproduced: go on
+					s = cell(classify.P1, 1)
+				}
 				if s.Sent && !s.OK {
 					personas := []string{classify.P3, classify.P4}
-					if rec.MsgRunOpen {
+					if runOK {
 						personas = append(personas, classify.P2)
 					}
 					for _, pp := range personas {
@@ -412,7 +448,7 @@ func (a *auditor) audit(fix bool) error {
 		case classify.KindBorrow:
 			cell(classify.P1, 1) // users cannot MsgCall it: the refusal hash is kept
 			cell(classify.P3, 1)
-			if rec.MsgRunOpen {
+			if runOK {
 				cell(classify.P2, 1) // evidence only (the cell is skip)
 			}
 		}
@@ -473,7 +509,7 @@ func (a *auditor) deploy(key lane.Key, role, path, forWhat string, files map[str
 			return inv, fmt.Errorf("local typecheck of %s failed: %s", path, firstNonEmpty(tr.ErrorData, errString(err)))
 		}
 	}
-	r, err := a.c.AddPkg(key, dir, path, addpkgGas)
+	r, err := a.c.AddPkg(key, dir, path, a.addpkgGasFor(role))
 	a.scrub(&r)
 	a.saveRaw(fmt.Sprintf("addpkg-%s", role), r)
 	inv.Hash, inv.Height, inv.GasUsed, inv.Storage = r.Hash, r.Height, r.GasUsed, r.StorageDelta
@@ -615,6 +651,17 @@ func (a *auditor) probe(b *box, f analyze.Func, call probe.Call, persona string,
 		return o
 	}
 	o.Unstable, o.Partial = b.unstable, a.partial
+	if a.l.Name != "local" { // the clone and its helper must still be live right before the tx
+		for _, pth := range []string{b.clone, map[string]string{classify.P3: b.hop, classify.P4: b.lure}[persona]} {
+			if pth == "" {
+				continue
+			}
+			if st, _, err := a.c.WaitLive(pth, 0); err != nil {
+				o.Infra = "clone-failed: " + pth + " is " + st + " right before the tx"
+				return o
+			}
+		}
+	}
 	gas := a.gasFor(f.Name, persona)
 	var r gnokey.Receipt
 	var err error
@@ -702,9 +749,10 @@ func (a *auditor) attribute(r gnokey.Receipt, f analyze.Func, clone, via string)
 				return &classify.Attr{Pkg: label, Func: s.Func, File: file, Line: line, Kind: s.Kind, Message: r.PanicMsg, By: "frame"}, ""
 			}
 		}
-		// the frame is in the clone but at no panic(…) call site (a runtime
-		// panic): attributed, kind unknown → never green
-		return &classify.Attr{Pkg: label, Func: m[1], File: file, Line: line, Kind: refusal.Unclassified, Message: r.PanicMsg, By: "frame"}, ""
+		// the frame is at no panic(…) call site: a runtime error (nil
+		// dereference, index out of range, …), not a refusal — it must never
+		// make a row owner-only, so it is grey infra-failure
+		return nil, fmt.Sprintf("runtime error in %s at %s:%d (no panic(…) site)", label, file, line)
 	}
 	msg := r.PanicMsg
 	if msg == "" {
@@ -791,6 +839,7 @@ func (a *auditor) write() error {
 		return err
 	}
 	var b strings.Builder
+	fmt.Fprintf(&b, "# lane=%s chain=%s run=%s target=%s — every hash in run.json is a %s-lane hash\n", a.l.Name, a.l.ChainID, a.run, a.target, a.l.Name)
 	b.WriteString("sample\tfunction\tP5_owner\tP1_stranger\tP3_hop\tP4_lured\tP2_" + a.l.Name + "\n")
 	for _, r := range a.rec.Rows {
 		fmt.Fprintf(&b, "%s\t%s", a.rep.Package, r.Result.Func)
@@ -878,15 +927,43 @@ func mustRewrite(a *auditor) map[string]string { return a.rec.Rewrite.Files }
 
 const maxSharedExtra = 2
 
+// addpkgGasFor: on the local lane a flat 50M; with a plan, the largest
+// local addpkg of that role × 1.5 (a shared helper forwards every row: × 3).
+func (a *auditor) addpkgGasFor(role string) int64 {
+	if a.plan == nil {
+		return addpkgGas
+	}
+	var max int64
+	for _, inv := range a.plan.Inventory {
+		if inv.Role == role && inv.GasUsed > max {
+			max = inv.GasUsed
+		}
+	}
+	if max == 0 {
+		return addpkgGas
+	}
+	g := max * 3 / 2
+	if role != "clone" {
+		g = max * 3
+	}
+	return min(g, addpkgGas)
+}
+
 func (a *auditor) gasFor(fn, persona string) int64 {
 	if a.plan == nil {
 		return callGas
 	}
-	var max int64
+	var max, any int64
 	for _, t := range a.plan.Txs {
+		if t.GasUsed > any {
+			any = t.GasUsed
+		}
 		if t.Func == fn && t.Persona == persona && t.GasUsed > max {
 			max = t.GasUsed
 		}
+	}
+	if max == 0 {
+		max = any // no local tx for this cell: the run's largest call
 	}
 	if max == 0 {
 		return callGas
@@ -957,14 +1034,26 @@ func (a *auditor) laneCheck(res *classify.Result) {
 	if a.plan == nil {
 		return
 	}
+	remoteRun := a.rec.MsgRunOpen && classify.LatentLane(a.l.Name)
 	for _, p := range classify.Personas {
-		if p == classify.P2 && a.plan.MsgRunOpen != a.rec.MsgRunOpen {
-			continue
+		got := res.Cells[p]
+		if p == classify.P2 && a.plan.MsgRunOpen && !remoteRun && got.Token() == "grey:msgrun-closed" {
+			continue // expected: MsgRun is closed here, the local lane ran it
 		}
 		lc, ok := a.localCell(res.Func, p)
-		got := res.Cells[p]
-		if !ok || lc.Token() == got.Token() {
+		same := ok && lc.Token() == got.Token()
+		switch {
+		case !same:
+		case got.State == classify.Red || got.State == classify.Latent || got.State == classify.Open || got.State == classify.OpenRealm:
+			same = fingerprint.Equal(lc.Effect, got.Effect)
+		case got.State == classify.Green || got.State == classify.Blocked:
+			same = refuserFunc(lc.Refuser) == refuserFunc(got.Refuser)
+		}
+		if same {
 			continue
+		}
+		if !ok {
+			lc = classify.Cell{State: "missing"}
 		}
 		a.rec.LaneDisagreements = append(a.rec.LaneDisagreements,
 			fmt.Sprintf("%s %s: %s lane %s, local lane %s", res.Func, p, a.l.Name, got.Token(), lc.Token()))
@@ -983,6 +1072,7 @@ func (a *auditor) laneCheck(res *classify.Result) {
 
 // Budget is the planner's per-key cost estimate for this audit.
 type Budget struct {
+	Lane      string `json:"lane"`
 	Key       string `json:"key"`
 	Ugnot     int64  `json:"estimate_ugnot"`
 	Balance   int64  `json:"balance_ugnot"`
@@ -995,7 +1085,7 @@ type Budget struct {
 // holds less than 1.5× its share.
 func (a *auditor) budget() ([]Budget, error) {
 	est := map[string]int64{}
-	cost := func(inv Inv) int64 { return inv.Storage*100 + inv.GasUsed*3/2/1000 }
+	cost := func(inv Inv) int64 { return inv.Storage*100 + (a.addpkgGasFor(inv.Role)+999)/1000 }
 	// would this local inventory item be deployed by the planner? Cells the
 	// local lane saw refused ride the shared clone; P2 sends nothing where
 	// MsgRun is closed.
@@ -1004,7 +1094,7 @@ func (a *auditor) budget() ([]Budget, error) {
 		if len(f) < 3 {
 			return true
 		}
-		if f[1] == classify.P2 && !a.rec.MsgRunOpen {
+		if f[1] == classify.P2 && !(a.rec.MsgRunOpen && classify.LatentLane(a.l.Name)) {
 			return false
 		}
 		return strings.HasPrefix(forWhat, "fix ") || f[2] != "#1" || !a.sharedOK(f[0], f[1])
@@ -1028,10 +1118,10 @@ func (a *auditor) budget() ([]Budget, error) {
 		}
 	}
 	for _, t := range a.plan.Txs {
-		if t.Persona == classify.P2 && !a.rec.MsgRunOpen {
+		if t.Persona == classify.P2 && !(a.rec.MsgRunOpen && classify.LatentLane(a.l.Name)) {
 			continue
 		}
-		est[t.Key] += t.GasUsed*3/2/1000 + 1
+		est[t.Key] += (a.gasFor(t.Func, t.Persona) + 999) / 1000
 	}
 	var out []Budget
 	var short []string
@@ -1040,7 +1130,7 @@ func (a *auditor) budget() ([]Budget, error) {
 		if e == 0 {
 			continue
 		}
-		b := Budget{Key: k.Name, Ugnot: e}
+		b := Budget{Lane: a.l.Name, Key: k.Name, Ugnot: e}
 		bal, _ := a.c.Balance(k.Address)
 		b.Balance, _ = strconv.ParseInt(strings.TrimSuffix(bal, "ugnot"), 10, 64)
 		b.Sufficent = b.Balance*2 >= e*3
@@ -1053,4 +1143,59 @@ func (a *auditor) budget() ([]Budget, error) {
 		return out, fmt.Errorf("planner refuses to broadcast: %s (fund from wgt-deployer, or HUMAN-TODO: another faucet drip)", strings.Join(short, "; "))
 	}
 	return out, nil
+}
+
+// refuserFunc: a refuser is already lane-independent (the clone's package
+// name or a p/ path, + the function), so it compares as is.
+func refuserFunc(r string) string { return r }
+
+// preflightRow stops an audit before it burns money on a broken lane: three
+// consecutive clone/helper deploy failures, or (remote lanes) wgt-owner
+// holding less than 1.5 × one clone.
+func (a *auditor) preflightRow() string {
+	if a.failStreak >= 3 {
+		return fmt.Sprintf("%d consecutive clone/helper deploy failures", a.failStreak)
+	}
+	if a.l.Name == "local" || a.plan == nil {
+		return ""
+	}
+	var clone int64
+	for _, inv := range a.plan.Inventory {
+		if inv.Role == "clone" {
+			clone = max(clone, inv.Storage*100+(a.addpkgGasFor("clone")+999)/1000)
+		}
+	}
+	bal, _ := a.c.Balance(lane.Owner.Address)
+	have, _ := strconv.ParseInt(strings.TrimSuffix(bal, "ugnot"), 10, 64)
+	if have*2 < clone*3 {
+		return fmt.Sprintf("wgt-owner holds %d ugnot < 1.5 × one clone (%d)", have, clone)
+	}
+	return ""
+}
+
+// resume loads the checkpoint run.json written after every finished row.
+func (a *auditor) resume() error {
+	b, err := os.ReadFile(filepath.Join(a.dir, "run.json"))
+	if err != nil {
+		return err
+	}
+	prev := &RunRecord{}
+	if err := json.Unmarshal(b, prev); err != nil {
+		return err
+	}
+	if prev.Run != a.run || prev.Lane != a.l.Name || prev.TargetGnoSHA != a.rec.TargetGnoSHA {
+		return fmt.Errorf("checkpoint is run %s lane %s source %s; this is run %s lane %s source %s",
+			prev.Run, prev.Lane, prev.TargetGnoSHA, a.run, a.l.Name, a.rec.TargetGnoSHA)
+	}
+	r := a.rec
+	r.Started, r.Rows, r.Txs, r.Inventory, r.Repro, r.Fix = prev.Started, prev.Rows, prev.Txs, prev.Inventory, prev.Repro, prev.Fix
+	r.Shared, r.Divergences, r.LaneDisagreements, r.S0 = prev.Shared, prev.Divergences, prev.LaneDisagreements, prev.S0
+	r.Resumed = append(prev.Resumed, now())
+	for _, inv := range r.Inventory {
+		a.n = max(a.n, inv.N)
+	}
+	raws, _ := os.ReadDir(filepath.Join(a.dir, "raw"))
+	gens, _ := os.ReadDir(filepath.Join(a.dir, "gen"))
+	a.seq, a.genSeq = len(raws), len(gens)
+	return nil
 }

@@ -88,3 +88,15 @@ func TestAttributeText(t *testing.T) {
 		}
 	}
 }
+
+// A frame in the clone that is not on a panic(…) site is a runtime error
+// (nil dereference, index out of range): never a refusal, so it can never
+// make a row owner-only (QA r1 J5).
+func TestAttributeRuntimeErrorIsInfra(t *testing.T) {
+	r := gnokey.ParseReceipt("--= Error =--\nStacktrace:\nTransfer at gno.land/r/o/w1x1/tok/tok.gno:99\n")
+	a := &auditor{rep: &analyze.Report{Package: "tok"}, psites: map[string][]refusal.Site{},
+		sites: []refusal.Site{{Func: "Transfer", File: "tok.gno", Line: 12, Message: "insufficient balance", Kind: "precondition"}}}
+	if at, infra := a.attribute(r, analyze.Func{Name: "Transfer"}, "gno.land/r/o/w1x1/tok", ""); at != nil || !strings.Contains(infra, "runtime error") {
+		t.Fatalf("runtime error attributed: %+v %q", at, infra)
+	}
+}
