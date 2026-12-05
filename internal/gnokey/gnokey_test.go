@@ -32,6 +32,16 @@ func TestParseReceipts(t *testing.T) {
 	}
 }
 
+// A registry write refused in simulation (-simulate test, local lane): gnokey
+// prints an empty "TX HASH:" line followed by "--= Error =--". Nothing reached
+// a block, so there is no hash and no height.
+func TestParseSimulationRefusal(t *testing.T) {
+	r := ParseReceipt(read(t, "sim-refused.txt"))
+	if r.OK || r.Hash != "" || r.Height != 0 || r.ErrorData == "" {
+		t.Errorf("simulation refusal parsed as a broadcast tx: hash %q height %d ok %v data %q", r.Hash, r.Height, r.OK, r.ErrorData)
+	}
+}
+
 func TestSequenceRace(t *testing.T) {
 	raced := "--= Error =--\nData: unauthorized error\nMsg Traces:\n    0  gno/tm2/pkg/std/errors.go:86 - signature verification failed; verify correct account, sequence, and chain-id\n"
 	if !SequenceRace(raced) {

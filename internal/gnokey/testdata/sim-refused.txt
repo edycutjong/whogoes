@@ -1,0 +1,31 @@
+# gnokey maketx call -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes -func FileAudit -gas-fee 40000ugnot -gas-wanted 40000000 -args wgt1|garbage -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate test -insecure-password-stdin -home ~/.config/gno/trespass wgt-deployer
+Enter password.
+GAS WANTED: 40000000
+GAS USED:   2743525
+HEIGHT:     0
+EVENTS:     []
+INFO:       vm.version=develop, suggested gas-wanted (gas used + 5%): 2880702
+TX HASH:    
+--= Error =--
+Data: payload line 1: header must be wgt1|target|kind|sourcehash|lane|commit|run
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"payload line 1: header must be wgt1|target|kind|sourcehash|lane|commit|run", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: payload line 1: header must be wgt1|target|kind|sourcehash|lane|commit|run
+Stacktrace:
+panic: payload line 1: header must be wgt1|target|kind|sourcehash|lane|commit|run
+fail at gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/payload.gno:56
+parseP at gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/payload.gno:70
+parse at gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/payload.gno:58
+FileAudit at gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/registry.gno:105
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+... 31 more lines elided,events:[]
+--= /Error =--
+
+

@@ -1,6 +1,6 @@
 // Package gnokey shells out to the pinned gnokey binary for every chain
-// primitive Who Goes There uses: addpkg, call, run (all -simulate skip so a
-// refusal still lands with a hash) and the vm queries qfile, qfuncs, qeval,
+// primitive Who Goes There uses: addpkg, call, run (probes -simulate skip so a
+// refusal still lands with a hash; registry writes via CallChecked simulate first) and the vm queries qfile, qfuncs, qeval,
 // qrender, qpkgmeta_json. Keys stay in the gnokey home outside the tree; the
 // password is fed on stdin from a 0600 file there.
 package gnokey
@@ -109,12 +109,15 @@ type Receipt struct {
 }
 
 var (
-	reHeight  = regexp.MustCompile(`(?m)^HEIGHT:\s+(\d+)`)
-	reWanted  = regexp.MustCompile(`(?m)^GAS WANTED:\s+(\d+)`)
-	reUsed    = regexp.MustCompile(`(?m)^GAS USED:\s+(\d+)`)
-	reHash    = regexp.MustCompile(`(?m)^TX HASH:\s+(\S+)`)
-	reStorage = regexp.MustCompile(`(?m)^STORAGE DELTA:\s+(-?\d+)`)
-	reCost    = regexp.MustCompile(`(?m)^TOTAL TX COST:\s+(\S+)`)
+	// [ \t]+, never \s+: gnokey prints an empty "TX HASH:" line when a tx is
+	// refused before it reaches a block (simulation, CheckTx), and \s+ would
+	// step over the newline and read the next line's "--=" as the hash.
+	reHeight  = regexp.MustCompile(`(?m)^HEIGHT:[ \t]+(\d+)`)
+	reWanted  = regexp.MustCompile(`(?m)^GAS WANTED:[ \t]+(\d+)`)
+	reUsed    = regexp.MustCompile(`(?m)^GAS USED:[ \t]+(\d+)`)
+	reHash    = regexp.MustCompile(`(?m)^TX HASH:[ \t]+([A-Za-z0-9+/]{43}=)[ \t]*$`)
+	reStorage = regexp.MustCompile(`(?m)^STORAGE DELTA:[ \t]+(-?\d+)`)
+	reCost    = regexp.MustCompile(`(?m)^TOTAL TX COST:[ \t]+(\S+)`)
 	reData    = regexp.MustCompile(`(?m)^Data: (.*)$`)
 	rePanic   = regexp.MustCompile(`(?m)^panic: (.*)$`)
 	reFrame   = regexp.MustCompile(`(?m)^(\S+) at (gno\.land/\S+\.gno:\d+)`)
@@ -153,9 +156,16 @@ func ParseReceipt(raw string) Receipt {
 // Tx signs and broadcasts `gnokey maketx <args…>` with key, -simulate skip.
 // tail holds positional args that must follow the key name (MsgRun's file).
 func (c *Client) Tx(key lane.Key, args []string, tail ...string) (Receipt, error) {
+	return c.tx(key, "skip", args, tail...)
+}
+
+// tx is Tx with the simulate mode explicit: "skip" for probes (a refusal must
+// land on chain with a hash — it is the evidence), "test" for registry writes
+// (a payload the registry rejects is refused in simulation and never broadcast).
+func (c *Client) tx(key lane.Key, simulate string, args []string, tail ...string) (Receipt, error) {
 	full := append([]string{"maketx"}, args...)
 	full = append(full, "-chainid", c.Lane.ChainID, "-remote", c.Lane.Remote, "-broadcast",
-		"-simulate", "skip", "-insecure-password-stdin", "-home", c.Home, key.Name)
+		"-simulate", simulate, "-insecure-password-stdin", "-home", c.Home, key.Name)
 	full = append(full, tail...)
 	pw, err := os.ReadFile(filepath.Join(c.Home, ".password"))
 	if err != nil {
@@ -221,6 +231,19 @@ func (c *Client) Call(key lane.Key, pkgpath, fn string, gasWanted int64, args ..
 		a = append(a, "-args", x)
 	}
 	return c.Tx(key, a)
+}
+
+// CallChecked sends one MsgCall that is simulated first (-simulate test): if
+// the call would panic, nothing is broadcast, no fee is spent, and the error
+// carries the simulation output (Receipt.Hash is empty). Used for registry
+// writes, never for probes.
+func (c *Client) CallChecked(key lane.Key, pkgpath, fn string, gasWanted int64, args ...string) (Receipt, error) {
+	a := []string{"call", "-pkgpath", pkgpath, "-func", fn,
+		"-gas-fee", c.Lane.Fee(gasWanted), "-gas-wanted", strconv.FormatInt(gasWanted, 10)}
+	for _, x := range args {
+		a = append(a, "-args", x)
+	}
+	return c.tx(key, "test", a)
 }
 
 // Run sends one MsgRun of the script file.
