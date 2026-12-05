@@ -60,7 +60,7 @@ Core named the first class itself: at the Onyx commit, [`chain/runtime/unsafe`](
 5. classifies each cell by comparing the persona's effect with the owner's own call;
 6. files the result in the registry realm `r/<ns>/whogoes`, whose `Render()` is the function × persona matrix, with a one-line fix for each function that has a red cell.
 
-`p/<ns>/whogoes` ships the guards those fix lines point to. **Ironclad reads the code; Who Goes There calls it** — a static finding becomes a transaction hash, or an honest grey.
+`p/<ns>/whogoes` ships the guards those fix lines point to. **Ironclad reads the code; Who Goes There calls it** — a static finding becomes a transaction hash, or an honest grey. How we differ from the other review tools: [docs/COMPARISON.md](docs/COMPARISON.md).
 
 ### The five personas
 
