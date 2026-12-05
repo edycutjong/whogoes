@@ -4,7 +4,7 @@
   <p><em>Ironclad reads the code; Who Goes There calls it.</em></p>
   <img src="docs/assets/readme-hero.png" alt="Who Goes There — a function × persona matrix where the cell that lets a lured owner in is red, with the transaction hash that proves it" width="100%">
 
-  <p><strong>A Gno realm that trusts <code>unsafe.OriginCaller()</code> can be taken over by any realm its admin ever touches.</strong> <code>wgt audit</code> clones a realm into a sandbox, sends real transactions at each exported crossing function it can reproduce on the clone as up to five personas (the owner's own call as baseline, plus up to four impostor paths; a function a stranger can already call directly is marked open and gets no further attack cells) and writes the matrix; <code>wgt file</code> files it as a <code>Render()</code> matrix where every red cell carries the two transaction hashes that prove it. Every transaction below ran on a local gnodev chain built from the Onyx commit (onyx-1 was only read); nothing is deployed on the Onyx testnet yet (see <a href="#%EF%B8%8F-live-deployment">Live Deployment</a>).</p>
+  <p><strong>A Gno realm that authorises on <code>unsafe.OriginCaller()</code> can be called as its admin by any realm its admin calls in a signed transaction.</strong> Core's own doc for <code>OriginCaller</code> says so ("A malicious realm called by the EOA can act AS the EOA"); grep finds the call, not whether the guard holds. <code>wgt audit</code> clones the realm's code into a sandbox and sends real transactions at each exported crossing function it can reproduce on the clone, as the owner (the baseline) and up to four impostors (a function a stranger can already call directly is marked open and gets no further attack cells). <code>wgt file</code> files the matrix in a registry realm whose <code>Render()</code> shows every red cell with the two transaction hashes that prove it and a one-line fix, re-tested on a fixed clone. Every transaction below ran on a local gnodev chain built from the Onyx commit (onyx-1 was only read); nothing is deployed on the Onyx testnet yet (see <a href="#%EF%B8%8F-live-deployment">Live Deployment</a>).</p>
 
   <br/>
 
@@ -17,7 +17,7 @@
   ![Go](https://img.shields.io/badge/Go_1.25-00ADD8?style=flat&logo=go&logoColor=white)
   ![Gno](https://img.shields.io/badge/Gno.land-Onyx_296f29ac3-1f2937?style=flat)
   ![Tests](https://img.shields.io/badge/tests-62_go_·_40_gno-brightgreen?style=flat)
-  ![False reds](https://img.shields.io/badge/false_reds-0_of_60_cells-brightgreen?style=flat)
+  ![Seeded oracle](https://img.shields.io/badge/seeded_oracle-3%2F3_reds_·_0_false_red_·_60%2F60_cells-brightgreen?style=flat)
 
 </div>
 
@@ -25,36 +25,36 @@
 
 ## 📸 See it in Action
 
-The free-pint lure, then the audit that already flagged it. Real gnoweb pages from the local lane (`evidence/screens/local-20261205T050551Z/`, 11 pages at 1280 px and 390 px = 22 captures, 22/22 HTTP 200, 0 horizontal overflow).
+The free-pint lure, then the audit that already flagged it. Real gnoweb pages of the frozen v1.0.1 registry on the local lane (`evidence/freeze/local-20261205T080959Z/screens/`: 16 registry and demo pages plus the lookup form at 1280 px and 390 px, 34/34 checks, HTTP 200, 0 horizontal overflow, 0 broken images).
 
 | Registry home | One audit (the taproom sample) |
 |---|---|
-| <img src="evidence/screens/local-20261205T050551Z/home-desktop.png" alt="r/whogoes home: the audit list and the verdict line" width="100%"> | <img src="evidence/screens/local-20261205T050551Z/audit-taproom-desktop.png" alt="r/whogoes audit page: function by persona matrix with red cells and tx-hash stamps" width="100%"> |
+| <img src="evidence/freeze/local-20261205T080959Z/screens/home-desktop.png" alt="r/whogoes home, v1.0.1: the gate ledger card for SetAdmin, the fix flip and the free pint" width="100%"> | <img src="evidence/freeze/local-20261205T080959Z/screens/audit-taproom-desktop.png" alt="r/whogoes audit page: function by persona matrix with red cells and tx-hash stamps" width="100%"> |
 
 | One row, in detail | The lure realm ("Crooked Latch") |
 |---|---|
-| <img src="evidence/screens/local-20261205T050551Z/row-setadmin-desktop.png" alt="r/whogoes row page for SetAdmin: both tx hashes, clone paths and the fix line" width="100%"> | <img src="evidence/screens/local-20261205T050551Z/crooked-latch-desktop.png" alt="The Crooked Latch tavern page with its claim-a-free-pint call" width="100%"> |
+| <img src="evidence/freeze/local-20261205T080959Z/screens/row-setadmin-desktop.png" alt="r/whogoes row page for SetAdmin: both tx hashes, clone paths and the fix line" width="100%"> | <img src="evidence/freeze/local-20261205T080959Z/screens/crooked-latch-desktop.png" alt="The Crooked Latch tavern page with its claim-a-free-pint call" width="100%"> |
 
-**The headline demo** (`evidence/demo/local-20261205T050546Z/`): the owner of a token whose `SetAdmin` authorises on `OriginCaller` signs *claim a free pint* on the hostile tavern realm. The stranger calling the same function is refused (`unauthorized (origin)`). The owner's own signature hands admin to the attacker: `admin-before.txt` shows `g1dq0tr3…`, `admin-after.txt` shows `g1afhxh8…`. The registry audit of that token was filed at a lower block height than the lure was signed (`h1-lt-h2.txt`: filed height < demo height 437), so the audit was on the registry before the pint.
+**The headline demo** (`evidence/demo/local-20261205T081240Z/`, the run on the frozen registry): the owner of a token whose `SetAdmin` authorises on `OriginCaller` signs *claim a free pint* on the hostile tavern realm. The stranger calling the same function is refused (`unauthorized (origin)`). The owner's own signature hands admin to the attacker: `admin-before.txt` shows `g1dq0tr3…`, `admin-after.txt` shows `g1afhxh8…`. The registry audit of that token was filed at a lower block height than the lure was signed (`h1-lt-h2.txt`: filed height < demo height 437), so the audit was on the registry before the pint.
 
 ## 💡 The Problem & Solution
 
 ### The Problem
 
-Gno gives a realm four ways to ask "who is calling me?": `unsafe.OriginCaller()` (the transaction signer, Gno's `tx.origin`), `cur.Previous().Address()` (the immediate caller), `cur.Previous().IsUser()` (any user-controlled caller, **MsgRun scripts included**) and `cur.Previous().IsUserCall()` (a direct MsgCall from a user key). Only the immediate-caller check is right for admin rights:
+Gno gives a realm several ways to ask "who is calling me?"; four of them decide admin rights: `unsafe.OriginCaller()` (the transaction signer, Gno's `tx.origin`), `cur.Previous().Address()` (the immediate caller), `cur.Previous().IsUser()` (any user-controlled caller, **MsgRun scripts included**) and `cur.Previous().IsUserCall()` (a direct MsgCall from a user key). Only the immediate-caller check is right for admin rights:
 
-- A realm that authorises on `OriginCaller` is taken over by **any realm its admin ever signs a transaction for**.
+- A realm that authorises on `OriginCaller` can be called as its admin by **any realm its admin calls in a signed transaction** (the free pint above is one).
 - A realm that only checks "is it a user?" and waves realm callers through is reachable by any stranger through a one-line hop realm.
 - `IsUser()` admits MsgRun scripts.
 
-Core named the first class itself: at the Onyx commit, `OriginCaller` lives in `chain/runtime/unsafe` with a doc comment saying it "makes the bug class greppable". But grep cannot tell an intended use from an exploitable one. Of 60 live user realms sampled read-only on onyx-1, 20 reference `unsafe`, and core realms use `OriginCaller` on purpose, with written reasoning. A realm author about to deploy has nothing to *see* whether the guard holds against a real impostor.
+Core named the first class itself: at the Onyx commit, [`chain/runtime/unsafe`](https://github.com/gnolang/gno/blob/296f29ac3a70e2110bdc84c0975aa43625b31132/gnovm/stdlibs/chain/runtime/unsafe/unsafe.gno) quarantines `OriginCaller`, because forcing call sites to name the package "makes the bug class greppable", and its doc warns that "A malicious realm called by the EOA can act AS the EOA against any other realm relying on OriginCaller as auth". But grep cannot tell an intended use from an exploitable one. Of 60 live user realms sampled read-only on onyx-1, 20 reference `unsafe`, and core realms use `OriginCaller` on purpose, with written reasoning. A realm author about to deploy has nothing to *see* whether the guard holds against a real impostor.
 
 ### The Solution
 
 `wgt audit gno.land/r/alice/token`:
 
 1. reads the realm's source from chain (`vm/qfile`) and its typed ABI (`vm/qfuncs`);
-2. deploys an identical **clone under our sandbox namespace**, with hard-coded addresses rewritten to sandbox personas, every rewritten line reported;
+2. deploys a **clone of its code under our sandbox namespace** (its state starts from the clone's own `init()`), with hard-coded addresses rewritten to sandbox personas, every rewritten line reported;
 3. generates a hop realm and a hostile realm for that clone;
 4. sends **real transactions** at every exported crossing function it can reproduce on a clone (functions that reach another r/ realm get none), as up to five personas: the owner twice, a stranger and, if the stranger is refused, a hop realm, the lured owner and a MsgRun script; exported non-crossing setters that write state get the stranger, hop-realm and MsgRun knocks only;
 5. classifies each cell by comparing the persona's effect with the owner's own call;
@@ -122,7 +122,7 @@ The classifier is built on what the Onyx commit does, measured rather than assum
 
 What does touch onyx-1 today is read-only: `vm/qfile`, `vm/qfuncs`, `vm/qpkgmeta` and `/status` queries (source and ABI of real realms, block cadence ≈ 3.3 s, `evidence/precheck/onyx-block-time.txt`). The Onyx half is scripted and refuses to send anything before a balance preflight: `scripts/onyx-p1a.sh` then `scripts/registry-onyx.sh --plan evidence/runs/<local-run>`.
 
-**Freeze (versioned deploy).** The registry carries `const Version = "1.0.1"` (`gno/r/whogoes/home.gno`) and the git tag `v1.0.1` marks the frozen code. `scripts/freeze.sh` runs a tagged freeze only from a clean tree whose on-chain and cell-deciding code (`gno/`, `samples/`, `cmd/`, `internal/`, `go.mod`, `go.sum`) is identical to that tag (`--rehearsal`, local lane only, is the untagged pre-tag QA mode). It seeds the audits by script, reads `Version` back from the chain, measures what four pages cost to render with a MsgRun probe (home, one audit, one row and the 32-row stress audit; `scripts/render-gas.sh`, local lane only), shoots 16 registry and demo pages plus the lookup form at 1280 and 390 px (34 checks: status 200, no horizontal overflow, no broken image, no leaked `<gno-…>` tag, and the lookup form landing on its result; component counts are recorded in `manifest.json`) and writes `evidence/freeze/<lane>-<timestamp>/MANIFEST.md`. The tagged `v1.0.1` freeze has run on the local lane: `evidence/freeze/local-20261205T080959Z/` (34/34 checks, on-chain `Version` 1.0.1, 12/12 rows vs `samples/expected.tsv` with 0 false red and 0 false green in `evidence/runs/local-tpkc0w/compare.txt`; render gas: home 27 %, `a/1` 7 %, `a/1/f/SetAdmin` 6 %, the 32-row stress audit `a/7` 47 % of the 3B query cap). On Onyx it is the same script with `--lane onyx --plan evidence/runs/local-tpkc0w` once the keys are funded (the local deploy cost 14.4 GNOT: sample originals and guard package 3.9, registry 10.5; `evidence/deploy/local-20261205T081004Z/`).
+**Freeze (versioned deploy).** The registry carries `const Version = "1.0.1"` (`gno/r/whogoes/home.gno`) and the git tag `v1.0.1` marks the frozen code. `scripts/freeze.sh` runs a tagged freeze only from a clean tree whose on-chain and cell-deciding code (`gno/`, `samples/`, `cmd/`, `internal/`, `go.mod`, `go.sum`) is identical to that tag (`--rehearsal`, local lane only, is the untagged pre-tag QA mode). It seeds the audits by script, reads `Version` back from the chain, measures what four pages cost to render with a MsgRun probe (home, one audit, one row and the 32-row stress audit; `scripts/render-gas.sh`, local lane only), shoots 16 registry and demo pages plus the lookup form at 1280 and 390 px (34 checks: status 200, no horizontal overflow, no broken image, no leaked `<gno-…>` tag, and the lookup form landing on its result; component counts are recorded in `manifest.json`) and writes `evidence/freeze/<lane>-<timestamp>/MANIFEST.md`. The tagged `v1.0.1` freeze has run on the local lane: `evidence/freeze/local-20261205T080959Z/` (34/34 checks, on-chain `Version` 1.0.1, 12/12 rows vs `samples/expected.tsv` with 0 false red and 0 false green in `evidence/runs/local-tpkc0w/compare.txt`; render gas: home 27 %, `a/1` 7 %, `a/1/f/SetAdmin` 6 %, the 32-row stress audit `a/7` 47 % of the 3B query cap). On Onyx it is the same script with `--lane onyx --plan evidence/runs/local-tpkc0w` once the keys are funded (the local run is only the cell plan, which rows to send and which to skip: every probe is re-sent on onyx-1 and filed with onyx-1 hashes, and the registry draws its local-lane banner only on audits filed from the local chain) (the local deploy cost 14.4 GNOT: sample originals and guard package 3.9, registry 10.5; `evidence/deploy/local-20261205T081004Z/`).
 
 ## 📊 Engineering Rigor
 
@@ -131,11 +131,11 @@ What does touch onyx-1 today is read-only: `vm/qfile`, `vm/qfuncs`, `vm/qpkgmeta
 | Go tests (functions passed / failed) | 62 / 0 | `evidence/tests/summary.txt` |
 | Gno tests, `p/` + `r/` unit and filetests | 40 / 0 | `evidence/tests/summary.txt` |
 | `gno lint` | exit 0 | `evidence/tests/summary.txt` |
-| Sample matrix vs written oracle | 12 / 12 rows, 60 cells, **0 false red, 0 false green** | `evidence/runs/local-tpk3dm/`, `wgt expect` |
+| Sample matrix vs written oracle | 12 / 12 rows, 60 cells (12 rows × 5 personas) as written; of the 24 hop and lured-owner cells (the only columns that can turn red) 16 were decidable: the 3 expected reds and 13 greens, **0 false red, 0 false green** | `evidence/runs/local-tpkc0w/compare.txt` (the frozen v1.0.1 run), `wgt expect` |
 | Two clean chains | identical matrices, outcomes, gas and panics (70 txs, 64 observations, 0 differences); originals deploy with identical tx hashes (`evidence/deploy/local-20261205T003029Z`, `…T003048Z`) | `evidence/runs/compare-local-tpjurk-tpjuuv.txt` |
 | Real realms scanned as local clones | 17 of 17 cloneable (of 60 sampled), 0 red; 10 had a decidable attack cell, 7 were fully grey | `evidence/coverage/coverage.txt` (counts only) |
-| Rendered pages | 22 / 22 HTTP 200, 0 overflow at 390 px | `evidence/screens/local-20261205T050551Z/report.json` |
-| Registry stress | 32-row, 57 KB audit renders without running out of gas on the local gnodev query path | `evidence/runs/local-tpk3dm/stress/` |
+| Rendered pages | 34 / 34 checks (16 pages plus the lookup form, at 1280 and 390 px): HTTP 200, 0 overflow, 0 broken images | `evidence/freeze/local-20261205T080959Z/MANIFEST.md` |
+| Registry stress | 32-row, 57 KB audit renders without running out of gas on the local gnodev query path (47 % of the 3B query cap, measured at the freeze) | `evidence/runs/local-tpkc0w/stress/`, `evidence/freeze/local-20261205T080959Z/MANIFEST.md` |
 
 The sample matrix is committed in git before the first audit run and changed only with evidence. One disagreement between the written expectation and a blind oracle derived from source alone was settled by a hand-written transaction (`evidence/oracle/settle-*`), not by editing the table.
 
@@ -149,9 +149,11 @@ The sample matrix is committed in git before the first audit run and changed onl
 | `MustBeRealm` rejects an empty path | users have an empty package path and must never match | `z15_empty_realm_path_filetest.gno` |
 | `MustBeDirectUser` refuses a MsgRun script | `IsUser()` alone would admit the ephemeral run realm | `z11`–`z13` filetests |
 | Every guard checks `rlm.IsCurrent()` first | a realm value captured earlier and passed in later is stale | `z14_stale_realm_value_filetest.gno` |
-| Red needs two clean clones | one run can be luck or a cloning artifact | `internal/classify` tests, `wgt expect` |
+| Red needs two clean clones | one run can be luck or leftover state (a rewrite artifact would repeat on every clone, which is why each rewritten line is reported) | `internal/classify` tests, `wgt expect` |
 | Green needs an attributed identity refusal | a failed tx for any other reason must not be stamped as a guard | `internal/refusal` tests (A5 fixtures) |
 | Receipt parser ignores `--=` error banners as tx hashes | a pre-block refusal printed an empty hash then `--= Error =--` | `internal/gnokey/gnokey_test.go` |
+
+Kept as regressions after an outside review panel's claims were checked against the code: the receipt parser read `--=` as a transaction hash on a pre-block refusal; a round-3 rule greyed two real caller-keyed writers (now `open`); registry filings were not simulated (now simulate first, with a chain-id check).
 
 ### Honest limits (11)
 
@@ -163,9 +165,9 @@ The sample matrix is committed in git before the first audit run and changed onl
 6. **Open rows get no attack cells.** If a stranger can call a function directly, its other cells are not judged. Exported non-crossing setters are "open — any realm"; a guarded one is grey (v1 does not judge guarded borrow rows).
 7. **Refusal classification is static.** A `panic` site the AST walk cannot decide is `blocked`, never green. The rule errs toward neutral.
 8. **Guards check the immediate caller only.** A helper realm calling on behalf of a user is the helper; a chain of helpers is not followed.
-9. **Real third-party reds stay private.** A red on someone else's realm is shown publicly only after its author has been told. The 17 real-realm scans found 0 red and 8 open cells, withheld; one non-sample realm is public because every attack cell was green, blocked or grey.
+9. **Real third-party reds stay private.** A red on someone else's realm is shown publicly only after its author has been told. The 17 real-realm scans found 0 red and 8 open cells (realm names withheld); one non-sample realm is public because every attack cell was green, blocked or grey.
 10. **Self-filed so far.** Every registry filing was made by our own keys (curator, plus one stranger-key stress filing); no outside address has filed an audit yet.
-11. **Bugs found while verifying an outside review panel's claims (Grok, Qwen, DeepSeek), kept as regressions:** the receipt parser read `--=` as a transaction hash on a pre-block refusal; a round-3 rule greyed two real caller-keyed writers (now `open`); unsimulated registry filings (now simulate first, with a chain-id check). The panel's claims prompted the checks.
+11. **One argument vector, init-time state.** Every persona sends the same attacker-chosen arguments (address = the attacker key, string = `"wgt"`, integers = 1), and a clone starts from its own `init()`, not from the original's live state: a guard that depends on state set after deploy, or that refuses only some arguments, is judged against that state and those arguments only.
 
 ## 🚀 Getting Started
 
@@ -206,7 +208,7 @@ func SetPrice(cur realm, n int64) {
 }
 ```
 
-`MustBeCaller(want address, rlm realm)`, `MustBeRealm(pkgpath string, rlm realm)` and `MustBeDirectUser(_ int, rlm realm) address` (pass 0; refuses MsgRun scripts). The realm value is never the first parameter, because `p/` code cannot declare crossing functions.
+`MustBeCaller(want address, rlm realm)`, `MustBeRealm(pkgpath string, rlm realm)` and `MustBeDirectUser(_ int, rlm realm) address` (pass 0; refuses MsgRun scripts). The realm value is never the first parameter, because `p/` code cannot declare crossing functions. The `_ int, rlm realm` shape is the one core's own `unsafe.CurrentRealm` doc recommends for code that has no `cur`.
 
 ## 🧪 Testing & CI
 
@@ -248,8 +250,8 @@ docs/               architecture.html / .png, README and BUIDL assets
 
 ## 📽️ Demo Materials
 
-- Free-pint evidence: `evidence/demo/local-20261205T050546Z/`
-- Registry screenshots at 1280 px and 390 px: `evidence/screens/local-20261205T050551Z/`
+- Free-pint evidence: `evidence/demo/local-20261205T081240Z/`
+- Registry screenshots at 1280 px and 390 px: `evidence/freeze/local-20261205T080959Z/screens/` (frozen v1.0.1)
 - Architecture: `docs/architecture.html`, `docs/architecture.png`, `docs/architecture-pipeline.png`
 - Demo video and live links: not published yet
 
