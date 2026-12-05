@@ -42,6 +42,16 @@ func TestParseSimulationRefusal(t *testing.T) {
 	}
 }
 
+// A sequence race retried (real local-lane transcript, names neutralised):
+// attempt 1 rejected by CheckTx, attempt 2 landed. The receipt is the landed
+// tx — OK, hash, height — not the rejection (a2a r04).
+func TestParseRetriedRace(t *testing.T) {
+	r := ParseReceipt(read(t, "race-retried.txt"))
+	if !r.OK || r.Hash != "AampfoyDpz9yHedqrls9qeMXjmXfYryZlYjVs8mHcS8=" || r.Height != 3 || r.ErrorData != "" {
+		t.Errorf("landed retry parsed as failed: ok %v hash %q height %d data %q", r.OK, r.Hash, r.Height, r.ErrorData)
+	}
+}
+
 func TestSequenceRace(t *testing.T) {
 	raced := "--= Error =--\nData: unauthorized error\nMsg Traces:\n    0  gno/tm2/pkg/std/errors.go:86 - signature verification failed; verify correct account, sequence, and chain-id\n"
 	if !SequenceRace(raced) {

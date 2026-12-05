@@ -125,9 +125,19 @@ var (
 	reFrame   = regexp.MustCompile(`(?m)^(\S+) at (gno\.land/\S+\.gno:\d+)`)
 )
 
-// ParseReceipt extracts the fields Who Goes There classifies on.
+// attempt2 separates a sequence-race retry from the rejected first attempt in
+// a stored receipt; only the text after it is the transaction that counts.
+const attempt2 = "\n# attempt 2:\n"
+
+// ParseReceipt extracts the fields Who Goes There classifies on — from the last
+// attempt only: a rejected first attempt's "--= Error =--" must never mark the
+// landed retry as failed (a2a r04: a landed clone addpkg was read as
+// "unauthorized" this way). Raw keeps the whole transcript.
 func ParseReceipt(raw string) Receipt {
 	r := Receipt{Raw: raw}
+	if i := strings.LastIndex(raw, attempt2); i >= 0 {
+		raw = raw[i+len(attempt2):]
+	}
 	atoi := func(re *regexp.Regexp) int64 {
 		if m := re.FindStringSubmatch(raw); m != nil {
 			n, _ := strconv.ParseInt(m[1], 10, 64)
@@ -192,7 +202,7 @@ func (c *Client) tx(key lane.Key, simulate string, args []string, tail ...string
 	shown := redactHome(strings.Join(append([]string{"gnokey"}, full...), " "), c.Home)
 	text := redactHome(string(out), c.Home) // VM stack traces carry local paths
 	if prior != "" {
-		text = prior + "\n" + text
+		text = prior + attempt2 + text
 	}
 	r := ParseReceipt(text)
 	r.Raw = "# " + shown + "\n" + text
