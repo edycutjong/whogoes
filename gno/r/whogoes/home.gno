@@ -8,7 +8,7 @@ import (
 
 // Version is the registry release. scripts/freeze.sh deploys only a clean
 // tree whose HEAD carries the git tag v<Version>.
-const Version = "1.0.1"
+const Version = "1.0.2"
 
 // maxWall caps the curated audits drawn on the home wall: each one is a
 // payload parse, and Render runs under the 3B query gas cap.
@@ -241,7 +241,34 @@ func entryLine(x *Audit) string {
 	if len(parts) == 0 {
 		parts = []string{"no impostor cells"}
 	}
-	return "**[" + shortName(x.Target) + "](" + link("a/"+ids) + ")** · audit " + ids + " · " + strconv.Itoa(x.NRows) + " fn — " + strings.Join(parts, " · ")
+	return "**[" + shortName(x.Target) + "](" + link("a/"+ids) + ")** · audit " + ids + " · " + kindWord(x.Kind) + " · " + strconv.Itoa(x.NRows) + " fn — " + strings.Join(parts, " · ")
+}
+
+// kindWord tags a ledger row with what was audited, so a seeded fixture is
+// never read as a find in someone else's realm.
+func kindWord(k string) string {
+	switch k {
+	case "seeded":
+		return "seeded sample"
+	case "self":
+		return "self-audit"
+	}
+	return "third-party realm"
+}
+
+// namedLine says why a third-party realm can sit on the ledger by name while
+// the scan's names are withheld: its audit has no cell an attacker could use
+// (the disclosure rule), or its author was told first.
+func namedLine(third, clean int) string {
+	switch {
+	case third == 0:
+		return ""
+	case third == 1 && clean == 1:
+		return " The one third-party realm named on the ledger is there because its audit has no let-in, open or latent cell."
+	case third == clean:
+		return " The " + strconv.Itoa(third) + " third-party realms named on the ledger are there because their audits have no let-in, open or latent cell."
+	}
+	return " Third-party realms named on the ledger have no let-in, open or latent cell, or were filed after their authors were told."
 }
 
 func findForm() string {
@@ -252,7 +279,7 @@ func home() string {
 	var b strings.Builder
 	b.WriteString("# Who goes there?\n\n*" + tagline + "*\n\n")
 	b.WriteString("**Point it at a realm. It clones the realm into a sandbox, calls its crossing state-changing functions as the owner, then sends impostors after the same effect. An impostor who gets the owner's effect through a hop realm or by luring the owner, on two fresh clones, is stamped LET IN, with the two tx hashes that prove it.**\n\n")
-	b.WriteString("A stranger knocks first and is never stamped: a function that hands the stranger the owner's effect is marked open; one whose own code keeps the effect from the stranger is tried three more ways round its guard. A function that reaches another realm is grey: a sandbox cannot reproduce it. A non-crossing writer has no owner call to copy, so only impostors knock, and one a hop realm can write is open to any realm, never LET IN. The originals are read, never called.\n\n")
+	b.WriteString("A stranger knocks first and is never stamped: a function that hands the stranger the owner's effect is marked open; one whose own code keeps the effect from the stranger is tried three more ways round its guard. A function that reaches another realm is grey: a sandbox cannot reproduce it. A non-crossing writer has no owner call to copy, so only impostors knock, and one a hop realm can write is open to any realm, never LET IN. An audit reads the original and sends its transactions only to clones under our own keys; the free pint is our own demo, signed against our own sample token.\n\n")
 
 	a, r := featured()
 	if a != nil && r != nil {
@@ -293,7 +320,8 @@ func home() string {
 				b.WriteString(" — the matrix was red before anyone signed the lure")
 			}
 		}
-		b.WriteString("\n\n")
+		b.WriteString("\n")
+		b.WriteString("- provenance: run `" + a.Run + "` · gno `" + a.Commit[:9] + "` · code sha256 `" + a.SourceHash[:16] + "…` · the audit's knocks went to " + strconv.Itoa(len(a.Clones)) + " sandbox clones, not to the original\n\n")
 		b.WriteString("<gno-button href=\"" + link("a/"+ids) + "\" label=\"The whole matrix\" /> <gno-button href=\"" + link("a/"+ids+"/f/"+r.Func) + "\" label=\"Every hash for " + r.Func + "\" variant=\"outline\" />\n\n")
 	}
 	b.WriteString("<gno-button href=\"" + link("find") + "\" label=\"Look a realm up\" variant=\"outline\" /> <gno-button href=\"#keep-them-out\" label=\"Audit yours, guard yours\" variant=\"outline\" />\n\n")
@@ -343,15 +371,19 @@ func home() string {
 		b.WriteString("```\ngnokey maketx call \\\n  -pkgpath " + demo.Lure + " \\\n  -func ClaimPint … <the token admin's key>\n```\n\n")
 	}
 
-	seeded, self, third := 0, 0, 0
+	seeded, self, third, thirdClean := 0, 0, 0, 0
 	curated.Iterate("", "", func(_ string, v any) bool {
-		switch v.(*Audit).Kind {
+		x := v.(*Audit)
+		switch x.Kind {
 		case "seeded":
 			seeded++
 		case "self":
 			self++
 		default:
 			third++
+			if x.Red+x.Open+x.Latent == 0 {
+				thirdClean++
+			}
 		}
 		return false
 	})
@@ -369,7 +401,7 @@ func home() string {
 	for _, k := range []struct {
 		n    int
 		word string
-	}{{seeded, "seeded samples"}, {self, "self-audit"}, {third, "third-party"}, {Count() - nCurated, "community (unverified)"}} {
+	}{{seeded, "seeded samples"}, {self, "self-audit"}, {third, "third-party"}, {Count() - nCurated, "non-curator (unverified)"}} {
 		if k.n > 0 {
 			kinds = append(kinds, strconv.Itoa(k.n)+" "+k.word)
 		}
@@ -385,7 +417,7 @@ func home() string {
 	b.WriteString("\n*▲ let in · ■ turned away · □ blocked · ◇ open · ◐ latent (local lane) · ○ not reproducible. Lane and heights on each audit page.*\n\n")
 	if coverage != "" {
 		if covHead != "" {
-			b.WriteString("**Real realms.** " + covHead + " Names withheld until their authors are told.\n\n")
+			b.WriteString("**Real realms.** " + covHead + " Names withheld until their authors are told." + namedLine(third, thirdClean) + "\n\n")
 		}
 		b.WriteString("<gno-details summary=\"The full scan of live onyx-1 realms\">\n\n" + coverage + "\n\n</gno-details>\n\n")
 	}
@@ -396,9 +428,13 @@ func home() string {
 	b.WriteString("Three guards, each checking `rlm.IsCurrent()` first. This registry's own `AddCurator` uses one.\n\n")
 	b.WriteString("#### <gno-icon name=\"terminal\" /> Audit your realm\n\n")
 	b.WriteString("```bash\nwgt audit gno.land/r/you/realm \\\n  --lane local --source onyx \\\n  --out ~/wgt-runs/realm\n```\n\n")
-	b.WriteString("Reads the source on onyx-1, probes clones on a local gnodev chain at the Onyx commit and writes the matrix (run.json + every raw receipt) to the `--out` directory, outside the repo; the original is never called. Setup (gno at the Onyx commit, six local keys) is in the repo's README. Filing here is the curator's: `wgt file` publishes our own realms and third-party runs cleared by the disclosure rule. Any address can still call `FileAudit`; such a filing is listed, unverified, under community filings.\n\n")
+	b.WriteString("Reads the source on onyx-1, probes clones on a local gnodev chain at the Onyx commit and writes the matrix (run.json + every raw receipt) to the `--out` directory, outside the repo; no transaction goes to the original. Setup (gno at the Onyx commit, six local keys) is in the repo's README. Filing here is the curator's: `wgt file` publishes our own realms and third-party runs cleared by the disclosure rule. Any address can still call `FileAudit`; such a filing is listed, unverified, under community filings.\n\n")
 
-	b.WriteString("<gno-button href=\"" + link("guards") + "\" label=\"Guard package\" /> <gno-button href=\"" + link("rules") + "\" label=\"How a cell is decided\" variant=\"outline\" /> <gno-button href=\"" + link("community") + "\" label=\"Community filings\" variant=\"outline\" />\n\n")
+	b.WriteString("<gno-button href=\"" + link("guards") + "\" label=\"Guard package\" /> <gno-button href=\"" + link("rules") + "\" label=\"How a cell is decided\" variant=\"outline\" />")
+	if Count() > nCurated { // the button only when a non-curator filing exists
+		b.WriteString(" <gno-button href=\"" + link("community") + "\" label=\"Community filings\" variant=\"outline\" />")
+	}
+	b.WriteString("\n\n")
 	b.WriteString("---\n\n*registry v" + Version + " · " + strconv.Itoa(Count()) + " audits filed · " + strconv.Itoa(nCurated) + " by the curator · code: [github.com/edycutjong/whogoes](https://github.com/edycutjong/whogoes)*\n")
 	return b.String()
 }
@@ -427,7 +463,7 @@ func find(q string) string {
 			b.WriteString("<gno-button href=\"" + link("a/"+strconv.FormatUint(id, 10)) + "\" label=\"Open the matrix\" />\n\n")
 		} else {
 			b.WriteString("No curated audit of `" + t + "` on this ledger yet. The curator files its own runs only; a third-party realm's red is published only after its author has been told.\n\n")
-			b.WriteString("Audit it yourself (the original is never called):\n\n```bash\nwgt audit " + t + " \\\n  --lane local --source onyx \\\n  --out ~/wgt-runs/" + shortName(strings.TrimSuffix(t, "/")) + "\n```\n\n")
+			b.WriteString("Audit it yourself (it reads the original and sends no transaction to it):\n\n```bash\nwgt audit " + t + " \\\n  --lane local --source onyx \\\n  --out ~/wgt-runs/" + shortName(strings.TrimSuffix(t, "/")) + "\n```\n\n")
 			b.WriteString("Filings by other addresses are listed, unverified, under [community filings](" + link("community") + ").\n\n")
 		}
 	}

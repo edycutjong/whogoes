@@ -101,6 +101,10 @@ func TestHomeSections(t *testing.T) {
 		"5 of them our own seeded samples",
 		"**Real realms.** Of 60 sampled", // the live-realm result is visible, not only in the details
 		"Filed: 5 seeded samples.",        // zero buckets are left out
+		" · audit 1 · seeded sample · ",   // every ledger row says what was audited
+		"- provenance: run `",             // the red card names its run, commit and code hash
+		"the audit's knocks went to ",
+		"sends its transactions only to clones under our own keys; the free pint is our own demo",
 	} {
 		if !strings.Contains(h, s) {
 			t.Errorf("home has no %q", s)
@@ -121,6 +125,12 @@ func TestHomeSections(t *testing.T) {
 	}
 	if o, c := strings.Count(h, "<gno-columns>"), strings.Count(h, "</gno-columns>"); o != grids || c != grids {
 		t.Errorf("home has %d/%d column grids (want %d)", o, c, grids)
+	}
+	if strings.Contains(h, `label="Community filings"`) {
+		t.Errorf("community button shown with no non-curator filing")
+	}
+	if strings.Contains(h, "never called") {
+		t.Errorf("home says originals are never called, but the free pint signs against our own sample original")
 	}
 	if strings.Contains(h, "0 self-audit") || strings.Contains(h, "Filed here") {
 		t.Errorf("home still prints zero filing buckets")
@@ -224,6 +234,28 @@ func TestFixFlip(t *testing.T) {
 	for _, row := range tp.Rows {
 		if x, _ := fixFlip(tp, row); x != "" && row.Cells[2].State == "red" && row.Cells[3].State == "red" {
 			t.Errorf("%s: red in two columns, but the single F| hash got a flip", row.Func)
+		}
+	}
+}
+
+// A third-party realm named on the ledger says why it is named while the
+// scan's names are withheld.
+func TestNamedLine(t *testing.T) {
+	if namedLine(0, 0) != "" {
+		t.Errorf("no third-party filing, no line")
+	}
+	if l := namedLine(1, 1); !strings.Contains(l, "The one third-party realm named on the ledger") || !strings.Contains(l, "no let-in, open or latent cell") {
+		t.Errorf("one clean: %q", l)
+	}
+	if l := namedLine(2, 2); !strings.Contains(l, "The 2 third-party realms") {
+		t.Errorf("two clean: %q", l)
+	}
+	if l := namedLine(2, 1); !strings.Contains(l, "filed after their authors were told") {
+		t.Errorf("one not clean: %q", l)
+	}
+	for k, w := range map[string]string{"seeded": "seeded sample", "self": "self-audit", "third-party": "third-party realm"} {
+		if kindWord(k) != w {
+			t.Errorf("kindWord(%q) = %q", k, kindWord(k))
 		}
 	}
 }
