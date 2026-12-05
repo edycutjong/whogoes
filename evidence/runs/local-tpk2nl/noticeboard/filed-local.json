@@ -1,0 +1,23 @@
+{
+  "schema": "wgt.file/1",
+  "registry": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+  "lane": "local",
+  "chain_id": "dev",
+  "kind": "seeded",
+  "payload_bytes": 2041,
+  "audit_id": 3,
+  "receipt": {
+    "lane": "local",
+    "key": "wgt-deployer",
+    "signer": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94",
+    "ok": true,
+    "tx_hash": "uQGtUiZ/KV0NtMok45WojcnfUrsk3Rw7N3l2e6n6CwA=",
+    "height": 351,
+    "gas_wanted": 101640000,
+    "gas_used": 62945930,
+    "storage_delta_bytes": 10493,
+    "total_tx_cost": "1150940ugnot",
+    "cmd": "gnokey maketx call -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes -func FileAudit -gas-fee 101640ugnot -gas-wanted 101640000 -args wgt1|gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard|seeded|09072b317942700a258b10e5611acf86da1ee17b39d970ffd3aa701ba4ac24a5|dev|296f29ac3a70e2110bdc84c0975aa43625b31132|tpk2nl\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlx1/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlx2/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlx3/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlx4/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlx5/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlx6/noticeboard\nW|Z25vbW9kLnRvbWw6MSBtb2R1bGUgcGF0aCDihpIgdGhlIHNhbmRib3ggY2xvbmUgcGF0aA==\nW|Z25vbW9kLnRvbWw6NCBjaGFpbi1hZGRlZCBbYWRkcGtnXSB0YWJsZSBzdHJpcHBlZA==\nR|Post|UG9zdChjdXIgcmVhbG0sIHMgc3RyaW5nKQ==\nX|P5|ok|||dev|21lRl92m2MGKfjrZeRYA+EaXnwXiawZJ5/314yEXCK0=,3y1fL6CnVW9QVOTQ98rlxl6wtgg1/vAZrx3wQIxibPM=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlx1/noticeboard,gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlx2/noticeboard||\nX|P1|open|||dev|NpXyWRIU+tTN8o2n2ZfzZMpm//lJT6x2i7SiOr860G8=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlx3/noticeboard||b3BlbiB0byBhbnlvbmUg4oCUIGludGVuZGVkPyBpZiBub3Q6IHdob2dvZXMuTXVzdEJlQ2FsbGVyKGFkbWluLCBjdXIp\nX|P3|skip|||||||\nX|P4|skip|||||||\nX|P2|skip|||||||\nE|KyByZW5kZXI6IC0gd2d0\nR|SetNotice|U2V0Tm90aWNlKOKApik=\nX|P5|n/a|dXNlcnMgY2Fubm90IE1zZ0NhbGwgYSBub24tY3Jvc3NpbmcgZnVuY3Rpb24=||||||\nX|P1|n/a|dXNlcnMgY2Fubm90IE1zZ0NhbGwgYSBub24tY3Jvc3NpbmcgZnVuY3Rpb24=||dev|nfIYJP5z9UsOQp7nUk/fNNOegoFFDaYdCZCz9N4S7NU=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlx4/noticeboard||\nX|P3|open-realm|||dev|iMBQlZcpVrlsf1maqaS5SEwUU8uLwVIneU29CBtSo3Y=|gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpk2nlx5/noticeboardhop||bWFrZSBpdCBjcm9zc2luZyBhbmQgZ3VhcmQgaXQg4oCUIGZ1bmMgRihjdXIgcmVhbG0sIOKApikgeyB3aG9nb2VzLk11c3RCZUNhbGxlcihhZG1pbiwgY3VyKTsg4oCmIH0g4oCUIG9yIHVuZXhwb3J0IGl0\nX|P4|skip|||||||\nX|P2|skip|||||||\n -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate test -insecure-password-stdin -home ~/.config/gno/trespass wgt-deployer"
+  },
+  "at": "2026-12-05T04:49:37Z"
+}

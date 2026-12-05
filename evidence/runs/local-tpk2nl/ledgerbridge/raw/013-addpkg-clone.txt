@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/local-tpk2nl/ledgerbridge/gen/006-clone -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlx6/ledgerbridge -gas-fee 51556ugnot -gas-wanted 51555500 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+OK!
+GAS WANTED: 51555500
+GAS USED:   4507832
+HEIGHT:     343
+STORAGE DELTA:  5116 bytes
+STORAGE FEE:    511600ugnot
+TOTAL TX COST:  563156ugnot
+EVENTS:     [{"bytes_delta":5116,"fee_delta":{"denom":"ugnot","amount":511600},"pkg_path":"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlx6/ledgerbridge"}]
+INFO:       
+TX HASH:    vZzPJjZvNefXyoc2o/TgL67N4N7x/jfIHEZrGddCWsA=
+PKGPATH:    gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlx6/ledgerbridge

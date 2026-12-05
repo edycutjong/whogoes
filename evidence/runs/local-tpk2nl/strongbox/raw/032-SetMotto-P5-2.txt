@@ -1,0 +1,15 @@
+# gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlx14/strongbox -func SetMotto -gas-fee 30000ugnot -gas-wanted 30000000 -args wgt -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   1852487
+HEIGHT:     179
+STORAGE DELTA:  -8 bytes
+STORAGE REFUND: 800ugnot
+TOTAL TX COST:  29200ugnot
+EVENTS:     [{"bytes_delta":-8,"fee_refund":{"denom":"ugnot","amount":800},"pkg_path":"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlx14/strongbox","refund_withheld":false}]
+INFO:       
+TX HASH:    HW3JbtwIZkVRKkbVc46D3krpnZghUtOOJjNFeELRyGo=

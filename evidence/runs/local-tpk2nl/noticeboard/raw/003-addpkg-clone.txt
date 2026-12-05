@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/local-tpk2nl/noticeboard/gen/002-clone -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlx2/noticeboard -gas-fee 51026ugnot -gas-wanted 51026000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+OK!
+GAS WANTED: 51026000
+GAS USED:   3455292
+HEIGHT:     205
+STORAGE DELTA:  4281 bytes
+STORAGE FEE:    428100ugnot
+TOTAL TX COST:  479126ugnot
+EVENTS:     [{"bytes_delta":4281,"fee_delta":{"denom":"ugnot","amount":428100},"pkg_path":"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlx2/noticeboard"}]
+INFO:       
+TX HASH:    KGnu507itmN0M4GYfL57zjjfkQBR6T5nDHtkHBQkLKI=
+PKGPATH:    gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlx2/noticeboard

@@ -1,0 +1,11 @@
+--- gno.land/r/g1dhf7qvq8v8nx7vcr2huvgs2ppeujvc8caqcd2n/oracle/gnomod.toml
++++ gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlax1/oracle/gnomod.toml
+@@ -1 +1 @@ module
+-module = "gno.land/r/g1dhf7qvq8v8nx7vcr2huvgs2ppeujvc8caqcd2n/oracle"
++module = "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlax1/oracle"
+@@ -4 @@ addpkg-metadata (written by the chain; the clone gets its own)
+-[addpkg]
+-  creator = "g1dhf7qvq8v8nx7vcr2huvgs2ppeujvc8caqcd2n"
+-  height = 1501126
+-  max_deposit = "100000000ugnot"
+-

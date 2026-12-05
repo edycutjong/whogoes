@@ -35,7 +35,7 @@ hop realm as the wanted caller: 8 0 0 g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug
 --- PASS: ./gno/p/whogoes/z15_empty_realm_path_filetest.gno (gas: 596990)
 === RUN   ./gno/p/whogoes/z16_realm_address_caller_filetest.gno
 --- PASS: ./gno/p/whogoes/z16_realm_address_caller_filetest.gno (gas: 707012, storage: gno.land/r/wgttest/guarded:+10b)
-ok      ./gno/p/whogoes 	0.74s
+ok      ./gno/p/whogoes 	0.81s
 1 1 1
 red green
 true true false
@@ -50,7 +50,7 @@ true true
 1 true true
 true true
 === RUN   TestParseRealPayloads
---- PASS: TestParseRealPayloads (0.14s)
+--- PASS: TestParseRealPayloads (0.15s)
 --- GAS:  858741243
 === RUN   TestFreeTextRoundTrip
 --- PASS: TestFreeTextRoundTrip (0.00s)
@@ -71,18 +71,18 @@ true true
 --- PASS: TestReasonIsNotMarkdown (0.04s)
 --- GAS:  293847793
 === RUN   TestRedRowMatchesRedCount
---- PASS: TestRedRowMatchesRedCount (0.08s)
+--- PASS: TestRedRowMatchesRedCount (0.09s)
 --- GAS:  555361476
 === RUN   TestRulesNameEveryState
 --- PASS: TestRulesNameEveryState (0.00s)
---- GAS:  29564791
+--- GAS:  31005349
 === RUN   TestDemoLaneAndHeight
 --- PASS: TestDemoLaneAndHeight (0.00s)
 --- GAS:  7297285
 === RUN   ./gno/r/whogoes/z01_curated_filing_filetest.gno
---- PASS: ./gno/r/whogoes/z01_curated_filing_filetest.gno (gas: 1137778642, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+7476b)
+--- PASS: ./gno/r/whogoes/z01_curated_filing_filetest.gno (gas: 1137958241, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+7476b)
 === RUN   ./gno/r/whogoes/z02_community_filing_filetest.gno
---- PASS: ./gno/r/whogoes/z02_community_filing_filetest.gno (gas: 354451808, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+5166b)
+--- PASS: ./gno/r/whogoes/z02_community_filing_filetest.gno (gas: 354522834, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+5166b)
 === RUN   ./gno/r/whogoes/z03_addcurator_stranger_filetest.gno
 --- PASS: ./gno/r/whogoes/z03_addcurator_stranger_filetest.gno (gas: 710530)
 === RUN   ./gno/r/whogoes/z04_recorddemo_stranger_filetest.gno
@@ -93,4 +93,4 @@ true true
 --- PASS: ./gno/r/whogoes/z06_lane_mismatch_filetest.gno (gas: 21010258)
 === RUN   ./gno/r/whogoes/z07_note_community_filetest.gno
 --- PASS: ./gno/r/whogoes/z07_note_community_filetest.gno (gas: 54485535)
-ok      ./gno/r/whogoes 	3.19s
+ok      ./gno/r/whogoes 	3.30s

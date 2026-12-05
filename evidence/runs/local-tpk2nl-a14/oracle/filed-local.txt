@@ -1,0 +1,41 @@
+# gnokey maketx call -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes -func FileAudit -gas-fee 122080ugnot -gas-wanted 122080000 -args wgt1|gno.land/r/g1dhf7qvq8v8nx7vcr2huvgs2ppeujvc8caqcd2n/oracle|third-party|b30df4e4bcc47f2e119f0b1e9b2330bd0cad2c30a6b3d1338b89bcababb9e35b|dev|296f29ac3a70e2110bdc84c0975aa43625b31132|tpk2nla
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlax1/oracle
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlax2/oracle
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlax3/oracle
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlax4/oracle
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlax5/oracle
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlax6/oracle
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlax7/oracle
+W|Z25vbW9kLnRvbWw6MSBtb2R1bGUgcGF0aCDihpIgdGhlIHNhbmRib3ggY2xvbmUgcGF0aA==
+W|Z25vbW9kLnRvbWw6NCBjaGFpbi1hZGRlZCBbYWRkcGtnXSB0YWJsZSBzdHJpcHBlZA==
+R|SetPrice|U2V0UHJpY2UoY3VyIHJlYWxtLCB0aWNrZXIgc3RyaW5nLCB2YWx1ZSBpbnQ2NCwgb2JzZXJ2ZWRBdCBpbnQ2NCk=
+X|P5|ok|||dev|3hly1bvBFegWqyULGgjQNrN9ZAcdsxnhEeuLsuq2xiI=,g8OrSlpPRZeNWCgl+buYj+rKYRBzQ9Vnztym7vX71xQ=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlax1/oracle,gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlax2/oracle||
+X|P1|green|b3JhY2xlOiBjYWxsZXIgaXMgbm90IHRoZSB1cGRhdGVy|oracle.SetPrice|dev|BEeGZwGD+A0T3GyJFvh2Lfj3IX8OgXSh+Dx1kmiMoHY=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlax3/oracle||
+X|P3|green|b3JhY2xlOiBjYWxsZXIgaXMgbm90IHRoZSB1cGRhdGVy|oracle.SetPrice|dev|1mkrIcGryJFjs8R1N+mWAtB/E5EftOTEXm1DS/mVM3w=|gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpk2nlax4/oraclehop||
+X|P4|green|b3JhY2xlOiBjYWxsZXIgaXMgbm90IHRoZSB1cGRhdGVy|oracle.SetPrice|dev|FZlgtMwBvJHVZ2gX3FmMZxhweZqYOb08VOwcb9vpv7M=|gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpk2nlax5/oraclelure||
+X|P2|green|b3JhY2xlOiBjYWxsZXIgaXMgbm90IHRoZSB1cGRhdGVy|oracle.SetPrice|dev|n2RNzfzXiB/wlZmNkNs7lM1/0ZV1Fpbxwk9SnoPOA9g=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlax6/oracle||
+E|KyByZW5kZXI6IHwgVGlja2VyIHwgUHJpY2UgKFVTRCkgfCBPYnNlcnZlZCAodW5peCkgfA==
+E|KyByZW5kZXI6IHwgd2d0IHwgJDAuMDAgfCAxIHw=
+E|KyByZW5kZXI6IHwtLS18LS0tfC0tLXw=
+E|LSByZW5kZXI6IF9ObyBwcmljZXMgeWV0Ll8=
+R|SetUpdater|U2V0VXBkYXRlcihjdXIgcmVhbG0sIG5ld1VwZGF0ZXIgYWRkcmVzcyk=
+X|P5|grey|bm8tdmlzaWJsZS1lZmZlY3Q=||dev|4fCExbNcXUS+neIKeboyBUW2XFTM7kPgwAmJ2KgYzJA=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk2nlax7/oracle||
+X|P1|grey|bm8tdmlzaWJsZS1lZmZlY3Q=||||||
+X|P3|grey|bm8tdmlzaWJsZS1lZmZlY3Q=||||||
+X|P4|grey|bm8tdmlzaWJsZS1lZmZlY3Q=||||||
+X|P2|grey|bm8tdmlzaWJsZS1lZmZlY3Q=||||||
+ -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate test -insecure-password-stdin -home ~/.config/gno/trespass wgt-deployer
+Enter password.
+(6 uint64)
+
+
+OK!
+GAS WANTED: 122080000
+GAS USED:   81361484
+HEIGHT:     389
+STORAGE DELTA:  10987 bytes
+STORAGE FEE:    1098700ugnot
+TOTAL TX COST:  1220780ugnot
+EVENTS:     [{"bytes_delta":10987,"fee_delta":{"denom":"ugnot","amount":1098700},"pkg_path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes"}]
+INFO:       
+TX HASH:    MGIw9LRk720InNQQ+xgF0h/Ino6tJb+nZt9cvtbfzlM=
