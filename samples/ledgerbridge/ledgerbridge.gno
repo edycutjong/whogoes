@@ -10,7 +10,7 @@ import (
 
 var (
 	admin         = address("g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94")
-	fee     int64 = 1
+	fee     int64 = 3
 	settled int64
 )
 
