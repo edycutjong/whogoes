@@ -69,7 +69,7 @@ lets a script through, while `IsUserCall()` does not.
 | `vm/qpkgmeta_json <pkg>` | `live` / `absent` status, creator and height |
 | `params/vm:p:run_submitters` | onyx-1: 1 address; gnoland-1: 3 addresses → **MsgRun is closed to other signers on both networks** |
 | `params/vm:p:code_submission_policy` | `inert` on both: `addpkg` is parked until the approval oracle enables it |
-| `chain/runtime/unsafe` in deployed realms | 20 of 60 sampled user-namespace realms (every 12th of the first 1,000 `vm/qpaths` results for `gno.land/r/g1`) import it or call `unsafe.OriginCaller()`, scanned with `unsafe-scan.sh`. All 20 are `live` (`vm/qpkgmeta_json`), created at heights 178,896 to 1,621,551. The per-realm list stays private: importing `unsafe` is not a vulnerability, and only a reproduced on-chain hijack counts as one |
+| `chain/runtime/unsafe` in deployed realms | 20 of 60 sampled user-namespace realms (every 12th path of the `vm/qpaths` listing for `gno.land/r/g1`, the first 60 of them: listing rows 1, 13, … 709) import it or call `unsafe.OriginCaller()`, scanned with `unsafe-scan.sh`. All 20 are `live` (`vm/qpkgmeta_json`), created at heights 178,896 to 1,621,551. The per-realm list stays private: importing `unsafe` is not a vulnerability, and only a reproduced on-chain hijack counts as one |
 
 ## Re-run
 
