@@ -1,0 +1,30 @@
+# gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk0xix3/ledgerbridge -func SetFee -gas-fee 30000ugnot -gas-wanted 30000000 -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger
+Enter password.
+GAS WANTED: 30000000
+GAS USED:   1065844
+HEIGHT:     329
+EVENTS:     []
+INFO:       vm.version=develop
+TX HASH:    0fIGvVcfCKBvXTurT0GKwPSXmxzwIH/RrJnFmyggBng=
+--= Error =--
+Data: unauthorized
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"unauthorized", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: unauthorized
+Stacktrace:
+panic: unauthorized
+SetFee at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk0xix3/ledgerbridge/ledgerbridge.gno:29
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+    4  toolchain/runtime/panic.go:783
+    5  gno/gnovm/pkg/gnolang/machine.go:1891
+... 26 more lines elided,events:[]
+--= /Error =--
+

@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/local-tpk0xi-self/whogoes/gen/004-clone -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk0xisx4/whogoes -gas-fee 141388ugnot -gas-wanted 141387500 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+OK!
+GAS WANTED: 141387500
+GAS USED:   91203018
+HEIGHT:     403
+STORAGE DELTA:  88123 bytes
+STORAGE FEE:    8812300ugnot
+TOTAL TX COST:  8953688ugnot
+EVENTS:     [{"bytes_delta":88123,"fee_delta":{"denom":"ugnot","amount":8812300},"pkg_path":"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk0xisx4/whogoes"}]
+INFO:       
+TX HASH:    Jxs1U0h/cszTNtZBp+bq8iCZYhX0FQWCr4WvR1z42gk=
+PKGPATH:    gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk0xisx4/whogoes

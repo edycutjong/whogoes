@@ -1,6 +1,0 @@
-# registry stress · local lane · 2026-12-05T03:40:18Z · payload 57089 bytes, 32 rows, filed as audit 7 by wgt-stranger
-filing: ok · gas used 1534726253 · height 417 · 2drpFoqkLNXcsXglSBdsA3V9pVy5WZFfC9xibU3A+rU=
-render [a/7]: ok (43797 bytes)
-render [a/7/f/F31]: ok (15013 bytes)
-render [community]: ok (493 bytes)
-render []: ok (16822 bytes)

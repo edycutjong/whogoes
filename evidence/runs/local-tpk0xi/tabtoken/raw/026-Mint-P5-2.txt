@@ -1,0 +1,15 @@
+# gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk0xix11/tabtoken -func Mint -gas-fee 30000ugnot -gas-wanted 30000000 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   2325434
+HEIGHT:     67
+STORAGE DELTA:  269 bytes
+STORAGE FEE:    26900ugnot
+TOTAL TX COST:  56900ugnot
+EVENTS:     [{"bytes_delta":269,"fee_delta":{"denom":"ugnot","amount":26900},"pkg_path":"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk0xix11/tabtoken"}]
+INFO:       
+TX HASH:    N9RZzMOAovKGV+gXi2zxQ4zMcxvZOTHY8tpJCr/R1XE=

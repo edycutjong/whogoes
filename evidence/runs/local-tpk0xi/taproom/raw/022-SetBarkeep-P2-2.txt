@@ -1,0 +1,13 @@
+# gnokey maketx run -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-runner evidence/runs/local-tpk0xi/taproom/gen/009-run-2/run.gno
+Enter password.
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   2209620
+HEIGHT:     269
+STORAGE DELTA:  74 bytes
+STORAGE FEE:    7400ugnot
+TOTAL TX COST:  37400ugnot
+EVENTS:     [{"bytes_delta":74,"fee_delta":{"denom":"ugnot","amount":7400},"pkg_path":"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk0xix9/taproom"}]
+INFO:       
+TX HASH:    Fc5Uvg8ov1PzxlOwXKA8IExMtj2i5yGfJXLBH21+7Lc=
