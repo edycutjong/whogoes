@@ -3,7 +3,7 @@
 ## Start here (canonical evidence, one line each)
 - **The matrix:** `runs/local-tpk3dm/` — five sample audits, 12/12 rows vs `samples/expected.tsv`, 60 cells, 0 false red, 0 false green (`wgt expect`). Re-derivable from a clean chain with `scripts/registry-local.sh` (≈ 2.5 min). Its `run.txt` says `wgt built from 9a2bd5e+dirty`: the only uncommitted change at build time was `.gitignore` (`git diff 9a2bd5e 7dbb838 -- cmd internal` is empty).
 - **The headline demo:** `demo/local-20261205T050546Z/` (free pint) and `screens/local-20261205T050551Z/` (22 gnoweb screenshots).
-- **Tests:** `tests/summary.txt` (go 62, gno 33, lint 0).
+- **Tests:** `tests/summary.txt` (go 62, gno 39, lint 0).
 - Every other `runs/` and `deploy/` folder below is an earlier step of the same pipeline (clone fidelity, two-clean-chain comparison, the cell planner, the mirror lane); the table says which claim each one backs.
 - **Lane honesty:** every transaction here is on a local gnodev chain at the Onyx commit, or its mirror. None is on onyx-1 yet.
 

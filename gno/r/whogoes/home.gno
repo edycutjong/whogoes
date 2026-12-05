@@ -89,9 +89,9 @@ func wallSVG(rows []wallRow, tally [5][6]int, dev bool) string {
 	if dev {
 		cols = append(cols, 4)
 	}
-	labelW, colW, rowH, top := 176, 112, 50, 104
+	labelW, colW, rowH, top := 176, 136, 50, 104 // a column fits "9 turned away" beside its glyph
 	if !dev {
-		colW = 148
+		colW = 180
 	}
 	w := labelW + colW*len(cols) + 20
 	h := top + rowH*len(rows) + 78

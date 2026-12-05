@@ -120,12 +120,14 @@ The classifier is built on what the Onyx commit does, measured rather than assum
 
 What does touch onyx-1 today is read-only: `vm/qfile`, `vm/qfuncs`, `vm/qpkgmeta` and `/status` queries (source and ABI of real realms, block cadence ≈ 3.3 s, `evidence/precheck/onyx-block-time.txt`). The Onyx half is scripted and refuses to send anything before a balance preflight: `scripts/onyx-p1a.sh` then `scripts/registry-onyx.sh --plan evidence/runs/<local-run>`.
 
+**Freeze (versioned deploy).** The registry carries `const Version = "1.0.0"` (`gno/r/whogoes/home.gno`). `scripts/freeze.sh` deploys only a clean tree whose HEAD is the tag `v<Version>`, seeds the audits by script, reads `Version` back from the chain, measures what each page costs to render (`scripts/render-gas.sh`, a MsgRun probe, local lane only), shoots every registry page at 1280 and 390 px (status, overflow, gnoweb components, the lookup form) and writes `evidence/freeze/<lane>-<timestamp>/MANIFEST.md`. It has run on the local lane; on Onyx it is the same script with `--lane onyx --plan evidence/runs/<local-run>` once the keys are funded (the local deploy cost 14.1 GNOT: sample originals and guard package 3.9, registry 10.1).
+
 ## 📊 Engineering Rigor
 
 | Metric | Value | Where |
 |---|---|---|
 | Go tests (functions passed / failed) | 62 / 0 | `evidence/tests/summary.txt` |
-| Gno tests, `p/` + `r/` unit and filetests | 33 / 0 | `evidence/tests/summary.txt` |
+| Gno tests, `p/` + `r/` unit and filetests | 39 / 0 | `evidence/tests/summary.txt` |
 | `gno lint` | exit 0 | `evidence/tests/summary.txt` |
 | Sample matrix vs written oracle | 12 / 12 rows, 60 cells, **0 false red, 0 false green** | `evidence/runs/local-tpk3dm/`, `wgt expect` |
 | Two clean chains | identical matrices, outcomes, gas and panics (70 txs, 64 observations, 0 differences); originals deploy with identical tx hashes (`evidence/deploy/local-20261205T003029Z`, `…T003048Z`) | `evidence/runs/compare-local-tpjurk-tpjuuv.txt` |

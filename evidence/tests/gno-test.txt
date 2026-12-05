@@ -35,7 +35,7 @@ hop realm as the wanted caller: 8 0 0 g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug
 --- PASS: ./gno/p/whogoes/z15_empty_realm_path_filetest.gno (gas: 596990)
 === RUN   ./gno/p/whogoes/z16_realm_address_caller_filetest.gno
 --- PASS: ./gno/p/whogoes/z16_realm_address_caller_filetest.gno (gas: 707012, storage: gno.land/r/wgttest/guarded:+10b)
-ok      ./gno/p/whogoes 	0.77s
+ok      ./gno/p/whogoes 	0.78s
 1 1 1
 red green
 true true false
@@ -49,6 +49,24 @@ false true
 true true
 1 true true
 true true
+=== RUN   TestWallTallies
+--- PASS: TestWallTallies (0.17s)
+--- GAS:  1052786135
+=== RUN   TestWallCap
+--- PASS: TestWallCap (0.45s)
+--- GAS:  2708340852
+=== RUN   TestHomeSections
+--- PASS: TestHomeSections (0.37s)
+--- GAS:  2573589070
+=== RUN   TestFindLookup
+--- PASS: TestFindLookup (0.10s)
+--- GAS:  602479009
+=== RUN   TestGasProbeSeedOnly
+--- PASS: TestGasProbeSeedOnly (0.15s)
+--- GAS:  922633320
+=== RUN   TestGasProbeSeedAndHome
+--- PASS: TestGasProbeSeedAndHome (0.31s)
+--- GAS:  1901387845
 === RUN   TestParseRealPayloads
 --- PASS: TestParseRealPayloads (0.14s)
 --- GAS:  858741243
@@ -56,22 +74,22 @@ true true
 --- PASS: TestFreeTextRoundTrip (0.00s)
 --- GAS:  12192021
 === RUN   TestParseRejects
---- PASS: TestParseRejects (0.58s)
+--- PASS: TestParseRejects (0.61s)
 --- GAS:  4170188101
 === RUN   TestStampsOnlyCuratedRedGreen
---- PASS: TestStampsOnlyCuratedRedGreen (0.09s)
+--- PASS: TestStampsOnlyCuratedRedGreen (0.08s)
 --- GAS:  538484795
 === RUN   TestVerdictLine
 --- PASS: TestVerdictLine (0.05s)
 --- GAS:  354511601
 === RUN   TestThirtyTwoRows
---- PASS: TestThirtyTwoRows (0.60s)
+--- PASS: TestThirtyTwoRows (0.59s)
 --- GAS:  3754977137
 === RUN   TestReasonIsNotMarkdown
 --- PASS: TestReasonIsNotMarkdown (0.04s)
 --- GAS:  293847793
 === RUN   TestRedRowMatchesRedCount
---- PASS: TestRedRowMatchesRedCount (0.08s)
+--- PASS: TestRedRowMatchesRedCount (0.09s)
 --- GAS:  555361476
 === RUN   TestRulesNameEveryState
 --- PASS: TestRulesNameEveryState (0.00s)
@@ -80,17 +98,17 @@ true true
 --- PASS: TestDemoLaneAndHeight (0.00s)
 --- GAS:  7297285
 === RUN   ./gno/r/whogoes/z01_curated_filing_filetest.gno
---- PASS: ./gno/r/whogoes/z01_curated_filing_filetest.gno (gas: 1137958241, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+7476b)
+--- PASS: ./gno/r/whogoes/z01_curated_filing_filetest.gno (gas: 1234870387, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+7476b)
 === RUN   ./gno/r/whogoes/z02_community_filing_filetest.gno
---- PASS: ./gno/r/whogoes/z02_community_filing_filetest.gno (gas: 354522834, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+5166b)
+--- PASS: ./gno/r/whogoes/z02_community_filing_filetest.gno (gas: 365862460, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+5166b)
 === RUN   ./gno/r/whogoes/z03_addcurator_stranger_filetest.gno
---- PASS: ./gno/r/whogoes/z03_addcurator_stranger_filetest.gno (gas: 710530)
+--- PASS: ./gno/r/whogoes/z03_addcurator_stranger_filetest.gno (gas: 721354)
 === RUN   ./gno/r/whogoes/z04_recorddemo_stranger_filetest.gno
---- PASS: ./gno/r/whogoes/z04_recorddemo_stranger_filetest.gno (gas: 794769)
+--- PASS: ./gno/r/whogoes/z04_recorddemo_stranger_filetest.gno (gas: 805593)
 === RUN   ./gno/r/whogoes/z05_curator_added_demo_filetest.gno
---- PASS: ./gno/r/whogoes/z05_curator_added_demo_filetest.gno (gas: 404689636, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+10944b)
+--- PASS: ./gno/r/whogoes/z05_curator_added_demo_filetest.gno (gas: 547617978, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+10952b)
 === RUN   ./gno/r/whogoes/z06_lane_mismatch_filetest.gno
---- PASS: ./gno/r/whogoes/z06_lane_mismatch_filetest.gno (gas: 21010258)
+--- PASS: ./gno/r/whogoes/z06_lane_mismatch_filetest.gno (gas: 21021109)
 === RUN   ./gno/r/whogoes/z07_note_community_filetest.gno
---- PASS: ./gno/r/whogoes/z07_note_community_filetest.gno (gas: 54485535)
-ok      ./gno/r/whogoes 	3.19s
+--- PASS: ./gno/r/whogoes/z07_note_community_filetest.gno (gas: 54496404)
+ok      ./gno/r/whogoes 	4.94s
