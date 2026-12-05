@@ -64,3 +64,26 @@ func TestVolatile(t *testing.T) {
 		t.Fatalf("diff with drop: %q", d)
 	}
 }
+
+// Two effects that move a different number of copies of the same render line
+// must not compare equal: the owner removing one of three "- pint" lines is not
+// the same effect as an impostor removing two of them.
+func TestDiffKeepsMultiplicity(t *testing.T) {
+	base := State{Render: []string{"- pint", "- pint", "- pint", "total"}}
+	ownerAfter := State{Render: []string{"- pint", "- pint", "total"}}
+	impostorAfter := State{Render: []string{"- pint", "total"}}
+	dOwner, dImp := Diff(base, ownerAfter, nil), Diff(base, impostorAfter, nil)
+	if Equal(dOwner, dImp) {
+		t.Fatalf("different copy counts compared equal: %v vs %v", dOwner, dImp)
+	}
+	if len(dOwner) != 1 || len(dImp) != 2 || dImp[0] != "- render: - pint" {
+		t.Fatalf("diff lines: owner %v, impostor %v", dOwner, dImp)
+	}
+	gained := Diff(ownerAfter, base, nil)
+	if len(gained) != 1 || gained[0] != "+ render: - pint" {
+		t.Fatalf("gained: %v", gained)
+	}
+	if d := Diff(base, impostorAfter, map[string]bool{"- pint": true}); len(d) != 0 {
+		t.Fatalf("dropped volatile line still diffed: %v", d)
+	}
+}

@@ -115,17 +115,19 @@ func count(ls []string) map[string]int {
 	return m
 }
 
-// Diff is the state change from a to b as sorted, comparable lines.
+// Diff is the state change from a to b as sorted, comparable lines. A render
+// line that lost or gained k copies appears k times, so two effects that differ
+// only in how many copies they moved never compare equal (no false EqOwner).
 func Diff(a, b State, drop map[string]bool) []string {
 	var out []string
 	ca, cb := count(a.Render), count(b.Render)
 	for l, n := range ca {
-		if !drop[l] && cb[l] < n {
+		for k := cb[l]; !drop[l] && k < n; k++ {
 			out = append(out, "- render: "+l)
 		}
 	}
 	for l, n := range cb {
-		if !drop[l] && ca[l] < n {
+		for k := ca[l]; !drop[l] && k < n; k++ {
 			out = append(out, "+ render: "+l)
 		}
 	}
