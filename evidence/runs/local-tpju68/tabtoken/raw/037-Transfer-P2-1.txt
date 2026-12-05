@@ -1,0 +1,30 @@
+# gnokey maketx run -gas-fee 3256ugnot -gas-wanted 3255970 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-runner evidence/runs/local-tpju68/tabtoken/gen/003-run-3/run.gno
+Enter password.
+GAS WANTED: 3255970
+GAS USED:   1551634
+HEIGHT:     417
+EVENTS:     []
+INFO:       vm.version=develop
+TX HASH:    EzylCc12aknDG7Y3BPhtDE5b0Vm3dcclUtPQRie7rGo=
+--= Error =--
+Data: insufficient balance
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"insufficient balance", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: insufficient balance
+Stacktrace:
+panic: insufficient balance
+Transfer at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpju68x3/tabtoken/tabtoken.gno:53
+main at gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run/run.gno:6
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+    4  toolchain/runtime/panic.go:783
+... 29 more lines elided,events:[]
+--= /Error =--
+

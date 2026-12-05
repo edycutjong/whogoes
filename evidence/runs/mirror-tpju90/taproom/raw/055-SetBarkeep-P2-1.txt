@@ -1,0 +1,30 @@
+# gnokey maketx run -gas-fee 3315ugnot -gas-wanted 3314430 -chainid dev -remote http://127.0.0.1:46657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-runner evidence/runs/mirror-tpju90/taproom/gen/013-run-3/run.gno
+Enter password.
+GAS WANTED: 3314430
+GAS USED:   1856990
+HEIGHT:     239
+EVENTS:     []
+INFO:       vm.version=develop
+TX HASH:    9hPXWDGsJRctJ8xuMkF6WuJNjvMSWQGWPLOqTyNFTTk=
+--= Error =--
+Data: whogoes: refused: not the caller
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"whogoes: refused: not the caller", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: whogoes: refused: not the caller
+Stacktrace:
+panic: whogoes: refused: not the caller
+MustBeCaller at gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/whogoes.gno:38
+SetBarkeep at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpju90x13/taproom/taproom.gno:19
+main at gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run/run.gno:6
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+... 30 more lines elided,events:[]
+--= /Error =--
+

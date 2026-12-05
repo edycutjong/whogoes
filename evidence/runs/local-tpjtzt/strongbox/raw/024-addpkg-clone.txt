@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/local-tpjtzt/strongbox/gen/011-clone -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjtztx11/strongbox -gas-fee 50000ugnot -gas-wanted 50000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+OK!
+GAS WANTED: 50000000
+GAS USED:   4434765
+HEIGHT:     161
+STORAGE DELTA:  7298 bytes
+STORAGE FEE:    729800ugnot
+TOTAL TX COST:  779800ugnot
+EVENTS:     [{"bytes_delta":7298,"fee_delta":{"denom":"ugnot","amount":729800},"pkg_path":"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjtztx11/strongbox"}]
+INFO:       
+TX HASH:    V/l2Zg+sBFoKE0GYd/vlUKMFaYfI0moTbnUtywDOE70=
+PKGPATH:    gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjtztx11/strongbox
