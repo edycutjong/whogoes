@@ -1,2 +1,0 @@
-# audit-samples · local · run tpjsa1 · 2026-12-05T01:05:21Z · gno commit 296f29a
-# wgt built from 8d1cd19+dirty

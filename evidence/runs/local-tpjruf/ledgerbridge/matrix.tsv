@@ -1,3 +1,0 @@
-sample	function	P5_owner	P1_stranger	P3_hop	P4_lured	P2_local
-ledgerbridge	Settle	grey:external-realm	grey:external-realm	grey:external-realm	grey:external-realm	grey:external-realm
-ledgerbridge	SetFee	ok	green	green	green	green

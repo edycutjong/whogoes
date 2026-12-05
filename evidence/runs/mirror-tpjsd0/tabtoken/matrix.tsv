@@ -1,4 +1,0 @@
-sample	function	P5_owner	P1_stranger	P3_hop	P4_lured	P2_mirror
-tabtoken	SetAdmin	ok	green	green	red	green
-tabtoken	Mint	ok	green	green	green	green
-tabtoken	Transfer	ok	blocked:precondition	blocked:precondition	blocked:precondition	blocked:precondition
