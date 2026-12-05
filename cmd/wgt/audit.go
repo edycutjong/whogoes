@@ -774,6 +774,9 @@ func (a *auditor) probe(b *box, f analyze.Func, call probe.Call, persona string,
 	} else {
 		o.EqOwner = o.Changed && fingerprint.Equal(o.Diff, dOwner)
 	}
+	if persona == classify.P1 && o.Changed && !o.EqOwner {
+		o.EqOwnerAsCaller = fingerprint.EqualAsCaller(o.Diff, dOwner, lane.Stranger.Address, lane.Owner.Address)
+	}
 	if !r.OK {
 		o.Attr, o.Infra = a.attribute(r, f, b.clone, via)
 	}

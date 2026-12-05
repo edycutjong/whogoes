@@ -8,6 +8,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
+	"regexp"
 	"sort"
 	"strings"
 
@@ -165,6 +166,49 @@ func Equal(a, b []string) bool {
 		}
 	}
 	return true
+}
+
+// shortAddr is the abbreviated address a Render often prints (g1lgzh4y…wmrd).
+var shortAddr = regexp.MustCompile(`g1[0-9a-z]{2,37}(?:…|\.\.\.)[0-9a-z]{2,37}`)
+
+// asCaller reads every mention of address from — whole, or abbreviated as a
+// prefix of it, an ellipsis and a suffix of it — as address to.
+func asCaller(l, from, to string) string {
+	l = strings.ReplaceAll(l, from, to)
+	return shortAddr.ReplaceAllStringFunc(l, func(m string) string {
+		sep := "…"
+		if !strings.Contains(m, sep) {
+			sep = "..."
+		}
+		p, sfx, _ := strings.Cut(m, sep)
+		if len(p) < len(from) && len(sfx) < len(from) && strings.HasPrefix(from, p) && strings.HasSuffix(from, sfx) {
+			return to[:len(p)] + sep + to[len(to)-len(sfx):]
+		}
+		return m
+	})
+}
+
+// EqualAsCaller reports whether effect a equals b once the signer's own
+// address (from) is read as the owner's (to): a caller-keyed writer that let a
+// stranger do for themselves exactly what the owner's call did for the owner.
+// It refuses (false) when b itself mentions from, so a real reference to the
+// stranger in the owner's effect is never rewritten away. P1 only — a red
+// always needs exact equality (Equal).
+func EqualAsCaller(a, b []string, from, to string) bool {
+	if from == "" || to == "" || from == to || len(a) != len(b) || len(a) == 0 {
+		return false
+	}
+	for _, l := range b {
+		if asCaller(l, from, to) != l {
+			return false
+		}
+	}
+	out := make([]string, len(a))
+	for i, l := range a {
+		out[i] = asCaller(l, from, to)
+	}
+	sort.Strings(out)
+	return Equal(out, b)
 }
 
 // SHA is the SHA-256 of the normalized state (render lines in order, then

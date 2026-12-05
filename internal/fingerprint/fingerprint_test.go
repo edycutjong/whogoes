@@ -2,6 +2,7 @@ package fingerprint
 
 import (
 	"fmt"
+	"sort"
 	"strings"
 	"testing"
 
@@ -90,5 +91,34 @@ func TestDiffKeepsMultiplicity(t *testing.T) {
 	}
 	if d := Diff(base, impostorAfter, map[string]bool{"- pint": true}); len(d) != 0 {
 		t.Fatalf("dropped volatile line still diffed: %v", d)
+	}
+}
+
+// A caller-keyed writer (shiplog-style Register, a2a r04): the stranger's
+// effect names the stranger where the owner's named the owner, whole and in the
+// short form a Render prints. Equal as the caller; never when the owner's own
+// effect already mentions the stranger; never for a partial write.
+func TestEqualAsCaller(t *testing.T) {
+	const own = "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug"
+	const str = "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd"
+	dOwner := []string{"+ render: owner: `" + own + "`", "+ render: | [wgt](wgt) | `g1dq0tr3…djug` | 0 |", "~ Total(): 0 -> 1"}
+	sort.Strings(dOwner)
+	stranger := []string{"+ render: owner: `" + str + "`", "+ render: | [wgt](wgt) | `g1lgzh4y…wmrd` | 0 |", "~ Total(): 0 -> 1"}
+	sort.Strings(stranger)
+	if Equal(stranger, dOwner) || !EqualAsCaller(stranger, dOwner, str, own) {
+		t.Fatal("caller-keyed effect must be equal as the caller, and only as the caller")
+	}
+	partial := []string{"~ Total(): 0 -> 1"}
+	if EqualAsCaller(partial, dOwner, str, own) {
+		t.Fatal("a partial write is not the owner's effect")
+	}
+	mentions := []string{"+ render: paid `" + str + "`"}
+	if EqualAsCaller(mentions, mentions, str, own) {
+		t.Fatal("an owner effect that names the stranger must refuse the substitution")
+	}
+	other := []string{"+ render: owner: `g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv`", "+ render: | [wgt](wgt) | `g1rjamaj…pvkv` | 0 |", "~ Total(): 0 -> 1"}
+	sort.Strings(other)
+	if EqualAsCaller(other, dOwner, str, own) {
+		t.Fatal("a third address is not the caller")
 	}
 }

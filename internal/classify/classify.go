@@ -71,6 +71,11 @@ type Obs struct {
 	Changed bool `json:"changed"`
 	// EqOwner: the state change equals the owner's (D == D_owner).
 	EqOwner bool `json:"eq_owner"`
+	// EqOwnerAsCaller (P1 only): not EqOwner, but equal to D_owner once the
+	// stranger's own address is read as the owner's — a caller-keyed writer
+	// (Register, Post) that gave the stranger the owner's effect for
+	// themselves. Open, never red (a2a r04).
+	EqOwnerAsCaller bool `json:"eq_owner_as_caller,omitempty"`
 	// Unstable: the clone's reads could not be trusted. Kept for old run files;
 	// since a2a r03 a getter that moves with no tx is dropped (Volatile), not fatal.
 	Unstable bool `json:"unstable,omitempty"`
@@ -357,7 +362,7 @@ func classify(r Row) Result {
 			set(P2, c)
 		}
 		return res
-	case s.OK && s.Changed && s.EqOwner:
+	case s.OK && s.Changed && (s.EqOwner || s.EqOwnerAsCaller):
 		set(P1, Cell{State: Open, Hashes: []string{s.Hash}, Clones: []string{s.Clone}, Effect: s.Diff})
 		for _, p := range []string{P3, P4, P2} {
 			set(p, Cell{State: Skip})
