@@ -116,6 +116,8 @@ The classifier is built on what the Onyx commit does, measured rather than assum
 
 ## ⛓️ Live Deployment
 
+**Landing page + pitch deck:** https://whogoes-ledger.vercel.app (static, on Vercel; the deck is at `/deck/`). The pages are in `site/`; their numbers and hashes come from `evidence/` and are local-lane hashes, like the rest of this repo.
+
 **Not on the Onyx testnet yet.** The Onyx faucet is behind a captcha and the deploy key is unfunded, so every transaction hash in this repo is from a **local gnodev chain built from the Onyx commit `296f29ac3`** (lane `local`) or its mirror on a second port (lane `mirror`, not Onyx). Hashes are tagged by lane and never mixed; `evidence/README.md` says which folder backs which claim. A local-lane hash is never shown as an Onyx hash.
 
 What does touch onyx-1 today is read-only: `vm/qfile`, `vm/qfuncs`, `vm/qpkgmeta` and `/status` queries (source and ABI of real realms, block cadence ≈ 3.3 s, `evidence/precheck/onyx-block-time.txt`). The Onyx half is scripted and refuses to send anything before a balance preflight: `scripts/onyx-p1a.sh` then `scripts/registry-onyx.sh --plan evidence/runs/<local-run>`.

@@ -4,18 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Who Goes There: a gate ledger for Gno realms</title>
-<meta name="description" content="wgt audit clones a Gno realm and sends real transactions at every exported function as four impostors. A cell is red only when the owner's effect repeats on two fresh clones: 60 cells, 0 false red on five seeded samples.">
+<meta name="description" content="wgt audit clones a Gno realm and calls every exported function as four impostors. Red only when the owner's effect repeats on two fresh clones.">
 <meta name="author" content="Edy Cu">
 <meta name="theme-color" content="#15120F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Who Goes There">
 <meta property="og:title" content="You signed for a free pint. The ledger saw it coming.">
-<meta property="og:description" content="Who Goes There calls every exported function of a Gno realm as four impostors, on clones, and stamps who got in, with the tx hashes. Ironclad reads the code; Who Goes There calls it.">
+<meta property="og:description" content="Calls every exported function of a Gno realm as four impostors, on clones, and stamps who got in, with tx hashes.">
 <meta property="og:url" content="https://whogoes-ledger.vercel.app/">
 <meta property="og:image" content="https://whogoes-ledger.vercel.app/assets/og-image.png?v=b9b87d7b56">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The gate ledger for tabtoken.SetAdmin: stranger, hop realm and MsgRun turned away; the owner lured through a hostile realm let in">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@edycutjong">
+<meta name="twitter:title" content="You signed for a free pint. The ledger saw it coming.">
 <meta name="twitter:image" content="https://whogoes-ledger.vercel.app/assets/og-image.png?v=b9b87d7b56">
 <link rel="canonical" href="https://whogoes-ledger.vercel.app/">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -41,6 +43,7 @@
   --latent:#7D62A3;      /* state: LATENT ◐ */
   --ta-on-ink:#5FB083;   /* TURNED AWAY word on the night ground (contrast) */
   --li-on-ink:#F0725A;   /* LET IN word on the night ground (contrast) */
+  --let-in-ink:#B3301A;  /* LET IN stamp ink on ledger paper (contrast 4.9:1) */
   --font-display:"IM Fell English SC","IM Fell English",Georgia,serif; /* ledger headings, stamps */
   --font-italic:"IM Fell English",Georgia,serif;                        /* the one highlighted phrase */
   --font-body:"Vollkorn",Georgia,serif;
@@ -59,7 +62,7 @@ code,.mono{font-family:var(--font-data);font-size:.86em;font-variant-ligatures:n
   background-image:linear-gradient(90deg,transparent 46px,#b9472f55 46px 47px,transparent 47px 50px,#b9472f55 50px 51px,transparent 51px),
     repeating-linear-gradient(0deg,transparent 0 31px,#d8c9a8 31px 32px)}
 .gl-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:400 13px/1.3 var(--font-display);letter-spacing:.1em;color:#7a5a20;border-bottom:1px solid #b9a37a;padding-bottom:8px}
-.gl-lane{font:500 10.5px/1.3 var(--font-data);letter-spacing:.04em;color:var(--paper-muted);text-transform:none;background:#e0d2b4;padding:2px 6px}
+.gl-lane{font:500 10.5px/1.3 var(--font-data);letter-spacing:.04em;color:#5A4C36;text-transform:none;background:#e0d2b4;padding:2px 6px}
 .gl-target{font:400 12px/1.4 var(--font-data);color:var(--paper-muted);margin:10px 0 0;overflow-wrap:anywhere}
 .gl-target b{color:var(--paper-ink);font-weight:600}
 .gl-sig{font:500 17px/1.3 var(--font-data);margin:4px 0 6px;color:var(--paper-ink)}
@@ -71,7 +74,7 @@ code,.mono{font-family:var(--font-data);font-size:.86em;font-variant-ligatures:n
 .gl-row.is-red .gl-who{color:#9b2c1a}
 .gl-st{justify-self:end;white-space:nowrap;font:400 19px/1 var(--font-display);letter-spacing:.06em;padding:5px 11px 4px;border:3px double currentColor;transform:rotate(var(--stamp-rotate));border-radius:3px}
 .gl-st.ta{color:var(--turned-away)}
-.gl-st.li{color:var(--let-in);font-size:26px;border-width:4px;padding:6px 13px 5px}
+.gl-st.li{color:var(--let-in-ink);font-size:26px;border-width:4px;padding:6px 13px 5px}
 .gl-st.base{color:var(--paper-muted);border:1px solid currentColor;font:500 11px var(--font-data);letter-spacing:.12em;transform:none}
 .gl-st .x{font:600 13px var(--font-data);margin-left:4px;letter-spacing:0}
 .gl-fix{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 0;padding-top:10px;border-top:1px dashed #b9a37a}
@@ -121,9 +124,9 @@ code,.mono{font-family:var(--font-data);font-size:.86em;font-variant-ligatures:n
 /* ---- code excerpt with line numbers ---- */
 .code{margin:0;background:#0E0C0A;border:1px solid var(--rule);border-radius:var(--radius);padding:14px 0;font:400 13px/1.7 var(--font-data);color:#CFC4AE;overflow-x:auto;font-variant-ligatures:none}
 .code span.l{display:block;padding:0 16px 0 0;white-space:pre}
-.code span.l::before{content:attr(data-n);display:inline-block;width:3.2em;padding-right:1em;text-align:right;color:#5d5446}
+.code span.l::before{content:attr(data-n);display:inline-block;width:3.2em;padding-right:1em;text-align:right;color:#857A66}
 .code .kw{color:#E9C37A}
-.code .cm{color:#7E7563;font-style:italic}
+.code .cm{color:#8A8070;font-style:italic}
 .code span.l.mark-li{background:linear-gradient(90deg,#D9472F2e,transparent 80%);box-shadow:inset 3px 0 0 var(--let-in)}
 .code span.l.mark-ta{background:linear-gradient(90deg,#1F5E3B55,transparent 80%);box-shadow:inset 3px 0 0 var(--ta-on-ink)}
 .code .tag{float:right;margin-left:12px;font:600 10.5px var(--font-data);letter-spacing:.06em;padding-right:4px}
@@ -305,6 +308,7 @@ details p{color:#CFC3AC;font-size:16.5px;margin:0 0 20px;max-width:62ch}
 .final h2{max-width:20ch;margin-inline:auto}
 .final h2 em{font-family:var(--font-italic);font-style:italic;color:var(--lantern)}
 .final .ctas{justify-content:center}
+.final-cmd{max-width:720px;margin:26px auto 0;text-align:left}
 footer{border-top:1px solid var(--rule);padding:30px 0 40px;font:400 12px/1.7 var(--font-data);color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px}
 footer a{color:var(--muted)}
@@ -382,7 +386,6 @@ footer a:hover{color:var(--lantern)}
     </div>
     <p class="sub">A hostile realm's <code>ClaimPint</code> called <code>tabtoken.SetAdmin</code> with the owner's signature behind it. The token trusted <code>unsafe.OriginCaller()</code>, and admin left. A cell turns red only when the owner's own effect repeats on <b>two fresh clones</b>: <b>60 cells, 0 false red</b> on five seeded samples.</p>
     <p class="status"><span class="dot" aria-hidden="true"></span><span>Local lane: gnodev built from the Onyx commit <code>296f29a</code>, chain <code>dev</code>. The onyx-1 deploy is scripted and waits on the faucet.</span></p>
-    <div class="cmd"><code id="cmd">wgt audit gno.land/r/alice/token --lane local --source onyx --out ~/wgt-runs/token</code><button class="copybtn" type="button" data-copy="cmd">Copy</button></div>
   </div>
   <div class="mat">
 <figure class="gl" id="ledger" data-fix="off" aria-label="Gate ledger for tabtoken.SetAdmin, local lane run tpkc0w">
@@ -554,6 +557,7 @@ footer a:hover{color:var(--lantern)}
     <a class="btn" href="deck/">Pitch deck</a>
     <a class="btn" href="https://github.com/edycutjong/whogoes#-getting-started">Run it locally</a>
   </div>
+  <div class="cmd final-cmd"><code id="cmd">wgt audit gno.land/r/alice/token --lane local --source onyx --out ~/wgt-runs/token</code><button class="copybtn" type="button" data-copy="cmd">Copy</button></div>
 </div></section>
 </main>
 

@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No such entry · Who Goes There</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<style>/* shared.css — tokens + components shared by the landing and the deck (inlined at build time). */
+@font-face{font-family:"IM Fell English SC";src:url("/assets/fonts/im-fell-english-sc.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IM Fell English";src:url("/assets/fonts/im-fell-english-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Vollkorn";src:url("/assets/fonts/vollkorn.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Vollkorn";src:url("/assets/fonts/vollkorn-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Spline Sans Mono";src:url("/assets/fonts/spline-sans-mono.woff2") format("woff2");font-weight:400 600;font-display:swap}
+:root{
+  /* surface: night wood + lamplight */
+  --ink:#15120F; --wood:#231D17; --rule:#3A3128; --paper:#EDE3CF; --muted:#A79C88; --lantern:#E9A93B;
+  --paper-ink:#2A2119; --paper-rule:#CDBD9D; --paper-muted:#6B5D45;
+  /* cell states: each also has a word and a shape (state: colour never alone) */
+  --turned-away:#1F5E3B; /* state: green, TURNED AWAY ■ */
+  --let-in:#D9472F;      /* state: red, LET IN ▲ */
+  --blocked:#8A7A5C;     /* state: BLOCKED □ */
+  --grey-cell:#6F6A62;   /* state: NOT REPRODUCIBLE ○ */
+  --open:#4C6C8C;        /* state: OPEN TO ANYONE ◇ */
+  --latent:#7D62A3;      /* state: LATENT ◐ */
+  --ta-on-ink:#5FB083;   /* TURNED AWAY word on the night ground (contrast) */
+  --li-on-ink:#F0725A;   /* LET IN word on the night ground (contrast) */
+  --let-in-ink:#B3301A;  /* LET IN stamp ink on ledger paper (contrast 4.9:1) */
+  --font-display:"IM Fell English SC","IM Fell English",Georgia,serif; /* ledger headings, stamps */
+  --font-italic:"IM Fell English",Georgia,serif;                        /* the one highlighted phrase */
+  --font-body:"Vollkorn",Georgia,serif;
+  --font-data:"Spline Sans Mono",ui-monospace,monospace;                /* hashes, code, heights, counts */
+  --radius:2px; --stamp-rotate:-4deg;
+}
+*,*::before,*::after{box-sizing:border-box}
+::selection{background:var(--lantern);color:var(--ink)}
+:focus-visible{outline:2px solid var(--lantern);outline-offset:3px}
+.n,.num{font-family:var(--font-data);font-variant-numeric:tabular-nums lining-nums;font-variant-ligatures:none}
+code,.mono{font-family:var(--font-data);font-size:.86em;font-variant-ligatures:none}
+
+/* ---- the gate ledger card (hero object; same markup on the deck cover) ---- */
+.gl{position:relative;margin:0;background:var(--paper);color:var(--paper-ink);padding:22px 26px 16px 70px;border-radius:var(--radius);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),0 2px 0 #fff4 inset,0 0 0 1px #c9b994 inset;
+  background-image:linear-gradient(90deg,transparent 46px,#b9472f55 46px 47px,transparent 47px 50px,#b9472f55 50px 51px,transparent 51px),
+    repeating-linear-gradient(0deg,transparent 0 31px,#d8c9a8 31px 32px)}
+.gl-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:400 13px/1.3 var(--font-display);letter-spacing:.1em;color:#7a5a20;border-bottom:1px solid #b9a37a;padding-bottom:8px}
+.gl-lane{font:500 10.5px/1.3 var(--font-data);letter-spacing:.04em;color:#5A4C36;text-transform:none;background:#e0d2b4;padding:2px 6px}
+.gl-target{font:400 12px/1.4 var(--font-data);color:var(--paper-muted);margin:10px 0 0;overflow-wrap:anywhere}
+.gl-target b{color:var(--paper-ink);font-weight:600}
+.gl-sig{font:500 17px/1.3 var(--font-data);margin:4px 0 6px;color:var(--paper-ink)}
+.gl-rows{list-style:none;margin:0;padding:0}
+.gl-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:64px;padding:8px 0;border-bottom:1px solid var(--paper-rule)}
+.gl-n{position:absolute;left:-52px;top:50%;transform:translateY(-50%);font:600 11px var(--font-data);color:var(--paper-muted)}
+.gl-who{font:600 16.5px/1.25 var(--font-body)}
+.gl-who small{display:block;font:400 11.5px/1.45 var(--font-data);color:var(--paper-muted);margin-top:3px;overflow-wrap:anywhere;font-variant-ligatures:none}
+.gl-row.is-red .gl-who{color:#9b2c1a}
+.gl-st{justify-self:end;white-space:nowrap;font:400 19px/1 var(--font-display);letter-spacing:.06em;padding:5px 11px 4px;border:3px double currentColor;transform:rotate(var(--stamp-rotate));border-radius:3px}
+.gl-st.ta{color:var(--turned-away)}
+.gl-st.li{color:var(--let-in-ink);font-size:26px;border-width:4px;padding:6px 13px 5px}
+.gl-st.base{color:var(--paper-muted);border:1px solid currentColor;font:500 11px var(--font-data);letter-spacing:.12em;transform:none}
+.gl-st .x{font:600 13px var(--font-data);margin-left:4px;letter-spacing:0}
+.gl-fix{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 0;padding-top:10px;border-top:1px dashed #b9a37a}
+.gl-fix p{margin:0;font:400 12px/1.45 var(--font-data);color:var(--paper-muted);max-width:42ch}
+.gl-fix p b{color:var(--paper-ink)}
+.gl-btn{appearance:none;border:1px solid var(--paper-ink);background:transparent;color:var(--paper-ink);font:600 12px var(--font-data);padding:8px 12px;cursor:pointer;border-radius:var(--radius);transition:background .2s,color .2s,transform .15s}
+.gl-btn:hover{background:var(--paper-ink);color:var(--paper)}
+.gl-btn:active{transform:translateY(1px)}
+.gl-btn:focus-visible{outline-color:var(--paper-ink)}
+.gl-foot{margin:10px 0 0;font:400 11px var(--font-data);color:var(--paper-muted)}
+/* fix state: the lured owner re-knocks on the fixed clone */
+.gl .fixed-only{display:none}
+.gl[data-fix="on"] .fixed-only{display:inline-block}
+.gl[data-fix="on"] small.fixed-only{display:block}
+.gl[data-fix="on"] .gl-row.is-red .gl-who{color:var(--paper-ink)}
+.gl[data-fix="on"] .deployed-only{display:none}
+/* replay: JS arms (stamps hidden), then stamps each row at its recorded order; markup = settled */
+.gl.armed .gl-st{opacity:0}
+.gl.armed .gl-row.on .gl-st{animation:thud .42s cubic-bezier(.2,1.7,.4,1) forwards}
+.gl.armed .gl-row.on.is-red .gl-st{animation-duration:.55s}
+@keyframes thud{0%{opacity:0;transform:rotate(var(--stamp-rotate)) scale(1.9)}60%{opacity:1}100%{opacity:1;transform:rotate(var(--stamp-rotate)) scale(1)}}
+.gl.flip .gl-row.is-red .gl-st{animation:thud .5s cubic-bezier(.2,1.7,.4,1)}
+
+/* ---- terminal: real gnokey receipts, selected lines in file order ---- */
+.term{background:#0E0C0A;border:1px solid var(--rule);border-radius:var(--radius);font:400 12.5px/1.65 var(--font-data);color:#CFC4AE;overflow:hidden;font-variant-ligatures:none}
+.term-bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 14px;border-bottom:1px solid var(--rule);font-size:11px;color:var(--muted);background:#1a1612}
+.term-body{padding:14px 16px;overflow-x:auto;max-width:100%}
+.term-body p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.term .cmd{color:var(--paper)}
+.term .cmd::before{content:"$ ";color:var(--lantern)}
+.term .c{color:#8C826F}
+.term .t-ok{color:var(--paper)}
+.term .t-li{color:var(--li-on-ink)}
+.term .t-ta{color:var(--ta-on-ink)}
+.term .gap{height:10px}
+.term.armed .term-body p{opacity:0}
+.term.armed .term-body p.on{opacity:1;transition:opacity .18s}
+
+/* ---- chips, browser frame ---- */
+.chip{display:inline-block;font:500 11px/1 var(--font-data);letter-spacing:.02em;color:var(--lantern);border:1px solid #5a4526;padding:6px 8px;border-radius:var(--radius);background:#1c1712}
+.bf{margin:0;border:1px solid var(--rule);border-radius:4px;background:#fff;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.bf-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#e9e6e1;font:500 11px var(--font-data);color:#4a4640;border-bottom:1px solid #d6d1c8}
+.bf-bar span{background:#fff;border-radius:3px;padding:3px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.bf img{display:block;width:100%;height:auto}
+.bf figcaption,.cap{font:400 11.5px/1.5 var(--font-data);color:var(--muted);margin-top:10px}
+
+/* ---- code excerpt with line numbers ---- */
+.code{margin:0;background:#0E0C0A;border:1px solid var(--rule);border-radius:var(--radius);padding:14px 0;font:400 13px/1.7 var(--font-data);color:#CFC4AE;overflow-x:auto;font-variant-ligatures:none}
+.code span.l{display:block;padding:0 16px 0 0;white-space:pre}
+.code span.l::before{content:attr(data-n);display:inline-block;width:3.2em;padding-right:1em;text-align:right;color:#857A66}
+.code .kw{color:#E9C37A}
+.code .cm{color:#8A8070;font-style:italic}
+.code span.l.mark-li{background:linear-gradient(90deg,#D9472F2e,transparent 80%);box-shadow:inset 3px 0 0 var(--let-in)}
+.code span.l.mark-ta{background:linear-gradient(90deg,#1F5E3B55,transparent 80%);box-shadow:inset 3px 0 0 var(--ta-on-ink)}
+.code .tag{float:right;margin-left:12px;font:600 10.5px var(--font-data);letter-spacing:.06em;padding-right:4px}
+.code .tag.li{color:var(--li-on-ink)}.code .tag.ta{color:var(--ta-on-ink)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.gl.armed .gl-st,.term.armed .term-body p{opacity:1!important}}
+@media print{.gl.armed .gl-st,.term.armed .term-body p{opacity:1!important;animation:none!important;transition:none!important}}
+
+html{background:var(--ink)}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(520px 360px at 50% 35%,rgba(233,169,59,.16),transparent 70%),var(--ink);color:var(--paper);font:400 18px/1.6 var(--font-body);font-variant-numeric:lining-nums}
+main{width:min(560px,100% - 40px);text-align:center}h1{font:400 clamp(34px,6vw,54px)/1.1 var(--font-display);margin:0 0 14px}
+h1 em{font-family:var(--font-italic);color:var(--lantern)}p{color:#CFC3AC}a{color:var(--lantern);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+.st{display:inline-block;margin:0 0 22px;font:400 22px var(--font-display);letter-spacing:.06em;color:#9C8B69;border:3px double currentColor;padding:5px 12px;transform:rotate(var(--stamp-rotate))}</style></head>
+<body><main><span class="st">NO SUCH ENTRY</span><h1>Nobody by that path <em>knocked here.</em></h1>
+<p>This page is not in the ledger. <a href="/">Back to the gate</a> · <a href="/deck/">the deck</a></p></main></body></html>
