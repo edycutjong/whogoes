@@ -54,20 +54,33 @@ func TestReadNormalizeDiff(t *testing.T) {
 }
 
 func TestVolatile(t *testing.T) {
-	a := State{Render: []string{"x", "height: 5"}, Getters: map[string]string{"N()": "1", "T()": "5"}}
-	b := State{Render: []string{"x", "height: 6"}, Getters: map[string]string{"N()": "1", "T()": "6"}}
-	lines, volatile := Volatile(a, b)
-	if !lines["height: 5"] || !lines["height: 6"] || lines["x"] || len(volatile) != 1 || volatile[0] != "T()" || !lines[GetterKey("T()")] {
-		t.Fatalf("lines %v volatile %v", lines, volatile)
+	a := State{Render: []string{"x", "height: 5", "posts 3 · at block 5", "day Mon"}, Getters: map[string]string{"N()": "1", "T()": "5"}}
+	b := State{Render: []string{"x", "height: 6", "posts 3 · at block 6", "day Tue"}, Getters: map[string]string{"N()": "1", "T()": "6"}}
+	drop, volatile := Volatile(a, b)
+	if !drop[MaskKey("height: #", 0)] || !drop[MaskKey("posts # · at block #", 1)] || drop[MaskKey("posts # · at block #", 0)] ||
+		!drop["day Mon"] || !drop["day Tue"] || drop["x"] || drop["height: 5"] || !drop[GetterKey("T()")] {
+		t.Fatalf("drop %v", drop)
 	}
-	c := State{Render: []string{"x", "height: 7", "new"}, Getters: a.Getters}
-	if d := Diff(a, c, lines); len(d) != 2 { // "+ new" and "+ height: 7" (not in the drop set)
-		t.Fatalf("diff with drop: %q", d)
+	if len(volatile) != 3 || volatile[0] != "T()" || volatile[1] != "render: height: #" || volatile[2] != "render: posts # · at block #" {
+		t.Fatalf("volatile %q", volatile)
 	}
-	// a clock getter moving is set aside; a stable getter moving is still the effect
-	e := State{Render: a.Render, Getters: map[string]string{"N()": "2", "T()": "9"}}
-	if d := Diff(a, e, lines); len(d) != 1 || d[0] != "~ N(): 1 -> 2" {
-		t.Fatalf("volatile getter not dropped, or stable getter lost: %q", d)
+	// a2a r04: the moving number never reaches a diff (round 3 left "+ height: 7"
+	// in it, so two owner baselines on a height-printing Render never matched)
+	c := State{Render: []string{"x", "height: 7", "posts 3 · at block 7", "day Wed", "new"}, Getters: a.Getters}
+	if d := Diff(a, c, drop); len(d) != 2 || d[0] != "+ render: day Wed" || d[1] != "+ render: new" {
+		t.Fatalf("diff with masks: %q", d)
+	}
+	// the real effect on a masked line still shows (only the moving run is masked)
+	e := State{Render: []string{"x", "height: 9", "posts 4 · at block 9", "day Mon"}, Getters: map[string]string{"N()": "2", "T()": "9"}}
+	d := Diff(a, e, drop)
+	want := []string{"+ render: posts 4 · at block #", "- render: posts 3 · at block #", "~ N(): 1 -> 2"}
+	if len(d) != len(want) {
+		t.Fatalf("diff %q", d)
+	}
+	for i := range want {
+		if d[i] != want[i] {
+			t.Fatalf("diff %q, want %q", d, want)
+		}
 	}
 }
 

@@ -84,21 +84,62 @@ func Read(q Querier, s Spec) (State, error) {
 }
 
 // Volatile compares two reads taken with no tx in between. No state can change
-// without a tx, so whatever differs reads the block context (height, time):
-// differing render lines and getters are both returned for dropping (getters
-// under the key GetterKey(name)), and volatile lists the getters so the run
-// can say which reads were set aside. A clock getter therefore costs one
-// observable, never the whole audit.
+// without a tx, so whatever differs reads the block context (height, time).
+// A render line that moved only in some digit runs ("height: 5" → "height: 6")
+// keeps its place in every diff with just those runs masked (MaskKey), so the
+// moving number never shows up as an effect and the rest of the line still
+// does; a render line that moved any other way is dropped by content; a getter
+// that moved is dropped by name (GetterKey). volatile lists what was set aside
+// (getter names, then "render: <shape>"). A clock costs one observable, never
+// the whole audit (a2a r03; masks a2a r04).
 func Volatile(a, b State) (drop map[string]bool, volatile []string) {
 	drop = map[string]bool{}
 	ca, cb := count(a.Render), count(b.Render)
+	var onlyA, onlyB []string
 	for l, n := range ca {
 		if cb[l] != n {
-			drop[l] = true
+			onlyA = append(onlyA, l)
 		}
 	}
 	for l, n := range cb {
 		if ca[l] != n {
+			onlyB = append(onlyB, l)
+		}
+	}
+	sort.Strings(onlyA)
+	sort.Strings(onlyB)
+	byShape := func(ls []string) map[string][]string {
+		m := map[string][]string{}
+		for _, l := range ls {
+			m[shape(l)] = append(m[shape(l)], l)
+		}
+		return m
+	}
+	sa, sb := byShape(onlyA), byShape(onlyB)
+	var shapes []string
+	for sh, as := range sa {
+		bs := sb[sh]
+		if len(bs) == 0 || !digitRun.MatchString(as[0]) {
+			continue
+		}
+		for _, la := range as {
+			for _, lb := range bs {
+				ra, rb := digitRun.FindAllString(la, -1), digitRun.FindAllString(lb, -1)
+				for i := range ra {
+					if i < len(rb) && ra[i] != rb[i] {
+						drop[MaskKey(sh, i)] = true
+					}
+				}
+			}
+		}
+		shapes = append(shapes, sh)
+	}
+	masked := map[string]bool{}
+	for _, sh := range shapes {
+		masked[sh] = true
+	}
+	for _, l := range append(onlyA, onlyB...) {
+		if !masked[shape(l)] {
 			drop[l] = true
 		}
 	}
@@ -109,7 +150,45 @@ func Volatile(a, b State) (drop map[string]bool, volatile []string) {
 		}
 	}
 	sort.Strings(volatile)
+	sort.Strings(shapes)
+	for _, sh := range shapes {
+		volatile = append(volatile, "render: "+sh)
+	}
 	return drop, volatile
+}
+
+// digitRun is one run of decimal digits: a height, a time field, a counter.
+var digitRun = regexp.MustCompile(`[0-9]+`)
+
+// shape is a render line with every digit run replaced by "#".
+func shape(l string) string { return digitRun.ReplaceAllString(l, "#") }
+
+// MaskKey is the drop-set entry masking digit run i of every render line of
+// this shape (NUL-prefixed: render lines never start with NUL).
+func MaskKey(shape string, i int) string { return "\x00mask " + shape + "\x00" + fmt.Sprint(i) }
+
+// mask replaces the digit runs the drop set marks as volatile with "#".
+func mask(l string, drop map[string]bool) string {
+	if len(drop) == 0 || !digitRun.MatchString(l) {
+		return l
+	}
+	sh := shape(l)
+	i := -1
+	return digitRun.ReplaceAllStringFunc(l, func(m string) string {
+		i++
+		if drop[MaskKey(sh, i)] {
+			return "#"
+		}
+		return m
+	})
+}
+
+func masked(ls []string, drop map[string]bool) []string {
+	out := make([]string, len(ls))
+	for i, l := range ls {
+		out[i] = mask(l, drop)
+	}
+	return out
 }
 
 // GetterKey is a getter's entry in a drop set (render lines never start with
@@ -129,7 +208,7 @@ func count(ls []string) map[string]int {
 // only in how many copies they moved never compare equal (no false EqOwner).
 func Diff(a, b State, drop map[string]bool) []string {
 	var out []string
-	ca, cb := count(a.Render), count(b.Render)
+	ca, cb := count(masked(a.Render, drop)), count(masked(b.Render, drop))
 	for l, n := range ca {
 		for k := cb[l]; !drop[l] && k < n; k++ {
 			out = append(out, "- render: "+l)
