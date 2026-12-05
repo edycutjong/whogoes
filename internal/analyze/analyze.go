@@ -29,8 +29,12 @@ type Func struct {
 	Params   []Param  `json:"params"`
 	Results  []string `json:"results,omitempty"`
 	External []string `json:"external_realms,omitempty"` // imported r/ paths reachable from here
-	Line     int      `json:"line"`
-	File     string   `json:"file"`
+	// Writes: the body (or a package function it reaches) may write package
+	// state — a static over-approximation. A non-crossing exported function
+	// that writes is a borrow candidate, never a getter.
+	Writes bool   `json:"writes,omitempty"`
+	Line   int    `json:"line"`
+	File   string `json:"file"`
 }
 
 type Import struct {
@@ -44,7 +48,7 @@ type Report struct {
 	Imports     []Import `json:"imports"`
 	Rows        []Func   `json:"rows"`         // exported crossing functions, source order
 	Getters     []Func   `json:"getters"`      // exported non-crossing, 0 args or 1 address
-	OtherExport []Func   `json:"other_export"` // exported non-crossing with other params (not rows)
+	OtherExport []Func   `json:"other_export"` // exported non-crossing, not getters: borrow candidates
 	HasRender   bool     `json:"has_render"`
 	RenderExt   []string `json:"render_external,omitempty"`
 	InitExt     []string `json:"init_external,omitempty"`
@@ -120,6 +124,7 @@ func Analyze(files map[string]string) (*Report, error) {
 	methodNames := map[string][]string{}
 	var order []string
 	var pkgInits []ast.Node
+	pkgVars := map[string]bool{}
 	for _, fn := range sortedKeys(parsed) {
 		f := parsed[fn]
 		if r.Package == "" {
@@ -154,17 +159,35 @@ func Analyze(files map[string]string) (*Report, error) {
 			case *ast.GenDecl:
 				if d.Tok == token.VAR {
 					pkgInits = append(pkgInits, d) // package-level initialisers run at deploy time
+					for _, sp := range d.Specs {
+						for _, n := range sp.(*ast.ValueSpec).Names {
+							pkgVars[n.Name] = true
+						}
+					}
 				}
 			}
 		}
 	}
 	// direct external refs and local edges per function
+	writes := map[string]bool{}
 	direct := map[string]map[string]bool{}
 	edges := map[string]map[string]bool{}
 	scan := func(key string, n ast.Node) {
 		direct[key], edges[key] = map[string]bool{}, map[string]bool{}
 		ast.Inspect(n, func(x ast.Node) bool {
 			switch x := x.(type) {
+			case *ast.AssignStmt:
+				if x.Tok != token.DEFINE {
+					for _, l := range x.Lhs {
+						if pkgVars[rootIdent(l)] {
+							writes[key] = true
+						}
+					}
+				}
+			case *ast.IncDecStmt:
+				if pkgVars[rootIdent(x.X)] {
+					writes[key] = true
+				}
 			case *ast.SelectorExpr:
 				if id, ok := x.X.(*ast.Ident); ok {
 					if p, ok := realmAlias[id.Name]; ok {
@@ -179,6 +202,12 @@ func Analyze(files map[string]string) (*Report, error) {
 					if _, ok := funcs[id.Name]; ok {
 						edges[key][id.Name] = true
 					}
+					if id.Name == "delete" && len(x.Args) > 0 && pkgVars[rootIdent(x.Args[0])] {
+						writes[key] = true
+					}
+				}
+				if sel, ok := x.Fun.(*ast.SelectorExpr); ok && pkgVars[rootIdent(sel.X)] && mutator(sel.Sel.Name) {
+					writes[key] = true
 				}
 			case *ast.Ident: // function values passed around
 				if _, ok := funcs[x.Name]; ok && x.Name != key {
@@ -215,6 +244,26 @@ func Analyze(files map[string]string) (*Report, error) {
 		walk(start)
 		return sortedKeys(ext)
 	}
+	reachWrites := func(start string) bool {
+		seen := map[string]bool{}
+		var walk func(string) bool
+		walk = func(k string) bool {
+			if seen[k] {
+				return false
+			}
+			seen[k] = true
+			if writes[k] {
+				return true
+			}
+			for e := range edges[k] {
+				if walk(e) {
+					return true
+				}
+			}
+			return false
+		}
+		return walk(start)
+	}
 	for _, k := range order {
 		n := funcs[k]
 		d := n.decl
@@ -226,7 +275,7 @@ func Analyze(files map[string]string) (*Report, error) {
 			continue
 		}
 		f := Func{Name: d.Name.Name, Params: params(fset, d.Type.Params), External: reach(k),
-			Line: fset.Position(d.Pos()).Line, File: n.file}
+			Writes: reachWrites(k), Line: fset.Position(d.Pos()).Line, File: n.file}
 		for _, p := range params(fset, d.Type.Results) {
 			f.Results = append(f.Results, p.Type)
 		}
@@ -238,7 +287,7 @@ func Analyze(files map[string]string) (*Report, error) {
 			r.RenderExt = f.External
 		case crossing:
 			r.Rows = append(r.Rows, f)
-		case len(f.Results) > 0 && (len(f.Params) == 0 || (len(f.Params) == 1 && f.Params[0].Type == "address")):
+		case !f.Writes && len(f.Results) > 0 && (len(f.Params) == 0 || (len(f.Params) == 1 && f.Params[0].Type == "address")):
 			r.Getters = append(r.Getters, f)
 		default:
 			r.OtherExport = append(r.OtherExport, f)
@@ -251,6 +300,37 @@ func Analyze(files map[string]string) (*Report, error) {
 	}
 	sort.Slice(r.Getters, func(i, j int) bool { return r.Getters[i].Name < r.Getters[j].Name })
 	return r, nil
+}
+
+// rootIdent returns the leftmost identifier of x, x.f, x[i], *x, (x).
+func rootIdent(e ast.Expr) string {
+	for {
+		switch t := e.(type) {
+		case *ast.Ident:
+			return t.Name
+		case *ast.SelectorExpr:
+			e = t.X
+		case *ast.IndexExpr:
+			e = t.X
+		case *ast.StarExpr:
+			e = t.X
+		case *ast.ParenExpr:
+			e = t.X
+		default:
+			return ""
+		}
+	}
+}
+
+// mutator: method names that change their receiver in common gno containers
+// (avl trees, lists, sets, counters). Over-approximation by design.
+func mutator(name string) bool {
+	for _, p := range []string{"Set", "Delete", "Remove", "Append", "Push", "Pop", "Insert", "Add", "Inc", "Dec", "Put", "Update", "Clear", "Reset", "Store", "Mint", "Burn", "Transfer"} {
+		if strings.HasPrefix(name, p) {
+			return true
+		}
+	}
+	return false
 }
 
 func recvName(e ast.Expr) string {

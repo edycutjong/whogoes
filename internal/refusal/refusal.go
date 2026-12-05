@@ -42,6 +42,9 @@ type Site struct {
 	Line    int    `json:"line"`
 	Message string `json:"message"`          // constant text ("" when dynamic)
 	Prefix  bool   `json:"prefix,omitempty"` // Message is only the constant prefix
+	// Dynamic: the message has no constant text at all (panic(x)); such a
+	// site can never be matched by text, only by its panic frame.
+	Dynamic bool   `json:"dynamic,omitempty"`
 	Kind    string `json:"kind"`
 	Why     string `json:"why"`
 }
@@ -81,7 +84,8 @@ func Sites(files map[string]string) ([]Site, error) {
 				continue
 			}
 			w := &walker{fset: fset, consts: consts, pkgs: aliases, fn: fd, file: name,
-				realmVars: map[string]bool{}, callerVals: map[string]bool{}, addrParams: map[string]bool{}, flags: map[string]bool{}}
+				realmVars: map[string]bool{}, callerVals: map[string]bool{}, addrParams: map[string]bool{}, flags: map[string]bool{},
+				txArgs: map[string]bool{}}
 			w.params(fd.Type.Params)
 			w.collectLocals(fd.Body)
 			w.walk(fd.Body, nil)
@@ -132,6 +136,7 @@ type walker struct {
 	realmVars  map[string]bool // parameters of type realm
 	callerVals map[string]bool // locals holding a caller value or its address/path
 	addrParams map[string]bool // address parameters (origin unknown)
+	txArgs     map[string]bool // parameters of a crossing function: chosen by whoever sends the tx
 	flags      map[string]bool // comma-ok results of a caller-keyed lookup
 	sites      []Site
 }
@@ -140,7 +145,13 @@ func (w *walker) params(fl *ast.FieldList) {
 	if fl == nil {
 		return
 	}
-	for _, f := range fl.List {
+	crossing := len(fl.List) > 0 && analyze.IsRealmType(fl.List[0].Type)
+	for i, f := range fl.List {
+		if crossing && i > 0 {
+			for _, n := range f.Names {
+				w.txArgs[n.Name] = true
+			}
+		}
 		for _, n := range f.Names {
 			if analyze.IsRealmType(f.Type) {
 				w.realmVars[n.Name] = true
@@ -262,6 +273,11 @@ func (w *walker) leafKind(e ast.Expr) (string, string) {
 		switch x.Op {
 		case token.EQL, token.NEQ:
 			if w.isCaller(x.X) || w.isCaller(x.Y) {
+				// A crossing function's own parameters are chosen by the
+				// sender, so caller == arg is not a guard on who may act.
+				if w.isTxArg(x.X) || w.isTxArg(x.Y) {
+					return Unclassified, "caller compared with a transaction argument"
+				}
 				return Identity, "caller compared"
 			}
 			if w.mentionsCaller(x.X) || w.mentionsCaller(x.Y) {
@@ -314,6 +330,11 @@ func (w *walker) leafKind(e ast.Expr) (string, string) {
 func isIndexByCaller(w *walker, e ast.Expr) bool {
 	ix, ok := unparen(e).(*ast.IndexExpr)
 	return ok && w.isCaller(ix.Index)
+}
+
+func (w *walker) isTxArg(e ast.Expr) bool {
+	id, ok := unparen(e).(*ast.Ident)
+	return ok && w.txArgs[id.Name]
 }
 
 func (w *walker) isAddrParam(e ast.Expr) bool {
@@ -371,9 +392,12 @@ func (w *walker) walk(n ast.Node, cond []ast.Expr) {
 			if s.Init != nil {
 				w.walk(s.Init, cond)
 			}
-			w.walk(s.Body, []ast.Expr{s.Cond})
+			// Every enclosing condition decides whether the panic is reached:
+			// identity only if all of them are caller predicates.
+			inner := append(append([]ast.Expr{}, cond...), s.Cond)
+			w.walk(s.Body, inner)
 			if s.Else != nil {
-				w.walk(s.Else, []ast.Expr{s.Cond})
+				w.walk(s.Else, inner)
 			}
 			return false
 		case *ast.SwitchStmt:
@@ -401,7 +425,7 @@ func (w *walker) walk(n ast.Node, cond []ast.Expr) {
 					}
 				}
 				for _, st := range cc.Body {
-					w.walk(st, cs)
+					w.walk(st, append(append([]ast.Expr{}, cond...), cs...))
 				}
 			}
 			return false
@@ -409,6 +433,7 @@ func (w *walker) walk(n ast.Node, cond []ast.Expr) {
 			if id, ok := s.Fun.(*ast.Ident); ok && id.Name == "panic" && len(s.Args) == 1 {
 				site := Site{Func: w.fn.Name.Name, File: w.file, Line: w.fset.Position(s.Pos()).Line}
 				site.Message, site.Prefix = w.message(s.Args[0])
+				site.Dynamic = site.Message == "" && !isEmptyLit(s.Args[0])
 				if len(cond) == 0 {
 					site.Kind, site.Why = Unclassified, "unconditional panic"
 				} else {
@@ -419,6 +444,11 @@ func (w *walker) walk(n ast.Node, cond []ast.Expr) {
 		}
 		return true
 	})
+}
+
+func isEmptyLit(e ast.Expr) bool {
+	bl, ok := unparen(e).(*ast.BasicLit)
+	return ok && bl.Kind == token.STRING && (bl.Value == `""` || bl.Value == "``")
 }
 
 // message returns the panic's constant text, or its constant prefix.

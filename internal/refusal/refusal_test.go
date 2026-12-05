@@ -83,6 +83,20 @@ func TestMoreShapes(t *testing.T) {
 		panic("no")
 	}
 }`, Identity},
+		{"nested: precondition outside identity", `func F(cur realm, n int64) {
+	caller := cur.Previous().Address()
+	if balances[caller] < n {
+		if caller != admin { panic("x") }
+	}
+}`, Unclassified},
+		{"nested: identity inside identity", `func F(cur realm) {
+	p := cur.Previous()
+	if p.IsUserCall() {
+		if p.Address() != admin { panic("x") }
+	}
+}`, Identity},
+		{"caller vs tx argument", `func F(cur realm, to address) { if cur.Previous().Address() == to { panic("cannot send to self") } }`, Unclassified},
+		{"guard helper param is not a tx argument", `func must(want address, rlm realm) { if rlm.Previous().Address() != want { panic("no") } }`, Identity},
 		{"helper with realm param", `func onlyAdmin(rlm realm) { if rlm.Previous().Address() != admin { panic("no") } }`, Identity},
 	}
 	for _, c := range cases {
@@ -99,14 +113,18 @@ func A(x string) { if x == "" { panic("not owner: " + x) } }
 func B(x string) { if x == "" { panic(errNo) } }
 func C(x string) { if x == "" { panic(ufmt.Sprintf("bad %s", x)) } }
 func D(x string) { if x == "" { panic(x) } }
+func G(x string) { if x == "" { panic("") } }
 func E(x string) { if x == "" { panic("a" + "b") } }
 `)
 	want := []struct {
 		msg    string
 		prefix bool
-	}{{"not owner: ", true}, {"whogoes: refused", false}, {"bad ", true}, {"", false}, {"ab", false}}
+	}{{"not owner: ", true}, {"whogoes: refused", false}, {"bad ", true}, {"", false}, {"", false}, {"ab", false}}
 	if len(s) != len(want) {
 		t.Fatalf("got %d sites", len(s))
+	}
+	if !s[3].Dynamic || s[4].Dynamic || s[0].Dynamic {
+		t.Errorf("dynamic flags: D=%v G=%v A=%v", s[3].Dynamic, s[4].Dynamic, s[0].Dynamic)
 	}
 	for i, w := range want {
 		if s[i].Message != w.msg || s[i].Prefix != w.prefix {

@@ -89,13 +89,51 @@ func repoRoot() string {
 	return ""
 }
 
-func inside(path, root string) bool {
-	if root == "" {
+// inRepo reports whether path (existing or not) lies inside a checkout of this
+// module: it walks up from the path itself, resolving symlinks on the deepest
+// existing ancestor, so the answer does not depend on the working directory.
+func inRepo(path string) bool {
+	a, err := filepath.Abs(path)
+	if err != nil {
+		return true // fail closed
+	}
+	d := a
+	for {
+		if _, err := os.Stat(d); err == nil {
+			if r, err := filepath.EvalSymlinks(d); err == nil {
+				a = filepath.Join(r, strings.TrimPrefix(a, d))
+			}
+			break
+		}
+		if filepath.Dir(d) == d {
+			break
+		}
+		d = filepath.Dir(d)
+	}
+	for d := a; ; d = filepath.Dir(d) {
+		if b, err := os.ReadFile(filepath.Join(d, "go.mod")); err == nil &&
+			strings.Contains(string(b), "module github.com/edycutjong/whogoes") {
+			return true
+		}
+		if filepath.Dir(d) == d {
+			return false
+		}
+	}
+}
+
+// a14Cleared reports whether target is listed in evidence/a14-cleared.txt (the
+// only third-party realms that may run under the public repo or on Onyx).
+func a14Cleared(root, target string) bool {
+	b, err := os.ReadFile(filepath.Join(root, "evidence", "a14-cleared.txt"))
+	if err != nil {
 		return false
 	}
-	a, _ := filepath.Abs(path)
-	rel, err := filepath.Rel(root, a)
-	return err == nil && !strings.HasPrefix(rel, "..")
+	for _, l := range strings.Split(string(b), "\n") {
+		if strings.TrimSpace(l) == target {
+			return true
+		}
+	}
+	return false
 }
 
 type CloneRecord struct {
@@ -160,8 +198,11 @@ func cmdClone(args []string) error {
 		}
 		*out = filepath.Join(root, "evidence", "runs", l.Name+"-"+*run)
 	}
+	if *public && (owned || root == "" || !a14Cleared(root, target)) {
+		return fmt.Errorf("--public is only for a third-party realm listed in evidence/a14-cleared.txt")
+	}
 	if !owned && !*public {
-		if inside(*out, root) {
+		if inRepo(*out) {
 			return fmt.Errorf("refusing to write a third-party run under the public repo (%s); use a kitchen dir", *out)
 		}
 		if l.Name == "onyx" {
@@ -367,7 +408,7 @@ func cmdParsecheck(args []string) error {
 	if err != nil || len(pos) == 0 || *save == "" {
 		usage()
 	}
-	if inside(*save, repoRoot()) {
+	if inRepo(*save) {
 		return fmt.Errorf("--save must be outside the public repo")
 	}
 	l, err := lane.ByName(*laneName)

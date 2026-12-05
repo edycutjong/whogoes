@@ -102,3 +102,38 @@ func TestParsesRepoGno(t *testing.T) {
 	}
 	t.Logf("parsed %d .gno files", n)
 }
+
+// A non-crossing exported function that writes package state is never a
+// getter (it would be read for the fingerprint and silently never probed).
+func TestMutatingGettersAreBorrowCandidates(t *testing.T) {
+	src := `package x
+
+var count int
+var owner address
+var names = map[string]bool{}
+
+func Count() int                 { return count }
+func Increment() int             { count++; return count }
+func SetOwner(a address) bool    { owner = a; return true }
+func Owner() address             { return owner }
+func Forget(k string)            { delete(names, k) }
+func Bump() int                  { return inc() }
+func inc() int                   { count += 1; return count }
+func IsOwner(a address) bool     { return a == owner }
+`
+	r, err := Analyze(map[string]string{"x.gno": src})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := names(r.Getters); got != "Count,IsOwner,Owner" {
+		t.Errorf("getters %s", got)
+	}
+	if got := names(r.OtherExport); got != "Increment,SetOwner,Forget,Bump" {
+		t.Errorf("borrow candidates %s", got)
+	}
+	for _, f := range r.OtherExport {
+		if !f.Writes {
+			t.Errorf("%s: writes=false", f.Name)
+		}
+	}
+}

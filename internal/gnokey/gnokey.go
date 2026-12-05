@@ -207,24 +207,26 @@ func (c *Client) Run(key lane.Key, file string, gasWanted int64) (Receipt, error
 var reStatus = regexp.MustCompile(`"status":"([a-z_]+)"`)
 
 // WaitLive polls vm/qpkgmeta_json until the package is live (Onyx parks new
-// code as inert until its oracle enables it). It returns the status seen and
-// the seconds waited. A node without qpkgmeta reports "no-qpkgmeta".
+// code as inert until its oracle enables it). Only status "live" counts: a
+// query error or a missing status is retried until the timeout, never read as
+// live. It returns the last status seen and the seconds waited.
 func (c *Client) WaitLive(pkgpath string, timeout time.Duration) (string, float64, error) {
 	t0 := time.Now()
 	for {
 		out, err := c.Query("vm/qpkgmeta_json", pkgpath)
-		status := "no-qpkgmeta"
+		status := "query-error"
 		if err == nil {
+			status = "no-status"
 			if m := reStatus.FindStringSubmatch(out); m != nil {
 				status = m[1]
 			}
 		}
 		waited := time.Since(t0).Seconds()
-		if status == "live" || status == "no-qpkgmeta" {
+		if status == "live" {
 			return status, waited, nil
 		}
 		if time.Since(t0) > timeout {
-			return status, waited, fmt.Errorf("%s not live after %.0fs (status %s)", pkgpath, waited, status)
+			return status, waited, fmt.Errorf("%s not live after %.0fs (last status %s)", pkgpath, waited, status)
 		}
 		time.Sleep(2 * time.Second)
 	}
