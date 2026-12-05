@@ -596,6 +596,7 @@ func rules() string {
 		"| ■ | **TURNED AWAY** (green) | the impostor's tx failed with a panic **attributed** to the clone (or a `p/` guard it calls) **and** the branch to that panic is decided by who the caller is |\n" +
 		"| □ | **BLOCKED** | refused for lacking something (balance, allowance, input) or for a reason the classifier cannot decide — never stamped |\n" +
 		"| ◇ | **OPEN — ANYONE** | a stranger got the owner's effect directly: no guard against strangers. Never red — the matrix cannot know intent |\n" +
+		"| ◇ | **OPEN — ANY REALM** | an exported function that writes realm state without crossing: a direct MsgCall cannot call it, but a stranger's own realm (the hop) wrote the state through it. Never red — the matrix cannot know intent |\n" +
 		"| ◐ | **LATENT** | a stranger's MsgRun script got in — local lane only (MsgRun is closed to strangers on onyx-1 and gnoland-1) |\n" +
 		"| ○ | **NOT REPRODUCIBLE** (grey) | anything else, with one named reason: external realm, baseline refused, no visible effect, effect differs, infra failure … |\n\n" +
 		"Never: a red from one run · a red without its two hashes · a green from an unattributed failure · a local-lane hash shown as an Onyx hash · a third-party red before its author was told.\n\n" +

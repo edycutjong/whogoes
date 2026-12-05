@@ -290,3 +290,14 @@ func TestRedRowMatchesRedCount(t *testing.T) {
 		}
 	}
 }
+
+// Every state the registry renders has a row on the rules page.
+func TestRulesNameEveryState(t *testing.T) {
+	r := rules()
+	for _, st := range []string{"red", "green", "blocked", "open", "open-realm", "latent", "grey"} {
+		w := strings.Split(word(st), " (")[0] // "LATENT (local lane)" is "LATENT" on the rules page
+		if !strings.Contains(r, "**"+w+"**") {
+			t.Errorf("rules page has no row for %s (%q)", st, word(st))
+		}
+	}
+}
