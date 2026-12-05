@@ -540,7 +540,7 @@ func (a *auditor) deploy(key lane.Key, role, path, forWhat string, files map[str
 	if a.l.Name != "local" {
 		// typecheck on gnodev first: a package that fails on Onyx is parked
 		// inert forever and its storage is still paid
-		tr, err := gnokey.New(lane.Local).AddPkg(key, dir, path, addpkgGas)
+		tr, err := gnokey.New(lane.Local).AddPkg(key, dir, path, sizedAddpkgGas(files))
 		a.scrub(&tr)
 		a.saveRaw("typecheck-local-"+role, tr)
 		if err != nil || !tr.OK {
@@ -548,7 +548,11 @@ func (a *auditor) deploy(key lane.Key, role, path, forWhat string, files map[str
 			return inv, fmt.Errorf("local typecheck of %s failed: %s", path, firstNonEmpty(tr.ErrorData, errString(err)))
 		}
 	}
-	r, err := a.c.AddPkg(key, dir, path, a.addpkgGasFor(role))
+	size := 0
+	for _, src := range files {
+		size += len(src)
+	}
+	r, err := a.c.AddPkg(key, dir, path, a.addpkgGasFor(role, size))
 	a.scrub(&r)
 	a.saveRaw(fmt.Sprintf("addpkg-%s", role), r)
 	inv.Hash, inv.Height, inv.GasUsed, inv.Storage = r.Hash, r.Height, r.GasUsed, r.StorageDelta
@@ -978,11 +982,26 @@ func mustRewrite(a *auditor) map[string]string { return a.rec.Rewrite.Files }
 
 const maxSharedExtra = 2
 
-// addpkgGasFor: on the local lane a flat 50M; with a plan, the largest
-// local addpkg of that role × 1.5 (a shared helper forwards every row: × 3).
-func (a *auditor) addpkgGasFor(role string) int64 {
+// sizedAddpkgGas: 50M covers every sample; a big package (the 56 KB registry
+// measured 79M) gets 50M + 1500 gas per source byte, capped at 500M.
+func sizedAddpkgGas(files map[string]string) int64 {
+	n := 0
+	for _, src := range files {
+		n += len(src)
+	}
+	return sizedGas(n)
+}
+
+func sizedGas(n int) int64 {
+	return min(max(addpkgGas, addpkgGas+int64(n)*1500), 500_000_000)
+}
+
+// addpkgGasFor: without a plan, sized to the source (sizedGas); with a plan,
+// the largest local addpkg of that role × 1.5 (a shared helper forwards every
+// row: × 3), never above the sized ceiling.
+func (a *auditor) addpkgGasFor(role string, size int) int64 {
 	if a.plan == nil {
-		return addpkgGas
+		return sizedGas(size)
 	}
 	var max int64
 	for _, inv := range a.plan.Inventory {
@@ -991,13 +1010,13 @@ func (a *auditor) addpkgGasFor(role string) int64 {
 		}
 	}
 	if max == 0 {
-		return addpkgGas
+		return sizedGas(size)
 	}
 	g := max * 3 / 2
 	if role != "clone" {
 		g = max * 3
 	}
-	return min(g, addpkgGas)
+	return min(g, sizedGas(size))
 }
 
 func (a *auditor) gasFor(fn, persona string) int64 {
@@ -1161,7 +1180,7 @@ type Budget struct {
 // holds less than 1.5× its share.
 func (a *auditor) budget() ([]Budget, error) {
 	est := map[string]int64{}
-	cost := func(inv Inv) int64 { return inv.Storage*100 + (a.addpkgGasFor(inv.Role)+999)/1000 }
+	cost := func(inv Inv) int64 { return inv.Storage*100 + (a.addpkgGasFor(inv.Role, int(inv.Storage))+999)/1000 }
 	// would this local inventory item be deployed by the planner? Cells the
 	// local lane saw refused ride the shared clone; P2 sends nothing where
 	// MsgRun is closed.
@@ -1227,7 +1246,7 @@ func (a *auditor) budget() ([]Budget, error) {
 		out = append(out, b)
 	}
 	if len(short) > 0 && a.l.Name != "local" {
-		return out, fmt.Errorf("planner refuses to broadcast: %s (fund from wgt-deployer, or HUMAN-TODO: another faucet drip)", strings.Join(short, "; "))
+		return out, fmt.Errorf("planner refuses to broadcast: %s (fund from wgt-deployer, or ask the faucet for another drip)", strings.Join(short, "; "))
 	}
 	return out, nil
 }
@@ -1255,7 +1274,7 @@ func (a *auditor) preflightRow() string {
 	var clone int64
 	for _, inv := range a.plan.Inventory {
 		if inv.Role == "clone" {
-			clone = max(clone, inv.Storage*100+(a.addpkgGasFor("clone")+999)/1000)
+			clone = max(clone, inv.Storage*100+(a.addpkgGasFor("clone", int(inv.Storage))+999)/1000)
 		}
 	}
 	bal, err := a.c.Balance(lane.Owner.Address)

@@ -1,0 +1,9 @@
+height: 0
+data: # Ledger bridge
+
+admin: g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94
+
+fee: 3
+
+settled: 0
+

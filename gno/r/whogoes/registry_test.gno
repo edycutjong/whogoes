@@ -271,4 +271,8 @@ func TestReasonIsNotMarkdown(t *testing.T) {
 	if !strings.Contains(got, "`precondition: ![x](h://e) [y](h://e) \\| z`") || strings.Count(got, "|") != 1 {
 		t.Errorf("reason not contained: %q", got)
 	}
+	short := tableCell(tr.Cells[1])
+	if !strings.HasPrefix(short, "□ ") || strings.Count(short, "`") != 2 || strings.Count(short, "|") != strings.Count(short, "\\|") {
+		t.Errorf("table cell not contained: %q", short)
+	}
 }

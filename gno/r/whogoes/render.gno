@@ -1,6 +1,7 @@
 package whogoes
 
 import (
+	"chain/runtime"
 	"net/url"
 	"strconv"
 	"strings"
@@ -13,6 +14,9 @@ const maxCards = 3
 const tagline = "Ironclad reads the code; Who Goes There calls it."
 
 var personaNames = [5]string{"owner, direct", "stranger, direct", "stranger via hop realm", "owner, lured through a hostile realm", "stranger via MsgRun"}
+
+// colNames are the matrix table's short headers (full names on the row page).
+var colNames = [5]string{"owner", "stranger", "via hop realm", "owner, lured", "via MsgRun"}
 
 // Render serves the gate ledger: "" home · a/<id> · a/<id>/f/<func> ·
 // community · rules · guards.
@@ -91,7 +95,7 @@ func cellCols(a *Audit) []int {
 }
 
 func hashLink(lane, h string) string {
-	short := h[:10] + "…"
+	short := h[:8] + "…"
 	if lane == "onyx-1" || lane == "gnoland-1" {
 		return "[`" + short + "`](https://gnoscan.io/transactions/details?txhash=" + url.QueryEscape(h) + "&chainId=" + lane + ")"
 	}
@@ -132,6 +136,28 @@ func cellText(a *Audit, c Cell) string {
 		s += hashLink(a.Lane, h)
 	}
 	return s
+}
+
+// tableCell is the matrix table's short form: glyph + verdict (+ the grey or
+// blocked reason, clipped); the tx hashes live on the row page, which keeps the
+// table on one line per row on desktop.
+func tableCell(c Cell) string {
+	s := ""
+	if g := glyph(c.State); g != "" {
+		s = g + " "
+	}
+	w := word(c.State)
+	switch c.State {
+	case "red":
+		w = "**LET IN ×2**"
+	case "latent":
+		w = "LATENT ×2"
+	case "ok":
+		w = "baseline ×2"
+	case "grey", "blocked":
+		w += " `" + strings.ReplaceAll(trunc(c.Reason, 24), "|", "\\|") + "`"
+	}
+	return s + w
 }
 
 // bucket sorts a row into one verdict group, loudest first.
@@ -241,7 +267,7 @@ func laneNote(a *Audit) string {
 func auditPage(ids string) string {
 	a := auditByStr(ids)
 	if a == nil {
-		return "# Who goes there?\n\nNo audit " + ids + ". [Back to the gate](" + base() + ")\n"
+		return "# Who goes there?\n\nNo such audit. [Back to the gate](" + base() + ")\n"
 	}
 	var b strings.Builder
 	b.WriteString("# Who goes there? · " + shortName(a.Target) + "\n\n`" + a.Target + "`\n\n")
@@ -252,7 +278,7 @@ func auditPage(ids string) string {
 	b.WriteString(laneNote(a))
 	b.WriteString("> " + verdict(a) + "\n\n")
 	b.WriteString("![function × persona matrix](" + dataURI(overview(a)) + ")\n\n")
-	b.WriteString("*▲ let in · ■ turned away · □ blocked · ◇ open · ◐ latent · ○ not reproducible in sandbox — every cell links its tx hashes below*\n\n")
+	b.WriteString("*▲ let in · ■ turned away · □ blocked · ◇ open · ◐ latent · ○ not reproducible in sandbox — every tx hash is on the function's row page (click its name)*\n\n")
 	if a.Curated {
 		cards, reds := 0, 0
 		for _, r := range a.Rows {
@@ -269,10 +295,18 @@ func auditPage(ids string) string {
 			b.WriteString("*" + strconv.Itoa(reds-cards) + " more let-in rows: each has its ledger card on its row page (links in the table).*\n\n")
 		}
 	}
-	cols := cellCols(a)
+	// the owner's baseline column lives on each row page: the table keeps the
+	// impostors only, so the function names stay on one line on desktop
+	var cols []int
+	for _, ci := range cellCols(a) {
+		if ci != 0 {
+			cols = append(cols, ci)
+		}
+	}
+	b.WriteString("*Each impostor is compared with the owner's own call (the baseline, two tx hashes on every row page).*\n\n")
 	b.WriteString("| Function |")
 	for _, ci := range cols {
-		b.WriteString(" " + personaNames[ci] + " |")
+		b.WriteString(" " + colNames[ci] + " |")
 	}
 	b.WriteString("\n|---|")
 	for range cols {
@@ -280,9 +314,9 @@ func auditPage(ids string) string {
 	}
 	b.WriteString("\n")
 	for _, r := range a.Rows {
-		b.WriteString("| [" + r.Func + "](" + link("a/"+ids+"/f/"+r.Func) + ") |")
+		b.WriteString("| [`" + r.Func + "`](" + link("a/"+ids+"/f/"+r.Func) + ") |") // a code span never breaks mid-name
 		for _, ci := range cols {
-			b.WriteString(" " + cellText(a, r.Cells[ci]) + " |")
+			b.WriteString(" " + tableCell(r.Cells[ci]) + " |")
 		}
 		b.WriteString("\n")
 	}
@@ -343,7 +377,7 @@ func fixSection(b *strings.Builder, a *Audit, ids string) {
 func rowPage(ids, fn string) string {
 	a := auditByStr(ids)
 	if a == nil {
-		return "No audit " + ids + "."
+		return "No such audit. [Back to the gate](" + base() + ")\n"
 	}
 	var r *Row
 	for _, x := range a.Rows {
@@ -352,7 +386,7 @@ func rowPage(ids, fn string) string {
 		}
 	}
 	if r == nil {
-		return "No function " + fn + " in audit " + ids + "."
+		return "No such function in this audit. [Back to the gate](" + base() + ")\n"
 	}
 	var b strings.Builder
 	b.WriteString("# " + r.Func + " · who goes there?\n\n`" + r.Sig + "` in `" + a.Target + "` · [audit " + ids + "](" + link("a/"+ids) + ")\n\n")
@@ -428,7 +462,7 @@ func featured() (*Audit, *Row) {
 func home() string {
 	var b strings.Builder
 	b.WriteString("# Who goes there?\n\n*" + tagline + "*\n\n")
-	b.WriteString("Every exported function of a realm, called on a sandbox clone by five impostors — a stranger, a stranger through a hop realm, the owner lured through a hostile realm, a stranger's MsgRun script — against the owner's own call. A cell is red only when the impostor reproduced the owner's effect on two fresh clones, with both tx hashes.\n\n")
+	b.WriteString("Every exported function of a realm, called on sandbox clones — never on the original — by impostors: a stranger, a stranger through a hop realm, the owner lured through a hostile realm (and, on the local lane, a stranger's MsgRun script), each compared with the owner's own call. A cell is red only when the impostor reproduced the owner's effect on two fresh clones, with both tx hashes.\n\n")
 	a, r := featured()
 	if a != nil {
 		ids := strconv.FormatUint(a.ID, 10)
@@ -458,7 +492,7 @@ func home() string {
 		b.WriteString("## The free pint\n\n")
 		b.WriteString("`owner → " + shortName(demo.Lure) + ".ClaimPint → " + shortName(demo.Token) + ".SetAdmin(attacker)`\n\n")
 		b.WriteString("| | admin |\n|---|---|\n| before the signature | `" + string(demo.AdminBefore) + "` |\n| after (height " + strconv.FormatInt(demo.Height, 10) + ") | `" + string(demo.AdminAfter) + "` |\n\n")
-		b.WriteString("The owner signed one tx on a stranger's tavern page — " + hashLink(laneOf(), demo.Hash) + " — and lost admin. ")
+		b.WriteString("The owner signed one tx on a stranger's tavern page — " + hashLink(runtime.ChainID(), demo.Hash) + " — and lost admin. ")
 		b.WriteString("Snapshot recorded by the curator at height " + strconv.FormatInt(demo.FiledAt, 10) + ", so it survives any later reset of the token. ")
 		b.WriteString("Live state: [the token](/" + strings.TrimPrefix(demo.Token, "gno.land/") + ") · [the Crooked Latch](/" + strings.TrimPrefix(demo.Lure, "gno.land/") + ")\n\n")
 		b.WriteString("```\ngnokey maketx call \\\n  -pkgpath " + demo.Lure + " \\\n  -func ClaimPint … <the token admin's key>\n```\n\n")
@@ -503,16 +537,6 @@ func shortName(p string) string {
 	return p[strings.LastIndex(p, "/")+1:]
 }
 
-func laneOf() string {
-	if demo == nil {
-		return ""
-	}
-	if a := get(Latest(demo.Token)); a != nil {
-		return a.Lane
-	}
-	return ""
-}
-
 func community() string {
 	var b strings.Builder
 	b.WriteString("# Community filings\n\n> Filed by any address (signer verified by the chain) — **results not reproduced by the curator**. Same shapes, words and hashes, no stamps.\n\n")
@@ -545,7 +569,8 @@ func rules() string {
 		"| ◐ | **LATENT** | a stranger's MsgRun script got in — local lane only (MsgRun is closed to strangers on onyx-1 and gnoland-1) |\n" +
 		"| ○ | **NOT REPRODUCIBLE** (grey) | anything else, with one named reason: external realm, baseline refused, no visible effect, effect differs, infra failure … |\n\n" +
 		"Never: a red from one run · a red without its two hashes · a green from an unattributed failure · a local-lane hash shown as an Onyx hash · a third-party red before its author was told.\n\n" +
-		"Fix lines are conditional: core realms use `OriginCaller` on purpose. The matrix proves reachability, not intent.\n\n[Back to the gate](" + base() + ")\n"
+		"Fix lines are conditional: core realms use `OriginCaller` on purpose. The matrix proves reachability, not intent.\n\n" +
+		"Anyone may file an audit. Only the curator's filings are stamped and listed on the home page; a community filing is shown muted under a banner, because the registry cannot verify a tx hash on chain and never vouches for a stranger's red.\n\n[Back to the gate](" + base() + ")\n"
 }
 
 func guards() string {

@@ -82,8 +82,8 @@ func parseP(payload string, chainID string, check bool) *Audit {
 	if a.Lane != chainID {
 		fail(1, "lane "+a.Lane+" is not this chain ("+chainID+")")
 	}
-	if len(a.Commit) < 7 || len(a.Commit) > 40 || !isHex(a.Commit) {
-		fail(1, "commit must be 7-40 hex chars")
+	if len(a.Commit) < 9 || len(a.Commit) > 40 || !isHex(a.Commit) {
+		fail(1, "commit must be 9-40 hex chars")
 	}
 	if len(a.Run) == 0 || len(a.Run) > 16 || !isWord(a.Run) {
 		fail(1, "run id must be 1-16 [a-z0-9]")
@@ -217,7 +217,7 @@ func cell(n int, f []string, row *Row, lane string, check bool) {
 	if len(c.Hashes) > 0 && c.Lane != lane {
 		fail(n, "cell lane must equal the audit lane")
 	}
-	if c.Refuser != "" && (len(c.Refuser) > 160 || !isPathChars(c.Refuser)) {
+	if c.Refuser != "" && (len(c.Refuser) > 160 || !isRefuser(c.Refuser)) {
 		fail(n, "refuser must be a package.Function name")
 	}
 	p, k := f[1], len(c.Hashes)
@@ -249,8 +249,8 @@ func cell(n int, f []string, row *Row, lane string, check bool) {
 		if lane != "dev" {
 			fail(n, "latent cells are local-lane only (MsgRun is closed to strangers on public chains)")
 		}
-		if c.Class != "" && (c.Class != "run-admitted" || c.Fix != fixes["run-admitted"]) {
-			fail(n, "latent class must be run-admitted with its canonical fix")
+		if (c.Class == "" && c.Fix != "") || (c.Class != "" && (c.Class != "run-admitted" || c.Fix != fixes["run-admitted"])) {
+			fail(n, "latent class must be empty (no fix) or run-admitted with its canonical fix")
 		}
 	case "green":
 		if p == "P5" || k < 1 || k > 2 || c.Refuser == "" || c.Reason == "" {
@@ -404,6 +404,16 @@ func isRealmPath(s string) bool {
 func isPathChars(s string) bool {
 	for _, r := range s {
 		if !(r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '/' || r == '.' || r == '_' || r == '-') {
+			return false
+		}
+	}
+	return s != ""
+}
+
+// isRefuser admits package paths plus a method or closure frame: (*T).M, F.func1.
+func isRefuser(s string) bool {
+	for _, r := range s {
+		if !(r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '/' || r == '.' || r == '_' || r == '-' || r == '(' || r == ')' || r == '*') {
 			return false
 		}
 	}

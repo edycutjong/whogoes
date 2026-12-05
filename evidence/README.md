@@ -22,11 +22,12 @@ here claims an Onyx deploy. `scripts/onyx-p1a.sh` then `scripts/onyx-audit.sh` r
 
 ## P1c — registry, the free pint, real realms (local lane, 2026-12-05)
 Everything below was produced by one command from a clean gnodev chain at the Onyx commit:
-`scripts/registry-local.sh` (clean chain → deploy p/whogoes + 5 samples + the registry → audit → file → A14 audit → coverage → demo → stress).
-**Local-lane hashes, not Onyx.** The Onyx registry runs the same scripts with `--lane onyx` once the deploy keys are funded.
-- `runs/local-tpjwz0/` — the five sample audits (12/12 vs expected.tsv, 0 false red, 0 false green) and, per target, `payload.wgt1` (what was filed) + `filed-local.json`/`.txt` (the FileAudit receipt and the audit id).
-- `runs/local-tpjwz0/a14-oracle/` — the one non-sample realm audited publicly (A14: its local matrix has only turned-away and not-reproducible cells; listed in `a14-cleared.txt`). Source read from onyx-1 with vm/qfile only; every tx went to the local clone.
-- `runs/local-tpjwz0/coverage/` — the RecordCoverage tx; `coverage/coverage.txt` — A15 counts over 60 sampled live onyx-1 user realms (counts only, no realm path).
-- `runs/local-tpjwz0/stress/` — a 32-row, 57 KB synthetic audit filed by a non-curator key (lands on community/ only) and every page that re-reads it rendering under the 3B query gas cap.
-- `demo/local-20261205T024659Z/` — the free pint: admin before/after, the stranger's ClaimPint refused by the token ("unauthorized (origin)"), the owner's ClaimPint hijack, RecordDemo, and `h1-lt-h2.txt` (the audit was filed before the lure was signed).
-- `screens/local-20261205T024726Z/` — gnoweb screenshots of 11 pages at 1280 px and 390 px (@2x) + `report.json` (HTTP status, horizontal overflow, inline SVG count per page).
+`scripts/registry-local.sh` (clean chain → deploy p/whogoes + 5 samples + the registry → audit → file → A14 audit → self-audit → coverage → demo → stress).
+**Local-lane hashes, not Onyx.** The Onyx registry runs the same order with `scripts/registry-onyx.sh` once the deploy keys are funded.
+- `runs/local-tpjy3a/` — the five sample audits (12/12 vs expected.tsv, 0 false red, 0 false green) and, per target, `payload.wgt1` (what was filed) + `filed-local.json`/`.txt` (the FileAudit receipt and the audit id).
+- `runs/local-tpjy3a-a14/oracle/` — the one non-sample realm audited publicly (A14: its local matrix has only turned-away and not-reproducible cells; listed in `a14-cleared.txt`, and `wgt file` re-checks the run's cells before filing). Source read from onyx-1 with vm/qfile only; every tx went to the local clone.
+- `runs/local-tpjy3a-self/whogoes/` — the registry audited by its own tool on the local lane (not filed): 4 rows, every cell grey (`baseline-refused` or `no-visible-effect`). The audit cannot tell yet whether the registry's curator gates hold, and says so instead of guessing. Each registry clone used ≈ 84M gas, so this run is local only.
+- `runs/local-tpjy3a/coverage/` — the RecordCoverage tx; `coverage/coverage.txt` — A15 counts over 60 sampled live onyx-1 user realms (counts only, no realm path). Of the 17 matrices behind these counts, one (the oracle above) is public; the other 16 stay in the private scan log until their authors are told.
+- `runs/local-tpjy3a/stress/` — a 32-row, 57 KB synthetic audit filed by a non-curator key (lands on community/ only) and every page that re-reads it rendering under the 3B query gas cap.
+- `demo/local-20261205T031113Z/` — the free pint: admin before/after, the stranger's ClaimPint refused by the token ("unauthorized (origin)"), the owner's ClaimPint hijack, RecordDemo, and `h1-lt-h2.txt` (the audit was filed before the lure was signed).
+- `screens/local-20261205T031124Z/` — gnoweb screenshots of 11 pages at 1280 px and 390 px (@2x) + `report.json` (HTTP status, horizontal overflow, inline SVG count per page): 22/22 HTTP 200, 0 horizontal overflow, 0 broken images.

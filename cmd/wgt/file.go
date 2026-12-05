@@ -229,6 +229,26 @@ type FileRecord struct {
 	At       string          `json:"at"`
 }
 
+// withheldCells lists the attack cells that keep a third-party audit private.
+func withheldCells(rec *RunRecord) []string {
+	var bad []string
+	for _, row := range rec.Rows {
+		for _, p := range personaOrder {
+			if p == classify.P5 {
+				continue
+			}
+			c := row.Result.Cells[p]
+			switch {
+			case c.State == classify.Red, c.State == classify.Latent, c.State == classify.Open, c.State == classify.OpenRealm:
+				bad = append(bad, row.Result.Func+"/"+p+" "+c.State)
+			case c.State == classify.Grey && strings.HasPrefix(c.Reason, "effect-differs"):
+				bad = append(bad, row.Result.Func+"/"+p+" grey effect-differs")
+			}
+		}
+	}
+	return bad
+}
+
 var uintData = regexp.MustCompile(`\((\d+) uint64\)`)
 
 func cmdFile(args []string) error {
@@ -268,9 +288,16 @@ func cmdFile(args []string) error {
 			k = "third-party"
 		}
 	}
-	// Rule 5: a third-party realm's audit is filed only once A14 clears it.
-	if !lane.Owned(rec.Target) && !a14Cleared(repoRoot(), rec.Target) && !*only {
-		return fmt.Errorf("%s is not ours and not in evidence/a14-cleared.txt: refusing to publish (rule 5)", rec.Target)
+	// Rule 5: a third-party realm's audit is filed only once A14 clears it, and
+	// only while this run is still all-clear (no red, latent, open, open-realm or
+	// effect-differs cell): the list names a realm, the run must still earn it.
+	if !lane.Owned(rec.Target) && !*only {
+		if !a14Cleared(repoRoot(), rec.Target) {
+			return fmt.Errorf("%s is not ours and not in evidence/a14-cleared.txt: refusing to publish (rule 5)", rec.Target)
+		}
+		if bad := withheldCells(&rec); len(bad) > 0 {
+			return fmt.Errorf("%s: this run has %s; a third-party finding is published only after its author is told (rule 5)", rec.Target, strings.Join(bad, ", "))
+		}
 	}
 	payload, err := Encode(&rec, k, OnyxCommit)
 	if err != nil {

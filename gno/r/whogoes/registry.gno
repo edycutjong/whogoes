@@ -147,35 +147,32 @@ func RecordDemo(cur realm, payload string) {
 	demo.FiledAt = runtime.ChainHeight()
 }
 
-// RecordCoverage stores the A15 coverage counts (curator-only), from
-// scripts/coverage.sh: cov1|sampled|cloneable|decidable|fullygrey|withheld|<b64 top grey reasons>
+// RecordCoverage stores the A15 coverage counts (curator-only), from the local
+// scans of sampled onyx-1 realms:
+// cov1|sampled|cloneable|decidable|fullygrey|reds|opens|<b64 top grey reasons>
 func RecordCoverage(cur realm, payload string) {
 	if !curators.Has(string(cur.Previous().Address())) {
 		panic("refused: not a curator")
 	}
 	f := strings.Split(payload, "|")
-	if len(f) != 7 || f[0] != "cov1" {
-		panic("coverage payload must be cov1|sampled|cloneable|decidable|fullygrey|withheld|top")
+	if len(f) != 8 || f[0] != "cov1" {
+		panic("coverage payload must be cov1|sampled|cloneable|decidable|fullygrey|reds|opens|top")
 	}
-	n := make([]string, 5)
-	for i := 1; i <= 5; i++ {
+	n := make([]string, 6)
+	for i := 1; i <= 6; i++ {
 		v, err := strconv.Atoi(f[i])
 		if err != nil || v < 0 || v > 100000 {
 			panic("coverage counts must be non-negative integers")
 		}
 		n[i-1] = strconv.Itoa(v)
 	}
-	top := text(1, f[6], true)
-	coverage = "Of " + n[0] + " sampled live user realms on this chain's testnet: " + n[1] + " cloneable (single package, no r/ import) · " + n[2] +
-		" with ≥ 1 decidable row · " + n[3] + " fully grey"
+	top := text(1, f[7], true)
+	coverage = "Of " + n[0] + " sampled live onyx-1 user realms (scanned as clones on the local lane, never on the originals): " + n[1] +
+		" cloneable (single package, no r/ import) · " + n[2] + " with ≥ 1 decidable row · " + n[3] + " fully grey"
 	if top != "" {
 		coverage += " (" + top + ")"
 	}
-	if n[4] == "0" {
-		coverage += " · 0 reds found in their local-lane clones"
-	} else {
-		coverage += " · " + n[4] + " reds found in their local-lane clones, withheld until their authors are told"
-	}
+	coverage += " · " + n[4] + " let-in (red) cells · " + n[5] + " open cells — realm names withheld until their authors are told"
 }
 
 // Count is the number of filed audits (curated and community).

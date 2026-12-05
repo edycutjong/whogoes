@@ -1,0 +1,6 @@
+# lane=local chain=dev run=tpjy3a target=gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken — every hash in run.json is a local-lane hash
+# status=complete rows=3/3
+sample	function	P5_owner	P1_stranger	P3_hop	P4_lured	P2_local
+tabtoken	SetAdmin	ok	green	green	red	green
+tabtoken	Mint	ok	green	green	green	green
+tabtoken	Transfer	ok	blocked:precondition	blocked:precondition	blocked:precondition	blocked:precondition

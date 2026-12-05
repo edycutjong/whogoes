@@ -1,5 +1,0 @@
-step	key	msg	got	height	gas_used	tx_hash	panic	panic_frame
-addpkg-freepint	wgt-attacker	addpkg	ok	393	5273384	gias3Mc5Yd/ZLSNEPEHDvUWQWE1v0X16dohbc8l5ApM=		
-stranger-claims	wgt-stranger	call	fail	395	1488153	smR4diWZQzUYapj2iugsgUMtfmMP1TAlTBKVIVeWRls=	unauthorized (origin)	SetAdmin at gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken/tabtoken.gno:29
-owner-claims	wgt-owner	call	ok	397	2881584	Tvi/bsbtZdDbwnStbbsfsk5Gf1ClX9O+3Ix47rdP0Z4=		
-record-demo	wgt-deployer	call	ok	399	8955534	dMM5KXv9MUz3JH0n4gYiU8Uruo1x6B6XeRZgmusJrJ4=		

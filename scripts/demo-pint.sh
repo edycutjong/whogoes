@@ -22,13 +22,18 @@ tsv_init
 if [ "$LANE" = onyx ]; then
   bal=$(gnokey query "bank/balances/$ATK" -remote "$RPC" 2>&1 | sed -n 's/^data: "\(.*\)ugnot"$/\1/p')
   [ "${bal:-0}" -ge 3000000 ] || { echo "wgt-attacker needs >= 3 GNOT on onyx-1" >&2; exit 3; }
+  for k in "$OWN:wgt-owner" "$STR:wgt-stranger" "$DEP:wgt-deployer"; do
+    b=$(gnokey query "bank/balances/${k%%:*}" -remote "$RPC" 2>&1 | sed -n 's/^data: "\(.*\)ugnot"$/\1/p')
+    [ "${b:-0}" -ge 1000000 ] || { echo "${k#*:} needs >= 1 GNOT on onyx-1 (ClaimPint / RecordDemo fees)" >&2; exit 3; }
+  done
 fi
 status=$(gnokey query vm/qpkgmeta_json -data "$LURE" -remote "$RPC" 2>&1 | grep -o '"status":"[a-z_]*"' | head -1 | cut -d'"' -f4)
 if [ "$status" != live ]; then
   addpkg wgt-attacker "$ROOT/gno/demo/freepint" "$LURE"
-  for _ in $(seq 1 90); do
+  for _ in $(seq 1 150); do   # up to 300 s: Onyx parks a new package until it is live
     s=$(gnokey query vm/qpkgmeta_json -data "$LURE" -remote "$RPC" 2>&1 | grep -o '"status":"[a-z_]*"' | head -1 | cut -d'"' -f4)
     [ "$s" = live ] && break; sleep 2; done
+  [ "$s" = live ] || { echo "$LURE not live after 300 s (status: ${s:-none}): stopping before any claim" >&2; exit 3; }
 fi
 admin() { q vm/qeval "$TOKEN.Admin()"; }
 before=$(admin); echo "$before" > "$OUT/admin-before.txt"
