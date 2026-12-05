@@ -169,3 +169,15 @@ func TestRedNeedsTwoCandidates(t *testing.T) {
 		t.Fatalf("two candidates: %s", c.Token())
 	}
 }
+
+func TestRound2Reasons(t *testing.T) {
+	// an unjudgeable reproduction is infra, not a disagreement
+	if c := attack([]*Obs{ok(), {Infra: "clone-failed: not live"}}, Red); c.Reason != "clone-failed" {
+		t.Errorf("repro infra: %s", c.Token())
+	}
+	// the owner's own call crashing at a runtime error = baseline-refused
+	r := Classify(crossing([]*Obs{{Sent: true, Hash: "h", Infra: "runtime error in tok at tok.gno:9 (no panic(…) site)"}}, nil, nil, nil, nil, true))
+	if r.Cells[P5].Token() != "grey:baseline-refused" {
+		t.Errorf("baseline runtime error: %s", r.Cells[P5].Token())
+	}
+}

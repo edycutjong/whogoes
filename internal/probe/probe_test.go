@@ -105,3 +105,15 @@ func TestFixOriginTrustAliased(t *testing.T) {
 		t.Fatalf("aliased origin fix not applied:\n%s", s)
 	}
 }
+
+// "sort." must not count as a use of the alias "rt" (QA r2 M7).
+func TestFixAliasNotFooledBySubstring(t *testing.T) {
+	src := "package x\n\nimport (\n\trt \"chain/runtime/unsafe\"\n\t\"sort\"\n)\n\nvar admin = address(\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\")\n\nfunc S(cur realm, a address) {\n\tif rt.OriginCaller() != admin {\n\t\tpanic(\"no\")\n\t}\n\tsort.Strings(nil)\n}\n"
+	out, _, err := Fix(map[string]string{"x.gno": src}, "S", "origin-trust", "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug", "gno.land/p/g1z/whogoes")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(out["x.gno"], "chain/runtime/unsafe") || !strings.Contains(out["x.gno"], "\"sort\"") {
+		t.Fatalf("import handling wrong:\n%s", out["x.gno"])
+	}
+}

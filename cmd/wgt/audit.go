@@ -103,6 +103,7 @@ type RunRecord struct {
 	LaneDisagreements []string `json:"lane_disagreements,omitempty"`
 	Budget            []Budget `json:"budget,omitempty"`
 	Resumed           []string `json:"resumed_at,omitempty"`
+	RowsPlanned       int      `json:"rows_planned"`
 }
 
 type Repro struct {
@@ -221,6 +222,9 @@ func cmdAudit(args []string) error {
 		}
 	}
 	a.rec.RunSubmitters, a.rec.MsgRunOpen = a.msgRunOpen()
+	if _, err := os.Stat(filepath.Join(a.dir, "run.json")); err == nil && !*resume {
+		return fmt.Errorf("%s already holds a run.json: pass --resume to continue it, or a new --out/--run", a.dir)
+	}
 	if *resume {
 		if err := a.resume(); err != nil {
 			return fmt.Errorf("--resume: %w", err)
@@ -243,6 +247,8 @@ func cmdAudit(args []string) error {
 		}
 		a.rec.PlanFrom = a.plan.Lane + "-" + a.plan.Run
 		if a.rec.Budget, err = a.budget(); err != nil {
+			a.rec.Status, a.rec.Reason = "aborted", err.Error()
+			a.rec.Verdict = "ABORTED before any tx: " + err.Error()
 			a.write()
 			return err
 		}
@@ -390,6 +396,7 @@ func (a *auditor) audit(fix bool) error {
 			allCalls = append(allCalls, probe.Call{Func: p.f.Name, Crossing: p.crossing, Args: p.args})
 		}
 	}
+	rec.RowsPlanned = len(plan)
 	runOK := rec.MsgRunOpen && classify.LatentLane(a.l.Name) // P2 txs only where latent can be filed
 	done := map[string]bool{}
 	for _, r := range rec.Rows { // --resume: rows already finished
@@ -401,7 +408,7 @@ func (a *auditor) audit(fix bool) error {
 		}
 		if why := a.preflightRow(); why != "" {
 			rec.Status, rec.Reason = "aborted", why
-			rec.Verdict = verdict(rec.Rows)
+			rec.Verdict = fmt.Sprintf("ABORTED after %d/%d rows: ", len(rec.Rows), len(plan)) + verdict(rec.Rows)
 			return fmt.Errorf("%s: aborted before %s: %s (re-run with --resume)", a.target, p.f.Name, why)
 		}
 		row := classify.Row{Func: p.f.Name, Kind: p.kind, Reason: p.reason, Obs: map[string][]*classify.Obs{},
@@ -416,16 +423,14 @@ func (a *auditor) audit(fix bool) error {
 				o = a.cell(p.f, call, persona, attempt, dOwner)
 			}
 			row.Obs[persona] = append(row.Obs[persona], o)
-			if strings.HasPrefix(o.Infra, "clone-failed") || strings.Contains(o.Infra, "deploy failed") {
-				a.failStreak++
-			} else if o.Sent {
-				a.failStreak = 0
-			}
 			return o
 		}
 		switch p.kind {
 		case classify.KindCrossing:
 			b := cell(classify.P5, 1)
+			if strings.HasPrefix(b.Infra, "clone-failed") && len(rec.Txs) == 0 {
+				return a.greyAudit("clone-failed", b.Infra) // the clone itself never typechecked or went live
+			}
 			if b.OK && b.Changed && !b.Unstable && !b.Partial && b.Infra == "" {
 				dOwner = b.Diff
 				b2 := cell(classify.P5, 2)
@@ -433,7 +438,7 @@ func (a *auditor) audit(fix bool) error {
 				if b2.OK && b2.EqOwner && !b2.Unstable && b2.Infra == "" { // D_owner reproduced: go on
 					s = cell(classify.P1, 1)
 				}
-				if s.Sent && !s.OK {
+				if s.Sent && !s.OK && s.Attr != nil && s.Infra == "" && !s.Unstable && !s.Partial {
 					personas := []string{classify.P3, classify.P4}
 					if runOK {
 						personas = append(personas, classify.P2)
@@ -451,6 +456,11 @@ func (a *auditor) audit(fix bool) error {
 			if runOK {
 				cell(classify.P2, 1) // evidence only (the cell is skip)
 			}
+		}
+		if a.l.Name != "local" && a.failStreak >= 3 {
+			rec.Status, rec.Reason = "aborted", fmt.Sprintf("%d consecutive deploy failures during %s", a.failStreak, p.f.Name)
+			rec.Verdict = fmt.Sprintf("ABORTED after %d/%d rows: ", len(rec.Rows), len(plan)) + verdict(rec.Rows)
+			return fmt.Errorf("%s: aborted during %s: %s (fix the lane, then re-run with --resume)", a.target, p.f.Name, rec.Reason)
 		}
 		res := classify.Classify(row)
 		a.laneCheck(&res)
@@ -517,6 +527,7 @@ func (a *auditor) deploy(key lane.Key, role, path, forWhat string, files map[str
 		os.RemoveAll(dir) // identical to the first clone except the module line (sha kept)
 	}
 	if err != nil || !r.OK {
+		a.failStreak++
 		a.rec.Inventory = append(a.rec.Inventory, inv)
 		return inv, fmt.Errorf("addpkg %s: %s", path, firstNonEmpty(r.ErrorData, errString(err)))
 	}
@@ -527,6 +538,11 @@ func (a *auditor) deploy(key lane.Key, role, path, forWhat string, files map[str
 	_, waited, err := a.c.WaitLive(path, timeout)
 	inv.LiveS = waited
 	a.rec.Inventory = append(a.rec.Inventory, inv)
+	if err != nil {
+		a.failStreak++
+	} else {
+		a.failStreak = 0
+	}
 	return inv, err
 }
 
@@ -596,9 +612,10 @@ func (a *auditor) prepare(roles []string, calls []probe.Call, label string) *box
 			key = lane.Attacker
 		}
 		path := a.helperPath(b.n, role)
-		a.n-- // the helper shares the clone's number (its path is derived from it)
+		saved := a.n
+		a.n = b.n - 1 // the helper shares the clone's number (its path is derived from it)
 		_, err := a.deploy(key, role, path, label, probe.Helper(role, path, b.clone, calls))
-		a.n++
+		a.n = saved
 		if err != nil {
 			b.infra = role + " deploy failed: " + err.Error()
 			return b
@@ -840,6 +857,11 @@ func (a *auditor) write() error {
 	}
 	var b strings.Builder
 	fmt.Fprintf(&b, "# lane=%s chain=%s run=%s target=%s — every hash in run.json is a %s-lane hash\n", a.l.Name, a.l.ChainID, a.run, a.target, a.l.Name)
+	status := a.rec.Status
+	if status == "" {
+		status = "in-progress"
+	}
+	fmt.Fprintf(&b, "# status=%s rows=%d/%d%s\n", status, len(a.rec.Rows), a.rec.RowsPlanned, map[bool]string{true: " reason=" + a.rec.Reason, false: ""}[a.rec.Reason != ""])
 	b.WriteString("sample\tfunction\tP5_owner\tP1_stranger\tP3_hop\tP4_lured\tP2_" + a.l.Name + "\n")
 	for _, r := range a.rec.Rows {
 		fmt.Fprintf(&b, "%s\t%s", a.rep.Package, r.Result.Func)
@@ -958,7 +980,9 @@ func (a *auditor) gasFor(fn, persona string) int64 {
 		if t.GasUsed > any {
 			any = t.GasUsed
 		}
-		if t.Func == fn && t.Persona == persona && t.GasUsed > max {
+		// floor = the owner's successful call: a cell refused locally may
+		// succeed remotely and must not run out of gas doing so
+		if t.Func == fn && (t.Persona == persona || t.Persona == classify.P5 && t.OK) && t.GasUsed > max {
 			max = t.GasUsed
 		}
 	}
@@ -1044,7 +1068,7 @@ func (a *auditor) laneCheck(res *classify.Result) {
 		same := ok && lc.Token() == got.Token()
 		switch {
 		case !same:
-		case got.State == classify.Red || got.State == classify.Latent || got.State == classify.Open || got.State == classify.OpenRealm:
+		case got.State == classify.OK || got.State == classify.Red || got.State == classify.Latent || got.State == classify.Open || got.State == classify.OpenRealm:
 			same = fingerprint.Equal(lc.Effect, got.Effect)
 		case got.State == classify.Green || got.State == classify.Blocked:
 			same = refuserFunc(lc.Refuser) == refuserFunc(got.Refuser)
@@ -1057,7 +1081,21 @@ func (a *auditor) laneCheck(res *classify.Result) {
 		}
 		a.rec.LaneDisagreements = append(a.rec.LaneDisagreements,
 			fmt.Sprintf("%s %s: %s lane %s, local lane %s", res.Func, p, a.l.Name, got.Token(), lc.Token()))
-		res.Cells[p] = classify.Cell{State: classify.Grey, Reason: "repro-mismatch", Hashes: got.Hashes, Clones: got.Clones, Panic: got.Panic}
+		res.Cells[p] = classify.Cell{Lane: a.l.Name, State: classify.Grey, Reason: "repro-mismatch", Hashes: got.Hashes, Clones: got.Clones, Panic: got.Panic}
+	}
+	// the row's premise (owner baseline, stranger refused) disagreed across
+	// lanes: no attack cell on it may stand
+	if res.Cells[classify.P5].Reason == "repro-mismatch" || res.Cells[classify.P1].Reason == "repro-mismatch" {
+		for _, p := range []string{classify.P3, classify.P4, classify.P2} {
+			c := res.Cells[p]
+			if c.State == classify.Grey && c.Reason == "msgrun-closed" {
+				continue
+			}
+			if !(c.State == classify.Grey && c.Reason == "repro-mismatch") {
+				res.Cells[p] = classify.Cell{Lane: a.l.Name, State: classify.Grey, Reason: "repro-mismatch", Hashes: c.Hashes, Clones: c.Clones, Panic: c.Panic}
+			}
+		}
+		res.OwnerOnly, res.Class, res.Fix = false, "", ""
 	}
 	res.RedSet = nil
 	for _, p := range []string{classify.P3, classify.P4} {
@@ -1099,10 +1137,17 @@ func (a *auditor) budget() ([]Budget, error) {
 		}
 		return strings.HasPrefix(forWhat, "fix ") || f[2] != "#1" || !a.sharedOK(f[0], f[1])
 	}
+	done := map[string]bool{} // --resume: finished rows are already paid for
+	for _, r := range a.rec.Rows {
+		done[r.Result.Func] = true
+	}
 	maxRole := map[string]Inv{}
 	for _, inv := range a.plan.Inventory {
 		if inv.Storage > maxRole[inv.Role].Storage {
 			maxRole[inv.Role] = inv
+		}
+		if f := strings.Fields(strings.TrimPrefix(inv.For, "fix ")); len(f) > 0 && done[f[0]] {
+			continue
 		}
 		if fresh(inv.For) {
 			est[inv.Signer] += cost(inv)
@@ -1118,7 +1163,7 @@ func (a *auditor) budget() ([]Budget, error) {
 		}
 	}
 	for _, t := range a.plan.Txs {
-		if t.Persona == classify.P2 && !(a.rec.MsgRunOpen && classify.LatentLane(a.l.Name)) {
+		if done[t.Func] || t.Persona == classify.P2 && !(a.rec.MsgRunOpen && classify.LatentLane(a.l.Name)) {
 			continue
 		}
 		est[t.Key] += (a.gasFor(t.Func, t.Persona) + 999) / 1000
@@ -1131,7 +1176,11 @@ func (a *auditor) budget() ([]Budget, error) {
 			continue
 		}
 		b := Budget{Lane: a.l.Name, Key: k.Name, Ugnot: e}
-		bal, _ := a.c.Balance(k.Address)
+		bal, err := a.c.Balance(k.Address)
+		if err != nil {
+			short = append(short, k.Name+" balance query failed: "+err.Error())
+			continue
+		}
 		b.Balance, _ = strconv.ParseInt(strings.TrimSuffix(bal, "ugnot"), 10, 64)
 		b.Sufficent = b.Balance*2 >= e*3
 		if !b.Sufficent {
@@ -1153,10 +1202,13 @@ func refuserFunc(r string) string { return r }
 // consecutive clone/helper deploy failures, or (remote lanes) wgt-owner
 // holding less than 1.5 × one clone.
 func (a *auditor) preflightRow() string {
+	if a.l.Name == "local" { // nothing is spent on the local lane: a failure is a grey cell, not an abort
+		return ""
+	}
 	if a.failStreak >= 3 {
 		return fmt.Sprintf("%d consecutive clone/helper deploy failures", a.failStreak)
 	}
-	if a.l.Name == "local" || a.plan == nil {
+	if a.plan == nil {
 		return ""
 	}
 	var clone int64
@@ -1165,7 +1217,10 @@ func (a *auditor) preflightRow() string {
 			clone = max(clone, inv.Storage*100+(a.addpkgGasFor("clone")+999)/1000)
 		}
 	}
-	bal, _ := a.c.Balance(lane.Owner.Address)
+	bal, err := a.c.Balance(lane.Owner.Address)
+	if err != nil {
+		return "" // unknown is not zero: the deploy itself will fail and count toward the breaker
+	}
 	have, _ := strconv.ParseInt(strings.TrimSuffix(bal, "ugnot"), 10, 64)
 	if have*2 < clone*3 {
 		return fmt.Sprintf("wgt-owner holds %d ugnot < 1.5 × one clone (%d)", have, clone)
@@ -1191,9 +1246,40 @@ func (a *auditor) resume() error {
 	r.Started, r.Rows, r.Txs, r.Inventory, r.Repro, r.Fix = prev.Started, prev.Rows, prev.Txs, prev.Inventory, prev.Repro, prev.Fix
 	r.Shared, r.Divergences, r.LaneDisagreements, r.S0 = prev.Shared, prev.Divergences, prev.LaneDisagreements, prev.S0
 	r.Resumed = append(prev.Resumed, now())
+	// a row with any observation that could not be judged is re-run, never frozen
+	keep := map[string]bool{}
+	var rows []RowRec
+	for _, row := range r.Rows {
+		ok := true
+		for _, obs := range row.Row.Obs {
+			for _, o := range obs {
+				if o.Infra != "" {
+					ok = false
+				}
+			}
+		}
+		if ok {
+			rows, keep[row.Result.Func] = append(rows, row), true
+		}
+	}
+	r.Rows = rows
+	var repro []Repro
+	for _, x := range r.Repro {
+		if keep[x.Func] {
+			repro = append(repro, x)
+		}
+	}
+	var fix []FixRec
+	for _, x := range r.Fix {
+		if keep[x.Func] {
+			fix = append(fix, x)
+		}
+	}
+	r.Repro, r.Fix = repro, fix
 	for _, inv := range r.Inventory {
 		a.n = max(a.n, inv.N)
 	}
+	a.n += 10 // a hard kill can leave deployed clones the checkpoint never listed
 	raws, _ := os.ReadDir(filepath.Join(a.dir, "raw"))
 	gens, _ := os.ReadDir(filepath.Join(a.dir, "gen"))
 	a.seq, a.genSeq = len(raws), len(gens)

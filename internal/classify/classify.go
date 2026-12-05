@@ -212,6 +212,9 @@ func attack(obs []*Obs, win string) Cell {
 		if len(obs) > 1 {
 			r = obs[1]
 		}
+		if r != nil && r.Infra != "" { // the reproduction could not be judged: not a disagreement
+			return grey("infra-failure", o, r)
+		}
 		return grey("repro-mismatch", o, r)
 	}
 	return Cell{State: win, Hashes: []string{o.Hash, obs[1].Hash}, Clones: []string{o.Clone, obs[1].Clone}, Effect: o.Diff}
@@ -288,6 +291,9 @@ func classify(r Row) Result {
 	}
 	var rowGrey *Cell
 	switch {
+	case b0 != nil && b0.Sent && !b0.OK && strings.HasPrefix(b0.Infra, "runtime error"):
+		c := grey("baseline-refused", b0) // the owner's own call crashed with the generated args
+		rowGrey = &c
 	case b0 == nil || !b0.Sent || b0.Infra != "":
 		c := grey("infra-failure", b0)
 		rowGrey = &c

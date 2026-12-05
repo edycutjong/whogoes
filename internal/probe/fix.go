@@ -73,7 +73,7 @@ func Fix(files map[string]string, fn, class, owner, guardPath string) (map[strin
 		for _, sp := range spans {
 			src = src[:sp[0]] + cur + ".Previous().Address()" + src[sp[1]:]
 		}
-		if !strings.Contains(src, alias+".") {
+		if !usesIdent(src, alias) {
 			src = dropImport(src, alias, "chain/runtime/unsafe")
 		}
 		out[file] = src
@@ -141,4 +141,25 @@ func dropImport(src, alias, path string) string {
 		keep = append(keep, l)
 	}
 	return strings.Join(keep, "\n")
+}
+
+// usesIdent reports whether src still has a selector on the import name
+// (alias.X) — an AST walk, so "sort." never counts as a use of "rt".
+func usesIdent(src, name string) bool {
+	_, parsed, err := analyze.Parse(map[string]string{"f.gno": src})
+	if err != nil {
+		return true // keep the import: the typecheck will say why
+	}
+	used := false
+	for _, f := range parsed {
+		ast.Inspect(f, func(n ast.Node) bool {
+			if s, ok := n.(*ast.SelectorExpr); ok {
+				if id, ok := s.X.(*ast.Ident); ok && id.Name == name {
+					used = true
+				}
+			}
+			return true
+		})
+	}
+	return used
 }
