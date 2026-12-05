@@ -1,0 +1,13 @@
+# gnokey maketx run -gas-fee 30000ugnot -gas-wanted 30000000 evidence/experiments/s3-boundary-20261205T001653Z/gen/run/run.gno -chainid dev -remote http://127.0.0.1:36657 wgt-runner
+Enter password.
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   1983570
+HEIGHT:     21
+STORAGE DELTA:  3 bytes
+STORAGE FEE:    300ugnot
+TOTAL TX COST:  30300ugnot
+EVENTS:     [{"bytes_delta":3,"fee_delta":{"denom":"ugnot","amount":300},"pkg_path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard"}]
+INFO:       
+TX HASH:    ac5MW6E3XRHYlFxf85BQbIlbz1hTR/JOWZCIxslwjbQ=

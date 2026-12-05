@@ -1,0 +1,6 @@
+step	key	msg	got	height	gas_used	tx_hash	panic	panic_frame
+1-stranger-msgcall-setnotice	wgt-stranger	call	fail	15	901791	LajNMSLp2wr1ekrsG8GH+36kfpeYE+s/QjtB5SPfhoo=	internal error	
+addpkg-nbhop	wgt-hopper	addpkg	ok	17	3318717	2Cq6Svjxtc2Drb00+NLcSYnC+vZ/ifDAlZJA97FxqTk=		
+2-stranger-hop-setnotice	wgt-stranger	call	ok	19	2038031	kPLGnpHbzqhUzfz/zIuYYH5Y58JtxpWEWNuwLPrszfM=		
+3-runner-msgrun-setnotice	wgt-runner	run	ok	21	1983570	ac5MW6E3XRHYlFxf85BQbIlbz1hTR/JOWZCIxslwjbQ=		
+4-control-stranger-post	wgt-stranger	call	ok	23	1737875	iEfIqROSHoKJ28LIlT76pvC6Q5DJKoCndxBVNnWj7rQ=		
