@@ -413,7 +413,7 @@ footer a:hover{color:var(--lantern)}
   <div class="copy">
     <p class="eyebrow">Gnome Tavern · Tool · a gate ledger for Gno realms</p>
     <h1 id="h1"><span class="l1">You signed for a free pint.</span> <span class="l2">The ledger <em>saw it coming.</em></span></h1>
-    <p class="sub">A hostile realm's <code>ClaimPint</code> called <code>tabtoken.SetAdmin</code> under the owner's signature, and admin left. Who Goes There clones a Gno realm, knocks on each exported crossing function it can reproduce as <b>up to four impostors</b>, and stamps who got in: red only when the owner's effect repeats on <b>two fresh clones</b>. <b>3 of 3 planted reds found, 0 false red</b> across 60 cells on five seeded samples.</p>
+    <p class="sub">A hostile realm's <code>ClaimPint</code> called <code>tabtoken.SetAdmin</code> under the owner's signature, and admin left. Who Goes There clones a Gno realm, knocks on each exported crossing function it can reproduce as <b>up to four impostors</b>, and stamps who got in: red only when the owner's effect repeats on <b>two fresh clones</b>. <b>3 of 3 planted reds found, 0 false red</b> in the 16 cells that could decide (60 checked) on five seeded samples.</p>
     <div class="ctas">
       <a class="btn primary" href="https://github.com/edycutjong/whogoes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4 1 8l4 4M11 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Source on GitHub</a>
       <a class="btn" href="deck/"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 11.5v3M5 14.5h6" stroke="currentColor" stroke-width="1.4"/></svg>Pitch deck</a>
@@ -443,7 +443,7 @@ footer a:hover{color:var(--lantern)}
   <div class="rc"><b class="num" data-to="60">60</b><span>cells checked against a written expectation: <b>0 false red, 0 false green</b>; 16 of them could decide, all 3 planted reds found</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/local-tpkc0w/compare.txt">evidence/runs/local-tpkc0w/compare.txt</a></div>
   <div class="rc"><b class="num" data-to="21">21</b><span>probe transactions in one audit of one sample token, plus 29 deployments, every one with its hash</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/local-tpkc0w/tabtoken/run.json">…/tabtoken/run.json</a></div>
   <div class="rc"><b class="num" data-to="102">102</b><span>tests passing, 62 Go and 40 Gno, none failing</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/tests/summary.txt">evidence/tests/summary.txt</a></div>
-  <div class="rc"><b class="num" data-to="17">17</b><span>live <span class="o1">onyx-1</span> realms cloned and scanned on our own chain, never the live ones: 0 red; 8 open cells, realm names withheld</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/coverage/coverage.txt">evidence/coverage/coverage.txt</a></div>
+  <div class="rc"><b class="num" data-to="17">17</b><span>of 60 sampled live <span class="o1">onyx-1</span> realms cloned and scanned on our own chain, never the live ones: 0 red; 8 open cells, realm names withheld</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/coverage/coverage.txt">evidence/coverage/coverage.txt</a></div>
 </div></div>
 
 <section class="pint" id="pint" aria-labelledby="h-pint"><div class="wrap">
@@ -568,7 +568,7 @@ footer a:hover{color:var(--lantern)}
   <p class="folio">Honest by design</p>
   <h2 id="h-honest">What the ledger does not claim.</h2>
   <ol class="entries">
-<li><span class="no">LIMIT 1 OF 11</span><p><b>No Onyx deployment yet.</b> All evidence is local-lane (gnodev at the Onyx commit) or mirror; the Onyx half waits on faucet funding. Then <span class="o1">onyx-1</span>'s approval oracle must typecheck each package before it goes live (see Live Deployment).</p><cite>README · Honest limits</cite></li>
+<li><span class="no">LIMIT 1 OF 11</span><p><b>No Onyx deployment yet.</b> All evidence is local-lane (gnodev at the Onyx commit) or mirror; the Onyx half waits on faucet funding. Then each package must be enabled by an <span class="o1">onyx-1</span> approver before it goes live (see Live Deployment).</p><cite>README · Honest limits</cite></li>
 <li><span class="no">LIMIT 4 OF 11</span><p><b>v1 scope is self-contained realms.</b> Of 60 live user realms sampled on <span class="o1">onyx-1</span> (every 12th <code>vm/qpaths</code> row: a systematic sample, not a census), 17 were cloneable and scanned.</p><cite>README · Honest limits</cite></li>
 <li><span class="no">LIMIT 8 OF 11</span><p><b>Guards check the immediate caller only.</b> A helper realm calling on behalf of a user is the helper; a chain of helpers is not followed.</p><cite>README · Honest limits</cite></li>
   </ol>
@@ -578,7 +578,7 @@ footer a:hover{color:var(--lantern)}
   <div class="grid2">
     <div><p class="folio">Questions a judge would ask</p><h2 id="h-faq">Before you sign anything.</h2></div>
     <div>
-      <details open><summary>Is this running on the Onyx testnet?</summary><p>Not yet (as of 2026-12-05). Our deploy key is unfunded, so every hash here is from gnodev built from the Onyx commit <code>296f29a</code>, chain <code>dev</code>. Source and ABI of real realms are read from <span class="o1">onyx-1</span>. The deploy is one script that refuses to send before a balance check, then polls until <span class="o1">onyx-1</span>'s approval oracle has typechecked and enabled each package.</p></details>
+      <details open><summary>Is this running on the Onyx testnet?</summary><p>Not yet (as of 2026-12-05). Our deploy key is unfunded, so every hash here is from gnodev built from the Onyx commit <code>296f29a</code>, chain <code>dev</code>. Source and ABI of real realms are read from <span class="o1">onyx-1</span>. The deploy is one script that refuses to send before a balance check, then polls until <span class="o1">onyx-1</span> has enabled each package (<span class="o1">onyx-1</span> stores new code inert until an approver enables it).</p></details>
       <details><summary>Do you attack other people's realms?</summary><p>Never. A realm's source is read with <code>vm/qfile</code>, cloned under our namespace, and only the clone is knocked. A red on someone else's realm stays private until its author has been told.</p></details>
       <details><summary>How do you avoid false reds?</summary><p>Red needs the owner's exact effect from an impostor on two fresh clones, both hashes kept. Five seeded samples have a written expectation committed before the first run: 60 cells, 0 false red, 0 false green. 16 of those cells could decide (the hop and lured-owner columns, red or green), and all 3 planted reds were found.</p></details>
       <details><summary>Isn't <code>OriginCaller</code> sometimes what the author meant?</summary><p>Sometimes. A red cell proves reachability, not intent, so fix lines are conditional: "if only the direct caller may act".</p></details>

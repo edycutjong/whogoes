@@ -1,0 +1,7 @@
+# onyx-1 read-only re-read, 2026-12-05T11:45:11Z (a2a r06 QA). No transaction sent.
+$ gnokey query params/vm:p:code_submission_policy -remote https://rpc.onyx.testnets.gno.land:443
+height: 0
+data: "inert"
+$ gnokey query params/vm:p:pkg_approvers -remote https://rpc.onyx.testnets.gno.land:443
+height: 0
+data: ["g1yaee4f2qt8yyzse54wq7r897ndupnvxcyl6adz","g1m0rgan0rla00ygmdmp55f5m0unvsvknluyg2a4","g1manfred47kzduec920z88wfr64ylksmdcedlf5","g1ecsuj0q572jr0dhu29q9njtnmw03hyu7tyyvv6","g19p3yzr3cuhzqa02j0ce6kzvyjqfzwemw3vam0x","g1xnv893735y5ef0we0e8w3empa55lnvkfcmn3qs","g1lnkytfqcjwllws63gvf0mv9yt04aswy4y9amhm"]
