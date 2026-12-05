@@ -115,7 +115,9 @@ func cellText(a *Audit, c Cell) string {
 		w = "**LET IN ×2**"
 	}
 	if c.State == "grey" || c.State == "blocked" {
-		w += " (" + trunc(c.Reason, 48) + ")"
+		// filed free text: always inside a code span (never rendered as
+		// markdown), pipes escaped so a table cell cannot be split
+		w += " `" + strings.ReplaceAll(trunc(c.Reason, 48), "|", "\\|") + "`"
 	}
 	s += w
 	if c.State == "ok" && len(c.Hashes) == 2 {

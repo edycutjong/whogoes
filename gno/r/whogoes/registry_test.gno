@@ -253,3 +253,22 @@ func synthetic(n int) string {
 	}
 	return out
 }
+
+// A filed reason is data, never markdown: a community filer's blocked reason
+// with a link, an image and a pipe stays inside one code span of one cell.
+func TestReasonIsNotMarkdown(t *testing.T) {
+	evil := "precondition: ![x](h://e) [y](h://e) | z"
+	p := replaceLine(payload_tabtoken, "X|P1|blocked", setField(lineOf(payload_tabtoken, "X|P1|blocked"), 3, base64.StdEncoding.EncodeToString([]byte(evil))))
+	a := parse(p, "dev")
+	a.Filer = admin
+	var tr *Row
+	for _, r := range a.Rows {
+		if r.Func == "Transfer" {
+			tr = r
+		}
+	}
+	got := cellText(a, tr.Cells[1])
+	if !strings.Contains(got, "`precondition: ![x](h://e) [y](h://e) \\| z`") || strings.Count(got, "|") != 1 {
+		t.Errorf("reason not contained: %q", got)
+	}
+}
