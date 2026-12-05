@@ -70,6 +70,15 @@ func (c *Client) Query(path, data string) (string, error) {
 	return strings.TrimSuffix(s[i+len("data: "):], "\n"), nil // gnokey adds one newline
 }
 
+// RaceWait is how long Tx waits before re-sending after a sequence race.
+var RaceWait = 3 * time.Second
+
+// SequenceRace reports a CheckTx signature rejection with no tx hash: the
+// account sequence was read before the previous block committed.
+func SequenceRace(out string) bool {
+	return strings.Contains(out, "signature verification failed") && !strings.Contains(out, "TX HASH:")
+}
+
 func retryable(s string) bool {
 	for _, m := range []string{"connection refused", "timeout", "EOF", "503", "502", "504", "reset by peer"} {
 		if strings.Contains(s, m) {
@@ -152,11 +161,27 @@ func (c *Client) Tx(key lane.Key, args []string, tail ...string) (Receipt, error
 	if err != nil {
 		return Receipt{}, fmt.Errorf("password file: %w", err)
 	}
-	cmd := exec.Command(c.Bin, full...)
-	cmd.Stdin = bytes.NewReader(pw)
-	out, _ := cmd.CombinedOutput()
+	var out []byte
+	prior := ""
+	for attempt := 1; ; attempt++ {
+		cmd := exec.Command(c.Bin, full...)
+		cmd.Stdin = bytes.NewReader(pw)
+		out, _ = cmd.CombinedOutput()
+		// A sequence race right after the previous block: CheckTx rejects the
+		// signature, nothing reaches the chain (no hash). Retry once; both
+		// outputs stay in Raw.
+		if attempt == 1 && SequenceRace(string(out)) {
+			prior = "# attempt 1 rejected by CheckTx (sequence race), retried:\n" + redactHome(string(out), c.Home)
+			time.Sleep(RaceWait)
+			continue
+		}
+		break
+	}
 	shown := redactHome(strings.Join(append([]string{"gnokey"}, full...), " "), c.Home)
 	text := redactHome(string(out), c.Home) // VM stack traces carry local paths
+	if prior != "" {
+		text = prior + "\n" + text
+	}
 	r := ParseReceipt(text)
 	r.Raw = "# " + shown + "\n" + text
 	r.Cmd, r.Lane, r.Key, r.Signer = shown, c.Lane.Name, key.Name, key.Address

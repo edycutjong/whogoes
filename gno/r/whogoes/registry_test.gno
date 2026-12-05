@@ -209,20 +209,20 @@ func TestVerdictLine(t *testing.T) {
 	}
 }
 
-// 64 rows parse and render; a 65th is refused.
-func TestSixtyFourRows(t *testing.T) {
-	p := synthetic(64)
+// 32 rows parse and render; a 33rd is refused.
+func TestThirtyTwoRows(t *testing.T) {
+	p := synthetic(32)
 	a := parse(p, "dev")
 	a.Curated = true
 	a.Filer = admin
-	if len(a.Rows) != 64 {
+	if len(a.Rows) != 32 {
 		t.Fatalf("rows %d", len(a.Rows))
 	}
 	if n := len(overview(a)); n < 1000 {
 		t.Errorf("overview %d bytes", n)
 	}
-	if got := mustPanic(func() { parse(synthetic(65), "dev") }); !strings.Contains(got, "more than 64 rows") {
-		t.Errorf("65 rows: %q", got)
+	if got := mustPanic(func() { parse(synthetic(33), "dev") }); !strings.Contains(got, "more than 32 rows") {
+		t.Errorf("33 rows: %q", got)
 	}
 }
 

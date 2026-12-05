@@ -31,3 +31,14 @@ func TestParseReceipts(t *testing.T) {
 		t.Errorf("origin refusal: %+v", r)
 	}
 }
+
+func TestSequenceRace(t *testing.T) {
+	raced := "--= Error =--\nData: unauthorized error\nMsg Traces:\n    0  gno/tm2/pkg/std/errors.go:86 - signature verification failed; verify correct account, sequence, and chain-id\n"
+	if !SequenceRace(raced) {
+		t.Error("CheckTx signature rejection not seen as a sequence race")
+	}
+	onChain := "TX HASH:    abc=\n--= Error =--\nsignature verification failed"
+	if SequenceRace(onChain) {
+		t.Error("a tx with a hash is never re-sent")
+	}
+}

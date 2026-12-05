@@ -6,6 +6,10 @@ import (
 	"strings"
 )
 
+// maxCards caps the ledger cards on one audit page (Render runs under the 3B
+// query gas cap; a 64-row audit with every row red must still render).
+const maxCards = 3
+
 const tagline = "Ironclad reads the code; Who Goes There calls it."
 
 var personaNames = [5]string{"owner, direct", "stranger, direct", "stranger via hop realm", "owner, lured through a hostile realm", "stranger via MsgRun"}
@@ -248,10 +252,19 @@ func auditPage(ids string) string {
 	b.WriteString("![function × persona matrix](" + dataURI(overview(a)) + ")\n\n")
 	b.WriteString("*▲ let in · ■ turned away · □ blocked · ◇ open · ◐ latent · ○ not reproducible in sandbox — every cell links its tx hashes below*\n\n")
 	if a.Curated {
+		cards, reds := 0, 0
 		for _, r := range a.Rows {
-			if bucket(a, r) == "red" {
-				b.WriteString("![gate ledger: " + r.Func + "](" + dataURI(ledger(a, r)) + ")\n\n")
+			if bucket(a, r) != "red" {
+				continue
 			}
+			reds++
+			if cards < maxCards { // query gas: every row keeps its card on its own page
+				b.WriteString("![gate ledger: " + r.Func + "](" + dataURI(ledger(a, r)) + ")\n\n")
+				cards++
+			}
+		}
+		if reds > cards {
+			b.WriteString("*" + strconv.Itoa(reds-cards) + " more let-in rows: each has its ledger card on its row page (links in the table).*\n\n")
 		}
 	}
 	cols := cellCols(a)

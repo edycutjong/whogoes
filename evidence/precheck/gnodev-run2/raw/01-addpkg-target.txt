@@ -1,4 +1,4 @@
-# gnokey maketx addpkg -pkgdir /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/precheck/realms/target -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpre/target -gas-fee 100000ugnot -gas-wanted 100000000 -chainid dev -remote http://127.0.0.1:36657 wgt-deployer
+# gnokey maketx addpkg -pkgdir evidence/precheck/realms/target -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpre/target -gas-fee 100000ugnot -gas-wanted 100000000 -chainid dev -remote http://127.0.0.1:36657 wgt-deployer
 Enter password.
 
 OK!

@@ -1,0 +1,30 @@
+# gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjwz0x4/noticeboard -func SetNotice -gas-fee 30000ugnot -gas-wanted 30000000 -args wgt -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger
+Enter password.
+GAS WANTED: 30000000
+GAS USED:   903289
+HEIGHT:     215
+EVENTS:     []
+INFO:       
+TX HASH:    PW2kXC8025Bc8uLAFAlAO6GZmXXboVRhIh6d6F6nE+M=
+--= Error =--
+Data: internal error
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:recovered: function SetNotice is non-crossing and cannot be called with MsgCall; query with vm/qeval or use MsgRun
+stack:
+goroutine 72 [running]:
+runtime/debug.Stack()
+	~/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.25.9.darwin-arm64/src/runtime/debug/stack.go:26 +0x64
+github.com/gnolang/gno/tm2/pkg/sdk.(*BaseApp).runTx.func1()
+	~/src/gno-onyx/tm2/pkg/sdk/baseapp.go:964 +0x170
+panic({0x10426b720?, 0x1400b3540d0?})
+	~/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.25.9.darwin-arm64/src/runtime/panic.go:783 +0x120
+github.com/gnolang/gno/gno.land/pkg/sdk/vm.(*VMKeeper).Call(_, {{0x1045a3338, 0x140101d40f0}, 0x2, {0x1045a08c0, 0x1400b3d6110}, {0x1045a35a0, 0x140150718c0}, {0x1401b88440d, 0x3}, ...}, ...)
+	~/src/gno-onyx/gno.land/pkg/sdk/vm/keeper.go:1355 +0x1730
+github.com/gnolang/gno/gno.land/pkg/sdk/vm.vmHandler.handleMsgCall({_}, {{0x1045a3338, 0x140101d40f0}, 0x2, {0x1045a08c0, 0x1400b3d6110}, {0x1045a35a0, 0x140150718c0}, {0x1401b88440d, 0x3}, ...}, ...)
+	~/src/gno-onyx/gno.land/pkg/sdk/vm/handler.go:56 +0x74
+github.com/gnolang/gno/gno.land/pkg/sdk/vm.vmHandler.Process({0x140027b3d80?}, {{0x1045a3338, 0x140101d40f0}, 0x2, {0x1045a08c0, 0x1400b3d6110}, {0x1045a35a0, 0x140150718c0}, {0x1401b88440d, 0x3}, ...}, ...)
+	~/src/gno-onyx/gno.land/pkg/sdk/vm/handler.go:32 +0xc4
+github.com/gnolang/gno/tm2/pkg/sdk.(*BaseApp).runMsgs(0x140011b4140, {{0x1045a3338, 0x140101d40f0}, 0x2, {0x1045a08c0, 0x1400b3d6110}, {0x1045a35a0, 0x140150718c0}, {0x1401b88440d, 0x3}, ...}, ...)
+... 32 more lines elided
+--= /Error =--
+

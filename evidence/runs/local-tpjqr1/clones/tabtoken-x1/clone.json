@@ -212,7 +212,7 @@
     "gas_used": 5284410,
     "storage_delta_bytes": 11021,
     "total_tx_cost": "1152100ugnot",
-    "cmd": "gnokey maketx addpkg -pkgdir ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/local-tpjqr1/clones/tabtoken-x1/src -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjqr1x1/tabtoken -gas-fee 50000ugnot -gas-wanted 50000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner"
+    "cmd": "gnokey maketx addpkg -pkgdir evidence/runs/local-tpjqr1/clones/tabtoken-x1/src -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjqr1x1/tabtoken -gas-fee 50000ugnot -gas-wanted 50000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner"
   },
   "live_status": "live",
   "live_after_s": 0.037728667,

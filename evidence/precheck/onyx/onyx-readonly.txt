@@ -1,6 +1,6 @@
 # onyx-1 read-only probes · 2026-12-04T22:50:59Z · https://rpc.onyx.testnets.gno.land:443
 network onyx-1 height 1629437 time 2026-12-04T22:50:55.201419832Z
-vm:p:run_submitters onyx=data: ["g1aeddlftlfk27ret5rf750d7w5dume3kcsm8r8m"] mainnet=data: ["g1aeddlftlfk27ret5rf750d7w5dume3kcsm8r8m","g1ecsuj0q572jr0dhu29q9njtnmw03hyu7tyyvv6","g1manfred47kzduec920z88wfr64ylksmdcedlf5"]
+vm:p:run_submitters onyx=data: ["g1<third-party>"] mainnet=data: ["g1<third-party>","g1ecsuj0q572jr0dhu29q9njtnmw03hyu7tyyvv6","g1manfred47kzduec920z88wfr64ylksmdcedlf5"]
 vm:p:code_submission_policy onyx=data: "inert" mainnet=data: "inert"
 balance g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94 data: ""
 balance g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug data: ""

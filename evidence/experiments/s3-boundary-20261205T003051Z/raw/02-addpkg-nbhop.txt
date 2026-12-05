@@ -1,4 +1,4 @@
-# gnokey maketx addpkg -pkgdir ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/experiments/s3-boundary-20261205T003051Z/gen/nbhop -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wgtx1796430651/nbhop -gas-fee 50000ugnot -gas-wanted 50000000  -chainid dev -remote http://127.0.0.1:36657 wgt-hopper
+# gnokey maketx addpkg -pkgdir evidence/experiments/s3-boundary-20261205T003051Z/gen/nbhop -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wgtx1796430651/nbhop -gas-fee 50000ugnot -gas-wanted 50000000  -chainid dev -remote http://127.0.0.1:36657 wgt-hopper
 Enter password.
 
 OK!

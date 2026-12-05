@@ -202,6 +202,9 @@ func Encode(rec *RunRecord, kind, commit string) (string, error) {
 			}
 		}
 	}
+	if b.Len() > 64000 || len(rec.Rows) > 32 {
+		return "", fmt.Errorf("payload %d bytes / %d rows exceeds the registry's 64 KB / 32 rows (Render runs under the 3B query gas cap): the audit stays in run.json only", b.Len(), len(rec.Rows))
+	}
 	return b.String(), nil
 }
 
@@ -290,7 +293,10 @@ func cmdFile(args []string) error {
 		return fmt.Errorf("unknown key %s", *keyName)
 	}
 	c := gnokey.New(l)
-	gas := int64(600_000_000) // measured: a 6.6 KB payload ≈ see filed-*.json; the fee is gas × 1 ugnot/1000
+	// measured on the local lane: FileAudit costs ≈ 27k gas per payload byte
+	// (2.0 KB → 61M, 6.6 KB → 178M); the fee is charged on gas-wanted, so size it
+	// to the payload with 1.5× headroom instead of a flat ceiling
+	gas := int64(len(payload))*40_000 + 20_000_000
 	r, err := c.Call(key, RegistryPath, "FileAudit", gas, payload)
 	fr := FileRecord{Schema: "wgt.file/1", Registry: RegistryPath, Lane: l.Name, ChainID: l.ChainID, Kind: k,
 		Bytes: len(payload), Receipt: &r, At: time.Now().UTC().Format(time.RFC3339)}

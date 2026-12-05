@@ -166,12 +166,16 @@ func RecordCoverage(cur realm, payload string) {
 		n[i-1] = strconv.Itoa(v)
 	}
 	top := text(1, f[6], true)
-	coverage = "Of " + n[0] + " sampled live realms: " + n[1] + " cloneable (single package, no r/ import) · " + n[2] +
+	coverage = "Of " + n[0] + " sampled live user realms on this chain's testnet: " + n[1] + " cloneable (single package, no r/ import) · " + n[2] +
 		" with ≥ 1 decidable row · " + n[3] + " fully grey"
 	if top != "" {
 		coverage += " (" + top + ")"
 	}
-	coverage += " · " + n[4] + " reds found locally, withheld until their authors are told"
+	if n[4] == "0" {
+		coverage += " · 0 reds found in their local-lane clones"
+	} else {
+		coverage += " · " + n[4] + " reds found in their local-lane clones, withheld until their authors are told"
+	}
 }
 
 // Count is the number of filed audits (curated and community).
@@ -207,7 +211,7 @@ func CellState(id uint64, fn string, persona string) string {
 
 // full re-parses a stored audit's payload (validated at filing) into rows.
 func full(a *Audit) *Audit {
-	p := parse(a.Payload, a.Lane)
+	p := parseP(a.Payload, a.Lane, false)
 	p.ID, p.Filer, p.Curated, p.Height = a.ID, a.Filer, a.Curated, a.Height
 	p.Payload, p.NRows, p.Red, p.Green, p.Blocked, p.Open, p.Grey = a.Payload, a.NRows, a.Red, a.Green, a.Blocked, a.Open, a.Grey
 	return p

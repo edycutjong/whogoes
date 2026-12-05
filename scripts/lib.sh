@@ -15,10 +15,10 @@ tx() { # tx <step> <key> <maketx args...>   (MsgRun: the script file is the last
   local step=$1 key=$2; shift 2; _n=$((_n+1))
   local f="$OUT/raw/$(printf %02d $_n)-$step.txt"
   local tail=(); if [ "$1" = run ]; then tail=("${@: -1}"); set -- "${@:1:$#-1}"; fi
-  echo "# gnokey maketx $* ${tail[*]/#$PWD\//} -chainid $CHAIN -remote $RPC $key" | sed "s#$HOME#~#g" > "$f"
+  echo "# gnokey maketx $* ${tail[*]/#$PWD\//} -chainid $CHAIN -remote $RPC $key" | sed "s#${ROOT:+$ROOT/}##g; s#$HOME#~#g" > "$f"
   gnokey maketx "$@" -chainid "$CHAIN" -remote "$RPC" -broadcast -simulate skip \
     -insecure-password-stdin -home "$GNOHOME" "$key" "${tail[@]}" < "$GNOHOME/.password" 2>&1 \
-    | sed "s#$HOME#~#g" >> "$f"
+    | sed "s#${ROOT:+$ROOT/}##g; s#$HOME#~#g" >> "$f"
   local got=fail; grep -q '^OK!' "$f" && ! grep -q -- '--= Error =--' "$f" && got=ok
   local h g x p fr
   h=$(awk '/^HEIGHT:/{print $2; exit}' "$f"); g=$(awk '/^GAS USED:/{print $3; exit}' "$f")

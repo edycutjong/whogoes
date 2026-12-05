@@ -20,8 +20,12 @@ import (
 //	B|<fix-baseline hash>
 //	N|<func>|<b64 note>          (curator only)
 const (
-	maxPayload  = 160000
-	maxRows     = 64
+	// Render re-reads the payload under the 3B query gas cap; measured on the
+	// pinned gno: ≈ 21.5k gas per payload byte to re-parse (strings.Split
+	// dominates) + ≈ 6M gas per rendered row. 64 KB / 32 rows keeps a full
+	// audit page under ≈ 1.6B (real audits: ≤ 11 rows, ≤ 7 KB).
+	maxPayload  = 64000
+	maxRows     = 32
 	maxClones   = 640
 	maxRewrites = 64
 	maxEffect   = 8
@@ -51,7 +55,12 @@ var greyReasons = []string{
 
 func fail(n int, msg string) { panic("payload line " + strconv.Itoa(n) + ": " + msg) }
 
-func parse(payload string, chainID string) *Audit {
+func parse(payload string, chainID string) *Audit { return parseP(payload, chainID, true) }
+
+// parseP with check=false is the trusted re-parse used at Render time: the
+// payload was fully validated when it was filed, so the per-byte loops (hash
+// decoding, path charsets, free-text scans, state rules) are skipped.
+func parseP(payload string, chainID string, check bool) *Audit {
 	if len(payload) > maxPayload {
 		panic("payload: too large")
 	}
@@ -87,7 +96,7 @@ func parse(payload string, chainID string) *Audit {
 		switch f[0] {
 		case "C":
 			want(n, f, 2)
-			if !isRealmPath(f[1]) {
+			if check && !isRealmPath(f[1]) {
 				fail(n, "clone must be a gno.land/r/ path")
 			}
 			if len(a.Clones) >= maxClones {
@@ -99,36 +108,36 @@ func parse(payload string, chainID string) *Audit {
 			if len(a.Rewrites) >= maxRewrites {
 				fail(n, "too many rewrites")
 			}
-			a.Rewrites = append(a.Rewrites, text(n, f[1], true))
+			a.Rewrites = append(a.Rewrites, textC(n, f[1], check))
 		case "R":
 			want(n, f, 3)
 			if row != nil {
 				closeRow(row, a.Lane, n)
 			}
-			if !isIdent(f[1]) || seen[f[1]] {
+			if (check && !isIdent(f[1])) || seen[f[1]] {
 				fail(n, "function name invalid or repeated")
 			}
 			if len(a.Rows) >= maxRows {
-				fail(n, "more than 64 rows")
+				fail(n, "more than 32 rows")
 			}
 			seen[f[1]] = true
-			row = &Row{Func: f[1], Sig: text(n, f[2], true)}
+			row = &Row{Func: f[1], Sig: textC(n, f[2], check)}
 			a.Rows = append(a.Rows, row)
 		case "X":
 			want(n, f, 10)
 			if row == nil {
 				fail(n, "X before R")
 			}
-			cell(n, f, row, a.Lane)
+			cell(n, f, row, a.Lane, check)
 		case "E":
 			want(n, f, 2)
 			if row == nil || len(row.Effect) >= maxEffect {
 				fail(n, "E before R or more than 8 effect lines")
 			}
-			row.Effect = append(row.Effect, text(n, f[1], true))
+			row.Effect = append(row.Effect, textC(n, f[1], check))
 		case "F", "B":
 			want(n, f, 2)
-			if row == nil || !isHash(f[1]) {
+			if row == nil || (check && !isHash(f[1])) {
 				fail(n, "F/B needs a row and a 44-char base64 tx hash")
 			}
 			if f[0] == "F" {
@@ -150,7 +159,7 @@ func parse(payload string, chainID string) *Audit {
 			if target.Cells[1].State != "open" && target.Cells[2].State != "open-realm" {
 				fail(n, "notes attach to open rows only")
 			}
-			target.Note = text(n, f[2], true)
+			target.Note = textC(n, f[2], check)
 		default:
 			fail(n, "unknown record "+f[0])
 		}
@@ -168,7 +177,7 @@ func want(n int, f []string, k int) {
 	}
 }
 
-func cell(n int, f []string, row *Row, lane string) {
+func cell(n int, f []string, row *Row, lane string, check bool) {
 	idx := -1
 	for i, p := range personas {
 		if p == f[1] {
@@ -181,12 +190,16 @@ func cell(n int, f []string, row *Row, lane string) {
 	if row.Cells[idx].State != "" {
 		fail(n, "persona "+f[1]+" repeated")
 	}
-	c := Cell{State: f[2], Reason: text(n, f[3], false), Refuser: f[4], Lane: f[5], Class: f[8], Fix: text(n, f[9], false)}
+	c := Cell{State: f[2], Reason: textC(n, f[3], check), Refuser: f[4], Lane: f[5], Class: f[8], Fix: textC(n, f[9], check)}
 	if f[6] != "" {
 		c.Hashes = strings.Split(f[6], ",")
 	}
 	if f[7] != "" {
 		c.Paths = strings.Split(f[7], ",")
+	}
+	if !check {
+		row.Cells[idx] = c
+		return
 	}
 	if len(c.Hashes) != len(c.Paths) {
 		fail(n, "one path per hash")
@@ -337,6 +350,18 @@ func parseDemo(payload string) *Demo {
 		panic("demo admins must be valid addresses")
 	}
 	return &Demo{Token: f[1], Lure: f[2], Height: h, Hash: f[4], AdminBefore: b, AdminAfter: a}
+}
+
+// textC is text when check is set, else a plain decode of an already validated field.
+func textC(n int, s string, check bool) string {
+	if check {
+		return text(n, s, true)
+	}
+	if s == "" {
+		return ""
+	}
+	b, _ := base64.StdEncoding.DecodeString(s)
+	return string(b)
 }
 
 // text decodes a base64 free-text field; backticks and control characters are

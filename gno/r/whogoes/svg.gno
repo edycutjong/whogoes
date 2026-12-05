@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// Night-watch palette (specs/design.md tokens). Every state also has a word and
+// Night-watch palette (the design tokens). Every state also has a word and
 // a distinct shape, never colour alone.
 const (
 	cInk     = "#15120F"

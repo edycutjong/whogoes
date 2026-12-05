@@ -16,6 +16,7 @@ PAGES = [
     ("audit-noticeboard", f"/r/{DEP}/whogoes:a/3"),
     ("audit-taproom", f"/r/{DEP}/whogoes:a/4"),
     ("audit-ledgerbridge", f"/r/{DEP}/whogoes:a/5"),
+    ("audit-a14", f"/r/{DEP}/whogoes:a/6"),
     ("community", f"/r/{DEP}/whogoes:community"),
     ("rules", f"/r/{DEP}/whogoes:rules"),
     ("crooked-latch", f"/r/{ATK}/freepint"),

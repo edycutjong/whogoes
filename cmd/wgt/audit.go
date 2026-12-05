@@ -116,6 +116,7 @@ type Repro struct {
 }
 
 type auditor struct {
+	src *gnokey.Client // where the target's source is read from (default: the audit lane)
 	c        *gnokey.Client
 	l        lane.Lane
 	run, dir string
@@ -152,6 +153,7 @@ func cmdAudit(args []string) error {
 	public := fs.Bool("public", false, "A14-cleared third-party realm only")
 	noFix := fs.Bool("no-fix", false, "skip the A10 fix check")
 	resume := fs.Bool("resume", false, "continue the run in --out from its last finished row (same --run id), without redeploying finished cells")
+	srcLane := fs.String("source", "", "lane to READ the target's source from (default: the audit lane); a third-party realm on the local lane: onyx (vm/qfile only, no tx)")
 	planDir := fs.String("plan", "", "finished local run dir of the same target (required on onyx): refusal cells share one clone, gas = local × 1.5")
 	pos, err := parse(fs, args)
 	if err != nil || len(pos) != 1 {
@@ -173,7 +175,15 @@ func cmdAudit(args []string) error {
 		}
 	}
 	a := &auditor{c: gnokey.New(l), l: l, run: *run, target: pos[0], adminLit: *adminLit}
-	a.pkg, err = fetch.Fetch(a.c, a.target)
+	a.src = a.c
+	if *srcLane != "" {
+		sl, err := lane.ByName(*srcLane)
+		if err != nil {
+			return err
+		}
+		a.src = gnokey.New(sl) // reads only: qfile/qfuncs; every tx stays on the audit lane
+	}
+	a.pkg, err = fetch.Fetch(a.src, a.target)
 	if err != nil {
 		return err
 	}
@@ -214,7 +224,7 @@ func cmdAudit(args []string) error {
 	a.psites = a.rec.PkgSites
 	for _, im := range a.rep.Imports {
 		if strings.HasPrefix(im.Path, "gno.land/p/") {
-			p, err := fetch.Fetch(a.c, im.Path)
+			p, err := fetch.Fetch(a.src, im.Path)
 			if err != nil {
 				return fmt.Errorf("imported %s: %w", im.Path, err)
 			}

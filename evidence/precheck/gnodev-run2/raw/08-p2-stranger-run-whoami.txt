@@ -1,4 +1,4 @@
-# gnokey maketx run -gas-fee 30000ugnot -gas-wanted 30000000 /Users/edycu/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/precheck/realms/run/run.gno -chainid dev -remote http://127.0.0.1:36657 wgt-runner
+# gnokey maketx run -gas-fee 30000ugnot -gas-wanted 30000000 evidence/precheck/realms/run/run.gno -chainid dev -remote http://127.0.0.1:36657 wgt-runner
 Enter password.
 prev=realm{gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run:g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv} addr=g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv isUserCall=false isUserRun=true isCode=true origin=g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv
 

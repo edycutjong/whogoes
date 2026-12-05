@@ -1,0 +1,30 @@
+# gnokey maketx call -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjwz0x4/tabtokenhop -func SetAdmin -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger
+Enter password.
+GAS WANTED: 30000000
+GAS USED:   1481562
+HEIGHT:     33
+EVENTS:     []
+INFO:       vm.version=develop
+TX HASH:    8Y8423RqUu+no66h2El7VRcikZDqt2cNBGFR8NUbv9s=
+--= Error =--
+Data: unauthorized (origin)
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"unauthorized (origin)", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: unauthorized (origin)
+Stacktrace:
+panic: unauthorized (origin)
+SetAdmin at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjwz0x4/tabtoken/tabtoken.gno:29
+SetAdmin at gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjwz0x4/tabtokenhop/tabtokenhop.gno:7
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+    4  toolchain/runtime/panic.go:783
+... 27 more lines elided,events:[]
+--= /Error =--
+

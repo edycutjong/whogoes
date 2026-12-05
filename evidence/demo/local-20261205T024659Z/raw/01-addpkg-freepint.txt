@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir gno/demo/freepint -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/freepint -gas-fee 50000ugnot -gas-wanted 50000000  -chainid dev -remote http://127.0.0.1:36657 wgt-attacker
+Enter password.
+
+OK!
+GAS WANTED: 50000000
+GAS USED:   5273384
+HEIGHT:     393
+STORAGE DELTA:  3516 bytes
+STORAGE FEE:    351600ugnot
+TOTAL TX COST:  401600ugnot
+EVENTS:     [{"bytes_delta":3516,"fee_delta":{"denom":"ugnot","amount":351600},"pkg_path":"gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/freepint"}]
+INFO:       
+TX HASH:    gias3Mc5Yd/ZLSNEPEHDvUWQWE1v0X16dohbc8l5ApM=
+PKGPATH:    gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/freepint

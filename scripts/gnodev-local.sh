@@ -3,7 +3,7 @@
 # Who Goes There testnet keys premined. RPC 127.0.0.1:36657, gnoweb 127.0.0.1:8898
 # (RPC_PORT=46657 WEB_PORT=8899 = the "mirror" lane, a stand-in for Onyx in tests).
 # GNOROOT must point at a gno checkout of the Onyx commit. p/nt/avl/v0 (the registry's import)
-# is preloaded: a lazy load mid-run makes gnodev reload and replay the chain (heights renumbered).
+# (+ ufmt, mux: what the A12 realms import) are preloaded: a lazy load mid-run makes gnodev reload and replay the chain (heights renumbered).
 set -euo pipefail
 : "${GNOROOT:=$HOME/src/gno-onyx}"
 GNODEV=${GNODEV:-$(command -v gnodev || echo "$HOME/go/bin/gnodev")}
@@ -20,4 +20,4 @@ export GNOROOT
 # Start from an empty directory: gnodev lazy-loads any gno workspace in its cwd,
 # which would put packages on chain without a signed addpkg.
 EMPTY=$(mktemp -d); cd "$EMPTY"
-exec "$GNODEV" local -node-rpc-listener 127.0.0.1:${RPC_PORT:-36657} -web-listener 127.0.0.1:${WEB_PORT:-8898} -no-watch -paths gno.land/p/nt/avl/v0 "${ACC[@]}"
+exec "$GNODEV" local -node-rpc-listener 127.0.0.1:${RPC_PORT:-36657} -web-listener 127.0.0.1:${WEB_PORT:-8898} -no-watch -paths ${WGT_PRELOAD:-gno.land/p/nt/avl/v0,gno.land/p/nt/ufmt/v0,gno.land/p/nt/mux/v0} "${ACC[@]}"
