@@ -619,7 +619,7 @@ type box struct {
 	spec       fingerprint.Spec
 	s0         fingerprint.State
 	drop       map[string]bool
-	unstable   bool
+	volatile   []string // getters that moved with no tx: dropped from every diff, listed in run.json
 	infra      string
 }
 
@@ -676,10 +676,10 @@ func (a *auditor) prepare(roles []string, calls []probe.Call, label string) *box
 	if a.rec.S0 == nil {
 		a.rec.S0 = &s0a
 	}
-	var unstable []string
 	b.s0 = s0a
-	b.drop, unstable = fingerprint.Volatile(s0a, s0b)
-	b.unstable = len(unstable) > 0
+	// volatile reads (block height, time) are dropped from every diff on this
+	// clone instead of greying the row: no state moves without a tx
+	b.drop, b.volatile = fingerprint.Volatile(s0a, s0b)
 	return b
 }
 
@@ -707,7 +707,7 @@ func (a *auditor) probe(b *box, f analyze.Func, call probe.Call, persona string,
 		o.Infra = b.infra
 		return o
 	}
-	o.Unstable, o.Partial = b.unstable, a.partial
+	o.Volatile, o.Partial = b.volatile, a.partial
 	if a.l.Name != "local" { // the clone and its helper must still be live right before the tx
 		for _, pth := range []string{b.clone, map[string]string{classify.P3: b.hop, classify.P4: b.lure}[persona]} {
 			if pth == "" {

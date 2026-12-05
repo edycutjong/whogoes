@@ -82,30 +82,38 @@ func Read(q Querier, s Spec) (State, error) {
 	return st, nil
 }
 
-// Volatile compares two reads taken with no tx in between: render lines that
-// differ are returned for dropping; any differing getter makes the clone
-// unstable.
-func Volatile(a, b State) (lines map[string]bool, unstable []string) {
-	lines = map[string]bool{}
+// Volatile compares two reads taken with no tx in between. No state can change
+// without a tx, so whatever differs reads the block context (height, time):
+// differing render lines and getters are both returned for dropping (getters
+// under the key GetterKey(name)), and volatile lists the getters so the run
+// can say which reads were set aside. A clock getter therefore costs one
+// observable, never the whole audit.
+func Volatile(a, b State) (drop map[string]bool, volatile []string) {
+	drop = map[string]bool{}
 	ca, cb := count(a.Render), count(b.Render)
 	for l, n := range ca {
 		if cb[l] != n {
-			lines[l] = true
+			drop[l] = true
 		}
 	}
 	for l, n := range cb {
 		if ca[l] != n {
-			lines[l] = true
+			drop[l] = true
 		}
 	}
 	for k, v := range a.Getters {
 		if b.Getters[k] != v {
-			unstable = append(unstable, k)
+			drop[GetterKey(k)] = true
+			volatile = append(volatile, k)
 		}
 	}
-	sort.Strings(unstable)
-	return lines, unstable
+	sort.Strings(volatile)
+	return drop, volatile
 }
+
+// GetterKey is a getter's entry in a drop set (render lines never start with
+// a NUL byte, so the two namespaces cannot collide).
+func GetterKey(call string) string { return "\x00getter " + call }
 
 func count(ls []string) map[string]int {
 	m := map[string]int{}
@@ -139,7 +147,7 @@ func Diff(a, b State, drop map[string]bool) []string {
 		keys[k] = true
 	}
 	for k := range keys {
-		if a.Getters[k] != b.Getters[k] {
+		if !drop[GetterKey(k)] && a.Getters[k] != b.Getters[k] {
 			out = append(out, fmt.Sprintf("~ %s: %s -> %s", k, a.Getters[k], b.Getters[k]))
 		}
 	}

@@ -71,8 +71,12 @@ type Obs struct {
 	Changed bool `json:"changed"`
 	// EqOwner: the state change equals the owner's (D == D_owner).
 	EqOwner bool `json:"eq_owner"`
-	// Unstable: a getter changed between two reads with no tx in between.
+	// Unstable: the clone's reads could not be trusted. Kept for old run files;
+	// since a2a r03 a getter that moves with no tx is dropped (Volatile), not fatal.
 	Unstable bool `json:"unstable,omitempty"`
+	// Volatile: getters that moved between two reads with no tx in between
+	// (block height, time) and were left out of every diff on this clone.
+	Volatile []string `json:"volatile,omitempty"`
 	// Partial: more address getters' identities than the cap could read.
 	Partial bool   `json:"partial,omitempty"`
 	Attr    *Attr  `json:"attr,omitempty"`

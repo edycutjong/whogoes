@@ -55,13 +55,18 @@ func TestReadNormalizeDiff(t *testing.T) {
 func TestVolatile(t *testing.T) {
 	a := State{Render: []string{"x", "height: 5"}, Getters: map[string]string{"N()": "1", "T()": "5"}}
 	b := State{Render: []string{"x", "height: 6"}, Getters: map[string]string{"N()": "1", "T()": "6"}}
-	lines, unstable := Volatile(a, b)
-	if !lines["height: 5"] || !lines["height: 6"] || lines["x"] || len(unstable) != 1 || unstable[0] != "T()" {
-		t.Fatalf("lines %v unstable %v", lines, unstable)
+	lines, volatile := Volatile(a, b)
+	if !lines["height: 5"] || !lines["height: 6"] || lines["x"] || len(volatile) != 1 || volatile[0] != "T()" || !lines[GetterKey("T()")] {
+		t.Fatalf("lines %v volatile %v", lines, volatile)
 	}
 	c := State{Render: []string{"x", "height: 7", "new"}, Getters: a.Getters}
 	if d := Diff(a, c, lines); len(d) != 2 { // "+ new" and "+ height: 7" (not in the drop set)
 		t.Fatalf("diff with drop: %q", d)
+	}
+	// a clock getter moving is set aside; a stable getter moving is still the effect
+	e := State{Render: a.Render, Getters: map[string]string{"N()": "2", "T()": "9"}}
+	if d := Diff(a, e, lines); len(d) != 1 || d[0] != "~ N(): 1 -> 2" {
+		t.Fatalf("volatile getter not dropped, or stable getter lost: %q", d)
 	}
 }
 
