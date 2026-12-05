@@ -257,6 +257,7 @@ func cmdFile(args []string) error {
 	laneName := fs.String("lane", "local", "local | onyx | mirror — must be the run's lane")
 	keyName := fs.String("key", lane.Deployer.Name, "signing key (wgt-deployer = curator)")
 	only := fs.Bool("payload-only", false, "write payload.wgt1 and stop")
+	check := fs.Bool("check", false, "run the rule-5 gate only (exit 0 = this run may be published) and stop")
 	pos, err := parse(fs, args)
 	if err != nil || len(pos) != 1 {
 		return fmt.Errorf("usage: wgt file <run-dir/target> [--lane local] [--kind K] [--key NAME] [--payload-only]")
@@ -291,13 +292,20 @@ func cmdFile(args []string) error {
 	// Rule 5: a third-party realm's audit is filed only once A14 clears it, and
 	// only while this run is still all-clear (no red, latent, open, open-realm or
 	// effect-differs cell): the list names a realm, the run must still earn it.
-	if !lane.Owned(rec.Target) && !*only {
+	if !lane.Owned(rec.Target) && (!*only || *check) {
 		if !a14Cleared(repoRoot(), rec.Target) {
 			return fmt.Errorf("%s is not ours and not in evidence/a14-cleared.txt: refusing to publish (rule 5)", rec.Target)
+		}
+		if rec.Status != "complete" || len(rec.Rows) == 0 {
+			return fmt.Errorf("%s: run status %q with %d rows; only a complete run is published (rule 5)", rec.Target, rec.Status, len(rec.Rows))
 		}
 		if bad := withheldCells(&rec); len(bad) > 0 {
 			return fmt.Errorf("%s: this run has %s; a third-party finding is published only after its author is told (rule 5)", rec.Target, strings.Join(bad, ", "))
 		}
+	}
+	if *check {
+		fmt.Printf("rule-5 gate: %s may be published\n", rec.Target)
+		return nil
 	}
 	payload, err := Encode(&rec, k, OnyxCommit)
 	if err != nil {

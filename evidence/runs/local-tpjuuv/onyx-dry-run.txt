@@ -5,4 +5,4 @@ wgt-owner     need   32470819  want(1.5x)   48706228  has          0  top-up   4
 wgt-stranger  need      48754  want(1.5x)      73131  has          0  top-up      73131 ugnot
 total need 48511073 ugnot (before the 1.5x margin)
 wgt-deployer has 0 ugnot; top-ups 72766609 + reserve 10000000
-not enough on wgt-deployer: HUMAN-TODO — another faucet drip to g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94
+not enough on wgt-deployer: another faucet drip needed to g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94

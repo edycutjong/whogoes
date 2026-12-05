@@ -257,6 +257,13 @@ func cmdAudit(args []string) error {
 		case a.plan.TargetGnoSHA == "" || a.plan.TargetGnoSHA != a.rec.TargetGnoSHA:
 			return fmt.Errorf("--plan was run on different .gno source (%q, now %s): re-run the local audit", a.plan.TargetGnoSHA, a.rec.TargetGnoSHA)
 		}
+		if !owned {
+			// rule 5 before any public tx: a third-party clone goes to a public
+			// lane only when its local plan (same source sha) is all-clear
+			if bad := withheldCells(a.plan); len(bad) > 0 || len(a.plan.Rows) == 0 {
+				return fmt.Errorf("%s: the local plan is not all-clear (%s); no public clone (rule 5)", a.target, strings.Join(bad, ", "))
+			}
+		}
 		a.rec.PlanFrom = a.plan.Lane + "-" + a.plan.Run
 		if a.rec.Budget, err = a.budget(); err != nil {
 			a.rec.Status, a.rec.Reason = "aborted", err.Error()

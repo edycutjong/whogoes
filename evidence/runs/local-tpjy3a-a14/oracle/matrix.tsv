@@ -1,5 +1,0 @@
-# lane=local chain=dev run=tpjy3aa target=gno.land/r/g1dhf7qvq8v8nx7vcr2huvgs2ppeujvc8caqcd2n/oracle — every hash in run.json is a local-lane hash
-# status=complete rows=2/2
-sample	function	P5_owner	P1_stranger	P3_hop	P4_lured	P2_local
-oracle	SetPrice	ok	green	green	green	green
-oracle	SetUpdater	grey:no-visible-effect	grey:no-visible-effect	grey:no-visible-effect	grey:no-visible-effect	grey:no-visible-effect

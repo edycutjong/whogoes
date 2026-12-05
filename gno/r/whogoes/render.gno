@@ -138,8 +138,8 @@ func cellText(a *Audit, c Cell) string {
 	return s
 }
 
-// tableCell is the matrix table's short form: glyph + verdict (+ the grey or
-// blocked reason, clipped); the tx hashes live on the row page, which keeps the
+// tableCell is the matrix table's short form: glyph + verdict only. The tx
+// hashes and the grey / blocked reasons live on the row page, which keeps the
 // table on one line per row on desktop.
 func tableCell(c Cell) string {
 	s := ""
@@ -154,10 +154,10 @@ func tableCell(c Cell) string {
 		w = "LATENT ×2"
 	case "ok":
 		w = "baseline ×2"
-	case "grey", "blocked":
-		w += " `" + strings.ReplaceAll(trunc(c.Reason, 24), "|", "\\|") + "`"
+	case "grey":
+		w = "GREY" // = not reproducible in sandbox (legend); keeps a 4-column row on one line
 	}
-	return s + w
+	return s + w // grey / blocked reasons are on the row page
 }
 
 // bucket sorts a row into one verdict group, loudest first.
@@ -278,7 +278,7 @@ func auditPage(ids string) string {
 	b.WriteString(laneNote(a))
 	b.WriteString("> " + verdict(a) + "\n\n")
 	b.WriteString("![function × persona matrix](" + dataURI(overview(a)) + ")\n\n")
-	b.WriteString("*▲ let in · ■ turned away · □ blocked · ◇ open · ◐ latent · ○ not reproducible in sandbox — every tx hash is on the function's row page (click its name)*\n\n")
+	b.WriteString("*▲ let in · ■ turned away · □ blocked · ◇ open · ◐ latent · ○ grey: not reproducible in sandbox — every tx hash and grey reason is on the function's row page (click its name)*\n\n")
 	if a.Curated {
 		cards, reds := 0, 0
 		for _, r := range a.Rows {
@@ -517,7 +517,7 @@ func home() string {
 	if coverage != "" {
 		b.WriteString(coverage + "\n\n")
 	}
-	b.WriteString("| Audit | Realm | ▲ | ■ | □ | ◇ | ○ |\n|---|---|---|---|---|---|---|\n")
+	// a list, not a table: one line per audit reads at 390 px too
 	audits.ReverseIterate("", "", func(_ string, v any) bool {
 		x := v.(*Audit)
 		if !x.Curated {
@@ -525,7 +525,8 @@ func home() string {
 		}
 		red, green, blocked, open, grey := x.Red, x.Green, x.Blocked, x.Open, x.Grey
 		ids := strconv.FormatUint(x.ID, 10)
-		b.WriteString("| [" + ids + "](" + link("a/"+ids) + ") | [" + shortName(x.Target) + "](" + link("a/"+ids) + ") · " + strconv.Itoa(x.NRows) + " fn | " + strconv.Itoa(red) + " | " + strconv.Itoa(green) + " | " + strconv.Itoa(blocked) + " | " + strconv.Itoa(open) + " | " + strconv.Itoa(grey) + " |\n")
+		b.WriteString("- **[" + shortName(x.Target) + "](" + link("a/"+ids) + ")** · audit " + ids + " · " + strconv.Itoa(x.NRows) + " fn — ▲ " + strconv.Itoa(red) +
+			" · ■ " + strconv.Itoa(green) + " · □ " + strconv.Itoa(blocked) + " · ◇ " + strconv.Itoa(open) + " · ○ " + strconv.Itoa(grey) + "\n")
 		return false
 	})
 	b.WriteString("\n*Cells per audit: ▲ let in · ■ turned away · □ blocked · ◇ open · ○ not reproducible. Lane and heights on each audit page.*\n\n" + strconv.Itoa(Count()) + " audits filed · " + strconv.Itoa(nCurated) + " by the curator · [community filings](" + link("community") + ") · [how a cell is decided](" + link("rules") + ") · [guard package](" + link("guards") + ")\n")

@@ -35,7 +35,7 @@ hop realm as the wanted caller: 8 0 0 g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug
 --- PASS: ./gno/p/whogoes/z15_empty_realm_path_filetest.gno (gas: 596990)
 === RUN   ./gno/p/whogoes/z16_realm_address_caller_filetest.gno
 --- PASS: ./gno/p/whogoes/z16_realm_address_caller_filetest.gno (gas: 707012, storage: gno.land/r/wgttest/guarded:+10b)
-ok      ./gno/p/whogoes 	0.75s
+ok      ./gno/p/whogoes 	0.78s
 1 1 1
 red green
 true true false
@@ -55,32 +55,32 @@ true true
 --- PASS: TestFreeTextRoundTrip (0.00s)
 --- GAS:  12192021
 === RUN   TestParseRejects
---- PASS: TestParseRejects (0.53s)
+--- PASS: TestParseRejects (0.51s)
 --- GAS:  3619080248
 === RUN   TestStampsOnlyCuratedRedGreen
 --- PASS: TestStampsOnlyCuratedRedGreen (0.08s)
 --- GAS:  538416132
 === RUN   TestVerdictLine
---- PASS: TestVerdictLine (0.05s)
+--- PASS: TestVerdictLine (0.06s)
 --- GAS:  354475332
 === RUN   TestThirtyTwoRows
---- PASS: TestThirtyTwoRows (0.67s)
+--- PASS: TestThirtyTwoRows (0.61s)
 --- GAS:  3754240865
 === RUN   TestReasonIsNotMarkdown
 --- PASS: TestReasonIsNotMarkdown (0.04s)
---- GAS:  294526987
+--- GAS:  293794010
 === RUN   ./gno/r/whogoes/z01_curated_filing_filetest.gno
---- PASS: ./gno/r/whogoes/z01_curated_filing_filetest.gno (gas: 1133261138, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+6196b)
+--- PASS: ./gno/r/whogoes/z01_curated_filing_filetest.gno (gas: 1133642985, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+6196b)
 === RUN   ./gno/r/whogoes/z02_community_filing_filetest.gno
---- PASS: ./gno/r/whogoes/z02_community_filing_filetest.gno (gas: 197978535, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+5117b)
+--- PASS: ./gno/r/whogoes/z02_community_filing_filetest.gno (gas: 197727797, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+5117b)
 === RUN   ./gno/r/whogoes/z03_addcurator_stranger_filetest.gno
 --- PASS: ./gno/r/whogoes/z03_addcurator_stranger_filetest.gno (gas: 706852)
 === RUN   ./gno/r/whogoes/z04_recorddemo_stranger_filetest.gno
 --- PASS: ./gno/r/whogoes/z04_recorddemo_stranger_filetest.gno (gas: 791073)
 === RUN   ./gno/r/whogoes/z05_curator_added_demo_filetest.gno
---- PASS: ./gno/r/whogoes/z05_curator_added_demo_filetest.gno (gas: 401471142, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+9598b)
+--- PASS: ./gno/r/whogoes/z05_curator_added_demo_filetest.gno (gas: 401380178, storage: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:+9598b)
 === RUN   ./gno/r/whogoes/z06_lane_mismatch_filetest.gno
 --- PASS: ./gno/r/whogoes/z06_lane_mismatch_filetest.gno (gas: 21006533)
 === RUN   ./gno/r/whogoes/z07_note_community_filetest.gno
 --- PASS: ./gno/r/whogoes/z07_note_community_filetest.gno (gas: 54466804)
-ok      ./gno/r/whogoes 	3.09s
+ok      ./gno/r/whogoes 	3.02s

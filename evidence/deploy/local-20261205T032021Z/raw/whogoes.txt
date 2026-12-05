@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir /var/folders/hy/h4_prwdj11d1p_gf5kr77k5r0000gn/T/tmp.A2bfIgVPZC/whogoes -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes -gas-fee 300000ugnot -gas-wanted 300000000 -chainid dev -remote http://127.0.0.1:36657 wgt-deployer
+Enter password.
+
+OK!
+GAS WANTED: 300000000
+GAS USED:   86145138
+HEIGHT:     15
+STORAGE DELTA:  81810 bytes
+STORAGE FEE:    8181000ugnot
+TOTAL TX COST:  8481000ugnot
+EVENTS:     [{"bytes_delta":81810,"fee_delta":{"denom":"ugnot","amount":8181000},"pkg_path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes"}]
+INFO:       
+TX HASH:    HSKf6Gwktte9ubaTmJf1NzC829+C5LtR20TOTVcxlKw=
+PKGPATH:    gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes

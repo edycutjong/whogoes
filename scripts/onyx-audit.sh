@@ -7,11 +7,13 @@
 # 2. Tops each persona key up from wgt-deployer to 1.5x its share, keeping a
 #    10 GNOT reserve on wgt-deployer; refuses (exit 3) if the deployer cannot.
 # 3. Runs scripts/audit-samples.sh --lane onyx --plan <dir>.
+# --fund-only: steps 1-2 for every target dir under --plan (the A14 run beside
+#   the samples run), then stop: registry-onyx.sh funds the A14 audit this way.
 set -uo pipefail
-LANE=onyx; PLAN=""; DRY=0
+LANE=onyx; PLAN=""; DRY=0; FUND=0
 while [ $# -gt 0 ]; do case "$1" in
-  --plan) PLAN=$2; shift 2;; --lane) LANE=$2; shift 2;; --dry-run) DRY=1; shift;;
-  *) echo "usage: $0 --plan <local run dir> [--lane onyx|mirror] [--dry-run]" >&2; exit 2;; esac; done
+  --plan) PLAN=$2; shift 2;; --lane) LANE=$2; shift 2;; --dry-run) DRY=1; shift;; --fund-only) FUND=1; shift;;
+  *) echo "usage: $0 --plan <local run dir> [--lane onyx|mirror] [--dry-run] [--fund-only]" >&2; exit 2;; esac; done
 [ -n "$PLAN" ] && [ -d "$PLAN" ] || { echo "--plan <finished local run dir> required" >&2; exit 2; }
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 case "$LANE" in
@@ -23,10 +25,13 @@ GNOHOME=${GNOHOME:-$HOME/.config/gno/trespass}
 export PATH=$HOME/go/bin:$PATH
 bal() { gnokey query "bank/balances/$1" -remote "$RPC" 2>&1 | sed -n 's/^data: "\([0-9]*\)ugnot"$/\1/p'; }
 # the plan must be complete local runs of every sample before any GNOT moves
-python3 - "$PLAN" <<'PY' || exit 2
+python3 - "$PLAN" "$FUND" <<'PY' || exit 2
 import json, os, sys
 bad = []
-for s in ("tabtoken", "strongbox", "noticeboard", "taproom", "ledgerbridge"):
+names = ("tabtoken", "strongbox", "noticeboard", "taproom", "ledgerbridge")
+if sys.argv[2] == "1":  # --fund-only: every target dir under the plan (e.g. <run>-a14/)
+    names = [d for d in sorted(os.listdir(sys.argv[1])) if os.path.isfile(os.path.join(sys.argv[1], d, "run.json"))] or ["(none)"]
+for s in names:
     f = os.path.join(sys.argv[1], s, "run.json")
     r = json.load(open(f)) if os.path.isfile(f) else {}
     if r.get("lane") != "local" or r.get("status") != "complete" or not r.get("target_gno_sha256"):
@@ -86,7 +91,7 @@ done <<< "$NEED"
 dep=$(bal $DEP); dep=${dep:-0}
 echo "total need $(echo "$NEED" | awk '$1 ~ /^wgt-(owner|stranger|runner|hopper|attacker)$/ {t+=$2} END {print t+0}') ugnot (before the 1.5x margin)"
 echo "wgt-deployer has $dep ugnot; top-ups $total + reserve $RESERVE"
-[ $(( total + RESERVE )) -le "$dep" ] || { echo "not enough on wgt-deployer: HUMAN-TODO — another faucet drip to $DEP" >&2; exit 3; }
+[ $(( total + RESERVE )) -le "$dep" ] || { echo "not enough on wgt-deployer: another faucet drip needed to $DEP" >&2; exit 3; }
 [ $DRY -eq 1 ] && { echo "dry run: nothing sent"; exit 0; }
 OUT=$ROOT/evidence/deploy/fund-$LANE-$(date -u +%Y%m%dT%H%M%SZ); mkdir -p "$OUT"
 for s in "${plan_sends[@]}"; do
@@ -97,4 +102,5 @@ for s in "${plan_sends[@]}"; do
   grep -q '^OK!' "$OUT/send-$key.txt" || { echo "send to $key failed, see $OUT/send-$key.txt" >&2; exit 1; }
   echo "sent $amt ugnot to $key"
 done
+[ $FUND -eq 1 ] && { echo "funded for $PLAN: no audit run (--fund-only)"; exit 0; }
 exec "$ROOT/scripts/audit-samples.sh" --lane "$LANE" --plan "$PLAN"

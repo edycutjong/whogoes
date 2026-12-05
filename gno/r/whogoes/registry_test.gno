@@ -272,7 +272,7 @@ func TestReasonIsNotMarkdown(t *testing.T) {
 		t.Errorf("reason not contained: %q", got)
 	}
 	short := tableCell(tr.Cells[1])
-	if !strings.HasPrefix(short, "□ ") || strings.Count(short, "`") != 2 || strings.Count(short, "|") != strings.Count(short, "\\|") {
+	if short != "□ BLOCKED" { // filed free text never reaches the table
 		t.Errorf("table cell not contained: %q", short)
 	}
 }

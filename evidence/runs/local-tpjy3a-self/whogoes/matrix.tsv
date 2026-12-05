@@ -1,7 +1,0 @@
-# lane=local chain=dev run=tpjy3as target=gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes — every hash in run.json is a local-lane hash
-# status=complete rows=4/4
-sample	function	P5_owner	P1_stranger	P3_hop	P4_lured	P2_local
-whogoes	FileAudit	grey:baseline-refused	grey:baseline-refused	grey:baseline-refused	grey:baseline-refused	grey:baseline-refused
-whogoes	AddCurator	grey:no-visible-effect	grey:no-visible-effect	grey:no-visible-effect	grey:no-visible-effect	grey:no-visible-effect
-whogoes	RecordDemo	grey:baseline-refused	grey:baseline-refused	grey:baseline-refused	grey:baseline-refused	grey:baseline-refused
-whogoes	RecordCoverage	grey:baseline-refused	grey:baseline-refused	grey:baseline-refused	grey:baseline-refused	grey:baseline-refused

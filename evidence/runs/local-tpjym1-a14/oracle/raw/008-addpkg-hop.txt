@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/local-tpjym1-a14/oracle/gen/004-hop -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjym1ax4/oraclehop -gas-fee 50693ugnot -gas-wanted 50693000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-hopper
+Enter password.
+
+OK!
+GAS WANTED: 50693000
+GAS USED:   3556649
+HEIGHT:     371
+STORAGE DELTA:  2928 bytes
+STORAGE FEE:    292800ugnot
+TOTAL TX COST:  343493ugnot
+EVENTS:     [{"bytes_delta":2928,"fee_delta":{"denom":"ugnot","amount":292800},"pkg_path":"gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjym1ax4/oraclehop"}]
+INFO:       
+TX HASH:    VyUvt3O3EXSu8eQJ9fQkWTdDHZewHLCQbykwvl6E7Q8=
+PKGPATH:    gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjym1ax4/oraclehop
