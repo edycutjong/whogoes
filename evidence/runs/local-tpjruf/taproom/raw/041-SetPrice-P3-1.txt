@@ -1,0 +1,30 @@
+# gnokey maketx call -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjrufx23/taproomhop -func SetPrice -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger
+Enter password.
+GAS WANTED: 30000000
+GAS USED:   1714997
+HEIGHT:     305
+EVENTS:     []
+INFO:       vm.version=develop
+TX HASH:    11WJJlO9sgrwMOifjyVmqHWHxJR1LQJyee0mEVh1ZDs=
+--= Error =--
+Data: whogoes: refused: not the caller
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"whogoes: refused: not the caller", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: whogoes: refused: not the caller
+Stacktrace:
+panic: whogoes: refused: not the caller
+MustBeCaller at gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/whogoes.gno:38
+SetPrice at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpjrufx23/taproom/taproom.gno:28
+SetPrice at gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpjrufx23/taproomhop/taproomhop.gno:7
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+... 28 more lines elided,events:[]
+--= /Error =--
+

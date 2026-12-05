@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir samples/tabtoken -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken -gas-fee 50000ugnot -gas-wanted 50000000 -chainid dev -remote http://127.0.0.1:36657 wgt-deployer
+Enter password.
+
+OK!
+GAS WANTED: 50000000
+GAS USED:   5274134
+HEIGHT:     5
+STORAGE DELTA:  10895 bytes
+STORAGE FEE:    1089500ugnot
+TOTAL TX COST:  1139500ugnot
+EVENTS:     [{"bytes_delta":10895,"fee_delta":{"denom":"ugnot","amount":1089500},"pkg_path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken"}]
+INFO:       
+TX HASH:    v+5vM3tjZYjh4X0DNtW1VglKkn07k8BCWXd4/JIWICI=
+PKGPATH:    gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken
