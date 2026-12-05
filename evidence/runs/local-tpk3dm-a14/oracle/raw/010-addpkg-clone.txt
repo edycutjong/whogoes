@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/local-tpk3dm-a14/oracle/gen/005-clone -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmax5/oracle -gas-fee 53720ugnot -gas-wanted 53720000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+OK!
+GAS WANTED: 53720000
+GAS USED:   6208467
+HEIGHT:     375
+STORAGE DELTA:  8817 bytes
+STORAGE FEE:    881700ugnot
+TOTAL TX COST:  935420ugnot
+EVENTS:     [{"bytes_delta":8817,"fee_delta":{"denom":"ugnot","amount":881700},"pkg_path":"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmax5/oracle"}]
+INFO:       
+TX HASH:    eha+K+h5hzAwyKphOtHeqb4vreCaKLcLVhz2h3XC0EE=
+PKGPATH:    gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmax5/oracle

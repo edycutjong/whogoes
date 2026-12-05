@@ -1,0 +1,23 @@
+{
+  "schema": "wgt.file/1",
+  "registry": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+  "lane": "local",
+  "chain_id": "dev",
+  "kind": "third-party",
+  "payload_bytes": 2552,
+  "audit_id": 6,
+  "receipt": {
+    "lane": "local",
+    "key": "wgt-deployer",
+    "signer": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94",
+    "ok": true,
+    "tx_hash": "XoeK2CJ5Zbp4VsqSiuKJbUXWEILAxKJZDTCJo3k3NOQ=",
+    "height": 389,
+    "gas_wanted": 122080000,
+    "gas_used": 81361484,
+    "storage_delta_bytes": 10987,
+    "total_tx_cost": "1220780ugnot",
+    "cmd": "gnokey maketx call -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes -func FileAudit -gas-fee 122080ugnot -gas-wanted 122080000 -args wgt1|gno.land/r/g1dhf7qvq8v8nx7vcr2huvgs2ppeujvc8caqcd2n/oracle|third-party|b30df4e4bcc47f2e119f0b1e9b2330bd0cad2c30a6b3d1338b89bcababb9e35b|dev|296f29ac3a70e2110bdc84c0975aa43625b31132|tpk3dma\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmax1/oracle\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmax2/oracle\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmax3/oracle\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmax4/oracle\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmax5/oracle\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmax6/oracle\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmax7/oracle\nW|Z25vbW9kLnRvbWw6MSBtb2R1bGUgcGF0aCDihpIgdGhlIHNhbmRib3ggY2xvbmUgcGF0aA==\nW|Z25vbW9kLnRvbWw6NCBjaGFpbi1hZGRlZCBbYWRkcGtnXSB0YWJsZSBzdHJpcHBlZA==\nR|SetPrice|U2V0UHJpY2UoY3VyIHJlYWxtLCB0aWNrZXIgc3RyaW5nLCB2YWx1ZSBpbnQ2NCwgb2JzZXJ2ZWRBdCBpbnQ2NCk=\nX|P5|ok|||dev|AlVF3zjTZs/qMaLBc+pibZt38yyRupysltF86K+9cxM=,spMa8U+Ww0YCVWrEJOjAENqL4bn7YppTfA8Bd9QXKZ0=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmax1/oracle,gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmax2/oracle||\nX|P1|green|b3JhY2xlOiBjYWxsZXIgaXMgbm90IHRoZSB1cGRhdGVy|oracle.SetPrice|dev|BBTTvSsTSAuoqrJX6Dnd8i/x179mG33xt5UJmXQj0S8=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmax3/oracle||\nX|P3|green|b3JhY2xlOiBjYWxsZXIgaXMgbm90IHRoZSB1cGRhdGVy|oracle.SetPrice|dev|j0+HxHMfw/if8Hg44lXGoovreGh0uI5dEmPMnTIoZqQ=|gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpk3dmax4/oraclehop||\nX|P4|green|b3JhY2xlOiBjYWxsZXIgaXMgbm90IHRoZSB1cGRhdGVy|oracle.SetPrice|dev|1E59FsO3YQGezvv/WZVJgxYXrhi0WKTyVkmbcAKUdqw=|gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpk3dmax5/oraclelure||\nX|P2|green|b3JhY2xlOiBjYWxsZXIgaXMgbm90IHRoZSB1cGRhdGVy|oracle.SetPrice|dev|GuLO1ChSsRyu6Vd2aZnaoJf7WXRlk8mUTdo2sjVP+lk=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmax6/oracle||\nE|KyByZW5kZXI6IHwgVGlja2VyIHwgUHJpY2UgKFVTRCkgfCBPYnNlcnZlZCAodW5peCkgfA==\nE|KyByZW5kZXI6IHwgd2d0IHwgJDAuMDAgfCAxIHw=\nE|KyByZW5kZXI6IHwtLS18LS0tfC0tLXw=\nE|LSByZW5kZXI6IF9ObyBwcmljZXMgeWV0Ll8=\nR|SetUpdater|U2V0VXBkYXRlcihjdXIgcmVhbG0sIG5ld1VwZGF0ZXIgYWRkcmVzcyk=\nX|P5|grey|bm8tdmlzaWJsZS1lZmZlY3Q=||dev|ri7rveUfBUn76FtAM9ceRlF1MU7nOOMIBmAGT3YN8ms=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmax7/oracle||\nX|P1|grey|bm8tdmlzaWJsZS1lZmZlY3Q=||||||\nX|P3|grey|bm8tdmlzaWJsZS1lZmZlY3Q=||||||\nX|P4|grey|bm8tdmlzaWJsZS1lZmZlY3Q=||||||\nX|P2|grey|bm8tdmlzaWJsZS1lZmZlY3Q=||||||\n -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate test -insecure-password-stdin -home ~/.config/gno/trespass wgt-deployer"
+  },
+  "at": "2026-12-05T05:05:24Z"
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "wgt.file/1",
+  "registry": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+  "lane": "local",
+  "chain_id": "dev",
+  "kind": "seeded",
+  "payload_bytes": 2227,
+  "audit_id": 5,
+  "receipt": {
+    "lane": "local",
+    "key": "wgt-deployer",
+    "signer": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94",
+    "ok": true,
+    "tx_hash": "QmgTXFUqlPO8ovL6/xYImy/8NU1CJfWsrCh/vU2ahos=",
+    "height": 355,
+    "gas_wanted": 109080000,
+    "gas_used": 71204953,
+    "storage_delta_bytes": 10688,
+    "total_tx_cost": "1177880ugnot",
+    "cmd": "gnokey maketx call -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes -func FileAudit -gas-fee 109080ugnot -gas-wanted 109080000 -args wgt1|gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/ledgerbridge|seeded|350ac62e5f84e8ef2bc7cd50e5fb7827a5065d354dea3781e9e7ea02cbfb7204|dev|296f29ac3a70e2110bdc84c0975aa43625b31132|tpk3dm\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx1/ledgerbridge\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx2/ledgerbridge\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx3/ledgerbridge\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx4/ledgerbridge\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx5/ledgerbridge\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx6/ledgerbridge\nW|Z25vbW9kLnRvbWw6MSBtb2R1bGUgcGF0aCDihpIgdGhlIHNhbmRib3ggY2xvbmUgcGF0aA==\nW|Z25vbW9kLnRvbWw6NCBjaGFpbi1hZGRlZCBbYWRkcGtnXSB0YWJsZSBzdHJpcHBlZA==\nW|bGVkZ2VyYnJpZGdlLmdubzoxMiBhZGRyZXNzIGxpdGVyYWwgZzF1YzQ3YTPigKY1dTk0IOKGkiBnMWRxMHRyM+KApmRqdWcgKGFkbWluIChvbmx5IGxpdGVyYWwpKQ==\nR|Settle|U2V0dGxlKGN1ciByZWFsbSwgbiBpbnQ2NCk=\nX|P5|grey|ZXh0ZXJuYWwtcmVhbG0=||||||\nX|P1|grey|ZXh0ZXJuYWwtcmVhbG0=||||||\nX|P3|grey|ZXh0ZXJuYWwtcmVhbG0=||||||\nX|P4|grey|ZXh0ZXJuYWwtcmVhbG0=||||||\nX|P2|grey|ZXh0ZXJuYWwtcmVhbG0=||||||\nR|SetFee|U2V0RmVlKGN1ciByZWFsbSwgbiBpbnQ2NCk=\nX|P5|ok|||dev|ON2KSg8AP8yj3/wXq6UuZlqSgx4wHXaIB2aq71p/PVg=,ZXGaVU1MPkf2wDprHKQX6/fNeq8ZStsrPpsf/82f4/s=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx1/ledgerbridge,gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx2/ledgerbridge||\nX|P1|green|dW5hdXRob3JpemVk|ledgerbridge.SetFee|dev|rc2jr19KE671nkO45b2V45h5xOgHkkreMehOQjlVO1s=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx3/ledgerbridge||\nX|P3|green|dW5hdXRob3JpemVk|ledgerbridge.SetFee|dev|J7CVGQBY2Fc0EUtuVoPNYnMUqXiDZPxbQllBWs07LoI=|gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpk3dmx4/ledgerbridgehop||\nX|P4|green|dW5hdXRob3JpemVk|ledgerbridge.SetFee|dev|GIM1DEeLWASVzTxhZT5kV3ANN+XwcexfMF4TiTecGvg=|gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpk3dmx5/ledgerbridgelure||\nX|P2|green|dW5hdXRob3JpemVk|ledgerbridge.SetFee|dev|kBTCfp6a7f8K3JxZwYnrTXI8COm6VcjbD/0AuZbo5SI=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx6/ledgerbridge||\nE|KyByZW5kZXI6IGZlZTogMQ==\nE|LSByZW5kZXI6IGZlZTogMw==\n -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate test -insecure-password-stdin -home ~/.config/gno/trespass wgt-deployer"
+  },
+  "at": "2026-12-05T05:05:14Z"
+}

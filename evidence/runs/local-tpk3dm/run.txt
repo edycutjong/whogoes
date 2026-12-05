@@ -1,0 +1,2 @@
+# audit-samples · local · run tpk3dm · 2026-12-05T05:05:11Z · gno commit 296f29a
+# wgt built from 9a2bd5e+dirty

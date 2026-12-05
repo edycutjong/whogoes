@@ -23,7 +23,7 @@
 === RUN   TestResumeRerunsUnjudgedRows
 --- PASS: TestResumeRerunsUnjudgedRows (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/cmd/wgt	0.018s
+ok  	github.com/edycutjong/whogoes/cmd/wgt	0.016s
 === RUN   TestSamples
 --- PASS: TestSamples (0.00s)
 === RUN   TestTransitiveExternal
@@ -38,7 +38,7 @@ ok  	github.com/edycutjong/whogoes/cmd/wgt	0.018s
 === RUN   TestDotImportedRealmIsOpaque
 --- PASS: TestDotImportedRealmIsOpaque (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/analyze	0.025s
+ok  	github.com/edycutjong/whogoes/internal/analyze	0.022s
 === RUN   TestKnownAddresses
 --- PASS: TestKnownAddresses (0.00s)
 === RUN   TestRejects
@@ -46,7 +46,7 @@ ok  	github.com/edycutjong/whogoes/internal/analyze	0.025s
 === RUN   TestRealmAddress
 --- PASS: TestRealmAddress (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/bech32	0.009s
+ok  	github.com/edycutjong/whogoes/internal/bech32	0.010s
 === RUN   TestClassifyTable
 --- PASS: TestClassifyTable (0.00s)
 === RUN   TestRedNeedsTwoCandidates
@@ -58,7 +58,7 @@ ok  	github.com/edycutjong/whogoes/internal/bech32	0.009s
 === RUN   TestFixLinesAndGreyReasonsMatchRegistry
 --- PASS: TestFixLinesAndGreyReasonsMatchRegistry (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/classify	0.013s
+ok  	github.com/edycutjong/whogoes/internal/classify	0.012s
 ?   	github.com/edycutjong/whogoes/internal/fetch	[no test files]
 === RUN   TestReadNormalizeDiff
 --- PASS: TestReadNormalizeDiff (0.00s)
@@ -70,18 +70,26 @@ ok  	github.com/edycutjong/whogoes/internal/classify	0.013s
 --- PASS: TestDiffKeepsMultiplicity (0.00s)
 === RUN   TestEqualAsCaller
 --- PASS: TestEqualAsCaller (0.00s)
+=== RUN   TestMaskKeepsRowIDs
+--- PASS: TestMaskKeepsRowIDs (0.00s)
+=== RUN   TestAsCallerBoundaries
+--- PASS: TestAsCallerBoundaries (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/fingerprint	0.013s
+ok  	github.com/edycutjong/whogoes/internal/fingerprint	0.011s
 === RUN   TestParseReceipts
 --- PASS: TestParseReceipts (0.00s)
 === RUN   TestParseSimulationRefusal
 --- PASS: TestParseSimulationRefusal (0.00s)
 === RUN   TestParseRetriedRace
 --- PASS: TestParseRetriedRace (0.00s)
+=== RUN   TestPanicTextCannotForgeLanded
+--- PASS: TestPanicTextCannotForgeLanded (0.00s)
+=== RUN   TestWaitAbove
+--- PASS: TestWaitAbove (1.61s)
 === RUN   TestSequenceRace
 --- PASS: TestSequenceRace (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/gnokey	0.018s
+ok  	github.com/edycutjong/whogoes/internal/gnokey	1.626s
 === RUN   TestOwned
 --- PASS: TestOwned (0.00s)
 === RUN   TestFee
@@ -89,7 +97,7 @@ ok  	github.com/edycutjong/whogoes/internal/gnokey	0.018s
 === RUN   TestFeeRoundsUp
 --- PASS: TestFeeRoundsUp (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/lane	0.012s
+ok  	github.com/edycutjong/whogoes/internal/lane	0.009s
 === RUN   TestArgPolicy
 --- PASS: TestArgPolicy (0.00s)
 === RUN   TestHelperAndRunScript
@@ -104,8 +112,10 @@ ok  	github.com/edycutjong/whogoes/internal/lane	0.012s
 --- PASS: TestFixAliasNotFooledBySubstring (0.00s)
 === RUN   TestFixRealmTrustPicksAdminDeterministically
 --- PASS: TestFixRealmTrustPicksAdminDeterministically (0.00s)
+=== RUN   TestFixRealmTrustAcrossFilesAndLoneSink
+--- PASS: TestFixRealmTrustAcrossFilesAndLoneSink (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/probe	0.013s
+ok  	github.com/edycutjong/whogoes/internal/probe	0.010s
 === RUN   TestA5Locked
 --- PASS: TestA5Locked (0.00s)
 === RUN   TestMoreShapes
@@ -121,7 +131,7 @@ ok  	github.com/edycutjong/whogoes/internal/probe	0.013s
 === RUN   TestEarlyReturnGuard
 --- PASS: TestEarlyReturnGuard (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/refusal	0.020s
+ok  	github.com/edycutjong/whogoes/internal/refusal	0.011s
 === RUN   TestSingleLiteral
 --- PASS: TestSingleLiteral (0.00s)
 === RUN   TestTwoLiteralsAdminVar
@@ -133,4 +143,4 @@ ok  	github.com/edycutjong/whogoes/internal/refusal	0.020s
 === RUN   TestStripsChainAddpkgTable
 --- PASS: TestStripsChainAddpkgTable (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/rewrite	0.009s
+ok  	github.com/edycutjong/whogoes/internal/rewrite	0.008s

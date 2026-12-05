@@ -1,0 +1,15 @@
+# gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmax2/oracle -func SetPrice -gas-fee 30000ugnot -gas-wanted 30000000 -args wgt -args 1 -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   2018294
+HEIGHT:     363
+STORAGE DELTA:  548 bytes
+STORAGE FEE:    54800ugnot
+TOTAL TX COST:  84800ugnot
+EVENTS:     [{"bytes_delta":548,"fee_delta":{"denom":"ugnot","amount":54800},"pkg_path":"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmax2/oracle"}]
+INFO:       
+TX HASH:    spMa8U+Ww0YCVWrEJOjAENqL4bn7YppTfA8Bd9QXKZ0=

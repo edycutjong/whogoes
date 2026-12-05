@@ -1,0 +1,73 @@
+# gnokey maketx call -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes -func FileAudit -gas-fee 285720ugnot -gas-wanted 285720000 -args wgt1|gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken|seeded|85c95c9dab16385aec2f6cefe945564e9f9196c40a60a4bc5af8c3429a8c52b1|dev|296f29ac3a70e2110bdc84c0975aa43625b31132|tpk3dm
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx1/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx10/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx11/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx12/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx13/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx14/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx15/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx16/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx17/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx18/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx19/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx2/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx20/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx21/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx3/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx4/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx5/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx6/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx7/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx8/tabtoken
+C|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx9/tabtoken
+W|Z25vbW9kLnRvbWw6MSBtb2R1bGUgcGF0aCDihpIgdGhlIHNhbmRib3ggY2xvbmUgcGF0aA==
+W|Z25vbW9kLnRvbWw6NCBjaGFpbi1hZGRlZCBbYWRkcGtnXSB0YWJsZSBzdHJpcHBlZA==
+W|dGFidG9rZW4uZ25vOjExIGFkZHJlc3MgbGl0ZXJhbCBnMWRxMHRyM+KApmRqdWcg4oaSIGtlcHQgKGFkbWluIChvbmx5IGxpdGVyYWwpKQ==
+R|SetAdmin|U2V0QWRtaW4oY3VyIHJlYWxtLCBhIGFkZHJlc3Mp
+X|P5|ok|||dev|5wxFn0fXi+vaMzQRMqyPzXPbreW4mjVWiOzZt8EMjGc=,PFwsjVuJlU26s70bx+40tC/COzwl/MfWAohXXSnMzAM=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx1/tabtoken,gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx2/tabtoken||
+X|P1|green|dW5hdXRob3JpemVkIChvcmlnaW4p|tabtoken.SetAdmin|dev|xxqBkjDsrctdG4RwNnttX0K+WBgzjqjfS8xInxYXXh4=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx3/tabtoken||
+X|P3|green|dW5hdXRob3JpemVkIChvcmlnaW4p|tabtoken.SetAdmin|dev|oW8pBM5zfr8IB1cab7IzOuRTFpAldCW5MbsYUjdwXp0=|gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpk3dmx4/tabtokenhop||
+X|P4|red|||dev|89c/FBC1oZNgfT32pP7wStuH8U+NEzHDYX3WvHnNFwY=,RRKKKPro4MH9mSbyNttKemvVu5ykTyQWT2n0A6ME0es=|gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpk3dmx5/tabtokenlure,gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpk3dmx6/tabtokenlure|origin-trust|aWYgb25seSB0aGUgZGlyZWN0IGNhbGxlciBtYXkgYWN0OiByZXBsYWNlIHVuc2FmZS5PcmlnaW5DYWxsZXIoKSB3aXRoIGN1ci5QcmV2aW91cygpLkFkZHJlc3MoKSDigJQgb3Igd2hvZ29lcy5NdXN0QmVDYWxsZXIoYWRtaW4sIGN1cik=
+X|P2|green|dW5hdXRob3JpemVkIChvcmlnaW4p|tabtoken.SetAdmin|dev|ybiqxXufPFzv5ZccElA5KUkfF28+yEgx/WTgRO1ipWM=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx7/tabtoken||
+E|KyByZW5kZXI6IGFkbWluOiBnMWFmaHhoOGtoNnloOTlnczZuYWd3azIweHFyOTkweXhtaHRzdHlz
+E|LSByZW5kZXI6IGFkbWluOiBnMWRxMHRyMzJjazdjeXhsNzNmeWF2OWxoMHJlY2NqMm5seXBkanVn
+E|fiBBZG1pbigpOiAoImcxZHEwdHIzMmNrN2N5eGw3M2Z5YXY5bGgwcmVjY2oybmx5cGRqdWciIC51dmVyc2UuYWRkcmVzcykgLT4gKCJnMWFmaHhoOGtoNnloOTlnczZuYWd3azIweHFyOTkweXhtaHRzdHlzIiAudXZlcnNlLmFkZHJlc3Mp
+F|LJSUyWo9emAdsyiLkrlpUD+mrPTjV/d0BjsYtTGpUso=
+B|3yrZ2rdgl09+lBNnisFAWCrxjJtCPd+Fz3xTcwst648=
+R|Mint|TWludChjdXIgcmVhbG0sIHRvIGFkZHJlc3MsIG4gaW50NjQp
+X|P5|ok|||dev|gLvVRQIRIaZcmRmryj19CZK4Nyp7TuiiHDBZUit3fuk=,LTym6rITupHiQACXBeUNrCAj49p8WfEKMrto0K/j1+A=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx10/tabtoken,gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx11/tabtoken||
+X|P1|green|dW5hdXRob3JpemVk|tabtoken.Mint|dev|9JU48n1PnymcwarmaMWQc5DNYDOCbOD+/aZI9edN2ek=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx12/tabtoken||
+X|P3|green|dW5hdXRob3JpemVk|tabtoken.Mint|dev|HFyNsH2XqTK/Sl4Ahk56lpFmTdQbTFdyHwN4nzUYmew=|gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpk3dmx13/tabtokenhop||
+X|P4|green|dW5hdXRob3JpemVk|tabtoken.Mint|dev|Xo8ILTOlQDueby/rPB90dgSOh1nxVMtGHs/TTGip460=|gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpk3dmx14/tabtokenlure||
+X|P2|green|dW5hdXRob3JpemVk|tabtoken.Mint|dev|KipIPgVZvs6HWSXWA/fQMr8ifR5Yf+7KNwqx4gHbi74=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx15/tabtoken||
+E|KyByZW5kZXI6IC0gZzFhZmh4aDhraDZ5aDk5Z3M2bmFnd2syMHhxcjk5MHl4bWh0c3R5czogMQ==
+E|KyByZW5kZXI6IG1pbnRlZDogMQ==
+E|LSByZW5kZXI6IG1pbnRlZDogMA==
+E|fiBCYWxhbmNlT2YoYWRkcmVzcygiZzFhZmh4aDhraDZ5aDk5Z3M2bmFnd2syMHhxcjk5MHl4bWh0c3R5cyIpKTogKDAgaW50NjQpIC0+ICgxIGludDY0KQ==
+E|fiBUb3RhbFN1cHBseSgpOiAoMCBpbnQ2NCkgLT4gKDEgaW50NjQp
+R|Transfer|VHJhbnNmZXIoY3VyIHJlYWxtLCB0byBhZGRyZXNzLCBuIGludDY0KQ==
+X|P5|ok|||dev|9EUzZ5ykUPDdotQolOuatar8ScNDpYH7wQAOTsE5f5Q=,hC75So/c6DHCmij/KZWG8WtP+0e3zy+xRqNYPid9bt8=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx16/tabtoken,gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx17/tabtoken||
+X|P1|blocked|cHJlY29uZGl0aW9uOiBpbnN1ZmZpY2llbnQgYmFsYW5jZQ==|tabtoken.Transfer|dev|h38w6Q+I0YQ8jHbyUMSQOxZ1eEXgKnGlu2Kamp8+qB8=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx18/tabtoken||
+X|P3|blocked|cHJlY29uZGl0aW9uOiBpbnN1ZmZpY2llbnQgYmFsYW5jZQ==|tabtoken.Transfer|dev|Hy2/bvefFRljIbH9m3epe27b/XxmF62VDFa6JA3mHcY=|gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpk3dmx19/tabtokenhop||
+X|P4|blocked|cHJlY29uZGl0aW9uOiBpbnN1ZmZpY2llbnQgYmFsYW5jZQ==|tabtoken.Transfer|dev|CwI31wDqYbSFVqXrqgOkKbvQtJbOsI8i8Z2JIl6t8fk=|gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpk3dmx20/tabtokenlure||
+X|P2|blocked|cHJlY29uZGl0aW9uOiBpbnN1ZmZpY2llbnQgYmFsYW5jZQ==|tabtoken.Transfer|dev|bcx+W710JXEQpmcD5Xcmenurw3IAv4x45It3W9cLy00=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmx21/tabtoken||
+E|KyByZW5kZXI6IC0gZzFhZmh4aDhraDZ5aDk5Z3M2bmFnd2syMHhxcjk5MHl4bWh0c3R5czogMQ==
+E|KyByZW5kZXI6IC0gZzFkcTB0cjMyY2s3Y3l4bDczZnlhdjlsaDByZWNjajJubHlwZGp1ZzogOTk5
+E|LSByZW5kZXI6IC0gZzFkcTB0cjMyY2s3Y3l4bDczZnlhdjlsaDByZWNjajJubHlwZGp1ZzogMTAwMA==
+E|fiBCYWxhbmNlT2YoYWRkcmVzcygiZzFhZmh4aDhraDZ5aDk5Z3M2bmFnd2syMHhxcjk5MHl4bWh0c3R5cyIpKTogKDAgaW50NjQpIC0+ICgxIGludDY0KQ==
+E|fiBCYWxhbmNlT2YoYWRkcmVzcygiZzFkcTB0cjMyY2s3Y3l4bDczZnlhdjlsaDByZWNjajJubHlwZGp1ZyIpKTogKDEwMDAgaW50NjQpIC0+ICg5OTkgaW50NjQp
+ -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate test -insecure-password-stdin -home ~/.config/gno/trespass wgt-deployer
+Enter password.
+(1 uint64)
+
+
+OK!
+GAS WANTED: 285720000
+GAS USED:   178771271
+HEIGHT:     347
+STORAGE DELTA:  12125 bytes
+STORAGE FEE:    1212500ugnot
+TOTAL TX COST:  1498220ugnot
+EVENTS:     [{"bytes_delta":12125,"fee_delta":{"denom":"ugnot","amount":1212500},"pkg_path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes"}]
+INFO:       
+TX HASH:    Ietkf0whMhKT8UFGjgFLYzL6XLxz2X61g2p5zwVFbRE=

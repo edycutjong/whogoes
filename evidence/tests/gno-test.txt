@@ -35,7 +35,7 @@ hop realm as the wanted caller: 8 0 0 g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug
 --- PASS: ./gno/p/whogoes/z15_empty_realm_path_filetest.gno (gas: 596990)
 === RUN   ./gno/p/whogoes/z16_realm_address_caller_filetest.gno
 --- PASS: ./gno/p/whogoes/z16_realm_address_caller_filetest.gno (gas: 707012, storage: gno.land/r/wgttest/guarded:+10b)
-ok      ./gno/p/whogoes 	0.81s
+ok      ./gno/p/whogoes 	0.77s
 1 1 1
 red green
 true true false
@@ -50,28 +50,28 @@ true true
 1 true true
 true true
 === RUN   TestParseRealPayloads
---- PASS: TestParseRealPayloads (0.15s)
+--- PASS: TestParseRealPayloads (0.14s)
 --- GAS:  858741243
 === RUN   TestFreeTextRoundTrip
 --- PASS: TestFreeTextRoundTrip (0.00s)
 --- GAS:  12192021
 === RUN   TestParseRejects
---- PASS: TestParseRejects (0.60s)
+--- PASS: TestParseRejects (0.58s)
 --- GAS:  4170188101
 === RUN   TestStampsOnlyCuratedRedGreen
---- PASS: TestStampsOnlyCuratedRedGreen (0.08s)
+--- PASS: TestStampsOnlyCuratedRedGreen (0.09s)
 --- GAS:  538484795
 === RUN   TestVerdictLine
 --- PASS: TestVerdictLine (0.05s)
 --- GAS:  354511601
 === RUN   TestThirtyTwoRows
---- PASS: TestThirtyTwoRows (0.61s)
+--- PASS: TestThirtyTwoRows (0.60s)
 --- GAS:  3754977137
 === RUN   TestReasonIsNotMarkdown
 --- PASS: TestReasonIsNotMarkdown (0.04s)
 --- GAS:  293847793
 === RUN   TestRedRowMatchesRedCount
---- PASS: TestRedRowMatchesRedCount (0.09s)
+--- PASS: TestRedRowMatchesRedCount (0.08s)
 --- GAS:  555361476
 === RUN   TestRulesNameEveryState
 --- PASS: TestRulesNameEveryState (0.00s)
@@ -93,4 +93,4 @@ true true
 --- PASS: ./gno/r/whogoes/z06_lane_mismatch_filetest.gno (gas: 21010258)
 === RUN   ./gno/r/whogoes/z07_note_community_filetest.gno
 --- PASS: ./gno/r/whogoes/z07_note_community_filetest.gno (gas: 54485535)
-ok      ./gno/r/whogoes 	3.30s
+ok      ./gno/r/whogoes 	3.19s

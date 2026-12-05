@@ -1,2 +1,0 @@
-# audit-samples · local · run tpk2nl · 2026-12-05T04:49:35Z · gno commit 296f29a
-# wgt built from 2997f57

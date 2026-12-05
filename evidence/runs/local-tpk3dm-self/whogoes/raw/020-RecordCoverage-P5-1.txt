@@ -1,0 +1,30 @@
+# gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmsx9/whogoes -func RecordCoverage -gas-fee 30000ugnot -gas-wanted 30000000 -args wgt -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+GAS WANTED: 30000000
+GAS USED:   3466021
+HEIGHT:     429
+EVENTS:     []
+INFO:       vm.version=develop
+TX HASH:    cBWWUygzAvf7lyamXHsl9nCBfe3qMzAHuQvquRJeSns=
+--= Error =--
+Data: coverage payload must be cov1|sampled|cloneable|decidable|fullygrey|reds|opens|top
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"coverage payload must be cov1|sampled|cloneable|decidable|fullygrey|reds|opens|top", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: coverage payload must be cov1|sampled|cloneable|decidable|fullygrey|reds|opens|top
+Stacktrace:
+panic: coverage payload must be cov1|sampled|cloneable|decidable|fullygrey|reds|opens|top
+RecordCoverage at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpk3dmsx9/whogoes/registry.gno:163
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+    4  toolchain/runtime/panic.go:783
+    5  gno/gnovm/pkg/gnolang/machine.go:1891
+... 26 more lines elided,events:[]
+--= /Error =--
+

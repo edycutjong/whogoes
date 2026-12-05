@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/local-tpk3dm-self/whogoes/gen/006-lure -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpk3dmsx6/whogoeslure -gas-fee 50797ugnot -gas-wanted 50796500 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-attacker
+Enter password.
+
+OK!
+GAS WANTED: 50796500
+GAS USED:   6165457
+HEIGHT:     415
+STORAGE DELTA:  2959 bytes
+STORAGE FEE:    295900ugnot
+TOTAL TX COST:  346697ugnot
+EVENTS:     [{"bytes_delta":2959,"fee_delta":{"denom":"ugnot","amount":295900},"pkg_path":"gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpk3dmsx6/whogoeslure"}]
+INFO:       
+TX HASH:    iAzuQo2xSXjSMV13j03ZtdR2iPsSQFcw/DBHmXQKkjk=
+PKGPATH:    gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpk3dmsx6/whogoeslure

@@ -4,6 +4,5 @@ node_modules/
 __pycache__/
 .next/
 dist/
-coverage/
-!evidence/coverage/
+/coverage/
 .DS_Store
