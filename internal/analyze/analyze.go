@@ -121,6 +121,7 @@ func Analyze(files map[string]string) (*Report, error) {
 	}
 	r := &Report{}
 	realmAlias := map[string]string{} // local import name -> r/ path
+	var dotRealms []string            // r/ paths imported with "." (opaque to the walk)
 	pureAlias := map[string]string{}  // local import name -> p/ path
 	type node struct {
 		decl *ast.FuncDecl
@@ -146,6 +147,12 @@ func Analyze(files map[string]string) (*Report, error) {
 			r.Imports = append(r.Imports, Import{Path: p, Name: name, Realm: isRealm})
 			if isRealm {
 				realmAlias[name] = p
+				if name == "." {
+					// a dot-imported realm is called by bare names the selector walk
+					// cannot see: treat the package as reaching it from init, so the
+					// clone is never deployed and no tx can reach the original
+					dotRealms = merge(dotRealms, []string{p})
+				}
 			}
 			if strings.HasPrefix(p, "gno.land/p/") {
 				pureAlias[name] = p
@@ -362,6 +369,7 @@ func Analyze(files map[string]string) (*Report, error) {
 			r.InitExt = merge(r.InitExt, reach(k))
 		}
 	}
+	r.InitExt = merge(r.InitExt, dotRealms)
 	sort.Slice(r.Getters, func(i, j int) bool { return r.Getters[i].Name < r.Getters[j].Name })
 	return r, nil
 }

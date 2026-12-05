@@ -173,3 +173,28 @@ func Local() int  { c := cache; c = nil; _ = c; return 1 }
 		t.Errorf("borrow candidates %s", got)
 	}
 }
+
+// A dot-imported realm is called by bare names (SetAdmin(cross(cur), a)) the
+// selector walk cannot attribute, so the package counts as reaching it from
+// init: the audit greys it and never deploys a clone that would call the
+// original (a2a r03).
+func TestDotImportedRealmIsOpaque(t *testing.T) {
+	src := `package x
+
+import . "gno.land/r/other/token"
+
+func Grab(cur realm, a address) { SetAdmin(cross(cur), a) }
+func Render(p string) string { return "" }
+`
+	r, err := Analyze(map[string]string{"x.gno": src})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(r.InitExt) != 1 || r.InitExt[0] != "gno.land/r/other/token" {
+		t.Errorf("dot-imported realm not treated as reached from init: %v", r.InitExt)
+	}
+	plain, _ := Analyze(map[string]string{"x.gno": "package x\n\nimport \"gno.land/p/nt/avl\"\n\nvar t = avl.NewTree()\n\nfunc F(cur realm) { t.Set(\"a\", 1) }\n"})
+	if len(plain.InitExt) != 0 {
+		t.Errorf("a p/ import must not count: %v", plain.InitExt)
+	}
+}
