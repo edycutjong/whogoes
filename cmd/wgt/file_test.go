@@ -96,4 +96,8 @@ func TestEncodeFilesGnoSHA(t *testing.T) {
 	if !strings.HasPrefix(p, "wgt1|gno.land/r/x/y|seeded|"+gno+"|dev|") {
 		t.Fatalf("header: %q", strings.SplitN(p, "\n", 2)[0])
 	}
+	rec.TargetGnoSHA = ""
+	if _, err := Encode(&rec, "seeded", "296f29a"); err == nil {
+		t.Fatal("a run without target_gno_sha256 must not be filed under the .gno label")
+	}
 }

@@ -70,8 +70,8 @@ func Encode(rec *RunRecord, kind, commit string) (string, error) {
 	// the .gno files only (gnomod.toml carries the module path and the chain's
 	// [addpkg] creator/height, so a hash over it changes with every redeploy)
 	src := rec.TargetGnoSHA
-	if src == "" { // run files from before target_gno_sha256 existed
-		src = rec.TargetSHA
+	if src == "" {
+		return "", fmt.Errorf("run has no target_gno_sha256 (older run format): re-audit; the registry shows the .gno-only hash")
 	}
 	var b strings.Builder
 	fmt.Fprintf(&b, "wgt1|%s|%s|%s|%s|%s|%s\n", rec.Target, kind, src, chain, commit, rec.Run)
