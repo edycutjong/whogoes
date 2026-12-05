@@ -679,6 +679,17 @@ func (a *auditor) prepare(roles []string, calls []probe.Call, label string) *box
 	}
 	b.spec = a.spec(b.n)
 	s0a, err1 := fingerprint.Read(a.c, b.spec)
+	if a.l.Name == lane.Onyx.Name && err1 == nil {
+		// onyx-1 makes a block every ~3 s with no tx: two back-to-back reads
+		// straddle one only sometimes, so a clock would be caught as volatile on
+		// one clone and not the next (a2a r04). Read again only after the
+		// height moved, so every clone sets aside the same reads.
+		if h, err := a.c.Height(); err != nil {
+			err1 = fmt.Errorf("height before the second idle read: %w", err)
+		} else if _, err := a.c.WaitAbove(h, 30*time.Second); err != nil {
+			err1 = fmt.Errorf("second idle read: %w", err)
+		}
+	}
 	s0b, err2 := fingerprint.Read(a.c, b.spec)
 	if err1 != nil || err2 != nil {
 		b.infra = "fingerprint: " + errString(firstErr(err1, err2))

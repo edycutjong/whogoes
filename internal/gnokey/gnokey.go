@@ -7,7 +7,9 @@ package gnokey
 
 import (
 	"bytes"
+	"encoding/json"
 	"fmt"
+	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -215,6 +217,43 @@ func lastLines(s string, n int) string {
 		lines = lines[len(lines)-n:]
 	}
 	return strings.Join(lines, " | ")
+}
+
+// Height reads the node's latest block height from its RPC /status.
+func (c *Client) Height() (int64, error) {
+	hc := http.Client{Timeout: 10 * time.Second}
+	resp, err := hc.Get(strings.TrimRight(c.Lane.Remote, "/") + "/status")
+	if err != nil {
+		return 0, err
+	}
+	defer resp.Body.Close()
+	var st struct {
+		Result struct {
+			SyncInfo struct {
+				Height string `json:"latest_block_height"`
+			} `json:"sync_info"`
+		} `json:"result"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&st); err != nil {
+		return 0, err
+	}
+	return strconv.ParseInt(st.Result.SyncInfo.Height, 10, 64)
+}
+
+// WaitAbove returns the first height above h it sees (polling every 400 ms),
+// or an error at the timeout. Only for chains that make blocks with no tx.
+func (c *Client) WaitAbove(h int64, timeout time.Duration) (int64, error) {
+	end := time.Now().Add(timeout)
+	for {
+		n, err := c.Height()
+		if err == nil && n > h {
+			return n, nil
+		}
+		if time.Now().After(end) {
+			return n, fmt.Errorf("height still %d after %s (last error: %v)", n, timeout, err)
+		}
+		time.Sleep(400 * time.Millisecond)
+	}
 }
 
 // AddPkg deploys dir at pkgpath, signed by key.
