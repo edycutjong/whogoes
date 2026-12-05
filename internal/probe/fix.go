@@ -84,10 +84,10 @@ func Fix(files map[string]string, fn, class, owner, guardPath string) (map[strin
 		return out, fmt.Sprintf("%s: unsafe.OriginCaller() → %s.Previous().Address() (%d site(s))", fn, cur, len(spans)), nil
 	case strings.HasPrefix(class, "realm-trust"):
 		// Every package-level var/const initialised from the owner's address,
-		// in sorted file order (never map order). One candidate → it; several →
-		// the one whose name reads as the admin (admin|owner|keeper|barkeep), if
-		// exactly one does; otherwise refuse: a guard bound to the wrong
-		// variable could be "verified" on a fresh clone and still be wrong.
+		// in sorted file order (never map order); the guard binds the one whose
+		// name reads as the admin (admin|owner|keeper|barkeep) when exactly one
+		// does, otherwise refuse: a guard bound to the wrong variable would still
+		// be "verified" on a fresh clone, where every candidate holds the owner.
 		var cands, named []string
 		names := make([]string, 0, len(parsed))
 		for n := range parsed {
@@ -124,14 +124,14 @@ func Fix(files map[string]string, fn, class, owner, guardPath string) (map[strin
 		}
 		admin := ""
 		switch {
-		case len(cands) == 1:
-			admin = cands[0]
 		case len(named) == 1:
 			admin = named[0]
 		case len(cands) == 0:
 			return nil, "", fmt.Errorf("fix: no package variable holds the admin address")
 		default:
-			return nil, "", fmt.Errorf("fix: %d package variables hold the admin address (%s): no automatic fix", len(cands), strings.Join(cands, ", "))
+			// the clone gives every candidate the owner's address, so a re-attack
+			// cannot tell the admin from a fee sink: bind only an admin-named var
+			return nil, "", fmt.Errorf("fix: %d admin-named of %d package variables holding the admin address (%s): no automatic fix", len(named), len(cands), strings.Join(cands, ", "))
 		}
 		at := off(decl.Body.Lbrace) + 1
 		line := fmt.Sprintf("whogoes.MustBeCaller(%s, %s)", admin, cur)

@@ -143,3 +143,23 @@ func TestFixRealmTrustPicksAdminDeterministically(t *testing.T) {
 		t.Fatal("two unnamed candidates must refuse")
 	}
 }
+
+// Candidates across two files, and a lone unnamed candidate (a2a r04 QA):
+// the admin-named var wins from any file; a fee sink alone gets no fix.
+func TestFixRealmTrustAcrossFilesAndLoneSink(t *testing.T) {
+	owner := "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug"
+	files := map[string]string{"gnomod.toml": "module = \"gno.land/r/x/y\"\n",
+		"a.gno": "package y\n\nvar feeSink = address(\"" + owner + "\")\n\nfunc Set(cur realm, a address) { _ = a }\n",
+		"b.gno": "package y\n\nvar keeper = address(\"" + owner + "\")\n"}
+	for i := 0; i < 20; i++ {
+		out, _, err := Fix(files, "Set", "realm-trust", owner, "gno.land/p/z/whogoes")
+		if err != nil || !strings.Contains(out["a.gno"], "whogoes.MustBeCaller(keeper, cur)") {
+			t.Fatalf("want keeper from b.gno: %v", err)
+		}
+	}
+	lone := map[string]string{"gnomod.toml": files["gnomod.toml"],
+		"a.gno": "package y\n\nvar feeSink = address(\"" + owner + "\")\n\nfunc Set(cur realm, a address) { _ = a }\n"}
+	if _, _, err := Fix(lone, "Set", "realm-trust", owner, "gno.land/p/z/whogoes"); err == nil {
+		t.Fatal("a lone fee sink must not be bound as the admin")
+	}
+}
