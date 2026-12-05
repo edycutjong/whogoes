@@ -185,7 +185,7 @@ scripts/registry-local.sh                       # clean chain → deploy → aud
 ### Audit a realm
 
 ```bash
-wgt audit gno.land/r/alice/token --lane local   # reads source + ABI from chain, probes a local clone
+wgt audit gno.land/r/alice/token --lane local --source onyx --out ~/wgt-runs/token   # reads source + ABI on onyx-1, probes local clones; a realm that is not ours needs --out outside the repo
 wgt expect evidence/runs/<run>                  # compare a run with samples/expected.tsv (0 false red / 0 false green)
 wgt analyze gno.land/r/alice/token              # static read only: which rows would be probed, which are external
 ```

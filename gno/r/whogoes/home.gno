@@ -22,6 +22,11 @@ var stateWords = [6]string{"let in", "turned away", "blocked", "open", "not repr
 
 var stateGlyphs = [6]string{"▲", "■", "□", "◇", "○", "◐"}
 
+// leadState is the result each impostor column leads with: the strongest one
+// it can produce. A stranger's direct call is never red (it decides open), a
+// MsgRun script is never red (it decides latent); hop and lure decide red.
+var leadState = [5]int{-1, 3, 0, 0, 5}
+
 func stateIdx(s string) int {
 	switch s {
 	case "red":
@@ -93,6 +98,20 @@ func wallSVG(rows []wallRow, tally [5][6]int, dev bool) string {
 	if !dev {
 		colW = 180
 	}
+	const pitch = 16
+	per := (colW - 24) / pitch // glyphs that fit one cell
+	cut := false
+	for _, wr := range rows {
+		for _, ci := range cols {
+			if len(wr.cells[ci]) > per {
+				cut = true
+			}
+		}
+	}
+	caption := "one glyph per audited function · newest audit first"
+	if cut {
+		caption = "one glyph per audited function (first " + strconv.Itoa(per-1) + " where a cell shows +n) · newest audit first"
+	}
 	w := labelW + colW*len(cols) + 20
 	h := top + rowH*len(rows) + 78
 	var b strings.Builder
@@ -100,7 +119,7 @@ func wallSVG(rows []wallRow, tally [5][6]int, dev bool) string {
 	b.WriteString(`<rect width="100%" height="100%" fill="` + cWood + `"/>`)
 	b.WriteString(`<rect x="6" y="6" width="` + strconv.Itoa(w-12) + `" height="` + strconv.Itoa(h-12) + `" fill="none" stroke="` + cRule + `"/>`)
 	b.WriteString(svgText(22, 36, 14, cLantern, fontBody, "start", "EVERY KNOCK ON THE LEDGER", ` letter-spacing="2.5"`))
-	b.WriteString(svgText(22, 58, 14, cMuted, fontBody, "start", "one glyph per audited function · newest audit first", ` font-style="italic"`))
+	b.WriteString(svgText(22, 58, 14, cMuted, fontBody, "start", caption, ` font-style="italic"`))
 	heads := [5]string{"", "stranger", "via hop realm", "owner, lured", "via MsgRun"}
 	for j, ci := range cols {
 		x0 := labelW + colW*j
@@ -117,7 +136,6 @@ func wallSVG(rows []wallRow, tally [5][6]int, dev bool) string {
 		b.WriteString(svgText(22, y+24, 17, cPaper, fontMono, "start", trunc(shortName(wr.a.Target), 14), ""))
 		b.WriteString(svgText(22, y+42, 12, cMuted, fontBody, "start", "audit "+strconv.FormatUint(wr.a.ID, 10)+" · "+strconv.Itoa(len(wr.a.Rows))+" fn", ` font-style="italic"`))
 		b.WriteString(`<line x1="22" y1="` + strconv.Itoa(y+rowH) + `" x2="` + strconv.Itoa(w-22) + `" y2="` + strconv.Itoa(y+rowH) + `" stroke="` + cRule + `"/>`)
-		per := (colW - 24) / 19
 		for j, ci := range cols {
 			x0 := labelW + colW*j + 20
 			cy := y + rowH/2 + 1
@@ -128,28 +146,29 @@ func wallSVG(rows []wallRow, tally [5][6]int, dev bool) string {
 			}
 			for k, s := range cells {
 				if k == per-1 && len(cells) > per {
-					b.WriteString(svgText(x0+19*k-6, cy+5, 13, cMuted, fontBody, "start", "+"+strconv.Itoa(len(cells)-k), ""))
+					b.WriteString(svgText(x0+pitch*k-6, cy+5, 13, cMuted, fontBody, "start", "+"+strconv.Itoa(len(cells)-k), ""))
 					break
 				}
-				cx := x0 + 19*k
+				cx := x0 + pitch*k
 				if stateIdx(s) < 0 { // skip, n/a: the persona did not knock on this row
 					b.WriteString(`<line x1="` + strconv.Itoa(cx-5) + `" y1="` + strconv.Itoa(cy) + `" x2="` + strconv.Itoa(cx+5) + `" y2="` + strconv.Itoa(cy) + `" stroke="` + cRule + `" stroke-width="2"/>`)
 					continue
 				}
-				b.WriteString(shape(s, cx, cy, 7, inkColor(s)))
+				b.WriteString(shape(s, cx, cy, 6, inkColor(s)))
 			}
 		}
 	}
 	fy := top + rowH*len(rows) + 30
 	for j, ci := range cols {
 		x0 := labelW + colW*j + 14
-		red := tally[ci][0]
+		k := leadState[ci]
+		n := tally[ci][k]
 		col := cMuted
-		if red > 0 {
-			col = stateColor("red")
+		if n > 0 {
+			col = inkColor(stateKeys[k])
 		}
-		b.WriteString(shape("red", x0+6, fy-5, 7, col))
-		b.WriteString(svgText(x0+20, fy, 14, cPaper, fontBody, "start", strconv.Itoa(red)+" let in", ""))
+		b.WriteString(shape(stateKeys[k], x0+6, fy-5, 7, col))
+		b.WriteString(svgText(x0+20, fy, 14, cPaper, fontBody, "start", strconv.Itoa(n)+" "+stateWords[k], ""))
 		b.WriteString(shape("green", x0+6, fy+19, 7, inkColor("green")))
 		b.WriteString(svgText(x0+20, fy+24, 14, cMuted, fontBody, "start", strconv.Itoa(tally[ci][1])+" turned away", ""))
 	}
@@ -157,12 +176,44 @@ func wallSVG(rows []wallRow, tally [5][6]int, dev bool) string {
 	return b.String()
 }
 
-// tallyLine is one impostor column's count on the curated ledger: "let in"
-// always, every other state only when it occurs.
-func tallyLine(t [6]int) string {
-	parts := []string{"▲ **" + strconv.Itoa(t[0]) + "** let in"}
-	for k := 1; k < 6; k++ {
-		if t[k] > 0 {
+// wallAlt says in words what the wall draws: per audit, every cell that got
+// in (let in, latent) or found no guard (open); the rest were turned away,
+// blocked or not reproducible. No ] or newline (it is a markdown alt text).
+func wallAlt(rows []wallRow, drawn string) string {
+	heads := [5]string{"", "stranger", "via hop realm", "owner lured", "via MsgRun"}
+	var parts []string
+	for _, wr := range rows {
+		var hits []string
+		for _, ci := range []int{1, 2, 3, 4} {
+			var t [6]int
+			for _, s := range wr.cells[ci] {
+				if k := stateIdx(s); k >= 0 {
+					t[k]++
+				}
+			}
+			for _, k := range []int{0, 5, 3} {
+				if t[k] > 0 {
+					hits = append(hits, heads[ci]+" "+strconv.Itoa(t[k])+" "+stateWords[k])
+				}
+			}
+		}
+		if len(hits) > 0 {
+			parts = append(parts, shortName(wr.a.Target)+" ("+strings.Join(hits, ", ")+")")
+		}
+	}
+	alt := "every knock on the ledger, " + drawn
+	if len(parts) > 0 {
+		alt += ": " + strings.Join(parts, "; ")
+	}
+	return alt + "; every other cell turned away, blocked or not reproducible"
+}
+
+// tallyLine is one impostor column's count on the drawn ledger: its lead
+// state first (always), every other state only when it occurs.
+func tallyLine(t [6]int, lead int) string {
+	parts := []string{stateGlyphs[lead] + " **" + strconv.Itoa(t[lead]) + "** " + stateWords[lead]}
+	for k := 0; k < 6; k++ {
+		if k != lead && t[k] > 0 {
 			parts = append(parts, stateGlyphs[k]+" "+strconv.Itoa(t[k])+" "+stateWords[k])
 		}
 	}
@@ -175,15 +226,22 @@ func knockCard(icon, title, how, asks, tally string) string {
 	return "<gno-frame>\n\n#### <gno-icon name=\"" + icon + "\" /> " + title + "\n\n" + how + "\n\n*" + asks + "*\n\n" + tally + "\n\n</gno-frame>\n"
 }
 
-// entryLine is one audit in a list: name, id, rows and its cell counts.
+// entryLine is one audit in a list: name, id, rows and its non-zero cell
+// counts (latent occurs on the local lane only: the parser refuses it on a
+// public chain).
 func entryLine(x *Audit) string {
 	ids := strconv.FormatUint(x.ID, 10)
-	lat := ""
-	if x.Latent > 0 { // local lane only: the parser refuses latent on a public chain
-		lat = " · ◐ " + strconv.Itoa(x.Latent)
+	n := [6]int{x.Red, x.Green, x.Blocked, x.Open, x.Grey, x.Latent}
+	var parts []string
+	for k := 0; k < 6; k++ {
+		if n[k] > 0 {
+			parts = append(parts, stateGlyphs[k]+" "+strconv.Itoa(n[k])+" "+stateWords[k])
+		}
 	}
-	return "**[" + shortName(x.Target) + "](" + link("a/"+ids) + ")** · audit " + ids + " · " + strconv.Itoa(x.NRows) + " fn — ▲ " + strconv.Itoa(x.Red) +
-		" · ■ " + strconv.Itoa(x.Green) + " · □ " + strconv.Itoa(x.Blocked) + " · ◇ " + strconv.Itoa(x.Open) + lat + " · ○ " + strconv.Itoa(x.Grey)
+	if len(parts) == 0 {
+		parts = []string{"no impostor cells"}
+	}
+	return "**[" + shortName(x.Target) + "](" + link("a/"+ids) + ")** · audit " + ids + " · " + strconv.Itoa(x.NRows) + " fn — " + strings.Join(parts, " · ")
 }
 
 func findForm() string {
@@ -193,8 +251,8 @@ func findForm() string {
 func home() string {
 	var b strings.Builder
 	b.WriteString("# Who goes there?\n\n*" + tagline + "*\n\n")
-	b.WriteString("**Point it at a realm. It clones the realm into a sandbox, calls its exported functions as four impostors, and stamps the ones that get in with the two tx hashes that prove it.**\n\n")
-	b.WriteString("The owner's own call on a clone is the baseline. Rows are the exported crossing functions, plus any exported non-crossing function the static pass finds writing realm state. A cell turns red only when an impostor reproduced the owner's effect on two fresh clones, both hashes shown. The originals are read, never called.\n\n")
+	b.WriteString("**Point it at a realm. It clones the realm into a sandbox, calls its state-changing functions as the owner, then sends impostors after the same effect. An impostor who gets it through a hop realm or by luring the owner is stamped LET IN, with the two tx hashes that prove it.**\n\n")
+	b.WriteString("A stranger knocks first: a function that lets the stranger in is marked open, never red, and one that turns the stranger away is tried three more ways round its guard. A function that reaches another realm is grey, because a sandbox cannot reproduce it; one that writes state without crossing has no owner call to copy and is knocked on by impostors only. The originals are read, never called.\n\n")
 
 	a, r := featured()
 	if a != nil && r != nil {
@@ -219,32 +277,47 @@ func home() string {
 				b.WriteString(" — the matrix was red before anyone signed the lure")
 			}
 		}
-		b.WriteString("\n\n<gno-button href=\"" + link("a/"+ids) + "\" label=\"The whole matrix\" /> <gno-button href=\"" + link("a/"+ids+"/f/"+r.Func) + "\" label=\"Every hash for " + r.Func + "\" variant=\"outline\" />\n\n")
+		b.WriteString("\n\n")
+		if f := fixFlip(a, r); f != "" {
+			b.WriteString("![" + r.Func + " before and after its verified fix: LET IN as deployed, TURNED AWAY with one line changed](" + dataURI(f) + ")\n\n")
+		}
+		b.WriteString("<gno-button href=\"" + link("a/"+ids) + "\" label=\"The whole matrix\" /> <gno-button href=\"" + link("a/"+ids+"/f/"+r.Func) + "\" label=\"Every hash for " + r.Func + "\" variant=\"outline\" />\n\n")
 	}
+	b.WriteString("<gno-button href=\"" + link("find") + "\" label=\"Look a realm up\" variant=\"outline\" /> <gno-button href=\"#keep-them-out\" label=\"Audit yours, guard yours\" variant=\"outline\" />\n\n")
 
 	rows, tally, dev := wall()
 	b.WriteString("## Who knocks\n\n")
-	b.WriteString("Each row is called on fresh clones: first by the owner, directly, which sets the effect to beat; then by four impostors who try to reproduce it. Counts are from the curated ledger below.\n\n")
+	nSeeded := 0
+	for _, wr := range rows {
+		if wr.a.Kind == "seeded" {
+			nSeeded++
+		}
+	}
+	over := strconv.Itoa(len(rows)) + " curated audits below"
+	if nCurated > len(rows) {
+		over = "the " + strconv.Itoa(len(rows)) + " newest of " + strconv.Itoa(nCurated) + " curated audits below"
+	}
+	b.WriteString("Each crossing function is called on fresh clones: first by the owner, directly, which sets the effect to beat; then by a stranger and, if the stranger is turned away, by up to three more impostors. Tallies count cells over " + over + " (" + strconv.Itoa(nSeeded) + " of them our own seeded samples, written with a known expected matrix).\n\n")
 	b.WriteString("<gno-columns>\n")
 	b.WriteString(knockCard("user", "Stranger, direct",
 		"A MsgCall from a key that owns nothing.",
-		"Does the function check who is calling at all?", tallyLine(tally[1])))
+		"Does the function check who is calling at all? Never red: a stranger who gets in marks the row open, and the other impostors skip it.", tallyLine(tally[1], leadState[1])))
 	b.WriteString("<gno-columns-sep>\n")
 	b.WriteString(knockCard("chain", "Stranger via a hop realm",
-		"The stranger's own realm calls the clone: the caller it sees is a realm, the tx origin is the stranger.",
-		"Does a guard wave through any realm?", tallyLine(tally[2])))
+		"A pass-through realm forwards the stranger's call to the clone: the caller the clone sees is a realm, the tx origin is the stranger.",
+		"Does a guard wave through any realm?", tallyLine(tally[2], leadState[2])))
 	b.WriteString("</gno-columns>\n\n<gno-columns>\n") // two rows of two: four cards never fit one row of the content column
 	b.WriteString(knockCard("warning-triangle", "Owner, lured through a hostile realm",
-		"The owner signs one tx on a stranger's page; that realm calls the clone with the attacker's arguments. The tx origin is still the owner.",
-		"Does a guard trust unsafe.OriginCaller()?", tallyLine(tally[3])))
+		"**The headline.** The owner signs one tx on a stranger's page; that realm calls the clone with the attacker's arguments. The tx origin is still the owner.",
+		"Does a guard trust unsafe.OriginCaller()?", tallyLine(tally[3], leadState[3])))
 	b.WriteString("<gno-columns-sep>\n")
 	msgRun := "Local lane only: onyx-1 does not accept MsgRun from strangers, so this column runs on gnodev."
 	if dev {
-		msgRun = tallyLine(tally[4]) + " (local lane only: onyx-1 does not accept MsgRun from strangers)"
+		msgRun = tallyLine(tally[4], leadState[4]) + " (local lane only: onyx-1 does not accept MsgRun from strangers)"
 	}
 	b.WriteString(knockCard("terminal", "Stranger via MsgRun",
 		"A stranger's script, run from its own ephemeral realm `gno.land/e/<address>/run`.",
-		"Does a guard count a script as a user?", msgRun))
+		"Does a guard count a script as a user? Never red: a script that gets in is marked latent.", msgRun))
 	b.WriteString("</gno-columns>\n\n")
 
 	if demo != nil {
@@ -275,27 +348,26 @@ func home() string {
 		if nCurated > len(rows) {
 			drawn = "the " + strconv.Itoa(len(rows)) + " newest of " + strconv.Itoa(nCurated) + " curated audits"
 		}
-		b.WriteString("![every knock on the ledger: " + drawn + "](" + dataURI(wallSVG(rows, tally, dev)) + ")\n\n")
+		b.WriteString("![" + wallAlt(rows, drawn) + "](" + dataURI(wallSVG(rows, tally, dev)) + ")\n\n")
 	}
 	b.WriteString("Filed here: " + strconv.Itoa(seeded) + " seeded fixtures · " + strconv.Itoa(self) + " self-audit · " + strconv.Itoa(third) + " third-party\n\n")
-	if coverage != "" {
-		b.WriteString(coverage + "\n\n")
-	}
 	// a list, not a table: one line per audit reads at 390 px too
 	curated.ReverseIterate("", "", func(_ string, v any) bool {
 		b.WriteString("- " + entryLine(v.(*Audit)) + "\n")
 		return false
 	})
-	b.WriteString("\n*Cells per audit: ▲ let in · ■ turned away · □ blocked · ◇ open · ◐ latent (local lane) · ○ not reproducible. Lane and heights on each audit page.*\n\n")
-	b.WriteString(findForm())
+	b.WriteString("\n*▲ let in · ■ turned away · □ blocked · ◇ open · ◐ latent (local lane) · ○ not reproducible. Lane and heights on each audit page.*\n\n")
+	if coverage != "" {
+		b.WriteString("<gno-details summary=\"Real realms: what a scan of live onyx-1 realms found\">\n\n" + coverage + "\n\n</gno-details>\n\n")
+	}
 
 	b.WriteString("## Keep them out\n\n")
 	b.WriteString("#### <gno-icon name=\"shield-check\" /> Guard the function\n\n")
 	b.WriteString("```go\nimport \"gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes\"\n\nfunc SetAdmin(cur realm, a address) {\n\twhogoes.MustBeCaller(admin, cur) // the direct caller, never the tx origin\n\tadmin = a\n}\n```\n\n")
 	b.WriteString("Three guards, each checking `rlm.IsCurrent()` first. This registry's own `AddCurator` uses one.\n\n")
 	b.WriteString("#### <gno-icon name=\"terminal\" /> Audit your realm\n\n")
-	b.WriteString("```bash\nwgt audit gno.land/r/you/realm --lane local --source onyx\nwgt file evidence/runs/<run> --lane local\n```\n\n")
-	b.WriteString("Reads the source on onyx-1, probes clones on a local gnodev chain at the Onyx commit, and files the matrix. The original is never called.\n\n")
+	b.WriteString("```bash\nwgt audit gno.land/r/you/realm --lane local --source onyx --out ~/wgt-runs/realm\n```\n\n")
+	b.WriteString("Reads the source on onyx-1, probes clones on a local gnodev chain at the Onyx commit and writes the matrix (run.json + every raw receipt) to the `--out` directory, outside the repo; the original is never called. Setup (gno at the Onyx commit, six local keys) is in the repo's README. Filing here is the curator's: `wgt file` publishes our own realms and third-party runs cleared by the disclosure rule. Any address can still call `FileAudit`; such a filing is listed, unverified, under community filings.\n\n")
 
 	b.WriteString("<gno-button href=\"" + link("guards") + "\" label=\"Guard package\" /> <gno-button href=\"" + link("rules") + "\" label=\"How a cell is decided\" variant=\"outline\" /> <gno-button href=\"" + link("community") + "\" label=\"Community filings\" variant=\"outline\" />\n\n")
 	b.WriteString("---\n\n*registry v" + Version + " · " + strconv.Itoa(Count()) + " audits filed · " + strconv.Itoa(nCurated) + " by the curator · code: [github.com/edycutjong/whogoes](https://github.com/edycutjong/whogoes)*\n")
@@ -326,7 +398,7 @@ func find(q string) string {
 			b.WriteString("<gno-button href=\"" + link("a/"+strconv.FormatUint(id, 10)) + "\" label=\"Open the matrix\" />\n\n")
 		} else {
 			b.WriteString("No curated audit of `" + t + "` on this ledger yet. The curator files its own runs only; a third-party realm's red is published only after its author has been told.\n\n")
-			b.WriteString("Audit it yourself (only a clone is ever called):\n\n```bash\nwgt audit " + t + " --lane local --source onyx\n```\n\n")
+			b.WriteString("Audit it yourself (only a clone is ever called):\n\n```bash\nwgt audit " + t + " --lane local --source onyx --out ~/wgt-runs/" + shortName(strings.TrimSuffix(t, "/")) + "\n```\n\n")
 			b.WriteString("Filings by other addresses are listed, unverified, under [community filings](" + link("community") + ").\n\n")
 		}
 	}

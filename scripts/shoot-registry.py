@@ -2,8 +2,8 @@
 """Screenshot the registry pages on gnoweb, desktop (1280) and phone (390),
 full page, and record each page's status, horizontal overflow, image count,
 the gnoweb components it rendered (columns, cards, buttons, form) and any
-<gno-…> tag that leaked through as text. It also submits the home page's
-lookup form and checks where it lands. Exit 1 on any failed check.
+<gno-…> tag that leaked through as text. It also submits the lookup form
+(:find) and checks where it lands. Exit 1 on any failed check.
 
   python3 scripts/shoot-registry.py --web http://127.0.0.1:8898 --out evidence/screens/local-<ts>
 """
@@ -21,6 +21,7 @@ PAGES = [
     ("audit-taproom", f"/r/{DEP}/whogoes:a/4"),
     ("audit-ledgerbridge", f"/r/{DEP}/whogoes:a/5"),
     ("audit-a14", f"/r/{DEP}/whogoes:a/6"),
+    ("audit-stress-community", f"/r/{DEP}/whogoes:a/7"),
     ("community", f"/r/{DEP}/whogoes:community"),
     ("rules", f"/r/{DEP}/whogoes:rules"),
     ("guards", f"/r/{DEP}/whogoes:guards"),
@@ -58,8 +59,8 @@ with sync_playwright() as p:
                            "h_overflow_px": m["sw"] - m["iw"], "svg_images": m["imgs"], "broken_images": m["broken"], "h1": m["h1"],
                            "columns": m["columns"], "cards": m["cards"], "buttons": m["buttons"], "forms": m["forms"],
                            "raw_gno_tags": m["raw"], "png": f.name})
-        # the lookup form: type a filed realm's path on the home page, submit, land on its find page
-        pg.goto(a.web + PAGES[0][1], wait_until="networkidle")
+        # the lookup form (home's "Look a realm up" button → :find): type a filed realm's path, submit, land on its result
+        pg.goto(a.web + PAGES[0][1] + ":find", wait_until="networkidle")
         pg.fill("form.gno-form input[name=target]", f"gno.land/r/{DEP}/wgt/tabtoken")
         with pg.expect_navigation(wait_until="networkidle"):
             pg.click("form.gno-form input[type=submit]")

@@ -18,6 +18,8 @@ while [ $# -gt 0 ]; do case "$1" in
   --plan) PLAN=$2; shift 2;;
   *) echo "usage: $0 --lane local|onyx [--plan evidence/runs/local-<id>] [--rehearsal]" >&2; exit 2;;
 esac; done
+# refused before anything else is read: an Onyx deploy is always a tagged freeze
+[ $REHEARSAL = 0 ] || [ "$LANE" = local ] || { echo "--rehearsal is local-lane only: an Onyx deploy is always a tagged freeze" >&2; exit 2; }
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 export PATH=$HOME/go/bin:$PATH GNOROOT=${GNOROOT:-$HOME/src/gno-onyx}
 DEP=g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94
@@ -37,7 +39,6 @@ if [ -n "$(git -C "$ROOT" status --porcelain)" ]; then
 fi
 HEAD=$(git -C "$ROOT" rev-parse HEAD)
 if [ $REHEARSAL = 1 ]; then
-  [ "$LANE" = local ] || { echo "--rehearsal is local-lane only: an Onyx deploy is always a tagged freeze" >&2; exit 2; }
   TAG="$TAG-rehearsal"
 else
   TAGC=$(git -C "$ROOT" rev-parse -q --verify "refs/tags/$TAG^{commit}") \
