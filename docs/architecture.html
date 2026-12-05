@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Who Goes There · architecture</title>
-<meta name="description" content="How Who Goes There audits a Gno realm: wgt clones it into a sandbox and calls each state-changing function as the owner and four impostors. Drawn from the code; every box greps to a file and line.">
+<meta name="description" content="How Who Goes There audits a Gno realm: wgt clones it into a sandbox, takes the owner's own call as the baseline, and knocks with up to four impostors. Drawn from the code; every box greps to a file and line.">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Literata:opsz,wght@7..72,400;7..72,600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -51,14 +51,14 @@ td{border:0;padding:.1rem 0}td.n{white-space:normal}td:last-child{grid-column:2}
 <main class="frame">
 <p class="eyebrow"><b>Who Goes There</b> · architecture · drawn from the code</p>
 <h1>Four impostors, knocking on a sandbox clone</h1>
-<p class="lede"><code>wgt audit &lt;pkgpath&gt;</code> reads a deployed Gno realm and rebuilds it as a sandbox clone under keys it holds. Each exported function that could change the realm's state is then called by the owner, as the baseline, and by four impostors (the fourth, MsgRun, on the local lane only). The target itself is only read: every persona transaction goes to a clone wgt deployed, directly or through a hop or lure realm. A cell turns red only when an impostor reproduces the owner's state change, and turns an impostor away only when an identity check refused it.</p>
+<p class="lede"><code>wgt audit &lt;pkgpath&gt;</code> reads a deployed Gno realm and rebuilds it as a sandbox clone under keys it holds. Every exported crossing function, and every non-crossing one that writes state, becomes a row. On a crossing row the owner's own call is the baseline, and up to four impostors knock: a stranger directly, a stranger through a hop realm, the owner lured through a hostile realm, and a stranger through MsgRun (gnodev lanes only). The last three knock only when the stranger's direct call did not get the owner's effect; a non-crossing writer gets the stranger's direct and hop knocks, and a row that reaches another realm sends nothing. The target itself is only read: every persona transaction goes to a clone wgt deployed. A cell turns red only when an impostor reproduces the owner's state change, and turns an impostor away only when an identity check refused it.</p>
 
 <figure>
 <p class="hint" aria-hidden="true">Fig. 1 · scrolls sideways →</p>
 <div class="diagram-container" tabindex="0" role="region" aria-label="Figure 1, scrolls sideways on narrow screens">
 <svg viewBox="0 0 760 776" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-impostors-title architecture-impostors-desc" data-fig="impostors" style="min-width:760px;max-width:760px;margin:0 auto">
 <title id="architecture-impostors-title">Who Goes There: four impostors knock on a sandbox clone</title>
-<desc id="architecture-impostors-desc">wgt reads a deployed target realm with vm/qfile and vm/qfuncs and deploys sandbox clones of it under its own keys. It calls each clone as the owner (the baseline P5) and as four impostors: a stranger directly (P1), a stranger through a hop realm (P3), the owner lured through a hostile lure realm (P4, the headline), and a stranger through MsgRun on the local lane (P2). It reads Render and the getters back, writes run.json evidence and files the matrix to the registry realm, which gnoweb renders; the real local-lane row shown turns every impostor away except the lured owner. The guard package is imported by the fix check after a red.</desc>
+<desc id="architecture-impostors-desc">wgt reads a deployed target realm with vm/qfile and vm/qfuncs and deploys sandbox clones of it under its own keys. On each crossing function the owner&#x27;s own call (P5) is the baseline, and up to four impostors knock: a stranger directly (P1), a stranger through a hop realm (P3), the owner lured through a hostile lure realm (P4, the headline), and a stranger through MsgRun on the gnodev lanes (P2). It reads Render and the getters back, writes run.json evidence and files the matrix to the registry realm, which gnoweb renders; the real local-lane row shown turns every impostor away except the lured owner. After a realm-trust red the fix check imports the guard package; an origin-trust red, like the row shown, is fixed in place with cur.Previous().Address().</desc>
 <defs><marker id="impostors-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#A79C88"/></marker><marker id="impostors-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#E9A93B"/></marker><marker id="impostors-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8BA6C1"/></marker></defs>
 <rect width="100%" height="100%" fill="#15120F"/>
 <rect x="192" y="160" width="552" height="376" rx="8" fill="rgba(233,169,59,0.035)" stroke="rgba(233,169,59,0.55)" stroke-width="1" stroke-dasharray="5,4"/><rect x="208" y="154" width="382" height="12" rx="2" fill="#15120F"/><text x="399" y="163" fill="#C9A15C" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">SANDBOX · DEPLOYED UNDER WGT&#x27;S KEYS · ONLY CLONES ARE ATTACKED</text>
@@ -73,7 +73,7 @@ td{border:0;padding:.1rem 0}td.n{white-space:normal}td:last-child{grid-column:2}
 <path data-arrow="impostors-state" data-code="internal/fingerprint/fingerprint.go::vm/qrender;;internal/fingerprint/fingerprint.go::vm/qeval" data-name="RENDER+GETTERS" d="M 552,488 L 184,488" fill="none" stroke="#8BA6C1" stroke-width="1.2" marker-end="url(#impostors-arrow-link)"/>
 <path data-arrow="impostors-fix" data-code="cmd/wgt/audit.go::probe.Fix(mustRewrite(a), f.Name, res.Class, lane.Owner.Address, guard);;internal/probe/fix.go::if !strings.Contains(src, strconv.Quote(guardPath))" data-name="FIX IMPORT" d="M 640,124 L 640,184" fill="none" stroke="#A79C88" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#impostors-arrow)"/>
 <path data-arrow="impostors-runjson" data-code="cmd/wgt/audit.go::a.write() // checkpoint after every row" data-name="RUN.JSON" d="M 108,512 L 108,568" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#impostors-arrow)"/>
-<path data-arrow="impostors-file" data-code="cmd/wgt/file.go::c.CallChecked(key, RegistryPath" data-name="FILEAUDIT" d="M 232,610 L 304,610" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#impostors-arrow)"/>
+<path data-arrow="impostors-file" data-code="cmd/wgt/file.go::c.CallChecked(key, RegistryPath;;cmd/wgt/file.go::signing key (wgt-deployer = curator)" data-name="FILEAUDIT" d="M 232,610 L 304,610" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#impostors-arrow)"/>
 <g data-box="impostors-target" data-code="cmd/wgt/audit.go::a.pkg, err = fetch.Fetch(a.src, a.target);;cmd/wgt/audit.go::reads only: qfile/qfuncs; every tx stays on the audit lane" data-name="Target realm">
 <rect x="32" y="40" width="200" height="84" rx="6" fill="#15120F"/>
 <rect x="32" y="40" width="200" height="84" rx="6" fill="rgba(237,227,207,0.03)" stroke="rgba(237,227,207,0.30)" stroke-width="1"/>
@@ -106,7 +106,7 @@ td{border:0;padding:.1rem 0}td.n{white-space:normal}td:last-child{grid-column:2}
 <line x1="44" y1="300" x2="120" y2="300" stroke="rgba(237,227,207,0.12)" stroke-width="0.8"/>
 <text x="44" y="318" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">a Go CLI</text>
 <text x="44" y="332" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">cmd/wgt</text>
-<text x="44" y="346" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">8 stages: fig. 2</text>
+<text x="44" y="346" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">9 stages: fig. 2</text>
 </g>
 <g data-box="impostors-hop" data-code="cmd/wgt/audit.go::k := lane.Hopper;;internal/probe/probe.go::func Helper(role, pkgpath, clonePath string, calls []Call)" data-name="Hop realm">
 <rect x="288" y="252" width="176" height="72" rx="6" fill="#15120F"/>
@@ -148,9 +148,9 @@ td{border:0;padding:.1rem 0}td.n{white-space:normal}td:last-child{grid-column:2}
 <rect x="188" y="580" width="32" height="12" rx="2" fill="none" stroke="rgba(167,156,136,0.50)" stroke-width="0.8"/>
 <text data-chip="1" x="204" y="589" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">STORE</text>
 <text x="44" y="594" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Evidence</text>
-<text x="44" y="612" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">evidence/runs/&lt;run&gt;/</text>
-<text x="44" y="624" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">run.json · matrix.tsv</text>
-<text x="44" y="636" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">raw/: one receipt per tx</text>
+<text x="44" y="612" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">evidence/runs/&lt;lane&gt;-&lt;run&gt;/</text>
+<text x="44" y="624" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">&lt;pkg&gt;/run.json · matrix.tsv</text>
+<text x="44" y="636" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">&lt;pkg&gt;/raw/: a receipt per tx</text>
 </g>
 <g data-box="impostors-registry" data-code="gno/r/whogoes/registry.gno::func FileAudit(cur realm, payload string) uint64;;gno/r/whogoes/render.gno::func Render(path string) string;;gno/r/whogoes/render.gno::func fixSection(b *strings.Builder, a *Audit, ids string);;evidence/runs/local-tpk3dm/tabtoken/matrix.tsv::tabtoken	SetAdmin	ok	green	green	red	green;;evidence/runs/local-tpk3dm/tabtoken/run.json::replace unsafe.OriginCaller() with cur.Previous().Address()" data-name="Registry realm">
 <rect x="304" y="568" width="424" height="128" rx="6" fill="#15120F"/>
@@ -159,7 +159,7 @@ td{border:0;padding:.1rem 0}td.n{white-space:normal}td:last-child{grid-column:2}
 <text data-chip="1" x="700" y="589" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">REALM</text>
 <text x="316" y="594" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Registry realm</text>
 <text x="316" y="612" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">r/&lt;deployer&gt;/whogoes · FileAudit · Render() on gnoweb</text>
-<text x="316" y="636" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.12em">FUNCTION</text>
+<text x="316" y="636" fill="#948A76" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.12em">FUNCTION</text>
 <text x="476" y="636" fill="#948A76" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle">P5</text>
 <text x="528" y="636" fill="#948A76" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle">P1</text>
 <text x="568" y="636" fill="#948A76" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle">P3</text>
@@ -167,14 +167,14 @@ td{border:0;padding:.1rem 0}td.n{white-space:normal}td:last-child{grid-column:2}
 <text x="668" y="636" fill="#948A76" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle">P2</text>
 <line x1="316" y1="642" x2="716" y2="642" stroke="rgba(237,227,207,0.12)" stroke-width="0.8"/>
 <text x="316" y="656" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">tabtoken.SetAdmin</text>
-<text x="476" y="656" fill="#948A76" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle">baseline</text>
+<text x="476" y="656" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle">baseline</text>
 <rect x="524.4" y="649.4" width="7.2" height="7.2" fill="#3E9B67"/>
 <rect x="564.4" y="649.4" width="7.2" height="7.2" fill="#3E9B67"/>
 <path d="M598 648.5L602.5 656.375H593.5Z" fill="#D9472F"/>
 <text x="607" y="656" fill="#D9472F" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.06em">LET IN</text>
 <rect x="664.4" y="649.4" width="7.2" height="7.2" fill="#3E9B67"/>
 <text x="316" y="674" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">fix: unsafe.OriginCaller() → cur.Previous().Address()</text>
-<text x="316" y="689" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">real row · evidence/runs/local-tpk3dm/tabtoken · local lane</text>
+<text x="316" y="689" fill="#A79C88" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">real row · evidence/runs/local-tpk3dm/tabtoken · local lane</text>
 </g>
 <rect data-label="1" x="116" y="140" width="82" height="12" rx="2" fill="#15120F"/><text x="157" y="149" fill="#8BA6C1" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">QFILE · QFUNCS</text>
 <rect data-label="1" x="337" y="184" width="62" height="12" rx="2" fill="#15120F"/><text x="368" y="193" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">OWNER · P5</text>
@@ -188,6 +188,7 @@ td{border:0;padding:.1rem 0}td.n{white-space:normal}td:last-child{grid-column:2}
 <rect data-label="1" x="648" y="134" width="62" height="12" rx="2" fill="#15120F"/><text x="679" y="143" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">FIX IMPORT</text>
 <rect data-label="1" x="116" y="528" width="50" height="12" rx="2" fill="#15120F"/><text x="141" y="537" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">RUN.JSON</text>
 <rect data-label="1" x="240" y="590" width="56" height="12" rx="2" fill="#15120F"/><text x="268" y="599" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">FILEAUDIT</text>
+<text x="268" y="628" fill="#948A76" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle">wgt-deployer</text>
 <line x1="32" y1="728" x2="728" y2="728" stroke="rgba(237,227,207,0.12)" stroke-width="0.8"/>
 <text x="32" y="752" fill="#948A76" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.18em">KEY</text>
 <rect x="80" y="744" width="14" height="10" rx="2" fill="#15120F"/>
@@ -205,14 +206,14 @@ td{border:0;padding:.1rem 0}td.n{white-space:normal}td:last-child{grid-column:2}
 <text x="640" y="752" fill="#EDE3CF" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.06em">LET IN</text>
 </svg>
 </div>
-<figcaption><span class="fig">Fig. 1</span>Who touches what. Solid arrows are calls and writes, blue arrows are read-only queries drawn in the direction the data flows, and dashed arrows run only when their condition holds (MsgRun on the local lane; the guard import after a red). The key name at the start of each persona arrow is the account that signs it. P5, the owner's own call, is the baseline; P3, P4 and P2 knock only when P1, the stranger's direct call, did not get the owner's effect. The amber path is the headline: the owner, lured into signing a stranger's page. The registry row is a real one from the local-lane run: <code>tabtoken.SetAdmin</code> turned every impostor away except the lured owner, and its fix line held when attacked again.</figcaption>
+<figcaption><span class="fig">Fig. 1</span>Who touches what. Solid arrows are calls and writes, blue arrows are read-only queries drawn in the direction the data flows, and dashed arrows run only when their condition holds (MsgRun on the gnodev lanes; the guard import after a realm-trust red). The key name at the start of each persona arrow is the account that signs it. P5, the owner's own call, is the baseline; P3, P4 and P2 knock only when P1, the stranger's direct call, did not get the owner's effect. The amber path is the headline: the owner, lured into signing a stranger's page. The registry row is a real one from the local-lane run: <code>tabtoken.SetAdmin</code> turned every impostor away except the lured owner, and its fix line held when attacked again.</figcaption>
 </figure>
 
 <figure>
 <p class="hint" aria-hidden="true">Fig. 2 · scrolls sideways →</p>
 <div class="diagram-container" tabindex="0" role="region" aria-label="Figure 2, scrolls sideways on narrow screens">
 <svg viewBox="0 0 760 688" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-pipeline-title architecture-pipeline-desc" data-fig="pipeline" style="min-width:760px;max-width:760px;margin:0 auto">
-<title id="architecture-pipeline-title">Inside wgt audit: nine stages, a fresh clone per cell</title>
+<title id="architecture-pipeline-title">Inside wgt audit: nine stages from read to evidence</title>
 <desc id="architecture-pipeline-desc">Fetch, Analyze and Refusal sites run before any cell and only read. For every row, wgt rewrites a fresh clone per cell (local lane), generates the probe that persona needs, deploys it and sends one transaction, and fingerprints the resulting state; Classify then decides the row&#x27;s cells. A red or latent result is re-run on a second fresh clone, and every row is checkpointed into run.json evidence.</desc>
 <defs><marker id="pipeline-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#A79C88"/></marker><marker id="pipeline-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#E9A93B"/></marker><marker id="pipeline-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8BA6C1"/></marker></defs>
 <rect width="100%" height="100%" fill="#15120F"/>
@@ -326,8 +327,8 @@ td{border:0;padding:.1rem 0}td.n{white-space:normal}td:last-child{grid-column:2}
 <rect x="694" y="408" width="18" height="12" rx="2" fill="none" stroke="rgba(167,156,136,0.50)" stroke-width="0.8"/>
 <text data-chip="1" x="703" y="417" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">09</text>
 <text x="532" y="422" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Evidence</text>
-<text x="532" y="440" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">evidence/runs/&lt;run&gt;/</text>
-<text x="532" y="452" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">run.json · matrix.tsv · raw/</text>
+<text x="532" y="440" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">evidence/runs/&lt;lane&gt;-&lt;run&gt;/</text>
+<text x="532" y="452" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">&lt;pkg&gt;/run.json · matrix.tsv</text>
 <text x="532" y="464" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">checkpointed after every row</text>
 <text x="532" y="476" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">→ wgt expect · wgt file</text>
 </g>
@@ -392,7 +393,7 @@ td{border:0;padding:.1rem 0}td.n{white-space:normal}td:last-child{grid-column:2}
 <tr><td class="k">fig. 1</td><td class="n">RENDER+GETTERS <span class="k">arrow</span></td><td><a href="../internal/fingerprint/fingerprint.go" data-cite="internal/fingerprint/fingerprint.go:57::vm/qrender"><code>internal/fingerprint/fingerprint.go:57</code></a><a href="../internal/fingerprint/fingerprint.go" data-cite="internal/fingerprint/fingerprint.go:76::vm/qeval"><code>internal/fingerprint/fingerprint.go:76</code></a></td></tr>
 <tr><td class="k">fig. 1</td><td class="n">FIX IMPORT <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:965::probe.Fix(mustRewrite(a), f.Name, res.Class, lane.Owner.Address, guard)"><code>cmd/wgt/audit.go:965</code></a><a href="../internal/probe/fix.go" data-cite="internal/probe/fix.go:139::if !strings.Contains(src, strconv.Quote(guardPath))"><code>internal/probe/fix.go:139</code></a></td></tr>
 <tr><td class="k">fig. 1</td><td class="n">RUN.JSON <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:523::a.write() // checkpoint after every row"><code>cmd/wgt/audit.go:523</code></a></td></tr>
-<tr><td class="k">fig. 1</td><td class="n">FILEAUDIT <span class="k">arrow</span></td><td><a href="../cmd/wgt/file.go" data-cite="cmd/wgt/file.go:350::c.CallChecked(key, RegistryPath"><code>cmd/wgt/file.go:350</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">FILEAUDIT <span class="k">arrow</span></td><td><a href="../cmd/wgt/file.go" data-cite="cmd/wgt/file.go:350::c.CallChecked(key, RegistryPath"><code>cmd/wgt/file.go:350</code></a><a href="../cmd/wgt/file.go" data-cite="cmd/wgt/file.go:265::signing key (wgt-deployer = curator)"><code>cmd/wgt/file.go:265</code></a></td></tr>
 <tr><td class="k">fig. 2</td><td class="n">Fetch</td><td><a href="../internal/fetch/fetch.go" data-cite="internal/fetch/fetch.go:58::vm/qfile"><code>internal/fetch/fetch.go:58</code></a><a href="../internal/fetch/fetch.go" data-cite="internal/fetch/fetch.go:83::vm/qfuncs"><code>internal/fetch/fetch.go:83</code></a><a href="../internal/fetch/fetch.go" data-cite="internal/fetch/fetch.go:97::func SourceSHA(files map[string]string) string"><code>internal/fetch/fetch.go:97</code></a></td></tr>
 <tr><td class="k">fig. 2</td><td class="n">Analyze</td><td><a href="../internal/analyze/analyze.go" data-cite="internal/analyze/analyze.go:117::func Analyze(files map[string]string) (*Report, error)"><code>internal/analyze/analyze.go:117</code></a><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:393::continue // writes nothing: neither a row nor probed"><code>cmd/wgt/audit.go:393</code></a><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:383::p.kind, p.reason = classify.KindExternal"><code>cmd/wgt/audit.go:383</code></a></td></tr>
 <tr><td class="k">fig. 2</td><td class="n">Refusal sites</td><td><a href="../internal/refusal/refusal.go" data-cite="internal/refusal/refusal.go:58::func Sites(files map[string]string) ([]Site, error)"><code>internal/refusal/refusal.go:58</code></a><a href="../internal/classify/classify.go" data-cite="internal/classify/classify.go:191::c.State = Green"><code>internal/classify/classify.go:191</code></a></td></tr>
@@ -413,7 +414,7 @@ td{border:0;padding:.1rem 0}td.n{white-space:normal}td:last-child{grid-column:2}
 
 <div class="notes" data-box="page-notes" data-code="internal/lane/lane.go::Mirror = Lane{;;cmd/wgt/audit.go::Lane: l.Name, ChainID: l.ChainID;;evidence/README.md::None is on onyx-1 yet;;gno/demo/freepint/freepint.gno::func ClaimPint(cur realm) string;;evidence/demo/local-20261205T050546Z/results.tsv::stranger-claims	wgt-stranger	call	fail;;evidence/demo/local-20261205T050546Z/results.tsv::owner-claims	wgt-owner	call	ok">
 <p>Lanes (<code>internal/lane</code>): <code>local</code> is gnodev built from the Onyx commit <code>296f29a</code>; <code>onyx</code> is the onyx-1 testnet; <code>mirror</code> is a second local gnodev at the same commit that stands in for Onyx when testing the remote-lane path. Every receipt is tagged with its lane and never mixed. As of this commit every run, filing and screenshot in <code>evidence/</code> is on the local or mirror lane (see <code>evidence/README.md</code>); the onyx lane is implemented and waits on funded testnet keys.</p>
-<p>Six testnet keys sign everything: deployer (registry curator), owner, stranger, runner, hopper, attacker. Hop and lure realms are deployed under the hopper's and attacker's namespaces, clones under the owner's.</p>
+<p>Six keys sign everything, at the same fixed addresses on every lane: deployer (registry curator), owner, stranger, runner, hopper, attacker. Hop and lure realms are deployed under the hopper's and attacker's namespaces, clones under the owner's.</p>
 <p><code>gno/demo/freepint</code> is the lure persona built by hand: when the demo token's admin signs <code>ClaimPint</code>, admin passes to the attacker, and a stranger's <code>ClaimPint</code> is refused (local lane, <code>evidence/demo/local-20261205T050546Z/results.tsv</code>).</p>
 </div>
 </main>
