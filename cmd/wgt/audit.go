@@ -409,6 +409,7 @@ func (a *auditor) deploy(key lane.Key, role, path, forWhat string, files map[str
 	}
 	inv.CloneSHA = fetch.SourceSHA(files)
 	r, err := a.c.AddPkg(key, dir, path, addpkgGas)
+	a.scrub(&r)
 	a.saveRaw(fmt.Sprintf("addpkg-%s", role), r)
 	inv.Hash, inv.Height, inv.GasUsed, inv.Storage = r.Hash, r.Height, r.GasUsed, r.StorageDelta
 	if role == "clone" && a.n > 1 {
@@ -425,6 +426,22 @@ func (a *auditor) deploy(key lane.Key, role, path, forWhat string, files map[str
 }
 
 func (a *auditor) n2() { a.n++ }
+
+// scrub makes local paths in a receipt repo-relative (gnokey already turned
+// $HOME into ~): no checkout path ever lands in evidence.
+func (a *auditor) scrub(r *gnokey.Receipt) {
+	root := repoRoot()
+	if root == "" {
+		root = a.dir
+	}
+	home, _ := os.UserHomeDir()
+	for _, from := range []string{root, "~" + strings.TrimPrefix(root, home)} {
+		if home != "" && from != "" {
+			r.Raw = strings.ReplaceAll(r.Raw, from+"/", "")
+			r.Cmd = strings.ReplaceAll(r.Cmd, from+"/", "")
+		}
+	}
+}
 
 func (a *auditor) saveRaw(tag string, r gnokey.Receipt) string {
 	a.seq++
@@ -505,6 +522,7 @@ func (a *auditor) cell(f analyze.Func, call probe.Call, persona string, attempt 
 		os.WriteFile(file, []byte(probe.RunScript(cp, call)), 0o644)
 		r, err = a.c.Run(lane.Runner, file, callGas)
 	}
+	a.scrub(&r)
 	raw := a.saveRaw(fmt.Sprintf("%s-%s-%d", f.Name, persona, attempt), r)
 	a.rec.Txs = append(a.rec.Txs, TxRec{Seq: a.seq, Func: f.Name, Persona: persona, Attempt: attempt, Clone: cp, Via: via, Receipt: r, Raw: raw})
 	o.Sent, o.Hash, o.OK, o.Panic = r.Hash != "", r.Hash, r.OK, firstNonEmpty(r.PanicMsg, r.ErrorData)
