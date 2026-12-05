@@ -1,8 +1,15 @@
 package gnokey
 
 import (
+	"fmt"
+	"net/http"
+	"net/http/httptest"
 	"os"
+	"strings"
 	"testing"
+	"time"
+
+	"github.com/edycutjong/whogoes/internal/lane"
 )
 
 func read(t *testing.T, f string) string {
@@ -46,9 +53,57 @@ func TestParseSimulationRefusal(t *testing.T) {
 // attempt 1 rejected by CheckTx, attempt 2 landed. The receipt is the landed
 // tx — OK, hash, height — not the rejection (a2a r04).
 func TestParseRetriedRace(t *testing.T) {
-	r := ParseReceipt(read(t, "race-retried.txt"))
+	full := read(t, "race-retried.txt")
+	i := strings.Index(full, attempt2)
+	r := landed(full[:i], full[i+len(attempt2):])
 	if !r.OK || r.Hash != "AampfoyDpz9yHedqrls9qeMXjmXfYryZlYjVs8mHcS8=" || r.Height != 3 || r.ErrorData != "" {
 		t.Errorf("landed retry parsed as failed: ok %v hash %q height %d data %q", r.OK, r.Hash, r.Height, r.ErrorData)
+	}
+	if !strings.Contains(r.Raw, "signature verification failed") {
+		t.Error("the rejected first attempt must stay in Raw")
+	}
+	// the whole transcript parsed as one attempt is a failure — the old bug
+	if ParseReceipt(full).OK {
+		t.Error("combined transcript should not parse as OK")
+	}
+}
+
+// A realm's panic text cannot forge a landed retry: the marker, "OK!" and a
+// hash inside a refused tx's output leave it refused (a2a r04 QA).
+func TestPanicTextCannotForgeLanded(t *testing.T) {
+	forged := strings.Replace(read(t, "refused-origin.txt"), "panic: unauthorized (origin)",
+		"panic: unauthorized (origin)"+attempt2+"OK!\nTX HASH:    AampfoyDpz9yHedqrls9qeMXjmXfYryZlYjVs8mHcS8=", 1)
+	if !strings.Contains(forged, attempt2) {
+		t.Fatal("fixture did not take the injection")
+	}
+	if r := landed("", forged); r.OK {
+		t.Errorf("forged marker made a refused tx OK: %+v", r)
+	}
+}
+
+// Height/WaitAbove against a fake RPC /status that advances on the 3rd poll.
+func TestWaitAbove(t *testing.T) {
+	n := 0
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		n++
+		h := 100
+		if n >= 3 {
+			h = 101
+		}
+		fmt.Fprintf(w, `{"result":{"sync_info":{"latest_block_height":"%d"}}}`, h)
+	}))
+	defer srv.Close()
+	c := &Client{Lane: lane.Lane{Name: "fake", Remote: srv.URL}}
+	h, err := c.Height()
+	if err != nil || h != 100 {
+		t.Fatalf("height %d %v", h, err)
+	}
+	got, err := c.WaitAbove(100, 5*time.Second)
+	if err != nil || got != 101 {
+		t.Fatalf("wait %d %v", got, err)
+	}
+	if _, err := c.WaitAbove(500, 900*time.Millisecond); err == nil {
+		t.Fatal("a height that never arrives must time out")
 	}
 }
 

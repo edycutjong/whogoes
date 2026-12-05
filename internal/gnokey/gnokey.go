@@ -126,18 +126,14 @@ var (
 )
 
 // attempt2 separates a sequence-race retry from the rejected first attempt in
-// a stored receipt; only the text after it is the transaction that counts.
+// a stored transcript (Raw). It is a label for readers only: receipts are never
+// parsed by splitting on it, because a realm's panic text could contain it.
 const attempt2 = "\n# attempt 2:\n"
 
-// ParseReceipt extracts the fields Who Goes There classifies on — from the last
-// attempt only: a rejected first attempt's "--= Error =--" must never mark the
-// landed retry as failed (a2a r04: a landed clone addpkg was read as
-// "unauthorized" this way). Raw keeps the whole transcript.
+// ParseReceipt extracts the fields Who Goes There classifies on from ONE
+// attempt's gnokey output.
 func ParseReceipt(raw string) Receipt {
 	r := Receipt{Raw: raw}
-	if i := strings.LastIndex(raw, attempt2); i >= 0 {
-		raw = raw[i+len(attempt2):]
-	}
 	atoi := func(re *regexp.Regexp) int64 {
 		if m := re.FindStringSubmatch(raw); m != nil {
 			n, _ := strconv.ParseInt(m[1], 10, 64)
@@ -201,16 +197,26 @@ func (c *Client) tx(key lane.Key, simulate string, args []string, tail ...string
 	}
 	shown := redactHome(strings.Join(append([]string{"gnokey"}, full...), " "), c.Home)
 	text := redactHome(string(out), c.Home) // VM stack traces carry local paths
-	if prior != "" {
-		text = prior + attempt2 + text
-	}
-	r := ParseReceipt(text)
-	r.Raw = "# " + shown + "\n" + text
+	r := landed(prior, text)
+	r.Raw = "# " + shown + "\n" + r.Raw
 	r.Cmd, r.Lane, r.Key, r.Signer = shown, c.Lane.Name, key.Name, key.Address
 	if r.Hash == "" && !r.OK {
 		return r, fmt.Errorf("tx not broadcast (%s): %s", key.Name, lastLines(string(out), 6))
 	}
 	return r, nil
+}
+
+// landed parses the attempt that counts — the last one, given on its own — and
+// keeps a rejected first attempt (prior) in Raw. A sequence-race rejection's
+// "--= Error =--" never marks the landed retry as failed (a2a r04: a landed
+// clone addpkg was read as "unauthorized" that way), and nothing in a realm's
+// panic text can move the boundary.
+func landed(prior, text string) Receipt {
+	r := ParseReceipt(text)
+	if prior != "" {
+		r.Raw = prior + attempt2 + text
+	}
+	return r
 }
 
 func redactHome(s, home string) string {
