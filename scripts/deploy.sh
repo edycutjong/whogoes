@@ -18,10 +18,6 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 GNOHOME=${GNOHOME:-$HOME/.config/gno/trespass}
 export PATH=$HOME/go/bin:$PATH GNOROOT=${GNOROOT:-$HOME/src/gno-onyx}
 DEP=g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94
-OUT=$ROOT/evidence/deploy/$LANE-$(date -u +%Y%m%dT%H%M%SZ)
-mkdir -p "$OUT/raw"
-LOG=$OUT/deploy.tsv
-echo -e "pkgpath\tok\theight\tgas_used\tstorage_bytes\ttotal_cost\ttx_hash\tlive\tlive_after_s" > "$LOG"
 
 if [ "$LANE" = onyx ]; then
   (cd "$ROOT" && gno lint ./gno/p/... ./samples/... && gno test ./gno/p/whogoes/ >/dev/null) \
@@ -30,6 +26,11 @@ if [ "$LANE" = onyx ]; then
   echo "wgt-deployer balance: ${bal:-0} ugnot"
   [ "${bal:-0}" -ge 8000000 ] || { echo "wgt-deployer needs >= 8 GNOT on onyx-1 (testnet faucet)" >&2; exit 3; }
 fi
+
+OUT=$ROOT/evidence/deploy/$LANE-$(date -u +%Y%m%dT%H%M%SZ)
+mkdir -p "$OUT/raw"
+LOG=$OUT/deploy.tsv
+echo -e "pkgpath\tok\theight\tgas_used\tstorage_bytes\ttotal_cost\ttx_hash\tlive\tlive_after_s" > "$LOG"
 
 wait_live() {
   local t0=$(date +%s) s
