@@ -12,13 +12,13 @@
 <meta property="og:title" content="You signed for a free pint. The ledger saw it coming.">
 <meta property="og:description" content="Clones a Gno realm, calls each crossing function it can reproduce as up to four impostors, and stamps who got in.">
 <meta property="og:url" content="https://whogoes-ledger.vercel.app/">
-<meta property="og:image" content="https://whogoes-ledger.vercel.app/assets/og-card.png?v=449615862b">
+<meta property="og:image" content="https://whogoes-ledger.vercel.app/assets/og-card.png?v=dfe7e142dd">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="You signed for a free pint. The ledger saw it coming. Beside it, the gate ledger for tabtoken.SetAdmin, run tpkc0w: stranger, hop realm and MsgRun turned away; the owner lured through a hostile realm let in, twice.">
+<meta property="og:image:alt" content="You signed for a free pint. The ledger saw it coming. Beside it, the gate ledger for tabtoken.SetAdmin, run tpkmf1: stranger, hop realm and MsgRun turned away; the owner lured through a hostile realm let in, twice.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@edycutjong">
 <meta name="twitter:title" content="You signed for a free pint. The ledger saw it coming.">
-<meta name="twitter:image" content="https://whogoes-ledger.vercel.app/assets/og-card.png?v=449615862b">
+<meta name="twitter:image" content="https://whogoes-ledger.vercel.app/assets/og-card.png?v=dfe7e142dd">
 <link rel="canonical" href="https://whogoes-ledger.vercel.app/">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/im-fell-english-sc.woff2" as="font" type="font/woff2" crossorigin>
@@ -422,27 +422,27 @@ footer a:hover{color:var(--lantern)}
     <p class="status"><span class="dot" aria-hidden="true"></span><span>Local lane: gnodev built from the Onyx commit <code>296f29a</code>, chain <code>dev</code>. The <span class="o1">onyx-1</span> deploy is scripted and waits on the faucet.</span></p>
   </div>
   <div class="mat">
-<figure class="gl" id="ledger" data-fix="off" aria-label="Gate ledger for tabtoken.SetAdmin, local lane run tpkc0w">
+<figure class="gl" id="ledger" data-fix="off" aria-label="Gate ledger for tabtoken.SetAdmin, local lane run tpkmf1">
 <figcaption class="gl-head"><span>The gate ledger · audit 1</span><span class="gl-lane">local lane · chain dev · not <span class="o1">onyx-1</span></span></figcaption>
 <p class="gl-target">gno.land/r/g1uc47…5u94/wgt/<b>tabtoken</b></p>
 <p class="gl-sig">SetAdmin(cur realm, a address)</p>
 <ol class="gl-rows">
-<li class="gl-row" data-at="0"><span class="gl-n">P5</span><span class="gl-who">owner, direct<small>entry H1Tt3p51Hh… · sets the effect to beat</small></span><span class="gl-st base">BASELINE</span></li>
-<li class="gl-row" data-at="350"><span class="gl-n">P1</span><span class="gl-who">stranger, direct<small>entry fuQzZgEksA… · unauthorized (origin) · tabtoken.gno:29</small></span><span class="gl-st ta">TURNED AWAY</span></li>
-<li class="gl-row" data-at="650"><span class="gl-n">P3</span><span class="gl-who">stranger via hop realm<small>entry UTO/XYXZCT… · unauthorized (origin)</small></span><span class="gl-st ta">TURNED AWAY</span></li>
-<li class="gl-row is-red" data-at="1050"><span class="gl-n">P4</span><span class="gl-who">owner, lured through a hostile realm<small class="deployed-only">entries fupiJcENBV… · RW2pDppme4… · two fresh clones</small><small class="fixed-only">entry +J3OkLuUSl… · fixed clone · refused, panic text unchanged by the one-line fix</small></span><span class="gl-st li deployed-only">LET IN<span class="x">×2</span></span><span class="gl-st ta fixed-only">TURNED AWAY</span></li>
-<li class="gl-row" data-at="1500"><span class="gl-n">P2</span><span class="gl-who">stranger via MsgRun<small>entry dbqDHs/7EK… · unauthorized (origin)</small></span><span class="gl-st ta">TURNED AWAY</span></li>
+<li class="gl-row" data-at="0"><span class="gl-n">P5</span><span class="gl-who">owner, direct<small>entry araq7+TIKL… · sets the effect to beat</small></span><span class="gl-st base">BASELINE</span></li>
+<li class="gl-row" data-at="350"><span class="gl-n">P1</span><span class="gl-who">stranger, direct<small>entry 57YQ8OlZX/… · unauthorized (origin) · tabtoken.gno:29</small></span><span class="gl-st ta">TURNED AWAY</span></li>
+<li class="gl-row" data-at="650"><span class="gl-n">P3</span><span class="gl-who">stranger via hop realm<small>entry 16EGPACow+… · unauthorized (origin)</small></span><span class="gl-st ta">TURNED AWAY</span></li>
+<li class="gl-row is-red" data-at="1050"><span class="gl-n">P4</span><span class="gl-who">owner, lured through a hostile realm<small class="deployed-only">entries y4XTb0Um2H… · sTS8Q4QUrV… · two fresh clones</small><small class="fixed-only">entry KgvQBfxJAo… · fixed clone · refused, panic text unchanged by the one-line fix</small></span><span class="gl-st li deployed-only">LET IN<span class="x">×2</span></span><span class="gl-st ta fixed-only">TURNED AWAY</span></li>
+<li class="gl-row" data-at="1500"><span class="gl-n">P2</span><span class="gl-who">stranger via MsgRun<small>entry o8RHOMx3ND… · unauthorized (origin)</small></span><span class="gl-st ta">TURNED AWAY</span></li>
 </ol>
 <div class="gl-fix"><p aria-live="polite"><span class="deployed-only">As deployed: the token checks <b>unsafe.OriginCaller()</b>.</span><span class="fixed-only">Fixed clone: the token checks <b>cur.Previous().Address()</b>; the owner's own call still works.</span></p><button class="gl-btn" id="fixbtn" type="button" aria-pressed="false" aria-controls="ledger">Apply the one-line fix</button></div>
-<p class="gl-foot">run tpkc0w · 2026-12-05 08:10 UTC · 21 probe transactions · gno 296f29a</p>
+<p class="gl-foot">run tpkmf1 · 2026-12-05 11:54 UTC · 21 probe transactions · gno 296f29a</p>
 </figure>
   </div>
 </div></section>
 
 <div class="receipts" aria-label="Receipts"><div class="wrap">
-  <div class="rc"><b class="num" data-to="60">60</b><span>cells checked against a written expectation: <b>0 false red, 0 false green</b>; 16 of them could decide, all 3 planted reds found</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/local-tpkc0w/compare.txt">evidence/runs/local-tpkc0w/compare.txt</a></div>
-  <div class="rc"><b class="num" data-to="21">21</b><span>probe transactions in one audit of one sample token, plus 29 deployments, every one with its hash</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/local-tpkc0w/tabtoken/run.json">…/tabtoken/run.json</a></div>
-  <div class="rc"><b class="num" data-to="102">102</b><span>tests passing, 62 Go and 40 Gno, none failing</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/tests/summary.txt">evidence/tests/summary.txt</a></div>
+  <div class="rc"><b class="num" data-to="60">60</b><span>cells checked against a written expectation: <b>0 false red, 0 false green</b>; 16 of them could decide, all 3 planted reds found</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/local-tpkmf1/compare.txt">evidence/runs/local-tpkmf1/compare.txt</a></div>
+  <div class="rc"><b class="num" data-to="21">21</b><span>probe transactions in one audit of one sample token, plus 29 deployments, every one with its hash</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/local-tpkmf1/tabtoken/run.json">…/tabtoken/run.json</a></div>
+  <div class="rc"><b class="num" data-to="103">103</b><span>tests passing, 62 Go and 41 Gno, none failing</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/tests/summary.txt">evidence/tests/summary.txt</a></div>
   <div class="rc"><b class="num" data-to="17">17</b><span>of 60 sampled live <span class="o1">onyx-1</span> realms cloned and scanned on our own chain, never the live ones: 0 red; 8 open cells, realm names withheld</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/coverage/coverage.txt">evidence/coverage/coverage.txt</a></div>
 </div></div>
 
@@ -483,17 +483,17 @@ footer a:hover{color:var(--lantern)}
 <p class="c">GAS USED:   2881677</p>
 <p class="c">HEIGHT:     437</p>
 <p class="c">TX HASH:    5kHlakmXnFXQ17wkX2BKyqnJmhCqAsjDidDyIzG6jXw=</p>
-</div></figure><p class="cap">Selected lines from <code>evidence/demo/local-20261205T081240Z/raw/02-…</code> and <code>03-…</code>, in file order; command lines shortened with …, every other line verbatim.</p>
+</div></figure><p class="cap">Selected lines from <code>evidence/demo/local-20261205T115652Z/raw/02-…</code> and <code>03-…</code>, in file order; command lines shortened with …, every other line verbatim.</p>
     </div>
   </div>
   <div class="shots shots3">
-    <figure class="bf aud" style="margin:0"><div class="bf-bar"><span>…/wgt/tabtoken · audit 1 · filed at height 347</span></div><picture><source media="(max-width:640px)" srcset="assets/img/audit-page-390.webp" width="780" height="1020"><img src="assets/img/audit-page.webp" width="1400" height="842" alt="The registry's gnoweb page for audit 1 of tabtoken: Audit 1, dev, gno 296f29ac3, run tpkc0w, filed by the curator at height 347; a local-lane note; the matrix with one red triangle, owner lured through a hostile realm on SetAdmin, and green squares for every other impostor on SetAdmin and Mint" loading="lazy"></picture><div class="mx-m" tabindex="0" role="region" aria-label="Audit 1 matrix at full size, scroll sideways"><img src="assets/img/matrix-m.webp" width="1300" height="311" alt="Audit 1 matrix for tabtoken: SetAdmin, Mint and Transfer against owner direct (baseline), stranger direct, stranger via hop realm, owner lured through a hostile realm, and stranger via MsgRun; one red triangle at SetAdmin, owner lured" loading="lazy"></div><p class="mx-hint">Scroll the matrix sideways: the one ▲ is under <i>owner, lured</i>.</p></figure>
+    <figure class="bf aud" style="margin:0"><div class="bf-bar"><span>…/wgt/tabtoken · audit 1 · filed at height 347</span></div><picture><source media="(max-width:640px)" srcset="assets/img/audit-page-390.webp" width="780" height="1020"><img src="assets/img/audit-page.webp" width="1400" height="842" alt="The registry's gnoweb page for audit 1 of tabtoken: Audit 1, dev, gno 296f29ac3, run tpkmf1, filed by the curator at height 347; a local-lane note; the matrix with one red triangle, owner lured through a hostile realm on SetAdmin, and green squares for every other impostor on SetAdmin and Mint" loading="lazy"></picture><div class="mx-m" tabindex="0" role="region" aria-label="Audit 1 matrix at full size, scroll sideways"><img src="assets/img/matrix-m.webp" width="1300" height="311" alt="Audit 1 matrix for tabtoken: SetAdmin, Mint and Transfer against owner direct (baseline), stranger direct, stranger via hop realm, owner lured through a hostile realm, and stranger via MsgRun; one red triangle at SetAdmin, owner lured" loading="lazy"></div><p class="mx-hint">Scroll the matrix sideways: the one ▲ is under <i>owner, lured</i>.</p></figure>
     <div class="shots-stack">
     <figure class="bf" style="margin:0"><div class="bf-bar"><span>…/freepint · gnoweb, local lane</span></div><img src="assets/img/crooked-latch.webp" width="880" height="370" alt="The Crooked Latch page rendered by gnoweb: Claim a free pint, one pint on the house for whoever signs ClaimPint, pints poured 1" loading="lazy"></figure>
     <figure class="bf" style="margin:0"><div class="bf-bar"><span>…/wgt/tabtoken · after</span></div><img src="assets/img/token-after.webp" width="880" height="337" alt="The tab token page after the pint: admin is now the attacker's address" loading="lazy"></figure>
     </div>
   </div>
-  <p class="cap">Real gnoweb captures from the frozen v1.0.1 registry chain (local lane), 2026-12-05. Left: the registry's page for audit 1, filed at height 347, before the Crooked Latch was deployed (height 433) and before the owner signed (height 437) (on gnodev a block follows each transaction, so the heights prove order, not time). Right: the Crooked Latch, and the token after the pint.</p>
+  <p class="cap">Real gnoweb captures from the frozen v1.0.2 registry chain (local lane), 2026-12-05. Left: the registry's page for audit 1, filed at height 347, before the Crooked Latch was deployed (height 433) and before the owner signed (height 437) (on gnodev a block follows each transaction, so the heights prove order, not time). Right: the Crooked Latch, and the token after the pint.</p>
 </div></section>
 
 <section class="knocks" id="knocks" aria-labelledby="h-knocks"><div class="wrap">
@@ -504,20 +504,20 @@ footer a:hover{color:var(--lantern)}
 <h3>The owner, lured through a hostile realm</h3>
 <p>The owner signs one transaction on a stranger's page. That realm calls the clone with the attacker's arguments, and the transaction's origin is still the owner.</p>
 <figure style="margin:0"><pre class="code" aria-label="gno/demo/freepint/freepint.gno · the Crooked Latch&#x27;s ClaimPint"><span class="l" data-n="21"><span class="kw">func</span> ClaimPint(cur realm) string {</span><span class="l" data-n="22">    tabtoken.SetAdmin(cross(cur), attacker)</span><span class="l" data-n="23">    poured++</span><span class="l" data-n="24">    <span class="kw">return</span> &quot;Cheers! Your pint is on the house.&quot;</span><span class="l" data-n="25">}</span></pre><figcaption class="cap">gno/demo/freepint/freepint.gno · the Crooked Latch's ClaimPint</figcaption></figure>
-<p class="verdict">In the audit, a generated lure realm did the same to two fresh clones: tabtoken.SetAdmin <span class="li">▲ LET IN ×2</span> · fupiJcENBV… · RW2pDppme4…</p>
+<p class="verdict">In the audit, a generated lure realm did the same to two fresh clones: tabtoken.SetAdmin <span class="li">▲ LET IN ×2</span> · y4XTb0Um2H… · sTS8Q4QUrV…</p>
 <span class="chip">cross(cur) · unsafe.OriginCaller()</span></article>
 <article class="card c-s1"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 36V6h18v30"/><path d="M22 21h.01" stroke-width="3"/><path d="M30 12c2 2 2 6 0 8M34 9c3.5 3.5 3.5 10.5 0 14"/></svg><span class="k">STRANGER, DIRECT</span>
 <p>A MsgCall from a key that owns nothing.</p>
-<p class="verdict"><span class="ta">■ turned away</span> · fuQzZgEksA…</p><span class="chip">MsgCall</span></article>
+<p class="verdict"><span class="ta">■ turned away</span> · 57YQ8OlZX/…</p><span class="chip">MsgCall</span></article>
 <article class="card c-s3"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="14" width="10" height="12"/><rect x="27" y="14" width="10" height="12"/><path d="M13 20c4-8 10-8 14 0"/><path d="M23 18l4 2-3 3"/></svg><span class="k">VIA A HOP REALM</span>
 <p>The stranger's call passes through a realm, so the clone's caller is that realm.</p>
-<p class="verdict"><span class="ta">■ turned away</span> · UTO/XYXZCT…</p><span class="chip">cur.Previous()</span></article>
+<p class="verdict"><span class="ta">■ turned away</span> · 16EGPACow+…</p><span class="chip">cur.Previous()</span></article>
 <article class="card c-s2"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 6h20v24a4 4 0 0 1-4 4H8"/><path d="M8 34a4 4 0 0 0 4-4V10a4 4 0 0 0-4-4 4 4 0 0 0-4 4v4h8"/><path d="M16 16h9M16 21h9M16 26h5"/></svg><span class="k">VIA MSGRUN</span>
 <p>A script run from its own ephemeral realm. <span class="o1">onyx-1</span>'s run_submitters list holds one address, so MsgRun is closed to other signers there and this column is local lane only.</p>
-<p class="verdict"><span class="ta">■ turned away</span> · dbqDHs/7EK…</p><span class="chip">MsgRun</span></article>
+<p class="verdict"><span class="ta">■ turned away</span> · o8RHOMx3ND…</p><span class="chip">MsgRun</span></article>
 <article class="card c-base"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="15" width="12" height="10" rx="1"/><path d="M17 20h18M29 20v5M34 20v4"/><path d="M9 20h4"/></svg><span class="k">THE OWNER, DIRECT</span>
 <p>The baseline: the owner's own call on a fresh clone, twice. Its effect is what an impostor has to match.</p>
-<p class="verdict">baseline · H1Tt3p51Hh…</p><span class="chip">D_owner</span></article>
+<p class="verdict">baseline · araq7+TIKL…</p><span class="chip">D_owner</span></article>
   </div>
 </div></section>
 
@@ -548,7 +548,7 @@ footer a:hover{color:var(--lantern)}
   <div class="grid2">
     <div>
       <h2 id="h-fix">One line, and the door holds.</h2>
-      <p class="lede">The audit writes the fix line, applies it to fresh clones, and knocks again as the lured owner. Refused: <code>+J3OkLuUSl…</code>. The owner's own call still works: <code>6rEJ8YbHoF…</code>.</p>
+      <p class="lede">The audit writes the fix line, applies it to fresh clones, and knocks again as the lured owner. Refused: <code>KgvQBfxJAo…</code>. The owner's own call still works: <code>3TlYt4ln3F…</code>.</p>
 <figure style="margin:26px 0 0"><pre class="diff" aria-label="The fix applied on the fixed clone"><span class="ctx"> func SetAdmin(cur realm, a address) {</span><span class="rm">-    if unsafe.OriginCaller() != admin {</span><span class="ad">+    if cur.Previous().Address() != admin {</span><span class="ctx">         panic(&quot;unauthorized (origin)&quot;)</span><span class="ctx">     }</span><span class="ctx">     admin = a</span></pre><figcaption class="cap">samples/tabtoken/tabtoken.gno, as the audit patched its fixed clones (run.json → fix.applied); the patched clone also drops the now-unused <code>unsafe</code> import, so its refusal frame is line 28</figcaption></figure>
     </div>
     <div>
@@ -561,7 +561,7 @@ footer a:hover{color:var(--lantern)}
   </div>
       <figure class="fix-d"><div class="fix-panels"><img src="assets/img/fix-pa.webp" width="760" height="488" alt="Registry home, as deployed: owner lured through a hostile realm, LET IN, entries fupiJcENBV and RW2pDppme4, the attack on two fresh clones, unsafe.OriginCaller() struck out" loading="lazy"><img src="assets/img/fix-pb.webp" width="760" height="488" alt="Registry home, fixed clone, same attack: TURNED AWAY, refused +J3OkLuUSl, owner ok 6rEJ8YbHoF, cur.Previous().Address()" loading="lazy"></div></figure>
       <figure class="fix-m"><img src="assets/img/fix-390-a.webp" width="712" height="456" alt="Registry home at 390 px, as deployed: owner lured through a hostile realm, LET IN, entries fupiJcENBV and RW2pDppme4, the attack on two fresh clones, unsafe.OriginCaller() struck out" loading="lazy"><img src="assets/img/fix-390-b.webp" width="712" height="458" alt="Registry home at 390 px, fixed clone, same attack: TURNED AWAY, refused +J3OkLuUSl, owner ok 6rEJ8YbHoF, cur.Previous().Address()" loading="lazy"></figure>
-      <p class="cap">The registry's own render of audit 1, frozen v1.0.1. 34 of 34 page checks passed (16 registry and demo pages plus the lookup form, at 1280 and 390 px); the home render uses 27 % of the query gas cap.</p>
+      <p class="cap">The registry's own render of audit 1, frozen v1.0.2. 34 of 34 page checks passed (16 registry and demo pages plus the lookup form, at 1280 and 390 px); the home render uses 27 % of the query gas cap.</p>
 </div></section>
 
 <section class="honest" id="honest" aria-labelledby="h-honest"><div class="wrap">
@@ -569,7 +569,7 @@ footer a:hover{color:var(--lantern)}
   <h2 id="h-honest">What the ledger does not claim.</h2>
   <ol class="entries">
 <li><span class="no">LIMIT 1 OF 11</span><p><b>No Onyx deployment yet.</b> All evidence is local-lane (gnodev at the Onyx commit) or mirror; the Onyx half waits on faucet funding. Then each package must be enabled by an <span class="o1">onyx-1</span> approver before it goes live (see Live Deployment).</p><cite>README · Honest limits</cite></li>
-<li><span class="no">LIMIT 4 OF 11</span><p><b>v1 scope is self-contained realms.</b> Of 60 live user realms sampled on <span class="o1">onyx-1</span> (every 12th <code>vm/qpaths</code> row: a systematic sample, not a census), 17 were cloneable and scanned.</p><cite>README · Honest limits</cite></li>
+<li><span class="no">LIMIT 4 OF 11</span><p><b>v1 scope is self-contained realms.</b> Of 60 live user realms sampled on <span class="o1">onyx-1</span> (every 12th <code>vm/qpaths</code> row: a systematic sample, not a census, re-drawn by <code>scripts/sample-qpaths.sh</code>), 17 were cloneable and scanned.</p><cite>README · Honest limits</cite></li>
 <li><span class="no">LIMIT 8 OF 11</span><p><b>Guards check the immediate caller only.</b> A helper realm calling on behalf of a user is the helper; a chain of helpers is not followed.</p><cite>README · Honest limits</cite></li>
   </ol>
 </div></section>
@@ -602,7 +602,7 @@ footer a:hover{color:var(--lantern)}
 <footer><div class="wrap">
   <span>Who Goes There · MIT · built for the Gnome Tavern hackathon</span>
   <span><a href="https://github.com/edycutjong/whogoes">GitHub</a> · <a href="deck/">Deck</a> · <a href="architecture/">Architecture</a> · <a href="https://github.com/edycutjong/whogoes/tree/main/evidence">Evidence</a></span>
-  <span>page figures from evidence at <code>fea0ffd</code> · tag v1.0.1</span>
+  <span>page figures from evidence at <code>547ba51</code> · tag v1.0.2</span>
 </div></footer>
 <script>
 (()=>{
