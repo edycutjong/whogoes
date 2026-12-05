@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Who Goes There · architecture</title>
-<meta name="description" content="How Who Goes There audits a Gno realm: wgt clones it into a sandbox and calls every exported function as four impostors against the owner's own call. Drawn from the code; every box greps to a file and line.">
+<meta name="description" content="How Who Goes There audits a Gno realm: wgt clones it into a sandbox and calls each state-changing function as the owner and four impostors. Drawn from the code; every box greps to a file and line.">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Literata:opsz,wght@7..72,400;7..72,600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -12,37 +12,37 @@
 --display:'IM Fell English SC','IM Fell English',Georgia,serif;--body:'Literata',Georgia,serif;--mono:'Spline Sans Mono',ui-monospace,Menlo,monospace}
 html{background:var(--night)}
 body{font-family:var(--body);background:var(--night);color:var(--paper);line-height:1.6;padding:clamp(1.5rem,4vw,3.5rem) clamp(1rem,4vw,2.5rem) 4rem}
-.frame{max-width:1040px;margin:0 auto}
+.frame{max-width:860px;margin:0 auto}
 .eyebrow{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:.6rem}
 .eyebrow b{color:var(--lantern);font-weight:500}
-h1{font-family:var(--display);font-weight:400;font-size:clamp(2rem,3.6vw + .8rem,3.1rem);line-height:1.05;letter-spacing:-.01em;margin-bottom:1rem}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2rem,3.4vw + .8rem,3rem);line-height:1.05;letter-spacing:-.01em;margin-bottom:1rem}
 h2{font-family:var(--display);font-weight:400;font-size:clamp(1.4rem,1.6vw + .8rem,1.9rem);line-height:1.15;margin:3.2rem 0 .5rem}
 .lede{max-width:68ch;color:var(--muted);font-size:clamp(.98rem,.4vw + .85rem,1.1rem)}
-.lede code,figcaption code,.notes code,td code{font-family:var(--mono);font-size:.86em;color:var(--paper)}
-figure{margin:2rem 0 0}
+.lede code,figcaption code,.notes code,.measured code{font-family:var(--mono);font-size:.86em;color:var(--paper)}
+figure{margin:2.2rem 0 0}
 .diagram-container{width:100%;overflow-x:auto;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);-webkit-overflow-scrolling:touch}
 .diagram-container:focus-visible{outline:2px solid var(--lantern);outline-offset:4px}
 svg{width:100%;display:block}
 figcaption{max-width:72ch;margin-top:.9rem;color:var(--muted);font-size:.95rem}
 figcaption .fig{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lantern);margin-right:.5rem}
-.measured{margin-top:.6rem;padding:.6rem .8rem;border-left:2px solid var(--lantern);background:var(--wood);font-family:var(--mono);font-size:.8rem;color:var(--paper);max-width:72ch}
+.hint{display:none;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:.4rem}
+.measured{margin-top:.8rem;padding:.6rem .8rem;border-left:2px solid var(--lantern);background:var(--wood);font-family:var(--mono);font-size:.8rem;color:var(--paper);max-width:72ch}
 .measured span{color:var(--muted)}
 .table-wrap{width:100%;overflow-x:auto;margin-top:1rem;border-top:1px solid var(--rule)}
-table{border-collapse:collapse;width:100%;min-width:640px;font-size:.88rem}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:.88rem}
 th,td{text-align:left;vertical-align:top;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--rule)}
 th{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-td.k{font-family:var(--mono);font-size:.72rem;color:var(--soft);white-space:nowrap}
+td.k,span.k{font-family:var(--mono);font-size:.72rem;color:var(--soft);white-space:nowrap}
 td.n{white-space:nowrap}
 td a{color:var(--link);text-decoration:none;display:inline-block;margin:0 .9rem .15rem 0}
 td a:hover code{color:var(--lantern)}
 td a:hover{text-decoration:underline;text-decoration-color:var(--lantern)}
 td a:focus-visible{outline:2px solid var(--lantern);outline-offset:2px}
-td a code{color:var(--link)}
+td a code{color:var(--link);font-family:var(--mono);font-size:.8rem}
 .notes{margin-top:2.4rem;color:var(--muted);font-size:.9rem;max-width:72ch}
 .notes p+p{margin-top:.6rem}
-.hint{display:none;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:.4rem}
-@media (max-width:1000px){.hint{display:block}}
-@media (max-width:640px){table{min-width:0}thead{display:none}tr{display:grid;grid-template-columns:1.6rem 1fr;border-bottom:1px solid var(--rule);padding:.45rem 0}
+@media (max-width:820px){.hint{display:block}}
+@media (max-width:640px){table{min-width:0}thead{display:none}tr{display:grid;grid-template-columns:2.6rem 1fr;border-bottom:1px solid var(--rule);padding:.45rem 0}
 td{border:0;padding:.1rem 0}td.n{white-space:normal}td:last-child{grid-column:2}td a{word-break:break-all}}
 @media print{.diagram-container,.table-wrap{overflow-x:visible}svg{min-width:0!important}.hint{display:none}}
 </style>
@@ -50,376 +50,371 @@ td{border:0;padding:.1rem 0}td.n{white-space:normal}td:last-child{grid-column:2}
 <body>
 <main class="frame">
 <p class="eyebrow"><b>Who Goes There</b> · architecture · drawn from the code</p>
-<h1>Four impostors, one sandbox clone</h1>
-<p class="lede"><code>wgt audit &lt;pkgpath&gt;</code> reads a deployed Gno realm, rebuilds it under keys it holds, and calls every exported function as four impostors, each checked against the owner's own call. The target itself is only read; every transaction lands on a fresh clone. What changed on the clone, not who sent the call, decides each cell.</p>
+<h1>Four impostors, knocking on a sandbox clone</h1>
+<p class="lede"><code>wgt audit &lt;pkgpath&gt;</code> reads a deployed Gno realm and rebuilds it as a sandbox clone under keys it holds. Each exported function that could change the realm's state is then called by the owner, as the baseline, and by four impostors (the fourth, MsgRun, on the local lane only). The target itself is only read: every persona transaction goes to a clone wgt deployed, directly or through a hop or lure realm. A cell turns red only when an impostor reproduces the owner's state change, and turns an impostor away only when an identity check refused it.</p>
 
 <figure>
 <p class="hint" aria-hidden="true">Fig. 1 · scrolls sideways →</p>
 <div class="diagram-container" tabindex="0" role="region" aria-label="Figure 1, scrolls sideways on narrow screens">
-<svg viewBox="0 0 960 712" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-impostors-title architecture-impostors-desc" data-fig="impostors" style="min-width:960px">
-<title id="architecture-impostors-title">Who Goes There: four impostors, one sandbox clone</title>
-<desc id="architecture-impostors-desc">wgt reads a deployed target realm with vm/qfile and vm/qfuncs, deploys a fresh sandbox clone per cell, and calls it as the owner (the baseline) and four impostors: a stranger directly, a stranger through a hop realm, the owner lured through a hostile lure realm, and a stranger through MsgRun on the local lane. It reads the clone&#x27;s Render and getters back, writes run.json evidence, and files the matrix to the registry realm that judges read on gnoweb; the guard package supplies the fix line.</desc>
+<svg viewBox="0 0 760 776" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-impostors-title architecture-impostors-desc" data-fig="impostors" style="min-width:760px;max-width:760px;margin:0 auto">
+<title id="architecture-impostors-title">Who Goes There: four impostors knock on a sandbox clone</title>
+<desc id="architecture-impostors-desc">wgt reads a deployed target realm with vm/qfile and vm/qfuncs and deploys sandbox clones of it under its own keys. It calls each clone as the owner (the baseline P5) and as four impostors: a stranger directly (P1), a stranger through a hop realm (P3), the owner lured through a hostile lure realm (P4, the headline), and a stranger through MsgRun on the local lane (P2). It reads Render and the getters back, writes run.json evidence and files the matrix to the registry realm, which gnoweb renders; the real local-lane row shown turns every impostor away except the lured owner. The guard package is imported by the fix check after a red.</desc>
 <defs><marker id="impostors-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#A79C88"/></marker><marker id="impostors-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#E9A93B"/></marker><marker id="impostors-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8BA6C1"/></marker></defs>
 <rect width="100%" height="100%" fill="#15120F"/>
-<rect x="288" y="164" width="648" height="300" rx="8" fill="rgba(233,169,59,0.025)" stroke="rgba(233,169,59,0.40)" stroke-width="0.8" stroke-dasharray="4,4"/><rect x="304" y="158" width="364" height="12" rx="2" fill="#15120F"/><text x="486" y="167" fill="#948A76" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">SANDBOX · ONE FRESH SET PER CELL · ONLY CLONES ARE ATTACKED</text>
-<path data-arrow="impostors-read" data-code="internal/fetch/fetch.go::vm/qfile;;internal/fetch/fetch.go::vm/qfuncs" data-name="QFILE · QFUNCS" d="M 136,124 L 136,184" fill="none" stroke="#8BA6C1" stroke-width="1.2" marker-end="url(#impostors-arrow-link)"/>
-<path data-arrow="impostors-direct" data-code="cmd/wgt/audit.go::r, err = a.c.Call(lane.Owner, b.clone;;cmd/wgt/audit.go::r, err = a.c.Call(lane.Stranger, b.clone" data-name="P5 · P1 DIRECT" d="M 232,204 L 704,204" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#impostors-arrow)"/>
-<path data-arrow="impostors-p3" data-code="cmd/wgt/audit.go::r, err = a.c.Call(lane.Stranger, via" data-name="P3 STRANGER" d="M 232,260 L 400,260" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#impostors-arrow)"/>
-<path data-arrow="impostors-hop2clone" d="M 608,260 L 704,260" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#impostors-arrow)"/>
-<path data-arrow="impostors-p4" data-code="cmd/wgt/audit.go::r, err = a.c.Call(lane.Owner, via" data-name="P4 OWNER SIGNS" d="M 232,340 L 400,340" fill="none" stroke="#E9A93B" stroke-width="1.6" marker-end="url(#impostors-arrow-accent)"/>
-<path data-arrow="impostors-lure2clone" d="M 608,340 L 704,340" fill="none" stroke="#E9A93B" stroke-width="1.6" marker-end="url(#impostors-arrow-accent)"/>
-<path data-arrow="impostors-p2" data-code="cmd/wgt/audit.go::r, err = a.c.Run(lane.Runner, file, gas);;internal/classify/classify.go::func LatentLane(lane string) bool" data-name="P2 MSGRUN" d="M 232,400 L 704,400" fill="none" stroke="#A79C88" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#impostors-arrow)"/>
-<path data-arrow="impostors-state" data-code="internal/fingerprint/fingerprint.go::vm/qrender;;internal/fingerprint/fingerprint.go::vm/qeval" data-name="RENDER+GETTERS" d="M 704,436 L 232,436" fill="none" stroke="#8BA6C1" stroke-width="1.2" marker-end="url(#impostors-arrow-link)"/>
-<path data-arrow="impostors-fix" data-code="cmd/wgt/audit.go::probe.Fix(mustRewrite(a), f.Name, res.Class, lane.Owner.Address, guard);;internal/probe/fix.go::importing guardPath when absent" data-name="FIX LINE" d="M 812,124 L 812,184" fill="none" stroke="#A79C88" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#impostors-arrow)"/>
-<path data-arrow="impostors-runjson" data-code="cmd/wgt/audit.go::a.write() // checkpoint after every row" data-name="RUN.JSON" d="M 136,452 L 136,512" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#impostors-arrow)"/>
-<path data-arrow="impostors-file" data-code="cmd/wgt/file.go::c.CallChecked(key, RegistryPath" data-name="FILEAUDIT TX" d="M 232,548 L 352,548" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#impostors-arrow)"/>
-<path data-arrow="impostors-gnoweb" data-code="scripts/gnodev-local.sh::gnoweb 127.0.0.1:8898" data-name="GNOWEB" d="M 600,548 L 704,548" fill="none" stroke="#8BA6C1" stroke-width="1.2" marker-end="url(#impostors-arrow-link)"/>
+<rect x="192" y="160" width="552" height="376" rx="8" fill="rgba(233,169,59,0.035)" stroke="rgba(233,169,59,0.55)" stroke-width="1" stroke-dasharray="5,4"/><rect x="208" y="154" width="382" height="12" rx="2" fill="#15120F"/><text x="399" y="163" fill="#C9A15C" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">SANDBOX · DEPLOYED UNDER WGT&#x27;S KEYS · ONLY CLONES ARE ATTACKED</text>
+<path data-arrow="impostors-read" data-code="internal/fetch/fetch.go::vm/qfile;;internal/fetch/fetch.go::vm/qfuncs" data-name="QFILE · QFUNCS" d="M 108,124 L 108,184" fill="none" stroke="#8BA6C1" stroke-width="1.2" marker-end="url(#impostors-arrow-link)"/>
+<path data-arrow="impostors-p5" data-code="cmd/wgt/audit.go::r, err = a.c.Call(lane.Owner, b.clone" data-name="OWNER · P5" d="M 184,204 L 552,204" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#impostors-arrow)"/>
+<path data-arrow="impostors-p1" data-code="cmd/wgt/audit.go::r, err = a.c.Call(lane.Stranger, b.clone" data-name="STRANGER · P1" d="M 184,236 L 552,236" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#impostors-arrow)"/>
+<path data-arrow="impostors-p3" data-code="cmd/wgt/audit.go::r, err = a.c.Call(lane.Stranger, via" data-name="STRANGER · P3" d="M 184,288 L 288,288" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#impostors-arrow)"/>
+<path data-arrow="impostors-hop2clone" d="M 464,288 L 552,288" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#impostors-arrow)"/>
+<path data-arrow="impostors-p4" data-code="cmd/wgt/audit.go::r, err = a.c.Call(lane.Owner, via" data-name="OWNER · P4" d="M 184,384 L 288,384" fill="none" stroke="#E9A93B" stroke-width="1.6" marker-end="url(#impostors-arrow-accent)"/>
+<path data-arrow="impostors-lure2clone" d="M 464,384 L 552,384" fill="none" stroke="#E9A93B" stroke-width="1.6" marker-end="url(#impostors-arrow-accent)"/>
+<path data-arrow="impostors-p2" data-code="cmd/wgt/audit.go::r, err = a.c.Run(lane.Runner, file, gas);;internal/classify/classify.go::func LatentLane(lane string) bool" data-name="MSGRUN · P2" d="M 184,452 L 552,452" fill="none" stroke="#A79C88" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#impostors-arrow)"/>
+<path data-arrow="impostors-state" data-code="internal/fingerprint/fingerprint.go::vm/qrender;;internal/fingerprint/fingerprint.go::vm/qeval" data-name="RENDER+GETTERS" d="M 552,488 L 184,488" fill="none" stroke="#8BA6C1" stroke-width="1.2" marker-end="url(#impostors-arrow-link)"/>
+<path data-arrow="impostors-fix" data-code="cmd/wgt/audit.go::probe.Fix(mustRewrite(a), f.Name, res.Class, lane.Owner.Address, guard);;internal/probe/fix.go::importing guardPath when absent" data-name="FIX IMPORT" d="M 640,124 L 640,184" fill="none" stroke="#A79C88" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#impostors-arrow)"/>
+<path data-arrow="impostors-runjson" data-code="cmd/wgt/audit.go::a.write() // checkpoint after every row" data-name="RUN.JSON" d="M 108,512 L 108,568" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#impostors-arrow)"/>
+<path data-arrow="impostors-file" data-code="cmd/wgt/file.go::c.CallChecked(key, RegistryPath" data-name="FILEAUDIT" d="M 232,610 L 304,610" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#impostors-arrow)"/>
 <g data-box="impostors-target" data-code="cmd/wgt/audit.go::a.pkg, err = fetch.Fetch(a.src, a.target);;cmd/wgt/audit.go::reads only: qfile/qfuncs; every tx stays on the audit lane" data-name="Target realm">
-<rect x="40" y="40" width="192" height="84" rx="6" fill="#15120F"/>
-<rect x="40" y="40" width="192" height="84" rx="6" fill="rgba(237,227,207,0.03)" stroke="rgba(237,227,207,0.30)" stroke-width="1"/>
-<rect x="158" y="52" width="62" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.22)" stroke-width="0.8"/>
-<text x="189" y="61" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">THIRD PARTY</text>
-<text x="52" y="66" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Target realm</text>
-<text x="52" y="84" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">any deployed realm</text>
-<text x="52" y="96" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">source + typed ABI read</text>
-<text x="52" y="108" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">never sent a transaction</text>
+<rect x="32" y="40" width="200" height="84" rx="6" fill="#15120F"/>
+<rect x="32" y="40" width="200" height="84" rx="6" fill="rgba(237,227,207,0.03)" stroke="rgba(237,227,207,0.30)" stroke-width="1"/>
+<rect x="182" y="52" width="38" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.22)" stroke-width="0.8"/>
+<text data-chip="1" x="201" y="61" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">TARGET</text>
+<text x="44" y="66" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Target realm</text>
+<text x="44" y="84" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">a deployed realm</text>
+<text x="44" y="96" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">source + typed ABI read</text>
+<text x="44" y="108" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">never sent a transaction</text>
 </g>
 <g data-box="impostors-guards" data-code="gno/p/whogoes/whogoes.gno::func MustBeCaller(want address, rlm realm);;gno/p/whogoes/whogoes.gno::func MustBeRealm(pkgpath string, rlm realm);;gno/p/whogoes/whogoes.gno::func MustBeDirectUser(_ int, rlm realm) address" data-name="Guard package">
-<rect x="704" y="40" width="216" height="84" rx="6" fill="#15120F"/>
-<rect x="704" y="40" width="216" height="84" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
-<rect x="866" y="52" width="42" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
-<text x="887" y="61" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">PACKAGE</text>
-<text x="716" y="66" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Guard package</text>
-<text x="716" y="84" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">gno.land/p/&lt;deployer&gt;/whogoes</text>
-<text x="716" y="96" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">MustBeCaller · MustBeRealm</text>
-<text x="716" y="108" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">MustBeDirectUser</text>
+<rect x="528" y="40" width="200" height="84" rx="6" fill="#15120F"/>
+<rect x="528" y="40" width="200" height="84" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
+<rect x="674" y="52" width="42" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
+<text data-chip="1" x="695" y="61" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">PACKAGE</text>
+<text x="540" y="66" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Guard package</text>
+<text x="540" y="84" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">p/&lt;deployer&gt;/whogoes</text>
+<text x="540" y="96" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">MustBeCaller · MustBeRealm</text>
+<text x="540" y="108" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">MustBeDirectUser</text>
 </g>
-<g data-box="impostors-wgt" data-code="cmd/wgt/main.go::err = cmdAudit(os.Args[2:]);;cmd/wgt/audit.go::func cmdAudit(args []string) error" data-name="wgt audit">
-<rect x="40" y="184" width="192" height="268" rx="6" fill="#15120F"/>
-<rect x="40" y="184" width="192" height="268" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
-<rect x="182" y="196" width="38" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
-<text x="201" y="205" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">GO CLI</text>
-<text x="52" y="210" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">wgt audit</text>
-<text x="52" y="228" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">cmd/wgt</text>
-<line x1="52" y1="240" x2="220" y2="240" stroke="rgba(237,227,207,0.12)" stroke-width="0.8"/>
-<text x="52" y="262" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace"><tspan fill="#A79C88">01</tspan> fetch</text>
-<text x="52" y="282" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace"><tspan fill="#A79C88">02</tspan> analyze</text>
-<text x="52" y="302" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace"><tspan fill="#A79C88">03</tspan> refusal sites</text>
-<text x="52" y="322" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace"><tspan fill="#A79C88">04</tspan> rewrite</text>
-<text x="52" y="342" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace"><tspan fill="#A79C88">05</tspan> probe codegen</text>
-<text x="52" y="362" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace"><tspan fill="#A79C88">06</tspan> persona runner</text>
-<text x="52" y="382" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace"><tspan fill="#A79C88">07</tspan> fingerprint</text>
-<text x="52" y="402" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace"><tspan fill="#A79C88">08</tspan> classify</text>
-<text x="52" y="438" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">steps 01–08: fig. 2</text>
+<g data-box="impostors-wgt" data-code="cmd/wgt/main.go::err = cmdAudit(os.Args[2:]);;cmd/wgt/audit.go::func cmdAudit(args []string) error;;internal/lane/lane.go::Runner   = Key{" data-name="wgt audit">
+<rect x="32" y="184" width="152" height="328" rx="6" fill="#15120F"/>
+<rect x="32" y="184" width="152" height="328" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
+<text x="44" y="210" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">wgt audit</text>
+<text x="172" y="198" fill="#948A76" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="end">wgt-owner</text>
+<text x="172" y="230" fill="#948A76" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="end">wgt-stranger</text>
+<text x="172" y="282" fill="#948A76" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="end">wgt-stranger</text>
+<text x="172" y="378" fill="#948A76" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="end">wgt-owner</text>
+<text x="172" y="446" fill="#948A76" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="end">wgt-runner</text>
+<line x1="44" y1="300" x2="120" y2="300" stroke="rgba(237,227,207,0.12)" stroke-width="0.8"/>
+<text x="44" y="318" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">a Go CLI</text>
+<text x="44" y="332" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">cmd/wgt</text>
+<text x="44" y="346" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">8 stages: fig. 2</text>
 </g>
 <g data-box="impostors-hop" data-code="cmd/wgt/audit.go::k := lane.Hopper;;internal/probe/probe.go::func Helper(role, pkgpath, clonePath string, calls []Call)" data-name="Hop realm">
-<rect x="400" y="228" width="208" height="60" rx="6" fill="#15120F"/>
-<rect x="400" y="228" width="208" height="60" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
-<rect x="572" y="240" width="24" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
-<text x="584" y="249" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">HOP</text>
-<text x="412" y="254" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Hop realm</text>
-<text x="412" y="272" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">r/&lt;wgt-hopper&gt;/…/&lt;pkg&gt;hop</text>
+<rect x="288" y="252" width="176" height="72" rx="6" fill="#15120F"/>
+<rect x="288" y="252" width="176" height="72" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
+<rect x="428" y="264" width="24" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
+<text data-chip="1" x="440" y="273" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">HOP</text>
+<text x="300" y="278" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Hop realm</text>
+<text x="300" y="296" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">r/&lt;hopper&gt;/…/&lt;pkg&gt;hop</text>
+<text x="300" y="308" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">a stranger&#x27;s pass-through</text>
 </g>
-<g data-box="impostors-lure" data-code="cmd/wgt/audit.go::k = lane.Attacker;;internal/probe/probe.go::a lure realm (a hostile page the owner is" data-name="Lure realm">
-<rect x="400" y="312" width="208" height="60" rx="6" fill="#15120F"/>
-<rect x="400" y="312" width="208" height="60" rx="6" fill="rgba(233,169,59,0.10)" stroke="#E9A93B" stroke-width="1"/>
-<rect x="568" y="324" width="28" height="12" rx="2" fill="none" stroke="rgba(233,169,59,0.55)" stroke-width="0.8"/>
-<text x="582" y="333" fill="#E9A93B" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">LURE</text>
-<text x="412" y="338" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Lure realm</text>
-<text x="412" y="356" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">r/&lt;wgt-attacker&gt;/…/&lt;pkg&gt;lure</text>
+<g data-box="impostors-lure" data-code="cmd/wgt/audit.go::k = lane.Attacker;;cmd/wgt/audit.go::r, err = a.c.Call(lane.Owner, via" data-name="Lure realm">
+<rect x="288" y="348" width="176" height="72" rx="6" fill="#15120F"/>
+<rect x="288" y="348" width="176" height="72" rx="6" fill="rgba(233,169,59,0.10)" stroke="#E9A93B" stroke-width="1"/>
+<rect x="424" y="360" width="28" height="12" rx="2" fill="none" stroke="rgba(233,169,59,0.55)" stroke-width="0.8"/>
+<text data-chip="1" x="438" y="369" fill="#E9A93B" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">LURE</text>
+<text x="300" y="374" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Lure realm</text>
+<text x="300" y="392" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">r/&lt;attacker&gt;/…/&lt;pkg&gt;lure</text>
+<text x="300" y="404" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">the owner signs its page</text>
 </g>
-<g data-box="impostors-clone" data-code="cmd/wgt/audit.go::func (a *auditor) cloneBase(n int) string;;internal/rewrite/rewrite.go::func Clone(files map[string]string, cloneBase, owner, adminFlag string);;internal/rewrite/rewrite.go::mapping[v], role[v] = Bystander(v)" data-name="Sandbox clone">
-<rect x="704" y="184" width="216" height="268" rx="6" fill="#15120F"/>
-<rect x="704" y="184" width="216" height="268" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
-<rect x="876" y="196" width="32" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
-<text x="892" y="205" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">CLONE</text>
-<text x="716" y="210" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Sandbox clone</text>
-<text x="716" y="228" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">gno.land/r/&lt;wgt-owner&gt;/</text>
-<text x="716" y="240" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">w&lt;run&gt;x&lt;n&gt;/&lt;pkg&gt;</text>
-<line x1="716" y1="252" x2="908" y2="252" stroke="rgba(237,227,207,0.12)" stroke-width="0.8"/>
-<text x="716" y="280" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">fresh for every cell,</text>
-<text x="716" y="294" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">addpkg by wgt-owner</text>
-<text x="716" y="324" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">admin g1… → wgt-owner,</text>
-<text x="716" y="338" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">other g1… → bystanders,</text>
-<text x="716" y="352" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">each edit in clone.diff</text>
+<g data-box="impostors-clone" data-code="cmd/wgt/audit.go::func (a *auditor) cloneBase(n int) string;;cmd/wgt/audit.go::if _, err := a.deploy(lane.Owner,;;cmd/wgt/audit.go::func (a *auditor) sharedOK(fn, persona string) bool;;internal/rewrite/rewrite.go::func Clone(files map[string]string, cloneBase, owner, adminFlag string);;internal/rewrite/rewrite.go::mapping[v], role[v] = Bystander(v)" data-name="Sandbox clone">
+<rect x="552" y="184" width="176" height="328" rx="6" fill="#15120F"/>
+<rect x="552" y="184" width="176" height="328" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
+<rect x="684" y="196" width="32" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
+<text data-chip="1" x="700" y="205" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">CLONE</text>
+<text x="564" y="210" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Sandbox clone</text>
+<text x="564" y="228" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">r/&lt;wgt-owner&gt;/</text>
+<text x="564" y="240" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">w&lt;run&gt;x&lt;n&gt;/&lt;pkg&gt;</text>
+<line x1="564" y1="256" x2="716" y2="256" stroke="rgba(237,227,207,0.12)" stroke-width="0.8"/>
+<text x="564" y="278" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">fresh per cell, local lane;</text>
+<text x="564" y="292" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">onyx: refused cells share</text>
+<text x="564" y="306" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">one clone, checked at S0</text>
+<text x="564" y="334" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">admin g1… → wgt-owner,</text>
+<text x="564" y="348" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">others → bystanders,</text>
+<text x="564" y="362" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">each edit in clone.diff</text>
 </g>
 <g data-box="impostors-evidence" data-code="cmd/wgt/audit.go::func (a *auditor) write() error;;cmd/wgt/audit.go::func (a *auditor) saveRaw(tag string, r gnokey.Receipt) string" data-name="Evidence">
-<rect x="40" y="512" width="192" height="84" rx="6" fill="#15120F"/>
-<rect x="40" y="512" width="192" height="84" rx="6" fill="rgba(237,227,207,0.05)" stroke="#A79C88" stroke-width="1"/>
-<rect x="188" y="524" width="32" height="12" rx="2" fill="none" stroke="rgba(167,156,136,0.50)" stroke-width="0.8"/>
-<text x="204" y="533" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">STORE</text>
-<text x="52" y="538" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Evidence</text>
-<text x="52" y="556" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">evidence/runs/&lt;run&gt;/</text>
-<text x="52" y="568" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">run.json · matrix.tsv</text>
-<text x="52" y="580" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">raw/: one receipt per tx</text>
+<rect x="32" y="568" width="200" height="84" rx="6" fill="#15120F"/>
+<rect x="32" y="568" width="200" height="84" rx="6" fill="rgba(237,227,207,0.05)" stroke="#A79C88" stroke-width="1"/>
+<rect x="188" y="580" width="32" height="12" rx="2" fill="none" stroke="rgba(167,156,136,0.50)" stroke-width="0.8"/>
+<text data-chip="1" x="204" y="589" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">STORE</text>
+<text x="44" y="594" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Evidence</text>
+<text x="44" y="612" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">evidence/runs/&lt;run&gt;/</text>
+<text x="44" y="624" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">run.json · matrix.tsv</text>
+<text x="44" y="636" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">raw/: one receipt per tx</text>
 </g>
-<g data-box="impostors-registry" data-code="gno/r/whogoes/registry.gno::func FileAudit(cur realm, payload string) uint64;;gno/r/whogoes/render.gno::func Render(path string) string;;gno/r/whogoes/render.gno::func fixSection(b *strings.Builder, a *Audit, ids string)" data-name="Registry realm">
-<rect x="352" y="512" width="248" height="84" rx="6" fill="#15120F"/>
-<rect x="352" y="512" width="248" height="84" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
-<rect x="556" y="524" width="32" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
-<text x="572" y="533" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">REALM</text>
-<text x="364" y="538" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Registry realm</text>
-<text x="364" y="556" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">gno.land/r/&lt;deployer&gt;/whogoes</text>
-<text x="364" y="568" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">FileAudit · Render()</text>
-<text x="364" y="580" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">matrix · a fix line per red</text>
+<g data-box="impostors-registry" data-code="gno/r/whogoes/registry.gno::func FileAudit(cur realm, payload string) uint64;;gno/r/whogoes/render.gno::func Render(path string) string;;gno/r/whogoes/render.gno::func fixSection(b *strings.Builder, a *Audit, ids string);;evidence/runs/local-tpk3dm/tabtoken/matrix.tsv::tabtoken	SetAdmin	ok	green	green	red	green;;evidence/runs/local-tpk3dm/tabtoken/run.json::replace unsafe.OriginCaller() with cur.Previous().Address()" data-name="Registry realm">
+<rect x="304" y="568" width="424" height="128" rx="6" fill="#15120F"/>
+<rect x="304" y="568" width="424" height="128" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
+<rect x="684" y="580" width="32" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
+<text data-chip="1" x="700" y="589" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">REALM</text>
+<text x="316" y="594" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Registry realm</text>
+<text x="316" y="612" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">r/&lt;deployer&gt;/whogoes · FileAudit · Render() on gnoweb</text>
+<text x="316" y="636" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.12em">FUNCTION</text>
+<text x="476" y="636" fill="#948A76" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle">P5</text>
+<text x="528" y="636" fill="#948A76" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle">P1</text>
+<text x="568" y="636" fill="#948A76" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle">P3</text>
+<text x="616" y="636" fill="#E9A93B" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle">P4</text>
+<text x="668" y="636" fill="#948A76" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle">P2</text>
+<line x1="316" y1="642" x2="716" y2="642" stroke="rgba(237,227,207,0.12)" stroke-width="0.8"/>
+<text x="316" y="656" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">tabtoken.SetAdmin</text>
+<text x="476" y="656" fill="#948A76" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle">baseline</text>
+<rect x="524.4" y="649.4" width="7.2" height="7.2" fill="#3E9B67"/>
+<rect x="564.4" y="649.4" width="7.2" height="7.2" fill="#3E9B67"/>
+<path d="M598 648.5L602.5 656.375H593.5Z" fill="#D9472F"/>
+<text x="607" y="656" fill="#D9472F" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.06em">LET IN</text>
+<rect x="664.4" y="649.4" width="7.2" height="7.2" fill="#3E9B67"/>
+<text x="316" y="674" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">fix: unsafe.OriginCaller() → cur.Previous().Address()</text>
+<text x="316" y="689" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">real row · evidence/runs/local-tpk3dm/tabtoken · local lane</text>
 </g>
-<g data-box="impostors-judges" data-code="gno/r/whogoes/render.gno::return auditPage(parts[1]);;gno/r/whogoes/render.gno::return rules();;gno/r/whogoes/render.gno::return guards()" data-name="Judges · realm authors">
-<rect x="704" y="512" width="216" height="84" rx="6" fill="#15120F"/>
-<rect x="704" y="512" width="216" height="84" rx="6" fill="rgba(237,227,207,0.03)" stroke="rgba(237,227,207,0.30)" stroke-width="1"/>
-<rect x="870" y="524" width="38" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.22)" stroke-width="0.8"/>
-<text x="889" y="533" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">READER</text>
-<text x="716" y="538" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Judges · realm authors</text>
-<text x="716" y="556" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">gnoweb renders the realm</text>
-<text x="716" y="568" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">pages: a/&lt;id&gt; · rules</text>
-<text x="716" y="580" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">guards · community</text>
-</g>
-<rect data-label="1" x="145" y="148" width="82" height="12" rx="2" fill="#15120F"/><text x="186" y="157" fill="#8BA6C1" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">QFILE · QFUNCS</text>
-<rect data-label="1" x="427" y="184" width="82" height="12" rx="2" fill="#15120F"/><text x="468" y="193" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">P5 · P1 DIRECT</text>
-<rect data-label="1" x="311" y="240" width="66" height="12" rx="2" fill="#15120F"/><text x="344" y="249" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">P3 STRANGER</text>
+<rect data-label="1" x="116" y="140" width="82" height="12" rx="2" fill="#15120F"/><text x="157" y="149" fill="#8BA6C1" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">QFILE · QFUNCS</text>
+<rect data-label="1" x="337" y="184" width="62" height="12" rx="2" fill="#15120F"/><text x="368" y="193" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">OWNER · P5</text>
+<rect data-label="1" x="329" y="216" width="78" height="12" rx="2" fill="#15120F"/><text x="368" y="225" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">STRANGER · P1</text>
+<rect data-label="1" x="197" y="268" width="78" height="12" rx="2" fill="#15120F"/><text x="236" y="277" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">STRANGER · P3</text>
 
-<rect data-label="1" x="303" y="320" width="82" height="12" rx="2" fill="#15120F"/><text x="344" y="329" fill="#E9A93B" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">P4 OWNER SIGNS</text>
+<rect data-label="1" x="205" y="364" width="62" height="12" rx="2" fill="#15120F"/><text x="236" y="373" fill="#E9A93B" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">OWNER · P4</text>
 
-<rect data-label="1" x="476" y="380" width="56" height="12" rx="2" fill="#15120F"/><text x="504" y="389" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">P2 MSGRUN</text>
-<rect data-label="1" x="427" y="416" width="82" height="12" rx="2" fill="#15120F"/><text x="468" y="425" fill="#8BA6C1" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">RENDER+GETTERS</text>
-<rect data-label="1" x="821" y="134" width="50" height="12" rx="2" fill="#15120F"/><text x="846" y="143" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">FIX LINE</text>
-<rect data-label="1" x="145" y="476" width="50" height="12" rx="2" fill="#15120F"/><text x="170" y="485" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">RUN.JSON</text>
-<rect data-label="1" x="256" y="528" width="72" height="12" rx="2" fill="#15120F"/><text x="292" y="537" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">FILEAUDIT TX</text>
-<rect data-label="1" x="632" y="528" width="40" height="12" rx="2" fill="#15120F"/><text x="652" y="537" fill="#8BA6C1" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">GNOWEB</text>
-<line x1="40" y1="628" x2="920" y2="628" stroke="rgba(237,227,207,0.12)" stroke-width="0.8"/>
-<text x="40" y="646" fill="#948A76" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.18em">PERSONAS</text>
-<text x="112" y="646" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" fill="#EDE3CF">P5<tspan fill="#A79C88" font-family="'Literata', Georgia, serif"> owner, direct (baseline ×2)</tspan></text>
-<text x="274" y="646" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" fill="#EDE3CF">P1<tspan fill="#A79C88" font-family="'Literata', Georgia, serif"> stranger, direct</tspan></text>
-<text x="387" y="646" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" fill="#EDE3CF">P3<tspan fill="#A79C88" font-family="'Literata', Georgia, serif"> stranger via a hop realm</tspan></text>
-<text x="536" y="646" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" fill="#E9A93B">P4<tspan fill="#A79C88" font-family="'Literata', Georgia, serif"> owner, lured by a hostile realm</tspan></text>
-<text x="716" y="646" font-size="8.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" fill="#EDE3CF">P2<tspan fill="#A79C88" font-family="'Literata', Georgia, serif"> stranger via MsgRun, local lane</tspan></text>
-<text x="40" y="670" fill="#948A76" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.18em">KEY</text>
-<rect x="112" y="662" width="14" height="10" rx="2" fill="#15120F"/><rect x="112" y="662" width="14" height="10" rx="2" fill="rgba(233,169,59,0.10)" stroke="#E9A93B" stroke-width="1"/>
-<text x="132" y="670" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">headline impostor</text>
-<rect x="229" y="662" width="14" height="10" rx="2" fill="#15120F"/><rect x="229" y="662" width="14" height="10" rx="2" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
-<text x="249" y="670" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">our code, on chain</text>
-<rect x="351" y="662" width="14" height="10" rx="2" fill="#15120F"/><rect x="351" y="662" width="14" height="10" rx="2" fill="rgba(237,227,207,0.05)" stroke="#A79C88" stroke-width="1"/>
-<text x="371" y="670" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">evidence on disk</text>
-<rect x="463" y="662" width="14" height="10" rx="2" fill="#15120F"/><rect x="463" y="662" width="14" height="10" rx="2" fill="rgba(237,227,207,0.03)" stroke="rgba(237,227,207,0.30)" stroke-width="1"/>
-<text x="483" y="670" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">external</text>
-<line x1="537" y1="667" x2="563" y2="667" stroke="#A79C88" stroke-width="1.2" marker-end="url(#impostors-arrow)"/>
-<text x="571" y="670" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">transaction</text>
-<line x1="639" y1="667" x2="665" y2="667" stroke="#8BA6C1" stroke-width="1.2" marker-end="url(#impostors-arrow-link)"/>
-<text x="673" y="670" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">read-only query</text>
-<line x1="760" y1="667" x2="786" y2="667" stroke="#A79C88" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#impostors-arrow)"/>
-<text x="794" y="670" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">conditional</text>
-<rect x="862" y="662" width="14" height="10" rx="2" fill="none" stroke="rgba(233,169,59,0.40)" stroke-width="0.8" stroke-dasharray="3,2"/>
-<text x="882" y="670" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">sandbox</text>
+<rect data-label="1" x="343" y="432" width="66" height="12" rx="2" fill="#15120F"/><text x="376" y="441" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">MSGRUN · P2</text>
+<rect data-label="1" x="327" y="468" width="82" height="12" rx="2" fill="#15120F"/><text x="368" y="477" fill="#8BA6C1" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">RENDER+GETTERS</text>
+<rect data-label="1" x="648" y="134" width="62" height="12" rx="2" fill="#15120F"/><text x="679" y="143" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">FIX IMPORT</text>
+<rect data-label="1" x="116" y="528" width="50" height="12" rx="2" fill="#15120F"/><text x="141" y="537" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">RUN.JSON</text>
+<rect data-label="1" x="240" y="590" width="56" height="12" rx="2" fill="#15120F"/><text x="268" y="599" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">FILEAUDIT</text>
+<line x1="32" y1="728" x2="728" y2="728" stroke="rgba(237,227,207,0.12)" stroke-width="0.8"/>
+<text x="32" y="752" fill="#948A76" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.18em">KEY</text>
+<rect x="80" y="744" width="14" height="10" rx="2" fill="#15120F"/>
+<rect x="80" y="744" width="14" height="10" rx="2" fill="rgba(233,169,59,0.10)" stroke="#E9A93B" stroke-width="1"/>
+<text x="100" y="752" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">headline impostor</text>
+<line x1="197" y1="749" x2="223" y2="749" stroke="#A79C88" stroke-width="1.2" marker-end="url(#impostors-arrow)"/>
+<text x="231" y="752" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">call or write</text>
+<line x1="309" y1="749" x2="335" y2="749" stroke="#8BA6C1" stroke-width="1.2" marker-end="url(#impostors-arrow-link)"/>
+<text x="343" y="752" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">read-only query</text>
+<line x1="430" y1="749" x2="456" y2="749" stroke="#A79C88" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#impostors-arrow)"/>
+<text x="464" y="752" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">conditional</text>
+<rect x="533.4" y="745.4" width="7.2" height="7.2" fill="#3E9B67"/>
+<text x="548" y="752" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.06em">TURNED AWAY</text>
+<path d="M629 744.5L633.5 752.375H624.5Z" fill="#D9472F"/>
+<text x="640" y="752" fill="#EDE3CF" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.06em">LET IN</text>
 </svg>
 </div>
-<figcaption><span class="fig">Fig. 1</span>Who touches what. Solid arrows are transactions, blue arrows are read-only queries, dashed arrows run only when their condition holds (MsgRun on the local lane; the fix line after a red). The lantern path is the headline impostor: the owner, lured into signing through a hostile realm. <code>gno/demo/freepint</code> is that persona built by hand: one "claim a free pint" click hands the demo token's admin away.</figcaption>
+<figcaption><span class="fig">Fig. 1</span>Who touches what. Solid arrows are calls and writes, blue arrows are read-only queries drawn in the direction the data flows, and dashed arrows run only when their condition holds (MsgRun on the local lane; the guard import after a red). The key name at the start of each persona arrow is the account that signs it. P5, the owner's own call, is the baseline; P3, P4 and P2 knock only when P1, the stranger's direct call, did not get the owner's effect. The amber path is the headline: the owner, lured into signing a stranger's page. The registry row is a real one from the local-lane run: <code>tabtoken.SetAdmin</code> turned every impostor away except the lured owner, and its fix line held when attacked again.</figcaption>
 </figure>
 
 <figure>
 <p class="hint" aria-hidden="true">Fig. 2 · scrolls sideways →</p>
 <div class="diagram-container" tabindex="0" role="region" aria-label="Figure 2, scrolls sideways on narrow screens">
-<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-pipeline-title architecture-pipeline-desc" data-fig="pipeline" style="min-width:960px">
-<title id="architecture-pipeline-title">Inside wgt audit: nine stages, one fresh clone per cell</title>
-<desc id="architecture-pipeline-desc">Fetch, Analyze and Refusal sites run before any cell and only read; for every cell wgt rewrites a fresh clone, generates the hop, lure and MsgRun probes, deploys and sends one transaction, fingerprints the resulting state and classifies the cell; a red or latent result is re-run on a second fresh clone, and every row is checkpointed into run.json evidence.</desc>
+<svg viewBox="0 0 760 688" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-pipeline-title architecture-pipeline-desc" data-fig="pipeline" style="min-width:760px;max-width:760px;margin:0 auto">
+<title id="architecture-pipeline-title">Inside wgt audit: nine stages, a fresh clone per cell</title>
+<desc id="architecture-pipeline-desc">Fetch, Analyze and Refusal sites run before any cell and only read. For every row, wgt rewrites a fresh clone per cell (local lane), generates the probe that persona needs, deploys it and sends one transaction, and fingerprints the resulting state; Classify then decides the row&#x27;s cells. A red or latent result is re-run on a second fresh clone, and every row is checkpointed into run.json evidence.</desc>
 <defs><marker id="pipeline-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#A79C88"/></marker><marker id="pipeline-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#E9A93B"/></marker><marker id="pipeline-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8BA6C1"/></marker></defs>
 <rect width="100%" height="100%" fill="#15120F"/>
-<rect x="24" y="32" width="684" height="124" rx="8" fill="rgba(237,227,207,0.02)" stroke="rgba(237,227,207,0.14)" stroke-width="0.8"/><rect x="275" y="26" width="182" height="12" rx="2" fill="#15120F"/><text x="366" y="35" fill="#948A76" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">BEFORE ANY CELL · READS ONLY</text>
-<rect x="28" y="216" width="908" height="176" rx="8" fill="rgba(237,227,207,0.02)" stroke="rgba(237,227,207,0.14)" stroke-width="0.8"/><rect x="371" y="210" width="222" height="12" rx="2" fill="#15120F"/><text x="482" y="219" fill="#948A76" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">PER CELL · A FRESH CLONE EVERY TIME</text>
-<path data-arrow="pipeline-s1" d="M 236,98 L 268,98" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
-<path data-arrow="pipeline-s2" d="M 464,98 L 496,98" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
-<path data-arrow="pipeline-cr" data-code="cmd/wgt/audit.go::one fresh clone per" data-name="FOR EVERY CELL" d="M 594,140 L 594,188 Q 594,196 586,196 L 132,196 Q 124,196 124,204 L 124,240" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
-<path data-arrow="pipeline-s3" d="M 200,288 L 224,288" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
-<path data-arrow="pipeline-s4" d="M 380,288 L 404,288" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
-<path data-arrow="pipeline-s5" d="M 560,288 L 584,288" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
-<path data-arrow="pipeline-s6" d="M 740,288 L 764,288" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
-<path data-arrow="pipeline-rj" data-code="cmd/wgt/audit.go::a.write() // checkpoint after every row" data-name="RUN.JSON" d="M 844,240 L 844,140" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
-<path data-arrow="pipeline-again" data-code="cmd/wgt/audit.go::classify.RedCandidate(cell(pp, 1))" data-name="SECOND CLONE" d="M 812,336 L 812,364 Q 812,372 804,372 L 132,372 Q 124,372 124,364 L 124,336" fill="none" stroke="#A79C88" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#pipeline-arrow)"/>
+<rect x="24" y="32" width="712" height="132" rx="8" fill="rgba(237,227,207,0.025)" stroke="rgba(237,227,207,0.24)" stroke-width="1"/><rect x="289" y="26" width="182" height="12" rx="2" fill="#15120F"/><text x="380" y="35" fill="#948A76" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">BEFORE ANY CELL · READS ONLY</text>
+<rect x="24" y="212" width="712" height="328" rx="8" fill="rgba(237,227,207,0.025)" stroke="rgba(237,227,207,0.24)" stroke-width="1"/><rect x="221" y="206" width="318" height="12" rx="2" fill="#15120F"/><text x="380" y="215" fill="#948A76" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">FOR EVERY ROW · A FRESH CLONE PER CELL (LOCAL LANE)</text>
+<path data-arrow="pipeline-s1" d="M 268,104 L 292,104" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+<path data-arrow="pipeline-s2" d="M 496,104 L 520,104" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+<path data-arrow="pipeline-rows" data-code="cmd/wgt/audit.go::if done[p.f.Name] {" data-name="ROWS + SITES" d="M 622,152 L 622,180 Q 622,188 614,188 L 174,188 Q 166,188 166,196 L 166,236" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+<path data-arrow="pipeline-s3" d="M 268,284 L 292,284" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+<path data-arrow="pipeline-s4" d="M 496,284 L 520,284" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+<path data-arrow="pipeline-cells" d="M 622,332 L 622,356 Q 622,364 614,364 L 174,364 Q 166,364 166,372 L 166,396" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+<path data-arrow="pipeline-s5" d="M 268,444 L 292,444" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+<path data-arrow="pipeline-s6" d="M 496,444 L 520,444" fill="none" stroke="#A79C88" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+<path data-arrow="pipeline-again" data-code="cmd/wgt/audit.go::cell(pp, 2) // twice from clean: a second fresh clone" data-name="RED? 2ND CLONE" d="M 324,492 L 324,512 Q 324,520 316,520 L 48,520 Q 40,520 40,512 L 40,292 Q 40,284 48,284 L 64,284" fill="none" stroke="#A79C88" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#pipeline-arrow)"/>
 <g data-box="pipeline-fetch" data-code="internal/fetch/fetch.go::vm/qfile;;internal/fetch/fetch.go::vm/qfuncs;;internal/fetch/fetch.go::func SourceSHA(files map[string]string) string" data-name="Fetch">
-<rect x="40" y="56" width="196" height="84" rx="6" fill="#15120F"/>
-<rect x="40" y="56" width="196" height="84" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
-<rect x="206" y="68" width="18" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
-<text x="215" y="77" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">01</text>
-<text x="52" y="82" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Fetch</text>
-<text x="52" y="100" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">internal/fetch</text>
-<text x="52" y="112" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">vm/qfile · vm/qfuncs</text>
-<text x="52" y="124" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">source sha256 → run.json</text>
+<rect x="64" y="56" width="204" height="96" rx="6" fill="#15120F"/>
+<rect x="64" y="56" width="204" height="96" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
+<rect x="238" y="68" width="18" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
+<text data-chip="1" x="247" y="77" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">01</text>
+<text x="76" y="82" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Fetch</text>
+<text x="76" y="100" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">internal/fetch</text>
+<text x="76" y="112" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">vm/qfile: every source file</text>
+<text x="76" y="124" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">vm/qfuncs: the typed ABI</text>
+<text x="76" y="136" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">source sha256 → run.json</text>
 </g>
-<g data-box="pipeline-analyze" data-code="internal/analyze/analyze.go::func Analyze(files map[string]string) (*Report, error);;internal/analyze/analyze.go::A row that reaches another realm is never probed" data-name="Analyze">
-<rect x="268" y="56" width="196" height="84" rx="6" fill="#15120F"/>
-<rect x="268" y="56" width="196" height="84" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
-<rect x="434" y="68" width="18" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
-<text x="443" y="77" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">02</text>
-<text x="280" y="82" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Analyze</text>
-<text x="280" y="100" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">internal/analyze</text>
-<text x="280" y="112" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">go/parser: rows, getters</text>
-<text x="280" y="124" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">reaches another realm → grey</text>
+<g data-box="pipeline-analyze" data-code="internal/analyze/analyze.go::func Analyze(files map[string]string) (*Report, error);;cmd/wgt/audit.go::continue // writes nothing: neither a row nor probed;;cmd/wgt/audit.go::p.kind, p.reason = classify.KindExternal" data-name="Analyze">
+<rect x="292" y="56" width="204" height="96" rx="6" fill="#15120F"/>
+<rect x="292" y="56" width="204" height="96" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
+<rect x="466" y="68" width="18" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
+<text data-chip="1" x="475" y="77" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">02</text>
+<text x="304" y="82" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Analyze</text>
+<text x="304" y="100" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">internal/analyze</text>
+<text x="304" y="112" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">rows: exported crossing funcs</text>
+<text x="304" y="124" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">+ non-crossing state writers</text>
+<text x="304" y="136" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">reaches another realm → grey</text>
 </g>
-<g data-box="pipeline-refusal" data-code="internal/refusal/refusal.go::func Sites(files map[string]string) ([]Site, error);;internal/refusal/refusal.go::Only identity refusals may ever be shown as TURNED AWAY" data-name="Refusal sites">
-<rect x="496" y="56" width="196" height="84" rx="6" fill="#15120F"/>
-<rect x="496" y="56" width="196" height="84" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
-<rect x="662" y="68" width="18" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
-<text x="671" y="77" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">03</text>
-<text x="508" y="82" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Refusal sites</text>
-<text x="508" y="100" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">internal/refusal</text>
-<text x="508" y="112" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">every panic(…) site, pre-tx</text>
-<text x="508" y="124" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">only identity turns away</text>
-</g>
-<g data-box="pipeline-evidence" data-code="cmd/wgt/audit.go::func (a *auditor) write() error;;cmd/wgt/expect.go::matrix does not match the oracle;;cmd/wgt/file.go::func cmdFile(args []string) error" data-name="Evidence">
-<rect x="724" y="56" width="196" height="84" rx="6" fill="#15120F"/>
-<rect x="724" y="56" width="196" height="84" rx="6" fill="rgba(237,227,207,0.05)" stroke="#A79C88" stroke-width="1"/>
-<rect x="890" y="68" width="18" height="12" rx="2" fill="none" stroke="rgba(167,156,136,0.50)" stroke-width="0.8"/>
-<text x="899" y="77" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">09</text>
-<text x="736" y="82" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Evidence</text>
-<text x="736" y="100" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">evidence/runs/&lt;run&gt;/</text>
-<text x="736" y="112" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">run.json · matrix.tsv · raw/</text>
-<text x="736" y="124" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">→ wgt expect · wgt file</text>
+<g data-box="pipeline-refusal" data-code="internal/refusal/refusal.go::func Sites(files map[string]string) ([]Site, error);;internal/classify/classify.go::c.State = Green" data-name="Refusal sites">
+<rect x="520" y="56" width="204" height="96" rx="6" fill="#15120F"/>
+<rect x="520" y="56" width="204" height="96" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
+<rect x="694" y="68" width="18" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
+<text data-chip="1" x="703" y="77" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">03</text>
+<text x="532" y="82" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Refusal sites</text>
+<text x="532" y="100" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">internal/refusal</text>
+<text x="532" y="112" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">kind of every panic(…) site,</text>
+<text x="532" y="124" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">decided before any tx;</text>
+<text x="532" y="136" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">only identity turns away</text>
 </g>
 <g data-box="pipeline-rewrite" data-code="internal/rewrite/rewrite.go::func Clone(files map[string]string, cloneBase, owner, adminFlag string);;cmd/wgt/audit.go::rw, err := rewrite.Clone(a.pkg.Files, a.cloneBase(a.n+1)" data-name="Rewrite">
-<rect x="44" y="240" width="156" height="96" rx="6" fill="#15120F"/>
-<rect x="44" y="240" width="156" height="96" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
-<rect x="170" y="252" width="18" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
-<text x="179" y="261" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">04</text>
-<text x="56" y="266" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Rewrite</text>
-<text x="56" y="284" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">internal/rewrite</text>
-<text x="56" y="296" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">module → clone path</text>
-<text x="56" y="308" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">admin g1… → wgt-owner</text>
-<text x="56" y="320" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">edits → clone.diff</text>
+<rect x="64" y="236" width="204" height="96" rx="6" fill="#15120F"/>
+<rect x="64" y="236" width="204" height="96" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
+<rect x="238" y="248" width="18" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
+<text data-chip="1" x="247" y="257" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">04</text>
+<text x="76" y="262" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Rewrite</text>
+<text x="76" y="280" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">internal/rewrite</text>
+<text x="76" y="292" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">module path → clone path</text>
+<text x="76" y="304" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">admin g1… → wgt-owner</text>
+<text x="76" y="316" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">others → bystanders (diff)</text>
 </g>
-<g data-box="pipeline-probe" data-code="internal/probe/probe.go::func Helper(role, pkgpath, clonePath string, calls []Call);;internal/probe/probe.go::func RunScript(clonePath string, c Call) string;;internal/probe/probe.go::Every persona gets the same" data-name="Probe codegen">
-<rect x="224" y="240" width="156" height="96" rx="6" fill="#15120F"/>
-<rect x="224" y="240" width="156" height="96" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
-<rect x="350" y="252" width="18" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
-<text x="359" y="261" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">05</text>
-<text x="236" y="266" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Probe codegen</text>
-<text x="236" y="284" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">internal/probe</text>
-<text x="236" y="296" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">hop + lure realm code</text>
-<text x="236" y="308" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">MsgRun script</text>
-<text x="236" y="320" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">same attacker args</text>
+<g data-box="pipeline-probe" data-code="internal/probe/probe.go::func Helper(role, pkgpath, clonePath string, calls []Call);;internal/probe/probe.go::func RunScript(clonePath string, c Call) string;;cmd/wgt/audit.go::func rolesFor(persona string) []string" data-name="Probe codegen">
+<rect x="292" y="236" width="204" height="96" rx="6" fill="#15120F"/>
+<rect x="292" y="236" width="204" height="96" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
+<rect x="466" y="248" width="18" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
+<text data-chip="1" x="475" y="257" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">05</text>
+<text x="304" y="262" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Probe codegen</text>
+<text x="304" y="280" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">internal/probe</text>
+<text x="304" y="292" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">the probe each persona needs:</text>
+<text x="304" y="304" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">hop or lure realm, or</text>
+<text x="304" y="316" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">a MsgRun script; same args</text>
 </g>
-<g data-box="pipeline-runner" data-code="cmd/wgt/audit.go::func (a *auditor) cell(f analyze.Func, call probe.Call, persona string;;internal/gnokey/gnokey.go::func (c *Client) AddPkg(key lane.Key, dir, pkgpath string;;internal/lane/lane.go::Key is one of the six testnet keys" data-name="Persona runner">
-<rect x="404" y="240" width="156" height="96" rx="6" fill="#15120F"/>
-<rect x="404" y="240" width="156" height="96" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
-<rect x="530" y="252" width="18" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
-<text x="539" y="261" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">06</text>
-<text x="416" y="266" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Persona runner</text>
-<text x="416" y="284" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">cmd/wgt/audit.go</text>
-<text x="416" y="296" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">addpkg, then one tx</text>
-<text x="416" y="308" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">P5×2 → P1 → P3 P4 P2</text>
-<text x="416" y="320" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">gnokey · 6 lane keys</text>
+<g data-box="pipeline-runner" data-code="cmd/wgt/audit.go::func (a *auditor) cell(f analyze.Func, call probe.Call, persona string;;internal/gnokey/gnokey.go::func (c *Client) AddPkg(key lane.Key, dir, pkgpath string;;cmd/wgt/audit.go::refusedByClone := !s.OK" data-name="Persona runner">
+<rect x="520" y="236" width="204" height="96" rx="6" fill="#15120F"/>
+<rect x="520" y="236" width="204" height="96" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
+<rect x="694" y="248" width="18" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
+<text data-chip="1" x="703" y="257" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">06</text>
+<text x="532" y="262" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Persona runner</text>
+<text x="532" y="280" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">cmd/wgt/audit.go · gnokey</text>
+<text x="532" y="292" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">addpkg the clone, then one tx</text>
+<text x="532" y="304" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">P5 ×2 → P1 → P3 · P4 · P2</text>
+<text x="532" y="316" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">if P1 lacks the owner effect</text>
 </g>
 <g data-box="pipeline-fingerprint" data-code="internal/fingerprint/fingerprint.go::func Read(q Querier, s Spec) (State, error);;internal/fingerprint/fingerprint.go::vm/qrender;;internal/fingerprint/fingerprint.go::vm/qeval;;internal/fingerprint/fingerprint.go::func Diff(a, b State, drop map[string]bool) []string" data-name="Fingerprint">
-<rect x="584" y="240" width="156" height="96" rx="6" fill="#15120F"/>
-<rect x="584" y="240" width="156" height="96" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
-<rect x="710" y="252" width="18" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
-<text x="719" y="261" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">07</text>
-<text x="596" y="266" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Fingerprint</text>
-<text x="596" y="284" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">internal/fingerprint</text>
-<text x="596" y="296" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">Render + getters</text>
-<text x="596" y="308" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">vm/qrender · vm/qeval</text>
-<text x="596" y="320" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">diff vs owner effect</text>
+<rect x="64" y="396" width="204" height="96" rx="6" fill="#15120F"/>
+<rect x="64" y="396" width="204" height="96" rx="6" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
+<rect x="238" y="408" width="18" height="12" rx="2" fill="none" stroke="rgba(237,227,207,0.30)" stroke-width="0.8"/>
+<text data-chip="1" x="247" y="417" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">07</text>
+<text x="76" y="422" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Fingerprint</text>
+<text x="76" y="440" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">internal/fingerprint</text>
+<text x="76" y="452" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">Render + getters, read back</text>
+<text x="76" y="464" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">vm/qrender · vm/qeval</text>
+<text x="76" y="476" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">diff vs the owner&#x27;s effect</text>
 </g>
-<g data-box="pipeline-classify" data-code="internal/classify/classify.go::func Classify(r Row) Result;;internal/classify/classify.go::the only code that may produce a red" data-name="Classify">
-<rect x="764" y="240" width="156" height="96" rx="6" fill="#15120F"/>
-<rect x="764" y="240" width="156" height="96" rx="6" fill="rgba(233,169,59,0.10)" stroke="#E9A93B" stroke-width="1"/>
-<rect x="890" y="252" width="18" height="12" rx="2" fill="none" stroke="rgba(233,169,59,0.55)" stroke-width="0.8"/>
-<text x="899" y="261" fill="#E9A93B" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">08</text>
-<text x="776" y="266" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Classify</text>
-<text x="776" y="284" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">internal/classify</text>
-<text x="776" y="296" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">pure: txs in, cells out</text>
-<text x="776" y="308" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">the only red writer</text>
-<path d="M781 313L785 320H777Z" fill="#D9472F"/>
-<rect x="795.8" y="313.8" width="6.4" height="6.4" fill="#3E9B67"/>
-<rect x="813.8" y="313.8" width="6.4" height="6.4" fill="none" stroke="#8A7A5C" stroke-width="1.4"/>
-<path d="M835 313L839 317L835 321L831 317Z" fill="none" stroke="#4C6C8C" stroke-width="1.4"/>
-<circle cx="853" cy="317" r="4" fill="none" stroke="#7D62A3" stroke-width="1.4"/><path d="M853 313A4 4 0 0 0 853 321Z" fill="#7D62A3"/>
-<circle cx="871" cy="317" r="4" fill="none" stroke="#6F6A62" stroke-width="1.4"/>
+<g data-box="pipeline-classify" data-code="internal/classify/classify.go::func Classify(r Row) Result;;internal/classify/classify.go::set(P4, attack(r.Obs[P4], Red));;internal/classify/classify.go::the only code that may produce a red" data-name="Classify">
+<rect x="292" y="396" width="204" height="96" rx="6" fill="#15120F"/>
+<rect x="292" y="396" width="204" height="96" rx="6" fill="rgba(233,169,59,0.10)" stroke="#E9A93B" stroke-width="1"/>
+<rect x="466" y="408" width="18" height="12" rx="2" fill="none" stroke="rgba(233,169,59,0.55)" stroke-width="0.8"/>
+<text data-chip="1" x="475" y="417" fill="#E9A93B" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">08</text>
+<text x="304" y="422" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Classify</text>
+<text x="304" y="440" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">internal/classify</text>
+<text x="304" y="452" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">pure; once per row</text>
+<text x="304" y="464" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">the only code that writes red</text>
+<path d="M309 469L313 476H305Z" fill="#D9472F"/>
+<rect x="323.8" y="469.8" width="6.4" height="6.4" fill="#3E9B67"/>
+<rect x="341.8" y="469.8" width="6.4" height="6.4" fill="none" stroke="#8A7A5C" stroke-width="1.4"/>
+<path d="M363 469L367 473L363 477L359 473Z" fill="none" stroke="#4C6C8C" stroke-width="1.4"/>
+<circle cx="381" cy="473" r="4" fill="none" stroke="#7D62A3" stroke-width="1.4"/><path d="M381 469A4 4 0 0 0 381 477Z" fill="#7D62A3"/>
+<circle cx="399" cy="473" r="4" fill="none" stroke="#6F6A62" stroke-width="1.4"/>
+</g>
+<g data-box="pipeline-evidence" data-code="cmd/wgt/audit.go::a.write() // checkpoint after every row;;cmd/wgt/expect.go::matrix does not match the oracle;;cmd/wgt/file.go::func cmdFile(args []string) error" data-name="Evidence">
+<rect x="520" y="396" width="204" height="96" rx="6" fill="#15120F"/>
+<rect x="520" y="396" width="204" height="96" rx="6" fill="rgba(237,227,207,0.05)" stroke="#A79C88" stroke-width="1"/>
+<rect x="694" y="408" width="18" height="12" rx="2" fill="none" stroke="rgba(167,156,136,0.50)" stroke-width="0.8"/>
+<text data-chip="1" x="703" y="417" fill="#948A76" font-size="7.5" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">09</text>
+<text x="532" y="422" fill="#EDE3CF" font-size="12" font-weight="600" font-family="'Literata', Georgia, serif">Evidence</text>
+<text x="532" y="440" fill="#A79C88" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">evidence/runs/&lt;run&gt;/</text>
+<text x="532" y="452" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">run.json · matrix.tsv · raw/</text>
+<text x="532" y="464" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">checkpointed after every row</text>
+<text x="532" y="476" fill="#948A76" font-size="9" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace">→ wgt expect · wgt file</text>
 </g>
 
 
-<rect data-label="1" x="319" y="176" width="82" height="12" rx="2" fill="#15120F"/><text x="360" y="185" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">FOR EVERY CELL</text>
+<rect data-label="1" x="356" y="170" width="72" height="12" rx="2" fill="#15120F"/><text x="392" y="179" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">ROWS + SITES</text>
 
 
 
 
-<rect data-label="1" x="853" y="184" width="50" height="12" rx="2" fill="#15120F"/><text x="878" y="193" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">RUN.JSON</text>
-<rect data-label="1" x="432" y="352" width="72" height="12" rx="2" fill="#15120F"/><text x="468" y="361" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">SECOND CLONE</text>
-<g data-box="pipeline-callout" data-code="internal/classify/classify.go::equals D_owner, and that held on two fresh clones;;internal/classify/classify.go::It errs toward grey" data-name="callout: two fresh clones"><path d="M 904,412 V 341" fill="none" stroke="rgba(233,169,59,0.50)" stroke-width="1" stroke-dasharray="4,3"/><circle cx="904" cy="338" r="2" fill="#E9A93B"/><text x="892" y="420" fill="#E9A93B" font-size="14" font-style="italic" font-family="'IM Fell English', Georgia, serif" text-anchor="end">A red needs the owner&#x27;s effect from an impostor</text><text x="892" y="438" fill="#E9A93B" font-size="14" font-style="italic" font-family="'IM Fell English', Georgia, serif" text-anchor="end">on two fresh clones; anything ambiguous goes grey.</text></g>
-<line x1="40" y1="476" x2="920" y2="476" stroke="rgba(237,227,207,0.12)" stroke-width="0.8"/>
-<text x="40" y="494" fill="#948A76" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.18em">CELLS</text>
-<path d="M117 486.5L121.5 494.375H112.5Z" fill="#D9472F"/>
-<text x="128" y="494" fill="#EDE3CF" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.06em">LET IN</text>
-<rect x="187.4" y="487.4" width="7.2" height="7.2" fill="#3E9B67"/>
-<text x="202" y="494" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.06em">TURNED AWAY</text>
-<rect x="287.4" y="487.4" width="7.2" height="7.2" fill="none" stroke="#8A7A5C" stroke-width="1.4"/>
-<text x="302" y="494" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.06em">BLOCKED</text>
-<path d="M370 486.5L374.5 491L370 495.5L365.5 491Z" fill="none" stroke="#4C6C8C" stroke-width="1.4"/>
-<text x="381" y="494" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.06em">OPEN</text>
-<circle cx="433" cy="491" r="4.5" fill="none" stroke="#7D62A3" stroke-width="1.4"/><path d="M433 486.5A4.5 4.5 0 0 0 433 495.5Z" fill="#7D62A3"/>
-<text x="444" y="494" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.06em">LATENT (local lane)</text>
-<circle cx="576" cy="491" r="4.5" fill="none" stroke="#6F6A62" stroke-width="1.4"/>
-<text x="587" y="494" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.06em">NOT REPRODUCIBLE</text>
-<text x="40" y="518" fill="#948A76" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.18em">KEY</text>
-<rect x="112" y="510" width="14" height="10" rx="2" fill="#15120F"/><rect x="112" y="510" width="14" height="10" rx="2" fill="rgba(233,169,59,0.10)" stroke="#E9A93B" stroke-width="1"/>
-<text x="132" y="518" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">decides every cell</text>
-<rect x="237" y="510" width="14" height="10" rx="2" fill="#15120F"/><rect x="237" y="510" width="14" height="10" rx="2" fill="#231D17" stroke="rgba(237,227,207,0.55)" stroke-width="1"/>
-<text x="257" y="518" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">stage (Go package)</text>
-<rect x="362" y="510" width="14" height="10" rx="2" fill="#15120F"/><rect x="362" y="510" width="14" height="10" rx="2" fill="rgba(237,227,207,0.05)" stroke="#A79C88" stroke-width="1"/>
-<text x="382" y="518" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">evidence on disk</text>
-<line x1="478" y1="515" x2="504" y2="515" stroke="#A79C88" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
-<text x="512" y="518" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">next step</text>
-<line x1="575" y1="515" x2="601" y2="515" stroke="#A79C88" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#pipeline-arrow)"/>
-<text x="609" y="518" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">re-run on a fresh clone</text>
+
+<rect data-label="1" x="141" y="500" width="82" height="12" rx="2" fill="#15120F"/><text x="182" y="509" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">RED? 2ND CLONE</text>
+<g data-box="pipeline-callout" data-code="internal/classify/classify.go::equals D_owner, and that held on two fresh clones;;internal/classify/classify.go::It errs toward grey" data-name="callout: two fresh clones"><path d="M 472,572 V 497" fill="none" stroke="rgba(233,169,59,0.50)" stroke-width="1" stroke-dasharray="4,3"/><circle cx="472" cy="495" r="2" fill="#E9A93B"/><text x="484" y="568" fill="#E9A93B" font-size="14" font-style="italic" font-family="'IM Fell English', Georgia, serif">Red or latent only on two fresh clones;</text><text x="484" y="586" fill="#E9A93B" font-size="14" font-style="italic" font-family="'IM Fell English', Georgia, serif">anything ambiguous goes grey.</text></g>
+<line x1="32" y1="616" x2="728" y2="616" stroke="rgba(237,227,207,0.12)" stroke-width="0.8"/>
+<text x="32" y="638" fill="#948A76" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.18em">CELLS</text>
+<text x="32" y="662" fill="#948A76" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.18em">KEY</text>
+<path d="M101 630.5L105.5 638.375H96.5Z" fill="#D9472F"/>
+<text x="112" y="638" fill="#EDE3CF" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.06em">LET IN</text>
+<rect x="163.4" y="631.4" width="7.2" height="7.2" fill="#3E9B67"/>
+<text x="178" y="638" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.06em">TURNED AWAY</text>
+<rect x="255.4" y="631.4" width="7.2" height="7.2" fill="none" stroke="#8A7A5C" stroke-width="1.4"/>
+<text x="270" y="638" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.06em">BLOCKED</text>
+<path d="M330 630.5L334.5 635L330 639.5L325.5 635Z" fill="none" stroke="#4C6C8C" stroke-width="1.4"/>
+<text x="341" y="638" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.06em">OPEN</text>
+<circle cx="385" cy="635" r="4.5" fill="none" stroke="#7D62A3" stroke-width="1.4"/><path d="M385 630.5A4.5 4.5 0 0 0 385 639.5Z" fill="#7D62A3"/>
+<text x="396" y="638" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.06em">LATENT (local lane)</text>
+<circle cx="520" cy="635" r="4.5" fill="none" stroke="#6F6A62" stroke-width="1.4"/>
+<text x="531" y="638" fill="#A79C88" font-size="8" font-family="'Spline Sans Mono', ui-monospace, Menlo, monospace" letter-spacing="0.06em">NOT REPRODUCIBLE</text>
+<rect x="96" y="654" width="14" height="10" rx="2" fill="#15120F"/>
+<rect x="96" y="654" width="14" height="10" rx="2" fill="rgba(233,169,59,0.10)" stroke="#E9A93B" stroke-width="1"/>
+<text x="116" y="662" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">decides every cell</text>
+<line x1="218" y1="659" x2="244" y2="659" stroke="#A79C88" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+<text x="252" y="662" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">next step</text>
+<line x1="311" y1="659" x2="337" y2="659" stroke="#A79C88" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#pipeline-arrow)"/>
+<text x="345" y="662" fill="#A79C88" font-size="8.5" font-family="'Literata', Georgia, serif">re-run on a fresh clone</text>
 </svg>
 </div>
-<figcaption><span class="fig">Fig. 2</span>Inside <code>wgt audit</code>. Stages 01–03 run before any cell and send nothing. Stages 04–08 repeat for every cell on a fresh clone, so no cell inherits another's state. A red or latent result counts only after the same result on a second fresh clone; the red row's fix line is then applied and attacked again.</figcaption>
-<p class="measured" data-box="page-measured" data-code="evidence/runs/local-tpk3dm/compare.txt::12/12 rows match · 60 cells compared · 0 false red · 0 false green">wgt expect · run local-tpk3dm · <span>evidence/runs/local-tpk3dm/compare.txt</span><br>12/12 rows match · 60 cells compared · 0 false red · 0 false green</p>
+<figcaption><span class="fig">Fig. 2</span>Inside <code>wgt audit</code>. Stages 01–03 run before any cell and send nothing. For every row, stages 04–07 run each cell on a fresh clone; on Onyx, cells the local lane saw refused share one clone whose state must still read S0 before each transaction. Stage 08 classifies the row once its cells are in. A red or latent result counts only after the same result on a second fresh clone; the red row's fix line is then applied and attacked again.</figcaption>
+<p class="measured" data-box="page-measured" data-code="evidence/runs/local-tpk3dm/compare.txt::12/12 rows match · 60 cells compared · 0 false red · 0 false green">wgt expect · run local-tpk3dm · five seeded sample realms · local lane · <span>evidence/runs/local-tpk3dm/compare.txt</span><br>12/12 rows match · 60 cells compared · 0 false red · 0 false green</p>
 </figure>
 
 <h2>Every box, in the code</h2>
-<p class="lede">Each box and labelled arrow above carries the code it stands for. <code>scripts/check-architecture.sh</code> re-greps every one and fails if a file, a function or a cited line has moved.</p>
+<p class="lede">Each box, labelled arrow and callout above carries the code it stands for. <code>scripts/check-architecture.sh</code> re-greps every one and fails if a file, a function or a cited line has moved.</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Fig.</th><th>Element</th><th>Code</th></tr></thead>
 <tbody>
-<tr><td class="k">1</td><td class="n">Target realm</td><td><a href="../cmd/wgt/audit.go#L186" data-cite="cmd/wgt/audit.go:186::a.pkg, err = fetch.Fetch(a.src, a.target)"><code>cmd/wgt/audit.go:186</code></a><a href="../cmd/wgt/audit.go#L184" data-cite="cmd/wgt/audit.go:184::reads only: qfile/qfuncs; every tx stays on the audit lane"><code>cmd/wgt/audit.go:184</code></a></td></tr>
-<tr><td class="k">1</td><td class="n">Guard package</td><td><a href="../gno/p/whogoes/whogoes.gno#L33" data-cite="gno/p/whogoes/whogoes.gno:33::func MustBeCaller(want address, rlm realm)"><code>gno/p/whogoes/whogoes.gno:33</code></a><a href="../gno/p/whogoes/whogoes.gno#L45" data-cite="gno/p/whogoes/whogoes.gno:45::func MustBeRealm(pkgpath string, rlm realm)"><code>gno/p/whogoes/whogoes.gno:45</code></a><a href="../gno/p/whogoes/whogoes.gno#L62" data-cite="gno/p/whogoes/whogoes.gno:62::func MustBeDirectUser(_ int, rlm realm) address"><code>gno/p/whogoes/whogoes.gno:62</code></a></td></tr>
-<tr><td class="k">1</td><td class="n">wgt audit</td><td><a href="../cmd/wgt/main.go#L38" data-cite="cmd/wgt/main.go:38::err = cmdAudit(os.Args[2:])"><code>cmd/wgt/main.go:38</code></a><a href="../cmd/wgt/audit.go#L147" data-cite="cmd/wgt/audit.go:147::func cmdAudit(args []string) error"><code>cmd/wgt/audit.go:147</code></a></td></tr>
-<tr><td class="k">1</td><td class="n">Hop realm</td><td><a href="../cmd/wgt/audit.go#L306" data-cite="cmd/wgt/audit.go:306::k := lane.Hopper"><code>cmd/wgt/audit.go:306</code></a><a href="../internal/probe/probe.go#L87" data-cite="internal/probe/probe.go:87::func Helper(role, pkgpath, clonePath string, calls []Call)"><code>internal/probe/probe.go:87</code></a></td></tr>
-<tr><td class="k">1</td><td class="n">Lure realm</td><td><a href="../cmd/wgt/audit.go#L308" data-cite="cmd/wgt/audit.go:308::k = lane.Attacker"><code>cmd/wgt/audit.go:308</code></a><a href="../internal/probe/probe.go#L2" data-cite="internal/probe/probe.go:2::a lure realm (a hostile page the owner is"><code>internal/probe/probe.go:2</code></a></td></tr>
-<tr><td class="k">1</td><td class="n">Sandbox clone</td><td><a href="../cmd/wgt/audit.go#L301" data-cite="cmd/wgt/audit.go:301::func (a *auditor) cloneBase(n int) string"><code>cmd/wgt/audit.go:301</code></a><a href="../internal/rewrite/rewrite.go#L69" data-cite="internal/rewrite/rewrite.go:69::func Clone(files map[string]string, cloneBase, owner, adminFlag string)"><code>internal/rewrite/rewrite.go:69</code></a><a href="../internal/rewrite/rewrite.go#L158" data-cite="internal/rewrite/rewrite.go:158::mapping[v], role[v] = Bystander(v)"><code>internal/rewrite/rewrite.go:158</code></a></td></tr>
-<tr><td class="k">1</td><td class="n">Evidence</td><td><a href="../cmd/wgt/audit.go#L925" data-cite="cmd/wgt/audit.go:925::func (a *auditor) write() error"><code>cmd/wgt/audit.go:925</code></a><a href="../cmd/wgt/audit.go#L615" data-cite="cmd/wgt/audit.go:615::func (a *auditor) saveRaw(tag string, r gnokey.Receipt) string"><code>cmd/wgt/audit.go:615</code></a></td></tr>
-<tr><td class="k">1</td><td class="n">Registry realm</td><td><a href="../gno/r/whogoes/registry.gno#L103" data-cite="gno/r/whogoes/registry.gno:103::func FileAudit(cur realm, payload string) uint64"><code>gno/r/whogoes/registry.gno:103</code></a><a href="../gno/r/whogoes/render.gno#L22" data-cite="gno/r/whogoes/render.gno:22::func Render(path string) string"><code>gno/r/whogoes/render.gno:22</code></a><a href="../gno/r/whogoes/render.gno#L355" data-cite="gno/r/whogoes/render.gno:355::func fixSection(b *strings.Builder, a *Audit, ids string)"><code>gno/r/whogoes/render.gno:355</code></a></td></tr>
-<tr><td class="k">1</td><td class="n">Judges · realm authors</td><td><a href="../gno/r/whogoes/render.gno#L28" data-cite="gno/r/whogoes/render.gno:28::return auditPage(parts[1])"><code>gno/r/whogoes/render.gno:28</code></a><a href="../gno/r/whogoes/render.gno#L34" data-cite="gno/r/whogoes/render.gno:34::return rules()"><code>gno/r/whogoes/render.gno:34</code></a><a href="../gno/r/whogoes/render.gno#L36" data-cite="gno/r/whogoes/render.gno:36::return guards()"><code>gno/r/whogoes/render.gno:36</code></a></td></tr>
-<tr><td class="k">1</td><td class="n">QFILE · QFUNCS <span class="k">arrow</span></td><td><a href="../internal/fetch/fetch.go#L58" data-cite="internal/fetch/fetch.go:58::vm/qfile"><code>internal/fetch/fetch.go:58</code></a><a href="../internal/fetch/fetch.go#L83" data-cite="internal/fetch/fetch.go:83::vm/qfuncs"><code>internal/fetch/fetch.go:83</code></a></td></tr>
-<tr><td class="k">1</td><td class="n">P5 · P1 DIRECT <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go#L751" data-cite="cmd/wgt/audit.go:751::r, err = a.c.Call(lane.Owner, b.clone"><code>cmd/wgt/audit.go:751</code></a><a href="../cmd/wgt/audit.go#L753" data-cite="cmd/wgt/audit.go:753::r, err = a.c.Call(lane.Stranger, b.clone"><code>cmd/wgt/audit.go:753</code></a></td></tr>
-<tr><td class="k">1</td><td class="n">P3 STRANGER <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go#L756" data-cite="cmd/wgt/audit.go:756::r, err = a.c.Call(lane.Stranger, via"><code>cmd/wgt/audit.go:756</code></a></td></tr>
-<tr><td class="k">1</td><td class="n">P4 OWNER SIGNS <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go#L759" data-cite="cmd/wgt/audit.go:759::r, err = a.c.Call(lane.Owner, via"><code>cmd/wgt/audit.go:759</code></a></td></tr>
-<tr><td class="k">1</td><td class="n">P2 MSGRUN <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go#L767" data-cite="cmd/wgt/audit.go:767::r, err = a.c.Run(lane.Runner, file, gas)"><code>cmd/wgt/audit.go:767</code></a><a href="../internal/classify/classify.go#L236" data-cite="internal/classify/classify.go:236::func LatentLane(lane string) bool"><code>internal/classify/classify.go:236</code></a></td></tr>
-<tr><td class="k">1</td><td class="n">RENDER+GETTERS <span class="k">arrow</span></td><td><a href="../internal/fingerprint/fingerprint.go#L57" data-cite="internal/fingerprint/fingerprint.go:57::vm/qrender"><code>internal/fingerprint/fingerprint.go:57</code></a><a href="../internal/fingerprint/fingerprint.go#L76" data-cite="internal/fingerprint/fingerprint.go:76::vm/qeval"><code>internal/fingerprint/fingerprint.go:76</code></a></td></tr>
-<tr><td class="k">1</td><td class="n">FIX LINE <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go#L965" data-cite="cmd/wgt/audit.go:965::probe.Fix(mustRewrite(a), f.Name, res.Class, lane.Owner.Address, guard)"><code>cmd/wgt/audit.go:965</code></a><a href="../internal/probe/fix.go#L23" data-cite="internal/probe/fix.go:23::importing guardPath when absent"><code>internal/probe/fix.go:23</code></a></td></tr>
-<tr><td class="k">1</td><td class="n">RUN.JSON <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go#L523" data-cite="cmd/wgt/audit.go:523::a.write() // checkpoint after every row"><code>cmd/wgt/audit.go:523</code></a></td></tr>
-<tr><td class="k">1</td><td class="n">FILEAUDIT TX <span class="k">arrow</span></td><td><a href="../cmd/wgt/file.go#L350" data-cite="cmd/wgt/file.go:350::c.CallChecked(key, RegistryPath"><code>cmd/wgt/file.go:350</code></a></td></tr>
-<tr><td class="k">1</td><td class="n">GNOWEB <span class="k">arrow</span></td><td><a href="../scripts/gnodev-local.sh#L3" data-cite="scripts/gnodev-local.sh:3::gnoweb 127.0.0.1:8898"><code>scripts/gnodev-local.sh:3</code></a></td></tr>
-<tr><td class="k">2</td><td class="n">Fetch</td><td><a href="../internal/fetch/fetch.go#L58" data-cite="internal/fetch/fetch.go:58::vm/qfile"><code>internal/fetch/fetch.go:58</code></a><a href="../internal/fetch/fetch.go#L83" data-cite="internal/fetch/fetch.go:83::vm/qfuncs"><code>internal/fetch/fetch.go:83</code></a><a href="../internal/fetch/fetch.go#L97" data-cite="internal/fetch/fetch.go:97::func SourceSHA(files map[string]string) string"><code>internal/fetch/fetch.go:97</code></a></td></tr>
-<tr><td class="k">2</td><td class="n">Analyze</td><td><a href="../internal/analyze/analyze.go#L117" data-cite="internal/analyze/analyze.go:117::func Analyze(files map[string]string) (*Report, error)"><code>internal/analyze/analyze.go:117</code></a><a href="../internal/analyze/analyze.go#L6" data-cite="internal/analyze/analyze.go:6::A row that reaches another realm is never probed"><code>internal/analyze/analyze.go:6</code></a></td></tr>
-<tr><td class="k">2</td><td class="n">Refusal sites</td><td><a href="../internal/refusal/refusal.go#L58" data-cite="internal/refusal/refusal.go:58::func Sites(files map[string]string) ([]Site, error)"><code>internal/refusal/refusal.go:58</code></a><a href="../internal/refusal/refusal.go#L23" data-cite="internal/refusal/refusal.go:23::Only identity refusals may ever be shown as TURNED AWAY"><code>internal/refusal/refusal.go:23</code></a></td></tr>
-<tr><td class="k">2</td><td class="n">Evidence</td><td><a href="../cmd/wgt/audit.go#L925" data-cite="cmd/wgt/audit.go:925::func (a *auditor) write() error"><code>cmd/wgt/audit.go:925</code></a><a href="../cmd/wgt/expect.go#L97" data-cite="cmd/wgt/expect.go:97::matrix does not match the oracle"><code>cmd/wgt/expect.go:97</code></a><a href="../cmd/wgt/file.go#L261" data-cite="cmd/wgt/file.go:261::func cmdFile(args []string) error"><code>cmd/wgt/file.go:261</code></a></td></tr>
-<tr><td class="k">2</td><td class="n">Rewrite</td><td><a href="../internal/rewrite/rewrite.go#L69" data-cite="internal/rewrite/rewrite.go:69::func Clone(files map[string]string, cloneBase, owner, adminFlag string)"><code>internal/rewrite/rewrite.go:69</code></a><a href="../cmd/wgt/audit.go#L641" data-cite="cmd/wgt/audit.go:641::rw, err := rewrite.Clone(a.pkg.Files, a.cloneBase(a.n+1)"><code>cmd/wgt/audit.go:641</code></a></td></tr>
-<tr><td class="k">2</td><td class="n">Probe codegen</td><td><a href="../internal/probe/probe.go#L87" data-cite="internal/probe/probe.go:87::func Helper(role, pkgpath, clonePath string, calls []Call)"><code>internal/probe/probe.go:87</code></a><a href="../internal/probe/probe.go#L118" data-cite="internal/probe/probe.go:118::func RunScript(clonePath string, c Call) string"><code>internal/probe/probe.go:118</code></a><a href="../internal/probe/probe.go#L3" data-cite="internal/probe/probe.go:3::Every persona gets the same"><code>internal/probe/probe.go:3</code></a></td></tr>
-<tr><td class="k">2</td><td class="n">Persona runner</td><td><a href="../cmd/wgt/audit.go#L720" data-cite="cmd/wgt/audit.go:720::func (a *auditor) cell(f analyze.Func, call probe.Call, persona string"><code>cmd/wgt/audit.go:720</code></a><a href="../internal/gnokey/gnokey.go#L276" data-cite="internal/gnokey/gnokey.go:276::func (c *Client) AddPkg(key lane.Key, dir, pkgpath string"><code>internal/gnokey/gnokey.go:276</code></a><a href="../internal/lane/lane.go#L52" data-cite="internal/lane/lane.go:52::Key is one of the six testnet keys"><code>internal/lane/lane.go:52</code></a></td></tr>
-<tr><td class="k">2</td><td class="n">Fingerprint</td><td><a href="../internal/fingerprint/fingerprint.go#L54" data-cite="internal/fingerprint/fingerprint.go:54::func Read(q Querier, s Spec) (State, error)"><code>internal/fingerprint/fingerprint.go:54</code></a><a href="../internal/fingerprint/fingerprint.go#L57" data-cite="internal/fingerprint/fingerprint.go:57::vm/qrender"><code>internal/fingerprint/fingerprint.go:57</code></a><a href="../internal/fingerprint/fingerprint.go#L76" data-cite="internal/fingerprint/fingerprint.go:76::vm/qeval"><code>internal/fingerprint/fingerprint.go:76</code></a><a href="../internal/fingerprint/fingerprint.go#L277" data-cite="internal/fingerprint/fingerprint.go:277::func Diff(a, b State, drop map[string]bool) []string"><code>internal/fingerprint/fingerprint.go:277</code></a></td></tr>
-<tr><td class="k">2</td><td class="n">Classify</td><td><a href="../internal/classify/classify.go#L239" data-cite="internal/classify/classify.go:239::func Classify(r Row) Result"><code>internal/classify/classify.go:239</code></a><a href="../internal/classify/classify.go#L2" data-cite="internal/classify/classify.go:2::the only code that may produce a red"><code>internal/classify/classify.go:2</code></a></td></tr>
-<tr><td class="k">2</td><td class="n">callout: two fresh clones</td><td><a href="../internal/classify/classify.go#L6" data-cite="internal/classify/classify.go:6::equals D_owner, and that held on two fresh clones"><code>internal/classify/classify.go:6</code></a><a href="../internal/classify/classify.go#L12" data-cite="internal/classify/classify.go:12::It errs toward grey"><code>internal/classify/classify.go:12</code></a></td></tr>
-<tr><td class="k">2</td><td class="n">FOR EVERY CELL <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go#L3" data-cite="cmd/wgt/audit.go:3::one fresh clone per"><code>cmd/wgt/audit.go:3</code></a></td></tr>
-<tr><td class="k">2</td><td class="n">RUN.JSON <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go#L523" data-cite="cmd/wgt/audit.go:523::a.write() // checkpoint after every row"><code>cmd/wgt/audit.go:523</code></a></td></tr>
-<tr><td class="k">2</td><td class="n">SECOND CLONE <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go#L476" data-cite="cmd/wgt/audit.go:476::classify.RedCandidate(cell(pp, 1))"><code>cmd/wgt/audit.go:476</code></a></td></tr>
-<tr><td class="k">2</td><td class="n">measured line</td><td><a href="../evidence/runs/local-tpk3dm/compare.txt#L1" data-cite="evidence/runs/local-tpk3dm/compare.txt:1::12/12 rows match · 60 cells compared · 0 false red · 0 false green"><code>evidence/runs/local-tpk3dm/compare.txt:1</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">Target realm</td><td><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:186::a.pkg, err = fetch.Fetch(a.src, a.target)"><code>cmd/wgt/audit.go:186</code></a><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:184::reads only: qfile/qfuncs; every tx stays on the audit lane"><code>cmd/wgt/audit.go:184</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">Guard package</td><td><a href="../gno/p/whogoes/whogoes.gno" data-cite="gno/p/whogoes/whogoes.gno:33::func MustBeCaller(want address, rlm realm)"><code>gno/p/whogoes/whogoes.gno:33</code></a><a href="../gno/p/whogoes/whogoes.gno" data-cite="gno/p/whogoes/whogoes.gno:45::func MustBeRealm(pkgpath string, rlm realm)"><code>gno/p/whogoes/whogoes.gno:45</code></a><a href="../gno/p/whogoes/whogoes.gno" data-cite="gno/p/whogoes/whogoes.gno:62::func MustBeDirectUser(_ int, rlm realm) address"><code>gno/p/whogoes/whogoes.gno:62</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">wgt audit</td><td><a href="../cmd/wgt/main.go" data-cite="cmd/wgt/main.go:38::err = cmdAudit(os.Args[2:])"><code>cmd/wgt/main.go:38</code></a><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:147::func cmdAudit(args []string) error"><code>cmd/wgt/audit.go:147</code></a><a href="../internal/lane/lane.go" data-cite="internal/lane/lane.go:59::Runner   = Key{"><code>internal/lane/lane.go:59</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">Hop realm</td><td><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:306::k := lane.Hopper"><code>cmd/wgt/audit.go:306</code></a><a href="../internal/probe/probe.go" data-cite="internal/probe/probe.go:87::func Helper(role, pkgpath, clonePath string, calls []Call)"><code>internal/probe/probe.go:87</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">Lure realm</td><td><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:308::k = lane.Attacker"><code>cmd/wgt/audit.go:308</code></a><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:759::r, err = a.c.Call(lane.Owner, via"><code>cmd/wgt/audit.go:759</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">Sandbox clone</td><td><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:301::func (a *auditor) cloneBase(n int) string"><code>cmd/wgt/audit.go:301</code></a><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:656::if _, err := a.deploy(lane.Owner,"><code>cmd/wgt/audit.go:656</code></a><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:1100::func (a *auditor) sharedOK(fn, persona string) bool"><code>cmd/wgt/audit.go:1100</code></a><a href="../internal/rewrite/rewrite.go" data-cite="internal/rewrite/rewrite.go:69::func Clone(files map[string]string, cloneBase, owner, adminFlag string)"><code>internal/rewrite/rewrite.go:69</code></a><a href="../internal/rewrite/rewrite.go" data-cite="internal/rewrite/rewrite.go:158::mapping[v], role[v] = Bystander(v)"><code>internal/rewrite/rewrite.go:158</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">Evidence</td><td><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:925::func (a *auditor) write() error"><code>cmd/wgt/audit.go:925</code></a><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:615::func (a *auditor) saveRaw(tag string, r gnokey.Receipt) string"><code>cmd/wgt/audit.go:615</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">Registry realm</td><td><a href="../gno/r/whogoes/registry.gno" data-cite="gno/r/whogoes/registry.gno:103::func FileAudit(cur realm, payload string) uint64"><code>gno/r/whogoes/registry.gno:103</code></a><a href="../gno/r/whogoes/render.gno" data-cite="gno/r/whogoes/render.gno:22::func Render(path string) string"><code>gno/r/whogoes/render.gno:22</code></a><a href="../gno/r/whogoes/render.gno" data-cite="gno/r/whogoes/render.gno:355::func fixSection(b *strings.Builder, a *Audit, ids string)"><code>gno/r/whogoes/render.gno:355</code></a><a href="../evidence/runs/local-tpk3dm/tabtoken/matrix.tsv" data-cite="evidence/runs/local-tpk3dm/tabtoken/matrix.tsv:4::tabtoken	SetAdmin	ok	green	green	red	green"><code>evidence/runs/local-tpk3dm/tabtoken/matrix.tsv:4</code></a><a href="../evidence/runs/local-tpk3dm/tabtoken/run.json" data-cite="evidence/runs/local-tpk3dm/tabtoken/run.json:1316::replace unsafe.OriginCaller() with cur.Previous().Address()"><code>evidence/runs/local-tpk3dm/tabtoken/run.json:1316</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">QFILE · QFUNCS <span class="k">arrow</span></td><td><a href="../internal/fetch/fetch.go" data-cite="internal/fetch/fetch.go:58::vm/qfile"><code>internal/fetch/fetch.go:58</code></a><a href="../internal/fetch/fetch.go" data-cite="internal/fetch/fetch.go:83::vm/qfuncs"><code>internal/fetch/fetch.go:83</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">OWNER · P5 <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:751::r, err = a.c.Call(lane.Owner, b.clone"><code>cmd/wgt/audit.go:751</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">STRANGER · P1 <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:753::r, err = a.c.Call(lane.Stranger, b.clone"><code>cmd/wgt/audit.go:753</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">STRANGER · P3 <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:756::r, err = a.c.Call(lane.Stranger, via"><code>cmd/wgt/audit.go:756</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">OWNER · P4 <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:759::r, err = a.c.Call(lane.Owner, via"><code>cmd/wgt/audit.go:759</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">MSGRUN · P2 <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:767::r, err = a.c.Run(lane.Runner, file, gas)"><code>cmd/wgt/audit.go:767</code></a><a href="../internal/classify/classify.go" data-cite="internal/classify/classify.go:236::func LatentLane(lane string) bool"><code>internal/classify/classify.go:236</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">RENDER+GETTERS <span class="k">arrow</span></td><td><a href="../internal/fingerprint/fingerprint.go" data-cite="internal/fingerprint/fingerprint.go:57::vm/qrender"><code>internal/fingerprint/fingerprint.go:57</code></a><a href="../internal/fingerprint/fingerprint.go" data-cite="internal/fingerprint/fingerprint.go:76::vm/qeval"><code>internal/fingerprint/fingerprint.go:76</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">FIX IMPORT <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:965::probe.Fix(mustRewrite(a), f.Name, res.Class, lane.Owner.Address, guard)"><code>cmd/wgt/audit.go:965</code></a><a href="../internal/probe/fix.go" data-cite="internal/probe/fix.go:23::importing guardPath when absent"><code>internal/probe/fix.go:23</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">RUN.JSON <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:523::a.write() // checkpoint after every row"><code>cmd/wgt/audit.go:523</code></a></td></tr>
+<tr><td class="k">fig. 1</td><td class="n">FILEAUDIT <span class="k">arrow</span></td><td><a href="../cmd/wgt/file.go" data-cite="cmd/wgt/file.go:350::c.CallChecked(key, RegistryPath"><code>cmd/wgt/file.go:350</code></a></td></tr>
+<tr><td class="k">fig. 2</td><td class="n">Fetch</td><td><a href="../internal/fetch/fetch.go" data-cite="internal/fetch/fetch.go:58::vm/qfile"><code>internal/fetch/fetch.go:58</code></a><a href="../internal/fetch/fetch.go" data-cite="internal/fetch/fetch.go:83::vm/qfuncs"><code>internal/fetch/fetch.go:83</code></a><a href="../internal/fetch/fetch.go" data-cite="internal/fetch/fetch.go:97::func SourceSHA(files map[string]string) string"><code>internal/fetch/fetch.go:97</code></a></td></tr>
+<tr><td class="k">fig. 2</td><td class="n">Analyze</td><td><a href="../internal/analyze/analyze.go" data-cite="internal/analyze/analyze.go:117::func Analyze(files map[string]string) (*Report, error)"><code>internal/analyze/analyze.go:117</code></a><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:393::continue // writes nothing: neither a row nor probed"><code>cmd/wgt/audit.go:393</code></a><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:383::p.kind, p.reason = classify.KindExternal"><code>cmd/wgt/audit.go:383</code></a></td></tr>
+<tr><td class="k">fig. 2</td><td class="n">Refusal sites</td><td><a href="../internal/refusal/refusal.go" data-cite="internal/refusal/refusal.go:58::func Sites(files map[string]string) ([]Site, error)"><code>internal/refusal/refusal.go:58</code></a><a href="../internal/classify/classify.go" data-cite="internal/classify/classify.go:191::c.State = Green"><code>internal/classify/classify.go:191</code></a></td></tr>
+<tr><td class="k">fig. 2</td><td class="n">Rewrite</td><td><a href="../internal/rewrite/rewrite.go" data-cite="internal/rewrite/rewrite.go:69::func Clone(files map[string]string, cloneBase, owner, adminFlag string)"><code>internal/rewrite/rewrite.go:69</code></a><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:641::rw, err := rewrite.Clone(a.pkg.Files, a.cloneBase(a.n+1)"><code>cmd/wgt/audit.go:641</code></a></td></tr>
+<tr><td class="k">fig. 2</td><td class="n">Probe codegen</td><td><a href="../internal/probe/probe.go" data-cite="internal/probe/probe.go:87::func Helper(role, pkgpath, clonePath string, calls []Call)"><code>internal/probe/probe.go:87</code></a><a href="../internal/probe/probe.go" data-cite="internal/probe/probe.go:118::func RunScript(clonePath string, c Call) string"><code>internal/probe/probe.go:118</code></a><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:709::func rolesFor(persona string) []string"><code>cmd/wgt/audit.go:709</code></a></td></tr>
+<tr><td class="k">fig. 2</td><td class="n">Persona runner</td><td><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:720::func (a *auditor) cell(f analyze.Func, call probe.Call, persona string"><code>cmd/wgt/audit.go:720</code></a><a href="../internal/gnokey/gnokey.go" data-cite="internal/gnokey/gnokey.go:276::func (c *Client) AddPkg(key lane.Key, dir, pkgpath string"><code>internal/gnokey/gnokey.go:276</code></a><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:468::refusedByClone := !s.OK"><code>cmd/wgt/audit.go:468</code></a></td></tr>
+<tr><td class="k">fig. 2</td><td class="n">Fingerprint</td><td><a href="../internal/fingerprint/fingerprint.go" data-cite="internal/fingerprint/fingerprint.go:54::func Read(q Querier, s Spec) (State, error)"><code>internal/fingerprint/fingerprint.go:54</code></a><a href="../internal/fingerprint/fingerprint.go" data-cite="internal/fingerprint/fingerprint.go:57::vm/qrender"><code>internal/fingerprint/fingerprint.go:57</code></a><a href="../internal/fingerprint/fingerprint.go" data-cite="internal/fingerprint/fingerprint.go:76::vm/qeval"><code>internal/fingerprint/fingerprint.go:76</code></a><a href="../internal/fingerprint/fingerprint.go" data-cite="internal/fingerprint/fingerprint.go:277::func Diff(a, b State, drop map[string]bool) []string"><code>internal/fingerprint/fingerprint.go:277</code></a></td></tr>
+<tr><td class="k">fig. 2</td><td class="n">Classify</td><td><a href="../internal/classify/classify.go" data-cite="internal/classify/classify.go:239::func Classify(r Row) Result"><code>internal/classify/classify.go:239</code></a><a href="../internal/classify/classify.go" data-cite="internal/classify/classify.go:399::set(P4, attack(r.Obs[P4], Red))"><code>internal/classify/classify.go:399</code></a><a href="../internal/classify/classify.go" data-cite="internal/classify/classify.go:2::the only code that may produce a red"><code>internal/classify/classify.go:2</code></a></td></tr>
+<tr><td class="k">fig. 2</td><td class="n">Evidence</td><td><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:523::a.write() // checkpoint after every row"><code>cmd/wgt/audit.go:523</code></a><a href="../cmd/wgt/expect.go" data-cite="cmd/wgt/expect.go:97::matrix does not match the oracle"><code>cmd/wgt/expect.go:97</code></a><a href="../cmd/wgt/file.go" data-cite="cmd/wgt/file.go:261::func cmdFile(args []string) error"><code>cmd/wgt/file.go:261</code></a></td></tr>
+<tr><td class="k">fig. 2</td><td class="n">callout: two fresh clones</td><td><a href="../internal/classify/classify.go" data-cite="internal/classify/classify.go:6::equals D_owner, and that held on two fresh clones"><code>internal/classify/classify.go:6</code></a><a href="../internal/classify/classify.go" data-cite="internal/classify/classify.go:12::It errs toward grey"><code>internal/classify/classify.go:12</code></a></td></tr>
+<tr><td class="k">fig. 2</td><td class="n">ROWS + SITES <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:425::if done[p.f.Name] {"><code>cmd/wgt/audit.go:425</code></a></td></tr>
+<tr><td class="k">fig. 2</td><td class="n">RED? 2ND CLONE <span class="k">arrow</span></td><td><a href="../cmd/wgt/audit.go" data-cite="cmd/wgt/audit.go:477::cell(pp, 2) // twice from clean: a second fresh clone"><code>cmd/wgt/audit.go:477</code></a></td></tr>
+<tr><td class="k">page</td><td class="n">measured line</td><td><a href="../evidence/runs/local-tpk3dm/compare.txt" data-cite="evidence/runs/local-tpk3dm/compare.txt:1::12/12 rows match · 60 cells compared · 0 false red · 0 false green"><code>evidence/runs/local-tpk3dm/compare.txt:1</code></a></td></tr>
+<tr><td class="k">page</td><td class="n">notes</td><td><a href="../internal/lane/lane.go" data-cite="internal/lane/lane.go:26::Mirror = Lane{"><code>internal/lane/lane.go:26</code></a><a href="../internal/lane/lane.go" data-cite="internal/lane/lane.go:3::Hashes are always tagged with"><code>internal/lane/lane.go:3</code></a><a href="../evidence/README.md" data-cite="evidence/README.md:8::None is on onyx-1 yet"><code>evidence/README.md:8</code></a><a href="../gno/demo/freepint/freepint.gno" data-cite="gno/demo/freepint/freepint.gno:21::func ClaimPint(cur realm) string"><code>gno/demo/freepint/freepint.gno:21</code></a><a href="../evidence/demo/local-20261205T050546Z/results.tsv" data-cite="evidence/demo/local-20261205T050546Z/results.tsv:3::stranger-claims	wgt-stranger	call	fail"><code>evidence/demo/local-20261205T050546Z/results.tsv:3</code></a><a href="../evidence/demo/local-20261205T050546Z/results.tsv" data-cite="evidence/demo/local-20261205T050546Z/results.tsv:4::owner-claims	wgt-owner	call	ok"><code>evidence/demo/local-20261205T050546Z/results.tsv:4</code></a></td></tr>
 </tbody>
 </table>
 </div>
 
-<div class="notes">
-<p>Lanes (<code>internal/lane</code>): <code>local</code> is gnodev built from the Onyx commit <code>296f29a</code>; <code>onyx</code> is the onyx-1 testnet. Every receipt is tagged with its lane and never mixed.</p>
+<div class="notes" data-box="page-notes" data-code="internal/lane/lane.go::Mirror = Lane{;;internal/lane/lane.go::Hashes are always tagged with;;evidence/README.md::None is on onyx-1 yet;;gno/demo/freepint/freepint.gno::func ClaimPint(cur realm) string;;evidence/demo/local-20261205T050546Z/results.tsv::stranger-claims	wgt-stranger	call	fail;;evidence/demo/local-20261205T050546Z/results.tsv::owner-claims	wgt-owner	call	ok">
+<p>Lanes (<code>internal/lane</code>): <code>local</code> is gnodev built from the Onyx commit <code>296f29a</code>; <code>onyx</code> is the onyx-1 testnet; <code>mirror</code> is a second local gnodev at the same commit that stands in for Onyx when testing the remote-lane path. Every receipt is tagged with its lane and never mixed. As of this commit every run, filing and screenshot in <code>evidence/</code> is on the local or mirror lane (see <code>evidence/README.md</code>); the onyx lane is implemented and waits on funded testnet keys.</p>
 <p>Six testnet keys sign everything: deployer (registry curator), owner, stranger, runner, hopper, attacker. Hop and lure realms are deployed under the hopper's and attacker's namespaces, clones under the owner's.</p>
+<p><code>gno/demo/freepint</code> is the lure persona built by hand: when the demo token's admin signs <code>ClaimPint</code>, admin passes to the attacker, and a stranger's <code>ClaimPint</code> is refused (local lane, <code>evidence/demo/local-20261205T050546Z/results.tsv</code>).</p>
 </div>
 </main>
 </body>
