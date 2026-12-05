@@ -283,3 +283,41 @@ func init() {
 		}
 	}
 }
+
+// The guard-helper shape: return when the caller is right, panic otherwise.
+// The panic is reached only when the early-return condition was false, so it
+// is decided by the caller (a2a r03). A trailing panic with no such return
+// stays unclassified, and a mixed early return stays unclassified.
+func TestEarlyReturnGuard(t *testing.T) {
+	cases := []struct{ name, body, want string }{
+		{"return then panic", `func F(cur realm) {
+	if cur.Previous().Address() == admin { return }
+	panic("unauthorized")
+}`, Identity},
+		{"helper guard", `func must(cur realm) {
+	p := cur.Previous()
+	if p.IsUserCall() && p.Address() == admin {
+		return
+	}
+	panic("only the landlord")
+}`, Identity},
+		{"no return: unconditional", `func F(cur realm) {
+	if cur.Previous().Address() == admin { admin = admin }
+	panic("always")
+}`, Unclassified},
+		{"caller return then quantity panic: mixed", `func F(cur realm, n int64) {
+	if cur.Previous().Address() == admin { return }
+	if n > 9 { panic("too many") }
+}`, Unclassified},
+		{"non-caller return then caller panic: mixed", `func F(cur realm, n int64) {
+	if n == 0 { return }
+	if cur.Previous().Address() != admin { panic("unauthorized") }
+}`, Unclassified},
+	}
+	for _, c := range cases {
+		s := one(t, head+c.body)
+		if len(s) != 1 || s[0].Kind != c.want {
+			t.Errorf("%s: got %+v, want one %s site", c.name, s, c.want)
+		}
+	}
+}

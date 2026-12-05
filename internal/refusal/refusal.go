@@ -18,6 +18,7 @@
 //   - unclassified: the walk cannot decide (mixed caller and non-caller
 //     conditions, an address parameter compared with no knowledge of where it
 //     came from, an unconditional panic, a caller value used another way).
+//     A panic after `if c { …; return }` in the same block is decided by c.
 //
 // Only identity refusals may ever be shown as TURNED AWAY. The rule errs
 // toward neutral, never toward a stamp.
@@ -527,6 +528,20 @@ func (w *walker) condKind(conds []ast.Expr) (string, string) {
 func (w *walker) walk(n ast.Node, cond []ast.Expr) {
 	ast.Inspect(n, func(x ast.Node) bool {
 		switch s := x.(type) {
+		case *ast.BlockStmt:
+			// A statement after `if c { …; return }` (no else) runs only when c
+			// was false, so c decides whether a later panic is reached — the
+			// guard-helper shape `if caller == admin { return }; panic(…)`.
+			// Polarity does not change the kind; mixing with any non-caller
+			// condition still makes the site unclassified.
+			ctx := append([]ast.Expr{}, cond...)
+			for _, st := range s.List {
+				w.walk(st, ctx)
+				if is, ok := st.(*ast.IfStmt); ok && is.Init == nil && is.Else == nil && endsInReturn(is.Body) {
+					ctx = append(append([]ast.Expr{}, ctx...), is.Cond)
+				}
+			}
+			return false
 		case *ast.IfStmt:
 			if s.Init != nil {
 				w.walk(s.Init, cond)
@@ -583,6 +598,16 @@ func (w *walker) walk(n ast.Node, cond []ast.Expr) {
 		}
 		return true
 	})
+}
+
+// endsInReturn: the block's last statement is a return, so control never
+// falls through to the statements after the if.
+func endsInReturn(b *ast.BlockStmt) bool {
+	if b == nil || len(b.List) == 0 {
+		return false
+	}
+	_, ok := b.List[len(b.List)-1].(*ast.ReturnStmt)
+	return ok
 }
 
 func isEmptyLit(e ast.Expr) bool {
