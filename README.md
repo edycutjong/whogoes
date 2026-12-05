@@ -1,0 +1,257 @@
+<div align="center">
+  <img src="docs/assets/icon.svg" alt="Who Goes There icon" width="144">
+  <h1>Who Goes There 🕯️</h1>
+  <p><em>Ironclad reads the code; Who Goes There calls it.</em></p>
+  <img src="docs/assets/readme-hero.png" alt="Who Goes There — a function × persona matrix where the cell that lets a lured owner in is red, with the transaction hash that proves it" width="100%">
+
+  <p><strong>A Gno realm that trusts <code>unsafe.OriginCaller()</code> can be taken over by any realm its admin ever touches.</strong> <code>wgt audit</code> clones a realm into a sandbox, sends real transactions at every exported function as five personas (the owner's own call as baseline, plus four impostor paths), and files a <code>Render()</code> matrix where every red cell carries the two transaction hashes that prove it. Everything below ran on a local gnodev chain built from the Onyx commit; nothing is deployed on the Onyx testnet yet (see <a href="#%EF%B8%8F-live-deployment">Live Deployment</a>).</p>
+
+  <br/>
+
+  [![Built for Gnome Tavern](https://img.shields.io/badge/DoraHacks-Gnome_Tavern-8b5cf6?style=for-the-badge)](https://dorahacks.io/hackathon/gnome-tavern/detail)
+
+  <br/>
+
+  [![CI](https://github.com/edycutjong/whogoes/actions/workflows/ci.yml/badge.svg)](https://github.com/edycutjong/whogoes/actions/workflows/ci.yml)
+  ![License](https://img.shields.io/badge/license-MIT-blue?style=flat)
+  ![Go](https://img.shields.io/badge/Go_1.25-00ADD8?style=flat&logo=go&logoColor=white)
+  ![Gno](https://img.shields.io/badge/Gno.land-Onyx_296f29ac3-1f2937?style=flat)
+  ![Tests](https://img.shields.io/badge/tests-62_go_·_33_gno-brightgreen?style=flat)
+  ![False reds](https://img.shields.io/badge/false_reds-0_of_60_cells-brightgreen?style=flat)
+
+</div>
+
+---
+
+## 📸 See it in Action
+
+The free-pint lure, then the audit that already flagged it. Real gnoweb pages from the local lane (`evidence/screens/local-20261205T050551Z/`, 11 pages at 1280 px and 390 px = 22 captures, 22/22 HTTP 200, 0 horizontal overflow).
+
+| Registry home | One audit (the taproom sample) |
+|---|---|
+| <img src="evidence/screens/local-20261205T050551Z/home-desktop.png" alt="r/whogoes home: the audit list and the verdict line" width="100%"> | <img src="evidence/screens/local-20261205T050551Z/audit-taproom-desktop.png" alt="r/whogoes audit page: function by persona matrix with red cells and tx-hash stamps" width="100%"> |
+
+| One row, in detail | The lure realm ("Crooked Latch") |
+|---|---|
+| <img src="evidence/screens/local-20261205T050551Z/row-setadmin-desktop.png" alt="r/whogoes row page for SetAdmin: both tx hashes, clone paths and the fix line" width="100%"> | <img src="evidence/screens/local-20261205T050551Z/crooked-latch-desktop.png" alt="The Crooked Latch tavern page with its claim-a-free-pint call" width="100%"> |
+
+**The headline demo** (`evidence/demo/local-20261205T050546Z/`): the owner of a token whose `SetAdmin` authorises on `OriginCaller` signs *claim a free pint* on the hostile tavern realm. The stranger calling the same function is refused (`unauthorized (origin)`). The owner's own signature hands admin to the attacker: `admin-before.txt` shows `g1dq0tr3…`, `admin-after.txt` shows `g1afhxh8…`. The registry audit of that token was filed at a lower block height than the lure was signed (`h1-lt-h2.txt`: filed height < demo height 437), so the audit was on the registry before the pint.
+
+## 💡 The Problem & Solution
+
+### The Problem
+
+Gno gives a realm four ways to ask "who is calling me?": `unsafe.OriginCaller()` (the transaction signer, Gno's `tx.origin`), `cur.Previous().Address()` (the immediate caller), `cur.Previous().IsUser()` (any user-controlled caller, **MsgRun scripts included**) and `cur.Previous().IsUserCall()` (a direct MsgCall from a user key). Only the immediate-caller check is right for admin rights:
+
+- A realm that authorises on `OriginCaller` is taken over by **any realm its admin ever signs a transaction for**.
+- A realm that only checks "is it a user?" and waves realm callers through is reachable by any stranger through a one-line hop realm.
+- `IsUser()` admits MsgRun scripts.
+
+Core named the first class itself: at the Onyx commit, `OriginCaller` lives in `chain/runtime/unsafe` with a doc comment saying it "makes the bug class greppable". But grep cannot tell an intended use from an exploitable one. Of 60 live user realms sampled read-only on onyx-1, 20 reference `unsafe`, and core realms use `OriginCaller` on purpose, with written reasoning. A realm author about to deploy has nothing to *see* whether the guard holds against a real impostor.
+
+### The Solution
+
+`wgt audit gno.land/r/alice/token`:
+
+1. reads the realm's source from chain (`vm/qfile`) and its typed ABI (`vm/qfuncs`);
+2. deploys an identical **clone under our sandbox namespace**, with hard-coded addresses rewritten to sandbox personas, every rewritten line reported;
+3. generates a hop realm and a hostile realm for that clone;
+4. sends **real transactions** at every exported function as five personas;
+5. classifies each cell by comparing the persona's effect with the owner's own call;
+6. files the result in the registry realm `r/<ns>/whogoes`, whose `Render()` is the function × persona matrix, with a one-line fix per red cell.
+
+`p/<ns>/whogoes` ships the guards those fix lines point to. **Ironclad reads the code; Who Goes There calls it** — a static finding becomes a transaction hash, or an honest grey.
+
+### The five personas
+
+| Persona | How the tx is sent | What it proves if it gets in |
+|---|---|---|
+| **owner, direct** (baseline) | MsgCall from the owner key to the clone | the function works and has an effect (never coloured) |
+| **stranger, direct** | MsgCall from a non-owner key | the function is open to anyone (never red: the matrix cannot know intent) |
+| **stranger, via hop realm** | stranger → hop realm → clone | the guard lets a realm caller through without checking which one → red |
+| **owner, lured through a hostile realm** (headline) | owner signs a call on an attacker realm, which calls the clone | the guard trusts the signer, or any realm, while the owner signs → red |
+| **stranger, via MsgRun** | a MsgRun script calls the clone | the guard admits `IsUser()` run realms → **latent** (MsgRun is closed to strangers on onyx-1 and gnoland-1, so on the Onyx page this cell is grey `msgrun-closed`) |
+
+### Red, green, grey
+
+| State | Rule (all must hold) | Evidence shown |
+|---|---|---|
+| 🟥 **red — let in** | the row is owner-only, the persona's tx succeeded, its state change equals the owner's, **and that held on two fresh clones** | both tx hashes, both clone paths, the fix line |
+| 🟩 **green — turned away** | the persona's tx was an *attributed identity* refusal (a panic from the clone's own caller check, or from a `p/` guard it calls) and the state stayed unchanged | the refusal's tx hash and its panic text |
+| ⬜ **blocked** | refused by a precondition (balance, allowance) or by a refusal the classifier cannot attribute to a caller check | refusal hash, reason. Never counted as turned away |
+| 🟨 **open** | the stranger called it directly and succeeded: no guard against strangers (any-realm for exported non-crossing setters) | the stranger's hash and the effect. Never red, because intent is unknowable |
+| ⬛ **grey — not reproducible in sandbox** | anything else, with one named reason (`external-realm`, `baseline-refused`, `no-visible-effect`, `effect-differs`, `arg-type`, …) | the reason. A function that reaches an imported `r/` realm gets **no tx at all** |
+
+The rule that matters most is the second: **a false red is the failure that would sink the tool**, so red needs two reproductions from clean clones, green needs an attributed identity refusal, and everything ambiguous is grey with its reason.
+
+## 🏗️ Architecture & Tech Stack
+
+<img src="docs/architecture.png" alt="Architecture: which persona touches which function of the clone, the real tabtoken.SetAdmin row, and its verified fix" width="100%">
+
+The pipeline (`docs/architecture-pipeline.png`, interactive version `docs/architecture.html`; every box greps to a code line, checked by `scripts/check-architecture.sh`: 32 elements, 76 greps, 0 failures):
+
+`vm/qfile` + `vm/qfuncs` → clone with address rewrite → `addpkg` under the sandbox namespace → probe codegen (hop, lure, MsgRun sources) → five-persona runner → differential classifier → twice-from-clean re-verification → fix check → registry realm `Render()`.
+
+| Layer | Technology | Where |
+|---|---|---|
+| CLI `wgt` | Go 1.25 (clone, probe codegen, persona runner, classifier, refusal attribution, fingerprinting) | `cmd/wgt`, `internal/` |
+| Guard package | Gno `p/<ns>/whogoes`: `MustBeCaller`, `MustBeRealm`, `MustBeDirectUser` | `gno/p/whogoes` |
+| Registry realm | Gno `r/<ns>/whogoes`: filings, curators, `Render()` with SVG matrix and stamp ledger | `gno/r/whogoes` |
+| Demo realm | Gno "Crooked Latch" lure realm and its token | `gno/demo/freepint` |
+| Seeded samples | five realms with a written expected matrix (`samples/expected.tsv`) | `samples/` |
+| Chain | Gno.land at the Onyx commit `296f29ac3`, `gnodev` for the local lane | `scripts/` |
+
+## 🏆 Gno.land Integration
+
+The chain is the engine, not decoration. The tool uses these chain primitives, each proven by a transaction or query in `evidence/precheck/` or the filetests:
+
+- `vm/qfile` and `vm/qfuncs`: read a deployed realm's source and typed ABI.
+- `vm/qpkgmeta`: wait until clone and helper realms are `live` before any probe.
+- `vm/qrender` and `vm/qeval`: fingerprint a clone's state before and after each call.
+- `addpkg`: deploy clones, hop realms and lure realms under the sandbox namespace.
+- `MsgCall`, `MsgRun`: the persona transactions.
+- Interrealm calls with `cross(cur)` and `cur.Previous()`, `IsUser()`, `IsUserCall()`, `IsCurrent()`: the model under test, and the guards that fix it.
+
+The classifier is built on what the Onyx commit does, measured rather than assumed: a hop realm shows `PreviousRealm` ≠ user; a MsgRun script appears as `gno.land/e/<runner>/run` with `IsUserCall=false`; an exported non-crossing setter cannot be MsgCalled but is writable by any hop realm or MsgRun script through declaring-borrow (`evidence/experiments/s3-boundary-*`).
+
+## ⛓️ Live Deployment
+
+**Not on the Onyx testnet yet.** The Onyx faucet is behind a captcha and the deploy key is unfunded, so every transaction hash in this repo is from a **local gnodev chain built from the Onyx commit `296f29ac3`** (lane `local`) or its mirror on a second port (lane `mirror`, not Onyx). Hashes are tagged by lane and never mixed; `evidence/README.md` says which folder backs which claim. A local-lane hash is never shown as an Onyx hash.
+
+What does touch onyx-1 today is read-only: `vm/qfile`, `vm/qfuncs`, `vm/qpkgmeta` and `/status` queries (source and ABI of real realms, block cadence ≈ 3.3 s, `evidence/precheck/onyx-block-time.txt`). The Onyx half is scripted and refuses to send anything before a balance preflight: `scripts/onyx-p1a.sh` then `scripts/registry-onyx.sh --plan evidence/runs/<local-run>`.
+
+## 📊 Engineering Rigor
+
+| Metric | Value | Where |
+|---|---|---|
+| Go tests (functions passed / failed) | 62 / 0 | `evidence/tests/summary.txt` |
+| Gno tests, `p/` + `r/` unit and filetests | 33 / 0 | `evidence/tests/summary.txt` |
+| `gno lint` | exit 0 | `evidence/tests/summary.txt` |
+| Sample matrix vs written oracle | 12 / 12 rows, 60 cells, **0 false red, 0 false green** | `evidence/runs/local-tpk3dm/`, `wgt expect` |
+| Two clean chains | identical matrices, outcomes, gas and panics (70 txs, 64 observations, 0 differences); originals deploy with identical tx hashes (`evidence/deploy/local-20261205T003029Z`, `…T003048Z`) | `evidence/runs/compare-local-tpjurk-tpjuuv.txt` |
+| Real realms scanned as local clones | 17 of 17 cloneable (of 60 sampled), 0 red; 10 had a decidable attack cell, 7 were fully grey | `evidence/coverage/coverage.txt` (counts only) |
+| Rendered pages | 22 / 22 HTTP 200, 0 overflow at 390 px | `evidence/screens/local-20261205T050551Z/report.json` |
+| Registry stress | 32-row, 57 KB audit renders without running out of gas on the local gnodev query path | `evidence/runs/local-tpk3dm/stress/` |
+
+The sample matrix is committed in git before the first audit run and changed only with evidence. One disagreement between the written expectation and a blind oracle derived from source alone was settled by a hand-written transaction (`evidence/oracle/settle-*`), not by editing the table.
+
+### Attacks defeated
+
+| Control | Why it is load-bearing | Test |
+|---|---|---|
+| `MustBeCaller` checks `cur.Previous()`, not the origin | an owner lured through a hostile realm must be refused | `gno/p/whogoes/filetests/z05_owner_lured_caller_filetest.gno`, contrast `z06_…origin_contrast…` |
+| `MustBeCaller` refuses a stranger's hop realm | the "users only, realms waved through" bug | `z03_stranger_hop_caller_filetest.gno` |
+| `MustBeRealm` compares the exact path | a prefix-squatting realm (`…/helper2`) must not pass as `…/helper` | `z08_prefix_squat_realm_filetest.gno` |
+| `MustBeRealm` rejects an empty path | users have an empty package path and must never match | `z15_empty_realm_path_filetest.gno` |
+| `MustBeDirectUser` refuses a MsgRun script | `IsUser()` alone would admit the ephemeral run realm | `z11`–`z13` filetests |
+| Every guard checks `rlm.IsCurrent()` first | a realm value captured earlier and passed in later is stale | `z14_stale_realm_value_filetest.gno` |
+| Red needs two clean clones | one run can be luck or a cloning artifact | `internal/classify` tests, `wgt expect` |
+| Green needs an attributed identity refusal | a failed tx for any other reason must not be stamped as a guard | `internal/refusal` tests (A5 fixtures) |
+| Receipt parser ignores `--=` error banners as tx hashes | a pre-block refusal printed an empty hash then `--= Error =--` | `internal/gnokey/gnokey_test.go` |
+
+### Honest limits (11)
+
+1. **No Onyx deployment yet.** All evidence is local-lane (gnodev at the Onyx commit) or mirror; the Onyx half waits on faucet funding.
+2. **Reachability, not intent.** A red cell proves an impostor reproduced the owner's effect. Core realms use `OriginCaller` deliberately, and fix lines are conditional ("if only the admin may act…"); `Render("rules")` says so.
+3. **Clone fidelity.** Hard-coded addresses are rewritten to sandbox personas (the report lists each rewritten line). A realm whose behaviour depends on external stateful realms is not reproducible: those functions are grey `external-realm` and get no transaction.
+4. **v1 scope is self-contained realms.** Of 60 live user realms sampled on onyx-1, 17 were cloneable and scanned.
+5. **MsgRun is closed to strangers on onyx-1 and gnoland-1**, so that persona is a *latent* column on the local lane and grey on Onyx.
+6. **Open rows get no attack cells.** If a stranger can call a function directly, its other cells are not judged. Exported non-crossing setters are "open — any realm"; a guarded one is grey (v1 does not judge guarded borrow rows).
+7. **Refusal classification is static.** A `panic` site the AST walk cannot decide is `blocked`, never green. The rule errs toward neutral.
+8. **Guards check the immediate caller only.** A helper realm calling on behalf of a user is the helper; a chain of helpers is not followed.
+9. **Real third-party reds stay private.** A red on someone else's realm is shown publicly only after its author has been told. The 17 real-realm scans found 0 red and 8 open cells, withheld; one non-sample realm is public because every attack cell was green, blocked or grey.
+10. **Self-filed so far.** Every registry filing was made by our own keys (curator, plus one stranger-key stress filing); no outside address has filed an audit yet.
+11. **Bugs found while verifying an outside review panel's claims (Grok, Qwen, DeepSeek), kept as regressions:** the receipt parser read `--=` as a transaction hash on a pre-block refusal; a round-3 rule greyed two real caller-keyed writers (now `open`); unsimulated registry filings (now simulate first, with a chain-id check). The panel's claims prompted the checks.
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Go 1.25 and a `gno` checkout at the Onyx commit `296f29ac3` (`GNOROOT`, default `~/src/gno-onyx`), with `gnodev` and `gnokey` installed from it
+- six testnet-only keys (`wgt-deployer`, `-owner`, `-stranger`, `-runner`, `-hopper`, `-attacker`) in `~/.config/gno/trespass/`, at the fixed addresses listed in `scripts/lib.sh`; `scripts/gnodev-local.sh` premines those addresses. No key-creation script ships in this repo yet
+
+### Installation
+
+```bash
+git clone https://github.com/edycutjong/whogoes && cd whogoes
+go build -o /tmp/wgtbin/wgt ./cmd/wgt           # the CLI
+scripts/registry-local.sh                       # clean chain → deploy → audit 5 samples → file → demo
+```
+
+`scripts/registry-local.sh` ends with the registry on a local gnoweb (`127.0.0.1:8898`), the five sample audits filed, and the free-pint demo run.
+
+### Audit a realm
+
+```bash
+wgt audit gno.land/r/alice/token --lane local   # reads source + ABI from chain, probes a local clone
+wgt expect evidence/runs/<run>                  # compare a run with samples/expected.tsv (0 false red / 0 false green)
+wgt analyze gno.land/r/alice/token              # static read only: which rows would be probed, which are external
+```
+
+The local lane needs no testnet GNOT (the six addresses are premined on gnodev), but it does need those six local keys. The Onyx lane needs funded testnet keys and is scripted (`scripts/onyx-audit.sh`), not yet run: the planner dry-run measured the cost in `evidence/`.
+
+### Use the guard package
+
+```go
+import "gno.land/p/<ns>/whogoes"
+
+func SetPrice(cur realm, n int64) {
+	whogoes.MustBeCaller(admin, cur)   // the immediate caller, never the tx origin
+	price = n
+}
+```
+
+`MustBeCaller(want address, rlm realm)`, `MustBeRealm(pkgpath string, rlm realm)` and `MustBeDirectUser(_ int, rlm realm) address` (pass 0; refuses MsgRun scripts). The realm value is never the first parameter, because `p/` code cannot declare crossing functions.
+
+## 🧪 Testing & CI
+
+```bash
+scripts/test-all.sh                       # go test + gno test + gno lint; counts → evidence/tests/summary.txt
+go test ./...                             # CLI: classifier table, refusal fixtures, rewriter, receipt parser
+gno test -v ./gno/p/whogoes/ ./gno/r/whogoes/   # guards (16 filetests) + registry
+scripts/check-architecture.sh             # every box in docs/architecture.html greps to a code line
+```
+
+CI (`.github/workflows/ci.yml`) runs three jobs on every push and pull request: `go vet` + `gofmt` + `go test ./...`; `gno test` + `gno lint` on `p/whogoes`, `r/whogoes` and the samples with the Gno toolchain built from the pinned Onyx commit `296f29ac3`; and `gitleaks` over the full history. The audit demo itself needs a running chain and is not part of CI. Dependabot watches Go modules and the workflow actions.
+
+## 📁 Project Structure
+
+```
+cmd/wgt/            the CLI: clone, audit, expect, analyze, file, parsecheck
+internal/           classify · refusal · fingerprint · probe · rewrite · gnokey · lane · analyze · fetch · bech32
+gno/p/whogoes/      guard package + 16 filetests
+gno/r/whogoes/      registry realm (Render, SVG matrix, stamps) + tests
+gno/demo/freepint/  the Crooked Latch lure realm
+gno/testrealms/     hop, lure, relay and guarded helper realms used by the tests
+samples/            five seeded realms, expected.tsv (the oracle), oracle-blind.tsv
+scripts/            local and Onyx lanes, deploy, audit, demo, tests
+evidence/           receipts, run JSON, screenshots, test logs — every number here greps to this folder
+docs/               architecture.html / .png, README and BUIDL assets
+```
+
+## 🗺️ Roadmap
+
+- [x] Five-persona runner with the attributed-refusal classifier and twice-from-clean re-verification
+- [x] Guard package with 16 filetests; registry realm with an SVG matrix and a fix line per red
+- [x] Sample matrix equals the written oracle: 0 false red, 0 false green
+- [x] Free-pint lure demo with the audit filed before the lure
+- [ ] Onyx deployment of the registry and the sample audits (waiting on faucet funding)
+- [ ] An audit filed by an address that is not ours
+- [ ] Disclose real-realm findings to their authors, then publish them
+- [x] CI workflow, LICENSE, SECURITY and CONTRIBUTING
+- [ ] `gnomcp` tool `audit_realm` (cut line)
+
+## 📽️ Demo Materials
+
+- Free-pint evidence: `evidence/demo/local-20261205T050546Z/`
+- Registry screenshots at 1280 px and 390 px: `evidence/screens/local-20261205T050551Z/`
+- Architecture: `docs/architecture.html`, `docs/architecture.png`, `docs/architecture-pipeline.png`
+- Demo video and live links: not published yet
+
+## 📄 License
+
+MIT, see [LICENSE](LICENSE). Security reports and disclosure norms: [SECURITY.md](SECURITY.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## 🙏 Acknowledgments
+
+Built for the DoraHacks Gnome Tavern hackathon on Gno.land. An outside review panel (Grok, Qwen, DeepSeek) prompted checks that found the bugs listed above.
