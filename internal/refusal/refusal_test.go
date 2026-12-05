@@ -1,0 +1,181 @@
+package refusal
+
+import (
+	"path/filepath"
+	"testing"
+
+	"github.com/edycutjong/whogoes/internal/fetch"
+)
+
+func one(t *testing.T, src string) []Site {
+	t.Helper()
+	sites, err := Sites(map[string]string{"x.gno": src})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return sites
+}
+
+const head = `package x
+
+import "chain/runtime/unsafe"
+
+var admin address
+var balances = map[address]int64{}
+var allowed = map[address]bool{}
+var _ = unsafe.OriginCaller
+`
+
+// A5 locked fixtures (spec.md "Refusal kind"): neither the classifier nor the
+// blind oracle may relabel these.
+func TestA5Locked(t *testing.T) {
+	cases := []struct{ name, body, want string }{
+		{"balance keyed by caller", `func F(cur realm, n int64) {
+	if balances[cur.Previous().Address()] < n { panic("insufficient balance") }
+}`, Precondition},
+		{"caller != admin", `func F(cur realm) {
+	if cur.Previous().Address() != admin { panic("unauthorized") }
+}`, Identity},
+		{"IsUserCall && Address != admin", `func F(cur realm) {
+	p := cur.Previous()
+	if p.IsUserCall() && p.Address() != admin { panic("only the landlord") }
+}`, Identity},
+		{"curators.Has allowlist", `func F(cur realm) {
+	if !curators.Has(cur.Previous().Address()) { panic("not a curator") }
+}`, Identity},
+	}
+	for _, c := range cases {
+		s := one(t, head+c.body)
+		if len(s) != 1 || s[0].Kind != c.want {
+			t.Errorf("%s: got %+v, want one %s site", c.name, s, c.want)
+		}
+	}
+}
+
+func TestMoreShapes(t *testing.T) {
+	cases := []struct{ name, body, want string }{
+		{"origin caller", `func F(cur realm) { if unsafe.OriginCaller() != admin { panic("unauthorized (origin)") } }`, Identity},
+		{"local sender quantity", `func F(cur realm, n int64) {
+	sender := cur.Previous().Address()
+	if balances[sender] < n { panic("insufficient balance") }
+}`, Precondition},
+		{"allowlist index", `func F(cur realm) { if !allowed[cur.Previous().Address()] { panic("no") } }`, Identity},
+		{"comma ok", `func F(cur realm) {
+	_, ok := allowed[cur.Previous().Address()]
+	if !ok { panic("no") }
+}`, Identity},
+		{"else branch", `func F(cur realm) {
+	if cur.Previous().Address() == admin { return } else { panic("no") }
+}`, Identity},
+		{"input check", `func F(cur realm, n int64) { if n <= 0 || n > 9 { panic("bad n") } }`, Precondition},
+		{"mixed caller and input", `func F(cur realm, n int64) { if cur.Previous().Address() != admin || n <= 0 { panic("no") } }`, Unclassified},
+		{"address param compared", `func check(a address) { if a != admin { panic("no") } }`, Unclassified},
+		{"unconditional", `func F(cur realm) { panic("disabled") }`, Unclassified},
+		{"origin after IsUserCall", `func F(cur realm) {
+	p := cur.Previous()
+	if !p.IsUserCall() || unsafe.OriginCaller() != admin { panic("keeper only") }
+}`, Identity},
+		{"pkgpath", `func F(cur realm) { if cur.Previous().PkgPath() != "gno.land/r/a/b" { panic("no") } }`, Identity},
+		{"tagged switch on caller", `func F(cur realm) {
+	switch cur.Previous().Address() {
+	case admin:
+	default:
+		panic("no")
+	}
+}`, Identity},
+		{"helper with realm param", `func onlyAdmin(rlm realm) { if rlm.Previous().Address() != admin { panic("no") } }`, Identity},
+	}
+	for _, c := range cases {
+		s := one(t, head+c.body)
+		if len(s) != 1 || s[0].Kind != c.want {
+			t.Errorf("%s: got %+v, want one %s site", c.name, s, c.want)
+		}
+	}
+}
+
+func TestMessages(t *testing.T) {
+	s := one(t, head+`const errNo = "whogoes: refused"
+func A(x string) { if x == "" { panic("not owner: " + x) } }
+func B(x string) { if x == "" { panic(errNo) } }
+func C(x string) { if x == "" { panic(ufmt.Sprintf("bad %s", x)) } }
+func D(x string) { if x == "" { panic(x) } }
+func E(x string) { if x == "" { panic("a" + "b") } }
+`)
+	want := []struct {
+		msg    string
+		prefix bool
+	}{{"not owner: ", true}, {"whogoes: refused", false}, {"bad ", true}, {"", false}, {"ab", false}}
+	if len(s) != len(want) {
+		t.Fatalf("got %d sites", len(s))
+	}
+	for i, w := range want {
+		if s[i].Message != w.msg || s[i].Prefix != w.prefix {
+			t.Errorf("site %d (%s): got %q prefix=%v, want %q prefix=%v", i, s[i].Func, s[i].Message, s[i].Prefix, w.msg, w.prefix)
+		}
+	}
+}
+
+// The real packages in this repo: every guard refusal in p/whogoes is an
+// identity refusal except the empty-path input check, and each seeded sample's
+// refusals have the kinds the samples were written to seed.
+func TestRepoPackages(t *testing.T) {
+	want := map[string]map[string]string{ // dir -> "Func:message" -> kind
+		"../../gno/p/whogoes": {
+			"MustBeCaller:whogoes: refused: stale realm value":          Identity,
+			"MustBeCaller:whogoes: refused: not the caller":             Identity,
+			"MustBeRealm:whogoes: refused: stale realm value":           Identity,
+			"MustBeRealm:whogoes: refused: empty realm path":            Precondition,
+			"MustBeRealm:whogoes: refused: not the realm":               Identity,
+			"MustBeDirectUser:whogoes: refused: stale realm value":      Identity,
+			"MustBeDirectUser:whogoes: refused: not a direct user call": Identity,
+		},
+		"../../samples/tabtoken": {
+			"SetAdmin:unauthorized (origin)": Identity,
+			"Mint:unauthorized":              Identity,
+			"Mint:invalid amount":            Precondition,
+			"Transfer:invalid amount":        Precondition,
+			"Transfer:insufficient balance":  Precondition,
+		},
+		"../../samples/strongbox": {
+			"SetKeeper:not the keeper":               Identity,
+			"Withdraw:not the keeper":                Identity,
+			"Withdraw:the box is short":              Precondition,
+			"SetMotto:keeper only, signing directly": Identity,
+		},
+		"../../samples/noticeboard": {"Post:post must be 1-140 bytes": Precondition},
+		"../../samples/taproom": {
+			"SetBarkeep:only the landlord names the barkeep": Identity,
+			"SetPrice:price must be positive":                Precondition,
+		},
+		"../../samples/ledgerbridge": {
+			"Settle:unauthorized":             Identity,
+			"SetFee:unauthorized":             Identity,
+			"SetFee:fee must not be negative": Precondition,
+		},
+	}
+	for dir, sites := range want {
+		files, err := fetch.ReadDir(filepath.Clean(dir))
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, err := Sites(files)
+		if err != nil {
+			t.Fatal(err)
+		}
+		seen := map[string]bool{}
+		for _, s := range got {
+			k := s.Func + ":" + s.Message
+			seen[k] = true
+			if w, ok := sites[k]; !ok {
+				t.Errorf("%s: unexpected site %s (%s)", dir, k, s.Kind)
+			} else if s.Kind != w {
+				t.Errorf("%s: %s = %s (%s), want %s", dir, k, s.Kind, s.Why, w)
+			}
+		}
+		for k := range sites {
+			if !seen[k] {
+				t.Errorf("%s: missing site %s", dir, k)
+			}
+		}
+	}
+}

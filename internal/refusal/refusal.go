@@ -1,0 +1,464 @@
+// Package refusal decides, before any transaction, what kind of refusal each
+// panic(…) call site in a package is (spec.md "Refusal kind"):
+//
+//   - identity: the branch that reaches the panic is decided by a caller
+//     predicate — a caller value (cur.Previous(), unsafe.OriginCaller(),
+//     unsafe.PreviousRealm(), or a local assigned from one, and its .Address()
+//     / .PkgPath()) compared with == / != ; a predicate method on it (IsUser,
+//     IsUserCall, IsUserRun, IsCode, IsCurrent, IsEphemeral); or a boolean
+//     membership test keyed by a caller value (allowlist.Has(caller),
+//     !allowed[caller], _, ok := m[caller]; !ok).
+//   - precondition: any other check, including a caller-keyed value compared
+//     as a quantity (balances[caller] < n): the caller lacked something, no
+//     guard refused it.
+//   - unclassified: the walk cannot decide (mixed caller and non-caller
+//     conditions, an address parameter compared with no knowledge of where it
+//     came from, an unconditional panic, a caller value used another way).
+//
+// Only identity refusals may ever be shown as TURNED AWAY. The rule errs
+// toward neutral, never toward a stamp.
+package refusal
+
+import (
+	"go/ast"
+	"go/token"
+	"sort"
+	"strconv"
+	"strings"
+
+	"github.com/edycutjong/whogoes/internal/analyze"
+)
+
+const (
+	Identity     = "identity"
+	Precondition = "precondition"
+	Unclassified = "unclassified"
+)
+
+// Site is one panic(…) call site.
+type Site struct {
+	Func    string `json:"func"`
+	File    string `json:"file"`
+	Line    int    `json:"line"`
+	Message string `json:"message"`          // constant text ("" when dynamic)
+	Prefix  bool   `json:"prefix,omitempty"` // Message is only the constant prefix
+	Kind    string `json:"kind"`
+	Why     string `json:"why"`
+}
+
+// Sites returns every panic call site in the package, in file/line order.
+func Sites(files map[string]string) ([]Site, error) {
+	fset, parsed, err := analyze.Parse(files)
+	if err != nil {
+		return nil, err
+	}
+	consts := map[string]string{}
+	for _, f := range parsed {
+		for _, d := range f.Decls {
+			g, ok := d.(*ast.GenDecl)
+			if !ok || g.Tok != token.CONST {
+				continue
+			}
+			for _, s := range g.Specs {
+				vs := s.(*ast.ValueSpec)
+				for i, n := range vs.Names {
+					if i < len(vs.Values) {
+						if bl, ok := vs.Values[i].(*ast.BasicLit); ok && bl.Kind == token.STRING {
+							consts[n.Name], _ = strconv.Unquote(bl.Value)
+						}
+					}
+				}
+			}
+		}
+	}
+	var out []Site
+	for _, name := range sortedFiles(parsed) {
+		f := parsed[name]
+		aliases := callerPkgs(f)
+		for _, d := range f.Decls {
+			fd, ok := d.(*ast.FuncDecl)
+			if !ok || fd.Body == nil {
+				continue
+			}
+			w := &walker{fset: fset, consts: consts, pkgs: aliases, fn: fd, file: name,
+				realmVars: map[string]bool{}, callerVals: map[string]bool{}, addrParams: map[string]bool{}, flags: map[string]bool{}}
+			w.params(fd.Type.Params)
+			w.collectLocals(fd.Body)
+			w.walk(fd.Body, nil)
+			out = append(out, w.sites...)
+		}
+	}
+	sort.SliceStable(out, func(i, j int) bool {
+		if out[i].File != out[j].File {
+			return out[i].File < out[j].File
+		}
+		return out[i].Line < out[j].Line
+	})
+	return out, nil
+}
+
+func sortedFiles(m map[string]*ast.File) []string {
+	out := make([]string, 0, len(m))
+	for k := range m {
+		out = append(out, k)
+	}
+	sort.Strings(out)
+	return out
+}
+
+// callerPkgs maps local import names of the packages that expose the
+// transaction-origin / previous-realm functions.
+func callerPkgs(f *ast.File) map[string]bool {
+	m := map[string]bool{}
+	for _, im := range f.Imports {
+		p, _ := strconv.Unquote(im.Path.Value)
+		if p == "chain/runtime/unsafe" || p == "chain/runtime" || p == "std" {
+			name := p[strings.LastIndex(p, "/")+1:]
+			if im.Name != nil {
+				name = im.Name.Name
+			}
+			m[name] = true
+		}
+	}
+	return m
+}
+
+type walker struct {
+	fset       *token.FileSet
+	consts     map[string]string
+	pkgs       map[string]bool
+	fn         *ast.FuncDecl
+	file       string
+	realmVars  map[string]bool // parameters of type realm
+	callerVals map[string]bool // locals holding a caller value or its address/path
+	addrParams map[string]bool // address parameters (origin unknown)
+	flags      map[string]bool // comma-ok results of a caller-keyed lookup
+	sites      []Site
+}
+
+func (w *walker) params(fl *ast.FieldList) {
+	if fl == nil {
+		return
+	}
+	for _, f := range fl.List {
+		for _, n := range f.Names {
+			if analyze.IsRealmType(f.Type) {
+				w.realmVars[n.Name] = true
+			}
+			if id, ok := f.Type.(*ast.Ident); ok && id.Name == "address" {
+				w.addrParams[n.Name] = true
+			}
+		}
+	}
+}
+
+// collectLocals marks locals assigned from a caller value (to a fixpoint, so
+// p := cur.Previous(); a := p.Address() marks both).
+func (w *walker) collectLocals(body *ast.BlockStmt) {
+	for changed := true; changed; {
+		changed = false
+		mark := func(m map[string]bool, id *ast.Ident) {
+			if id != nil && id.Name != "_" && !m[id.Name] {
+				m[id.Name] = true
+				changed = true
+			}
+		}
+		ast.Inspect(body, func(x ast.Node) bool {
+			switch s := x.(type) {
+			case *ast.AssignStmt:
+				if len(s.Lhs) == 2 && len(s.Rhs) == 1 { // _, ok := m[caller]
+					if ix, ok := s.Rhs[0].(*ast.IndexExpr); ok && w.isCaller(ix.Index) {
+						if id, ok := s.Lhs[1].(*ast.Ident); ok {
+							mark(w.flags, id)
+						}
+					}
+				}
+				if len(s.Lhs) == len(s.Rhs) {
+					for i, r := range s.Rhs {
+						if w.isCaller(r) {
+							if id, ok := s.Lhs[i].(*ast.Ident); ok {
+								mark(w.callerVals, id)
+							}
+						}
+					}
+				}
+			case *ast.ValueSpec:
+				for i, n := range s.Names {
+					if i < len(s.Values) && w.isCaller(s.Values[i]) {
+						mark(w.callerVals, n)
+					}
+				}
+			}
+			return true
+		})
+	}
+}
+
+// isCaller: e is a caller value, or the .Address() / .PkgPath() of one.
+func (w *walker) isCaller(e ast.Expr) bool {
+	e = unparen(e)
+	switch x := e.(type) {
+	case *ast.Ident:
+		return w.callerVals[x.Name]
+	case *ast.CallExpr:
+		sel, ok := x.Fun.(*ast.SelectorExpr)
+		if !ok {
+			return false
+		}
+		if id, ok := sel.X.(*ast.Ident); ok && w.pkgs[id.Name] {
+			switch sel.Sel.Name {
+			case "OriginCaller", "PreviousRealm", "CallerAt":
+				return true
+			}
+		}
+		switch sel.Sel.Name {
+		case "Previous":
+			return w.isRealmVal(sel.X) || w.isCaller(sel.X)
+		case "Address", "PkgPath":
+			return w.isCaller(sel.X)
+		}
+	}
+	return false
+}
+
+func (w *walker) isRealmVal(e ast.Expr) bool {
+	id, ok := unparen(e).(*ast.Ident)
+	return ok && w.realmVars[id.Name]
+}
+
+func unparen(e ast.Expr) ast.Expr {
+	for {
+		p, ok := e.(*ast.ParenExpr)
+		if !ok {
+			return e
+		}
+		e = p.X
+	}
+}
+
+// mentionsCaller: e contains a caller value anywhere.
+func (w *walker) mentionsCaller(e ast.Expr) bool {
+	found := false
+	ast.Inspect(e, func(x ast.Node) bool {
+		if ex, ok := x.(ast.Expr); ok && (w.isCaller(ex) || w.isRealmVal(ex)) {
+			found = true
+		}
+		if id, ok := x.(*ast.Ident); ok && w.flags[id.Name] {
+			found = true
+		}
+		return !found
+	})
+	return found
+}
+
+var predicates = map[string]bool{"IsUser": true, "IsUserCall": true, "IsUserRun": true, "IsCode": true, "IsCurrent": true, "IsEphemeral": true}
+var membership = map[string]bool{"Has": true, "Contains": true, "IsMember": true, "Includes": true, "Exists": true}
+
+// leafKind classifies one boolean leaf of a condition.
+func (w *walker) leafKind(e ast.Expr) (string, string) {
+	e = unparen(e)
+	switch x := e.(type) {
+	case *ast.BinaryExpr:
+		switch x.Op {
+		case token.EQL, token.NEQ:
+			if w.isCaller(x.X) || w.isCaller(x.Y) {
+				return Identity, "caller compared"
+			}
+			if w.mentionsCaller(x.X) || w.mentionsCaller(x.Y) {
+				if isIndexByCaller(w, x.X) || isIndexByCaller(w, x.Y) {
+					return Precondition, "caller-keyed value compared"
+				}
+				return Unclassified, "caller used inside a comparison"
+			}
+			if w.isAddrParam(x.X) || w.isAddrParam(x.Y) {
+				return Unclassified, "address parameter compared (origin unknown)"
+			}
+			return Precondition, "non-caller comparison"
+		case token.LSS, token.GTR, token.LEQ, token.GEQ:
+			if w.mentionsCaller(x) {
+				return Precondition, "caller-keyed quantity"
+			}
+			return Precondition, "quantity check"
+		}
+	case *ast.CallExpr:
+		if sel, ok := x.Fun.(*ast.SelectorExpr); ok {
+			if predicates[sel.Sel.Name] && (w.isCaller(sel.X) || w.isRealmVal(sel.X)) {
+				return Identity, "caller predicate " + sel.Sel.Name + "()"
+			}
+			if membership[sel.Sel.Name] && len(x.Args) == 1 && w.isCaller(x.Args[0]) {
+				return Identity, "caller membership " + sel.Sel.Name + "()"
+			}
+		}
+		if w.mentionsCaller(x) {
+			return Unclassified, "call on a caller value"
+		}
+		return Precondition, "non-caller call"
+	case *ast.IndexExpr:
+		if w.isCaller(x.Index) {
+			return Identity, "caller-keyed allowlist"
+		}
+	case *ast.Ident:
+		if w.flags[x.Name] {
+			return Identity, "caller-keyed lookup"
+		}
+		if x.Name == "true" || x.Name == "false" {
+			return Precondition, "constant"
+		}
+	}
+	if w.mentionsCaller(e) {
+		return Unclassified, "caller used another way"
+	}
+	return Precondition, "non-caller check"
+}
+
+func isIndexByCaller(w *walker, e ast.Expr) bool {
+	ix, ok := unparen(e).(*ast.IndexExpr)
+	return ok && w.isCaller(ix.Index)
+}
+
+func (w *walker) isAddrParam(e ast.Expr) bool {
+	id, ok := unparen(e).(*ast.Ident)
+	return ok && w.addrParams[id.Name]
+}
+
+func leaves(e ast.Expr) []ast.Expr {
+	e = unparen(e)
+	switch x := e.(type) {
+	case *ast.BinaryExpr:
+		if x.Op == token.LAND || x.Op == token.LOR {
+			return append(leaves(x.X), leaves(x.Y)...)
+		}
+	case *ast.UnaryExpr:
+		if x.Op == token.NOT {
+			return leaves(x.X)
+		}
+	}
+	return []ast.Expr{e}
+}
+
+// condKind: identity only if every leaf is identity; precondition only if
+// no leaf is identity or unclassified; else unclassified.
+func (w *walker) condKind(conds []ast.Expr) (string, string) {
+	var why []string
+	n, id, un := 0, 0, 0
+	for _, c := range conds {
+		for _, l := range leaves(c) {
+			k, r := w.leafKind(l)
+			n++
+			why = append(why, r)
+			switch k {
+			case Identity:
+				id++
+			case Unclassified:
+				un++
+			}
+		}
+	}
+	switch {
+	case n > 0 && id == n:
+		return Identity, strings.Join(why, "; ")
+	case id == 0 && un == 0:
+		return Precondition, strings.Join(why, "; ")
+	}
+	return Unclassified, strings.Join(why, "; ")
+}
+
+// walk descends statements, carrying the innermost deciding condition(s).
+func (w *walker) walk(n ast.Node, cond []ast.Expr) {
+	ast.Inspect(n, func(x ast.Node) bool {
+		switch s := x.(type) {
+		case *ast.IfStmt:
+			if s.Init != nil {
+				w.walk(s.Init, cond)
+			}
+			w.walk(s.Body, []ast.Expr{s.Cond})
+			if s.Else != nil {
+				w.walk(s.Else, []ast.Expr{s.Cond})
+			}
+			return false
+		case *ast.SwitchStmt:
+			for _, c := range s.Body.List {
+				cc := c.(*ast.CaseClause)
+				var cs []ast.Expr
+				if s.Tag == nil {
+					cs = cc.List
+				} else {
+					for _, v := range cc.List {
+						cs = append(cs, &ast.BinaryExpr{X: s.Tag, Op: token.EQL, Y: v})
+					}
+				}
+				if len(cs) == 0 { // default clause: decided by the negation of the others
+					for _, o := range s.Body.List {
+						if oc := o.(*ast.CaseClause); oc != cc {
+							for _, v := range oc.List {
+								if s.Tag == nil {
+									cs = append(cs, v)
+								} else {
+									cs = append(cs, &ast.BinaryExpr{X: s.Tag, Op: token.EQL, Y: v})
+								}
+							}
+						}
+					}
+				}
+				for _, st := range cc.Body {
+					w.walk(st, cs)
+				}
+			}
+			return false
+		case *ast.CallExpr:
+			if id, ok := s.Fun.(*ast.Ident); ok && id.Name == "panic" && len(s.Args) == 1 {
+				site := Site{Func: w.fn.Name.Name, File: w.file, Line: w.fset.Position(s.Pos()).Line}
+				site.Message, site.Prefix = w.message(s.Args[0])
+				if len(cond) == 0 {
+					site.Kind, site.Why = Unclassified, "unconditional panic"
+				} else {
+					site.Kind, site.Why = w.condKind(cond)
+				}
+				w.sites = append(w.sites, site)
+			}
+		}
+		return true
+	})
+}
+
+// message returns the panic's constant text, or its constant prefix.
+func (w *walker) message(e ast.Expr) (string, bool) {
+	e = unparen(e)
+	switch x := e.(type) {
+	case *ast.BasicLit:
+		if x.Kind == token.STRING {
+			s, _ := strconv.Unquote(x.Value)
+			return s, false
+		}
+	case *ast.Ident:
+		if s, ok := w.consts[x.Name]; ok {
+			return s, false
+		}
+	case *ast.BinaryExpr:
+		if x.Op == token.ADD {
+			l, lp := w.message(x.X)
+			if lp || l == "" {
+				return l, l != ""
+			}
+			r, rp := w.message(x.Y)
+			if r == "" {
+				return l, true
+			}
+			return l + r, rp
+		}
+	case *ast.CallExpr:
+		if sel, ok := x.Fun.(*ast.SelectorExpr); ok && len(x.Args) > 0 {
+			switch sel.Sel.Name {
+			case "Sprintf", "Errorf":
+				f, _ := w.message(x.Args[0])
+				if i := strings.IndexByte(f, '%'); i >= 0 {
+					return f[:i], true
+				}
+				return f, false
+			case "New":
+				return w.message(x.Args[0])
+			}
+		}
+	}
+	return "", false
+}

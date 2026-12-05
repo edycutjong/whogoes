@@ -1,0 +1,104 @@
+package analyze
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/edycutjong/whogoes/internal/fetch"
+)
+
+func names(fs []Func) string {
+	var s []string
+	for _, f := range fs {
+		n := f.Name
+		if len(f.External) > 0 {
+			n += "!"
+		}
+		s = append(s, n)
+	}
+	return strings.Join(s, ",")
+}
+
+func TestSamples(t *testing.T) {
+	cases := map[string]struct{ rows, getters, other string }{
+		"tabtoken":     {"SetAdmin,Mint,Transfer", "Admin,BalanceOf,TotalSupply", ""},
+		"strongbox":    {"SetKeeper,Withdraw,SetMotto", "Keeper", ""},
+		"noticeboard":  {"Post", "", "SetNotice"},
+		"taproom":      {"SetBarkeep,SetPrice", "", ""},
+		"ledgerbridge": {"Settle!,SetFee", "", ""},
+	}
+	for name, c := range cases {
+		files, err := fetch.ReadDir("../../samples/" + name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		r, err := Analyze(files)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := names(r.Rows); got != c.rows {
+			t.Errorf("%s rows: %s want %s", name, got, c.rows)
+		}
+		if got := names(r.Getters); got != c.getters {
+			t.Errorf("%s getters: %s want %s", name, got, c.getters)
+		}
+		if got := names(r.OtherExport); got != c.other {
+			t.Errorf("%s other: %s want %s", name, got, c.other)
+		}
+		if !r.HasRender || len(r.RenderExt) > 0 || len(r.InitExt) > 0 {
+			t.Errorf("%s: render=%v renderExt=%v initExt=%v", name, r.HasRender, r.RenderExt, r.InitExt)
+		}
+	}
+}
+
+func TestTransitiveExternal(t *testing.T) {
+	src := `package x
+
+import "gno.land/r/other/realm"
+
+var v = realm.Thing()
+
+func init() { helper() }
+func helper() { _ = realm.X }
+func Indirect(cur realm) { helper() }
+func Clean(cur realm) { _ = 1 }
+func Render(p string) string { return "" }
+`
+	r, err := Analyze(map[string]string{"x.gno": src})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if names(r.Rows) != "Indirect!,Clean" {
+		t.Error(names(r.Rows))
+	}
+	if len(r.InitExt) != 1 || r.InitExt[0] != "gno.land/r/other/realm" {
+		t.Errorf("init ext %v", r.InitExt)
+	}
+}
+
+// architecture.md [verify P1a]: go/parser parses every gno fixture in this
+// repo (the P0a precheck realms, the guard package and its filetests, the
+// samples, the guard test realms).
+func TestParsesRepoGno(t *testing.T) {
+	n := 0
+	for _, root := range []string{"../../evidence/precheck/realms", "../../gno", "../../samples"} {
+		filepath.WalkDir(root, func(p string, d os.DirEntry, err error) error {
+			if err != nil || d.IsDir() || !strings.HasSuffix(p, ".gno") {
+				return err
+			}
+			b, _ := os.ReadFile(p)
+			name := "x.gno" // parse test files too
+			if _, _, err := Parse(map[string]string{name: string(b)}); err != nil {
+				t.Errorf("%s: %v", p, err)
+			}
+			n++
+			return nil
+		})
+	}
+	if n < 30 {
+		t.Errorf("only %d files parsed", n)
+	}
+	t.Logf("parsed %d .gno files", n)
+}

@@ -1,0 +1,283 @@
+// Package analyze reads a gno package's source with go/parser (gno is Go
+// syntax: cross(cur) and realm parse as ordinary identifiers) and finds what
+// the probe needs: rows (exported crossing functions), getters (exported
+// non-crossing functions with zero arguments or one address), and which of
+// them reach an imported r/ realm through the package's static call graph.
+// A row that reaches another realm is never probed: its cells are grey
+// external-realm and no transaction is sent for it.
+package analyze
+
+import (
+	"bytes"
+	"fmt"
+	"go/ast"
+	"go/parser"
+	"go/printer"
+	"go/token"
+	"sort"
+	"strconv"
+	"strings"
+)
+
+type Param struct {
+	Name string `json:"name"`
+	Type string `json:"type"`
+}
+
+type Func struct {
+	Name     string   `json:"name"`
+	Params   []Param  `json:"params"`
+	Results  []string `json:"results,omitempty"`
+	External []string `json:"external_realms,omitempty"` // imported r/ paths reachable from here
+	Line     int      `json:"line"`
+	File     string   `json:"file"`
+}
+
+type Import struct {
+	Path  string `json:"path"`
+	Name  string `json:"name"`
+	Realm bool   `json:"realm"`
+}
+
+type Report struct {
+	Package     string   `json:"package"`
+	Imports     []Import `json:"imports"`
+	Rows        []Func   `json:"rows"`         // exported crossing functions, source order
+	Getters     []Func   `json:"getters"`      // exported non-crossing, 0 args or 1 address
+	OtherExport []Func   `json:"other_export"` // exported non-crossing with other params (not rows)
+	HasRender   bool     `json:"has_render"`
+	RenderExt   []string `json:"render_external,omitempty"`
+	InitExt     []string `json:"init_external,omitempty"`
+}
+
+// Parse parses every .gno file (tests excluded) into one file set.
+func Parse(files map[string]string) (*token.FileSet, map[string]*ast.File, error) {
+	fset := token.NewFileSet()
+	out := map[string]*ast.File{}
+	names := make([]string, 0, len(files))
+	for n := range files {
+		names = append(names, n)
+	}
+	sort.Strings(names)
+	for _, n := range names {
+		if !strings.HasSuffix(n, ".gno") || strings.HasSuffix(n, "_test.gno") || strings.HasSuffix(n, "_filetest.gno") {
+			continue
+		}
+		f, err := parser.ParseFile(fset, n, files[n], parser.ParseComments|parser.SkipObjectResolution)
+		if err != nil {
+			return nil, nil, fmt.Errorf("parse %s: %w", n, err)
+		}
+		out[n] = f
+	}
+	if len(out) == 0 {
+		return nil, nil, fmt.Errorf("no .gno files")
+	}
+	return fset, out, nil
+}
+
+func typeString(fset *token.FileSet, e ast.Expr) string {
+	var b bytes.Buffer
+	printer.Fprint(&b, fset, e)
+	return b.String()
+}
+
+// IsRealmParam: the first parameter's type is the bare identifier realm.
+func IsRealmType(e ast.Expr) bool {
+	id, ok := e.(*ast.Ident)
+	return ok && id.Name == "realm"
+}
+
+func params(fset *token.FileSet, fl *ast.FieldList) []Param {
+	var out []Param
+	if fl == nil {
+		return out
+	}
+	for _, f := range fl.List {
+		t := typeString(fset, f.Type)
+		if len(f.Names) == 0 {
+			out = append(out, Param{Name: "_", Type: t})
+		}
+		for _, n := range f.Names {
+			out = append(out, Param{Name: n.Name, Type: t})
+		}
+	}
+	return out
+}
+
+// Analyze builds the report.
+func Analyze(files map[string]string) (*Report, error) {
+	fset, parsed, err := Parse(files)
+	if err != nil {
+		return nil, err
+	}
+	r := &Report{}
+	realmAlias := map[string]string{} // local import name -> r/ path
+	type node struct {
+		decl *ast.FuncDecl
+		file string
+	}
+	funcs := map[string]node{} // top-level funcs and methods ("T.M")
+	methodNames := map[string][]string{}
+	var order []string
+	var pkgInits []ast.Node
+	for _, fn := range sortedKeys(parsed) {
+		f := parsed[fn]
+		if r.Package == "" {
+			r.Package = f.Name.Name
+		}
+		for _, im := range f.Imports {
+			p, _ := strconv.Unquote(im.Path.Value)
+			name := p[strings.LastIndex(p, "/")+1:]
+			if im.Name != nil {
+				name = im.Name.Name
+			}
+			isRealm := strings.HasPrefix(p, "gno.land/r/")
+			r.Imports = append(r.Imports, Import{Path: p, Name: name, Realm: isRealm})
+			if isRealm {
+				realmAlias[name] = p
+			}
+		}
+		for _, d := range f.Decls {
+			switch d := d.(type) {
+			case *ast.FuncDecl:
+				key := d.Name.Name
+				if d.Recv != nil && len(d.Recv.List) > 0 {
+					key = recvName(d.Recv.List[0].Type) + "." + d.Name.Name
+					methodNames[d.Name.Name] = append(methodNames[d.Name.Name], key)
+				}
+				if key == "init" {
+					key = fmt.Sprintf("init#%d", len(pkgInits))
+					pkgInits = append(pkgInits, d)
+				}
+				funcs[key] = node{d, fn}
+				order = append(order, key)
+			case *ast.GenDecl:
+				if d.Tok == token.VAR {
+					pkgInits = append(pkgInits, d) // package-level initialisers run at deploy time
+				}
+			}
+		}
+	}
+	// direct external refs and local edges per function
+	direct := map[string]map[string]bool{}
+	edges := map[string]map[string]bool{}
+	scan := func(key string, n ast.Node) {
+		direct[key], edges[key] = map[string]bool{}, map[string]bool{}
+		ast.Inspect(n, func(x ast.Node) bool {
+			switch x := x.(type) {
+			case *ast.SelectorExpr:
+				if id, ok := x.X.(*ast.Ident); ok {
+					if p, ok := realmAlias[id.Name]; ok {
+						direct[key][p] = true
+					}
+				}
+				for _, m := range methodNames[x.Sel.Name] { // over-approximate: any same-named method
+					edges[key][m] = true
+				}
+			case *ast.CallExpr:
+				if id, ok := x.Fun.(*ast.Ident); ok {
+					if _, ok := funcs[id.Name]; ok {
+						edges[key][id.Name] = true
+					}
+				}
+			case *ast.Ident: // function values passed around
+				if _, ok := funcs[x.Name]; ok && x.Name != key {
+					edges[key][x.Name] = true
+				}
+			}
+			return true
+		})
+	}
+	for k, n := range funcs {
+		scan(k, n.decl)
+	}
+	for i, n := range pkgInits {
+		if _, ok := n.(*ast.GenDecl); ok {
+			scan(fmt.Sprintf("<vars#%d>", i), n)
+		}
+	}
+	reach := func(start string) []string {
+		seen := map[string]bool{}
+		ext := map[string]bool{}
+		var walk func(string)
+		walk = func(k string) {
+			if seen[k] {
+				return
+			}
+			seen[k] = true
+			for p := range direct[k] {
+				ext[p] = true
+			}
+			for e := range edges[k] {
+				walk(e)
+			}
+		}
+		walk(start)
+		return sortedKeys(ext)
+	}
+	for _, k := range order {
+		n := funcs[k]
+		d := n.decl
+		if strings.HasPrefix(k, "init#") {
+			r.InitExt = merge(r.InitExt, reach(k))
+			continue
+		}
+		if d.Recv != nil || !d.Name.IsExported() {
+			continue
+		}
+		f := Func{Name: d.Name.Name, Params: params(fset, d.Type.Params), External: reach(k),
+			Line: fset.Position(d.Pos()).Line, File: n.file}
+		for _, p := range params(fset, d.Type.Results) {
+			f.Results = append(f.Results, p.Type)
+		}
+		ps := d.Type.Params.List
+		crossing := len(ps) > 0 && IsRealmType(ps[0].Type)
+		switch {
+		case d.Name.Name == "Render":
+			r.HasRender = true
+			r.RenderExt = f.External
+		case crossing:
+			r.Rows = append(r.Rows, f)
+		case len(f.Results) > 0 && (len(f.Params) == 0 || (len(f.Params) == 1 && f.Params[0].Type == "address")):
+			r.Getters = append(r.Getters, f)
+		default:
+			r.OtherExport = append(r.OtherExport, f)
+		}
+	}
+	for k := range direct {
+		if strings.HasPrefix(k, "<vars#") {
+			r.InitExt = merge(r.InitExt, reach(k))
+		}
+	}
+	sort.Slice(r.Getters, func(i, j int) bool { return r.Getters[i].Name < r.Getters[j].Name })
+	return r, nil
+}
+
+func recvName(e ast.Expr) string {
+	switch t := e.(type) {
+	case *ast.StarExpr:
+		return recvName(t.X)
+	case *ast.Ident:
+		return t.Name
+	case *ast.IndexExpr:
+		return recvName(t.X)
+	}
+	return "?"
+}
+
+func merge(a, b []string) []string {
+	m := map[string]bool{}
+	for _, x := range append(a, b...) {
+		m[x] = true
+	}
+	return sortedKeys(m)
+}
+
+func sortedKeys[V any](m map[string]V) []string {
+	out := make([]string, 0, len(m))
+	for k := range m {
+		out = append(out, k)
+	}
+	sort.Strings(out)
+	return out
+}
