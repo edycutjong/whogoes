@@ -99,6 +99,9 @@ func parseP(payload string, chainID string, check bool) *Audit {
 			if check && !isRealmPath(f[1]) {
 				fail(n, "clone must be a gno.land/r/ path")
 			}
+			if f[1] == a.Target {
+				fail(n, "a clone path cannot be the original realm")
+			}
 			if len(a.Clones) >= maxClones {
 				fail(n, "too many clones")
 			}
@@ -128,7 +131,7 @@ func parseP(payload string, chainID string, check bool) *Audit {
 			if row == nil {
 				fail(n, "X before R")
 			}
-			cell(n, f, row, a.Lane, check)
+			cell(n, f, row, a.Lane, a.Target, check)
 		case "E":
 			want(n, f, 2)
 			if row == nil || len(row.Effect) >= maxEffect {
@@ -177,7 +180,7 @@ func want(n int, f []string, k int) {
 	}
 }
 
-func cell(n int, f []string, row *Row, lane string, check bool) {
+func cell(n int, f []string, row *Row, lane, target string, check bool) {
 	idx := -1
 	for i, p := range personas {
 		if p == f[1] {
@@ -212,6 +215,9 @@ func cell(n int, f []string, row *Row, lane string, check bool) {
 	for _, p := range c.Paths {
 		if !isRealmPath(p) {
 			fail(n, "path must be a gno.land/r/ path")
+		}
+		if p == target {
+			fail(n, "an entry on the original realm: only sandbox clones are attacked")
 		}
 	}
 	if len(c.Hashes) > 0 && c.Lane != lane {

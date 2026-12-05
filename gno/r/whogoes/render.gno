@@ -338,7 +338,11 @@ func auditPage(ids string) string {
 	}
 	fixSection(&b, a, ids)
 	b.WriteString("## Clone fidelity\n\n")
-	b.WriteString("- source sha256 `" + a.SourceHash[:16] + "…` · " + strconv.Itoa(len(a.Clones)) + " sandbox clones under our own namespace — no tx was sent to the original\n")
+	if a.Curated {
+		b.WriteString("- source sha256 `" + a.SourceHash[:16] + "…` · " + strconv.Itoa(len(a.Clones)) + " sandbox clones under our own namespace — no tx was sent to the original\n")
+	} else {
+		b.WriteString("- source sha256 `" + a.SourceHash[:16] + "…` · " + strconv.Itoa(len(a.Clones)) + " clone paths declared by the filer — none is the original's path (the registry checks paths, not hashes)\n")
+	}
 	for _, w := range a.Rewrites {
 		b.WriteString("- rewrote: `" + w + "`\n")
 	}

@@ -147,6 +147,8 @@ func TestParseRejects(t *testing.T) {
 		{"grey unknown reason", replaceLine(tt, "X|P1|green", "X|P1|grey|"+b64("because")+"||||||"), "dev", "grey needs a known reason"},
 		{"unknown record", tt + "Z|1\n", "dev", "unknown record Z"},
 		{"note on a closed row", tt + "N|SetAdmin|" + b64("by design") + "\n", "dev", "notes attach to open rows only"},
+		{"entry on the original", replaceLine(tt, "X|P1|green", setField(green, 7, strings.Split(lineOf(tt, "wgt1|"), "|")[1])), "dev", "an entry on the original realm"},
+		{"clone path is the original", strings.Replace(tt, "\nC|", "\nC|"+strings.Split(lineOf(tt, "wgt1|"), "|")[1]+"\nC|", 1), "dev", "a clone path cannot be the original realm"},
 		{"open row with a red cell", replaceLine(tt, "X|P1|green", "X|P1|open|||dev|"+strings.Split(green, "|")[6]+"|"+strings.Split(green, "|")[7]+"||"), "dev", "an open row carries no red, green, blocked or latent cell"},
 	}
 	for _, tc := range cases {
