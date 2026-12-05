@@ -137,6 +137,8 @@ type auditor struct {
 	shared      *box
 	sharedExtra int
 	failStreak  int
+	infraRows   int
+	sharedFails int
 	// override rewrites a fresh clone's files before deploy (A10 fix check).
 	override func(map[string]string) (map[string]string, error)
 }
@@ -429,6 +431,11 @@ func (a *auditor) audit(fix bool) error {
 		case classify.KindCrossing:
 			b := cell(classify.P5, 1)
 			if strings.HasPrefix(b.Infra, "clone-failed") && len(rec.Txs) == 0 {
+				if a.l.Name != "local" && a.plan != nil { // the plan typechecked it: this is the lane, not the target
+					rec.Status, rec.Reason = "aborted", b.Infra
+					rec.Verdict = "ABORTED before any tx: " + b.Infra
+					return fmt.Errorf("%s: aborted: %s (re-run with --resume)", a.target, b.Infra)
+				}
 				return a.greyAudit("clone-failed", b.Infra) // the clone itself never typechecked or went live
 			}
 			if b.OK && b.Changed && !b.Unstable && !b.Partial && b.Infra == "" {
@@ -457,8 +464,20 @@ func (a *auditor) audit(fix bool) error {
 				cell(classify.P2, 1) // evidence only (the cell is skip)
 			}
 		}
-		if a.l.Name != "local" && a.failStreak >= 3 {
-			rec.Status, rec.Reason = "aborted", fmt.Sprintf("%d consecutive deploy failures during %s", a.failStreak, p.f.Name)
+		allInfra, any := true, false
+		for _, obs := range row.Obs {
+			for _, o := range obs {
+				any = true
+				allInfra = allInfra && o.Infra != ""
+			}
+		}
+		if any && allInfra {
+			a.infraRows++
+		} else if any {
+			a.infraRows = 0
+		}
+		if a.l.Name != "local" && (a.failStreak >= 3 || a.infraRows >= 3) {
+			rec.Status, rec.Reason = "aborted", fmt.Sprintf("%d consecutive deploy failures / %d unjudged rows at %s", a.failStreak, a.infraRows, p.f.Name)
 			rec.Verdict = fmt.Sprintf("ABORTED after %d/%d rows: ", len(rec.Rows), len(plan)) + verdict(rec.Rows)
 			return fmt.Errorf("%s: aborted during %s: %s (fix the lane, then re-run with --resume)", a.target, p.f.Name, rec.Reason)
 		}
@@ -1023,6 +1042,9 @@ func (a *auditor) sharedOK(fn, persona string) bool {
 func (a *auditor) sharedProbe(f analyze.Func, call probe.Call, persona string, attempt int, dOwner []string, calls []probe.Call) *classify.Obs {
 	for {
 		if a.shared == nil {
+			if a.sharedFails > maxSharedExtra {
+				return &classify.Obs{Infra: fmt.Sprintf("clone-failed: the shared clone failed to deploy %d times", a.sharedFails)}
+			}
 			if a.sharedExtra > maxSharedExtra {
 				return &classify.Obs{Infra: "repro-mismatch: shared clones diverged more than twice"}
 			}
@@ -1031,7 +1053,7 @@ func (a *auditor) sharedProbe(f analyze.Func, call probe.Call, persona string, a
 		}
 		if a.shared.infra != "" {
 			o := &classify.Obs{Clone: a.shared.clone, Infra: a.shared.infra}
-			a.shared, a.sharedExtra = nil, a.sharedExtra+1
+			a.shared, a.sharedFails = nil, a.sharedFails+1
 			return o
 		}
 		now, err := fingerprint.Read(a.c, a.shared.spec)
@@ -1065,6 +1087,9 @@ func (a *auditor) laneCheck(res *classify.Result) {
 			continue // expected: MsgRun is closed here, the local lane ran it
 		}
 		lc, ok := a.localCell(res.Func, p)
+		if unjudged(got) || ok && unjudged(lc) {
+			continue // a cell that could not be judged on one lane is grey for its own reason, not a disagreement
+		}
 		same := ok && lc.Token() == got.Token()
 		switch {
 		case !same:
@@ -1085,6 +1110,9 @@ func (a *auditor) laneCheck(res *classify.Result) {
 	}
 	// the row's premise (owner baseline, stranger refused) disagreed across
 	// lanes: no attack cell on it may stand
+	if c := res.Cells[classify.P3]; res.Kind == classify.KindBorrow && c.State != classify.OpenRealm {
+		res.Fix = "" // the borrow row's fix line belongs to an open-realm cell only
+	}
 	if res.Cells[classify.P5].Reason == "repro-mismatch" || res.Cells[classify.P1].Reason == "repro-mismatch" {
 		for _, p := range []string{classify.P3, classify.P4, classify.P2} {
 			c := res.Cells[p]
@@ -1208,6 +1236,9 @@ func (a *auditor) preflightRow() string {
 	if a.failStreak >= 3 {
 		return fmt.Sprintf("%d consecutive clone/helper deploy failures", a.failStreak)
 	}
+	if a.infraRows >= 3 {
+		return fmt.Sprintf("%d consecutive rows where no tx could be judged", a.infraRows)
+	}
 	if a.plan == nil {
 		return ""
 	}
@@ -1276,6 +1307,26 @@ func (a *auditor) resume() error {
 		}
 	}
 	r.Repro, r.Fix = repro, fix
+	mentionsDropped := func(line string) bool {
+		for _, row := range prev.Rows {
+			if !keep[row.Result.Func] && (strings.HasPrefix(line, row.Result.Func+" ") || strings.Contains(line, " "+row.Result.Func+" ")) {
+				return true
+			}
+		}
+		return false
+	}
+	var dis, div []string
+	for _, x := range r.LaneDisagreements {
+		if !mentionsDropped(x) {
+			dis = append(dis, x)
+		}
+	}
+	for _, x := range r.Divergences {
+		if !mentionsDropped(x) {
+			div = append(div, x)
+		}
+	}
+	r.LaneDisagreements, r.Divergences = dis, div
 	for _, inv := range r.Inventory {
 		a.n = max(a.n, inv.N)
 	}
@@ -1284,4 +1335,8 @@ func (a *auditor) resume() error {
 	gens, _ := os.ReadDir(filepath.Join(a.dir, "gen"))
 	a.seq, a.genSeq = len(raws), len(gens)
 	return nil
+}
+
+func unjudged(c classify.Cell) bool {
+	return c.State == classify.Grey && (c.Reason == "infra-failure" || c.Reason == "clone-failed")
 }

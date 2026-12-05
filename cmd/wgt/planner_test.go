@@ -73,6 +73,9 @@ func TestLaneCheck(t *testing.T) {
 		{"one red's effect differs: only that red falls, class follows", []classify.Result{localRow()},
 			func(r *classify.Result) { r.Cells["P4"] = cellOf("red", "", "", []string{"~ other"}) },
 			"ok green red grey:repro-mismatch grey:msgrun-closed", "realm-trust (stranger path)", 1},
+		{"a remote cell that could not be judged is not a lane disagreement", []classify.Result{localRow()},
+			func(r *classify.Result) { r.Cells["P1"] = cellOf("grey", "infra-failure", "", nil) },
+			"ok grey:infra-failure red red grey:msgrun-closed", "realm-trust", 0},
 		{"no local row: everything disagrees", nil, nil,
 			"grey:repro-mismatch grey:repro-mismatch grey:repro-mismatch grey:repro-mismatch grey:msgrun-closed", "", 4},
 	}

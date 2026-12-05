@@ -181,3 +181,11 @@ func TestRound2Reasons(t *testing.T) {
 		t.Errorf("baseline runtime error: %s", r.Cells[P5].Token())
 	}
 }
+
+// QA r3: the owner's second baseline failing to deploy is infra, not a disagreement.
+func TestBaselineReproInfra(t *testing.T) {
+	r := Classify(crossing([]*Obs{ok(), {Infra: "clone-failed: not live"}}, nil, nil, nil, nil, true))
+	if got := r.Cells[P5].Token(); got != "grey:clone-failed" { // the specific spec reason, never repro-mismatch
+		t.Fatalf("P5 = %s", got)
+	}
+}

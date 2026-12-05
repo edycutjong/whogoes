@@ -309,6 +309,9 @@ func classify(r Row) Result {
 	case !b0.Changed:
 		c := grey("no-visible-effect", b0)
 		rowGrey = &c
+	case b1 != nil && b1.Infra != "": // the second baseline could not be judged: not a disagreement
+		c := grey("infra-failure", b0, b1)
+		rowGrey = &c
 	case b1 == nil || !b1.OK || !b1.EqOwner || b1.Unstable || b1.Partial:
 		c := grey("repro-mismatch", b0, b1)
 		rowGrey = &c

@@ -1,34 +1,85 @@
-?   	github.com/edycutjong/whogoes/cmd/wgt	[no test files]
+=== RUN   TestAttributeFrameInGuardPackage
+--- PASS: TestAttributeFrameInGuardPackage (0.00s)
+=== RUN   TestAttributeFrameInClone
+--- PASS: TestAttributeFrameInClone (0.00s)
+=== RUN   TestAttributeHelperPanic
+--- PASS: TestAttributeHelperPanic (0.00s)
+=== RUN   TestAttributeText
+--- PASS: TestAttributeText (0.00s)
+=== RUN   TestAttributeRuntimeErrorIsInfra
+--- PASS: TestAttributeRuntimeErrorIsInfra (0.00s)
+=== RUN   TestLaneCheck
+--- PASS: TestLaneCheck (0.00s)
+=== RUN   TestPreflightRow
+--- PASS: TestPreflightRow (0.00s)
+=== RUN   TestResumeRerunsUnjudgedRows
+--- PASS: TestResumeRerunsUnjudgedRows (0.00s)
+PASS
+ok  	github.com/edycutjong/whogoes/cmd/wgt	0.033s
 === RUN   TestSamples
 --- PASS: TestSamples (0.00s)
 === RUN   TestTransitiveExternal
 --- PASS: TestTransitiveExternal (0.00s)
 === RUN   TestParsesRepoGno
     analyze_test.go:103: parsed 32 .gno files
---- PASS: TestParsesRepoGno (0.00s)
+--- PASS: TestParsesRepoGno (0.01s)
 === RUN   TestMutatingGettersAreBorrowCandidates
 --- PASS: TestMutatingGettersAreBorrowCandidates (0.00s)
 === RUN   TestIndirectWrites
 --- PASS: TestIndirectWrites (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/analyze	0.010s
+ok  	github.com/edycutjong/whogoes/internal/analyze	0.035s
 === RUN   TestKnownAddresses
 --- PASS: TestKnownAddresses (0.00s)
 === RUN   TestRejects
 --- PASS: TestRejects (0.00s)
+=== RUN   TestRealmAddress
+--- PASS: TestRealmAddress (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/bech32	0.008s
+ok  	github.com/edycutjong/whogoes/internal/bech32	0.018s
+=== RUN   TestClassifyTable
+--- PASS: TestClassifyTable (0.00s)
+=== RUN   TestRedNeedsTwoCandidates
+--- PASS: TestRedNeedsTwoCandidates (0.00s)
+=== RUN   TestRound2Reasons
+--- PASS: TestRound2Reasons (0.00s)
+=== RUN   TestBaselineReproInfra
+--- PASS: TestBaselineReproInfra (0.00s)
+PASS
+ok  	github.com/edycutjong/whogoes/internal/classify	0.024s
 ?   	github.com/edycutjong/whogoes/internal/fetch	[no test files]
+=== RUN   TestReadNormalizeDiff
+--- PASS: TestReadNormalizeDiff (0.00s)
+=== RUN   TestVolatile
+--- PASS: TestVolatile (0.00s)
+PASS
+ok  	github.com/edycutjong/whogoes/internal/fingerprint	0.023s
 === RUN   TestParseReceipts
 --- PASS: TestParseReceipts (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/gnokey	0.008s
+ok  	github.com/edycutjong/whogoes/internal/gnokey	0.025s
 === RUN   TestOwned
 --- PASS: TestOwned (0.00s)
 === RUN   TestFee
 --- PASS: TestFee (0.00s)
+=== RUN   TestFeeRoundsUp
+--- PASS: TestFeeRoundsUp (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/lane	0.007s
+ok  	github.com/edycutjong/whogoes/internal/lane	0.024s
+=== RUN   TestArgPolicy
+--- PASS: TestArgPolicy (0.00s)
+=== RUN   TestHelperAndRunScript
+--- PASS: TestHelperAndRunScript (0.00s)
+=== RUN   TestFixOriginTrust
+--- PASS: TestFixOriginTrust (0.00s)
+=== RUN   TestFixRealmTrust
+--- PASS: TestFixRealmTrust (0.00s)
+=== RUN   TestFixOriginTrustAliased
+--- PASS: TestFixOriginTrustAliased (0.00s)
+=== RUN   TestFixAliasNotFooledBySubstring
+--- PASS: TestFixAliasNotFooledBySubstring (0.00s)
+PASS
+ok  	github.com/edycutjong/whogoes/internal/probe	0.015s
 === RUN   TestA5Locked
 --- PASS: TestA5Locked (0.00s)
 === RUN   TestMoreShapes
@@ -40,7 +91,7 @@ ok  	github.com/edycutjong/whogoes/internal/lane	0.007s
 === RUN   TestPackageVarNotTainted
 --- PASS: TestPackageVarNotTainted (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/refusal	0.008s
+ok  	github.com/edycutjong/whogoes/internal/refusal	0.009s
 === RUN   TestSingleLiteral
 --- PASS: TestSingleLiteral (0.00s)
 === RUN   TestTwoLiteralsAdminVar
@@ -52,4 +103,4 @@ ok  	github.com/edycutjong/whogoes/internal/refusal	0.008s
 === RUN   TestStripsChainAddpkgTable
 --- PASS: TestStripsChainAddpkgTable (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/rewrite	0.008s
+ok  	github.com/edycutjong/whogoes/internal/rewrite	0.010s

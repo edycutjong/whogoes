@@ -22,6 +22,18 @@ esac
 GNOHOME=${GNOHOME:-$HOME/.config/gno/trespass}
 export PATH=$HOME/go/bin:$PATH
 bal() { gnokey query "bank/balances/$1" -remote "$RPC" 2>&1 | sed -n 's/^data: "\([0-9]*\)ugnot"$/\1/p'; }
+# the plan must be complete local runs of every sample before any GNOT moves
+python3 - "$PLAN" <<'PY' || exit 2
+import json, os, sys
+bad = []
+for s in ("tabtoken", "strongbox", "noticeboard", "taproom", "ledgerbridge"):
+    f = os.path.join(sys.argv[1], s, "run.json")
+    r = json.load(open(f)) if os.path.isfile(f) else {}
+    if r.get("lane") != "local" or r.get("status") != "complete" or not r.get("target_gno_sha256"):
+        bad.append(s)
+if bad:
+    sys.exit("--plan is not a complete local run for: " + ", ".join(bad))
+PY
 closed=1
 gnokey query params/vm:p:run_submitters -remote "$RPC" 2>&1 | grep -q '^data: null' && closed=0
 # per-key need in ugnot, measured from the plan run
@@ -72,6 +84,7 @@ while read -r key need; do
   [ $top -gt 0 ] && { plan_sends+=("$key:$top"); total=$(( total + top )); }
 done <<< "$NEED"
 dep=$(bal $DEP); dep=${dep:-0}
+echo "total need $(echo "$NEED" | awk '$1 ~ /^wgt-(owner|stranger|runner|hopper|attacker)$/ {t+=$2} END {print t+0}') ugnot (before the 1.5x margin)"
 echo "wgt-deployer has $dep ugnot; top-ups $total + reserve $RESERVE"
 [ $(( total + RESERVE )) -le "$dep" ] || { echo "not enough on wgt-deployer: HUMAN-TODO — another faucet drip to $DEP" >&2; exit 3; }
 [ $DRY -eq 1 ] && { echo "dry run: nothing sent"; exit 0; }
