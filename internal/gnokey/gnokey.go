@@ -46,11 +46,11 @@ func New(l lane.Lane) *Client {
 }
 
 // Query runs `gnokey query <path> -data <data>` and returns the data payload.
-// RPC errors are retried with backoff (3 tries).
+// RPC transport errors are retried with backoff (QueryTries tries).
 func (c *Client) Query(path, data string) (string, error) {
 	var out []byte
 	var err error
-	for try := 0; try < 3; try++ {
+	for try := 0; try < QueryTries; try++ {
 		cmd := exec.Command(c.Bin, "query", path, "-data", data, "-remote", c.Lane.Remote)
 		out, err = cmd.CombinedOutput()
 		if err == nil {
@@ -59,7 +59,7 @@ func (c *Client) Query(path, data string) (string, error) {
 		if !retryable(string(out)) {
 			break
 		}
-		time.Sleep(time.Duration(1<<try) * time.Second)
+		time.Sleep(backoff(try))
 	}
 	s := string(out)
 	if err != nil {
@@ -81,8 +81,21 @@ func SequenceRace(out string) bool {
 	return strings.Contains(out, "signature verification failed") && !strings.Contains(out, "TX HASH:")
 }
 
+// QueryTries bounds read retries. Public testnet RPCs drop out for minutes at a
+// time (onyx-1, 2026-12-11: deadline-exceeded bursts mid-run), so reads wait up
+// to ~2.5 minutes before giving up.
+var QueryTries = 7
+
+func backoff(try int) time.Duration {
+	d := time.Duration(1<<try) * time.Second
+	if d > 40*time.Second {
+		d = 40 * time.Second
+	}
+	return d
+}
+
 func retryable(s string) bool {
-	for _, m := range []string{"connection refused", "timeout", "EOF", "503", "502", "504", "reset by peer"} {
+	for _, m := range []string{"connection refused", "timeout", "deadline exceeded", "EOF", "503", "502", "504", "reset by peer", "no such host"} {
 		if strings.Contains(s, m) {
 			return true
 		}
@@ -337,7 +350,15 @@ func (c *Client) WaitLive(pkgpath string, timeout time.Duration) (string, float6
 
 // Balance returns the ugnot balance of addr ("" when the account is unknown).
 func (c *Client) Balance(addr string) (string, error) {
-	out, err := exec.Command(c.Bin, "query", "bank/balances/"+addr, "-remote", c.Lane.Remote).CombinedOutput()
+	var out []byte
+	var err error
+	for try := 0; try < QueryTries; try++ {
+		out, err = exec.Command(c.Bin, "query", "bank/balances/"+addr, "-remote", c.Lane.Remote).CombinedOutput()
+		if err == nil || !retryable(string(out)) {
+			break
+		}
+		time.Sleep(backoff(try))
+	}
 	if err != nil {
 		return "", fmt.Errorf("balance %s: %v: %s", addr, err, out)
 	}

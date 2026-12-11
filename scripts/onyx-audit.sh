@@ -23,7 +23,10 @@ case "$LANE" in
 esac
 GNOHOME=${GNOHOME:-$HOME/.config/gno/trespass}
 export PATH=$HOME/go/bin:$PATH
-bal() { gnokey query "bank/balances/$1" -remote "$RPC" 2>&1 | sed -n 's/^data: "\([0-9]*\)ugnot"$/\1/p'; }
+# bal retries until the RPC answers: a dropped read must not look like an empty account
+bal() { local o t; for t in 1 2 3 4 5 6; do o=$(gnokey query "bank/balances/$1" -remote "$RPC" 2>&1)
+  grep -q '^data: ' <<<"$o" && { sed -n 's/^data: "\([0-9]*\)ugnot"$/\1/p' <<<"$o"; return 0; }; sleep $((t*5)); done
+  echo "balance of $1: RPC unreachable" >&2; return 1; }
 # the plan must be complete local runs of every sample before any GNOT moves
 python3 - "$PLAN" "$FUND" <<'PY' || exit 2
 import json, os, sys
@@ -83,12 +86,12 @@ RESERVE=10000000
 total=0; plan_sends=()
 while read -r key need; do
   [ -n "${ADDR[$key]:-}" ] || continue
-  want=$(( need * 3 / 2 )); have=$(bal "${ADDR[$key]}"); have=${have:-0}
+  want=$(( need * 3 / 2 )); have=$(bal "${ADDR[$key]}") || exit 3; have=${have:-0}
   top=$(( want > have ? want - have : 0 ))
   printf '%-13s need %10d  want(1.5x) %10d  has %10d  top-up %10d ugnot\n' "$key" "$need" "$want" "$have" "$top"
   [ $top -gt 0 ] && { plan_sends+=("$key:$top"); total=$(( total + top )); }
 done <<< "$NEED"
-dep=$(bal $DEP); dep=${dep:-0}
+dep=$(bal $DEP) || exit 3; dep=${dep:-0}
 echo "total need $(echo "$NEED" | awk '$1 ~ /^wgt-(owner|stranger|runner|hopper|attacker)$/ {t+=$2} END {print t+0}') ugnot (before the 1.5x margin)"
 echo "wgt-deployer has $dep ugnot; top-ups $total + reserve $RESERVE"
 [ $(( total + RESERVE )) -le "$dep" ] || { echo "not enough on wgt-deployer: another faucet drip needed to $DEP" >&2; exit 3; }
