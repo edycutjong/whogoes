@@ -8,7 +8,7 @@ import (
 
 // Version is the registry release. scripts/freeze.sh deploys only a clean
 // tree whose HEAD carries the git tag v<Version>.
-const Version = "1.0.3"
+const Version = "1.0.4"
 
 // maxWall caps the curated audits drawn on the home wall: each one is a
 // payload parse, and Render runs under the 3B query gas cap.
