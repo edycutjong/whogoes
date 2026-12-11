@@ -961,7 +961,7 @@ type FixRec struct {
 
 func (a *auditor) fixCheck(f analyze.Func, call probe.Call, res classify.Result, dOwner []string) FixRec {
 	fr := FixRec{Func: f.Name, Class: res.Class, FixLine: res.Fix, Attacks: map[string]*classify.Obs{}}
-	guard := "gno.land/p/" + lane.Deployer.Address + "/whogoes"
+	guard := "" // inline the guard: Onyx's approver parks p/ packages that take a realm value, so a clone importing p/whogoes would never go live
 	probeFiles, applied, err := probe.Fix(mustRewrite(a), f.Name, res.Class, lane.Owner.Address, guard)
 	if err != nil {
 		fr.Why = err.Error()
@@ -976,7 +976,7 @@ func (a *auditor) fixCheck(f analyze.Func, call probe.Call, res classify.Result,
 	fr.Sites = sites
 	oldSites, hadGuard := a.sites, a.psites[guard] != nil
 	a.sites = sites
-	if !hadGuard {
+	if guard != "" && !hadGuard {
 		if p, err := fetch.Fetch(a.c, guard); err == nil {
 			a.psites[guard], _ = refusal.Sites(fetch.GnoFiles(p.Files))
 		}

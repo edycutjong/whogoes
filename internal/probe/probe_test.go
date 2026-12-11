@@ -163,3 +163,38 @@ func TestFixRealmTrustAcrossFilesAndLoneSink(t *testing.T) {
 		t.Fatal("a lone fee sink must not be bound as the admin")
 	}
 }
+
+// Inline mode (guardPath ""), what wgt audit uses since v1.0.3: Onyx's package
+// approver parks p/ packages that take a realm value, so a fixed clone that
+// imported p/whogoes would never go live there.
+func TestFixRealmTrustInline(t *testing.T) {
+	owner := "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug"
+	tb := read(t, "../../samples/tabtoken/tabtoken.gno")
+	out, desc, err := Fix(tb, "Mint", "realm-trust", owner, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := out["x.gno"]
+	if strings.Contains(s, "/whogoes\"") {
+		t.Fatalf("inline mode imported the guard package:\n%s", s)
+	}
+	if strings.Count(s, "func "+InlineGuardName+"(") != 1 || !strings.Contains(s, InlineGuardName+"(") {
+		t.Fatalf("inline guard missing or duplicated:\n%s", s)
+	}
+	for _, lit := range []string{`"whogoes: refused: stale realm value"`, `"whogoes: refused: not the caller"`} {
+		if !strings.Contains(s, lit) {
+			t.Fatalf("inline guard lost the package's panic text %s", lit)
+		}
+	}
+	if !strings.Contains(desc, "inlined") {
+		t.Fatalf("description does not say the guard was inlined: %q", desc)
+	}
+	if _, _, err := analyze.Parse(out); err != nil {
+		t.Fatalf("parse: %v", err)
+	}
+	// applying the fix again (a second function) adds no second helper
+	out2, _, err := Fix(out, "Mint", "realm-trust", owner, "")
+	if err != nil || strings.Count(out2["x.gno"], "func "+InlineGuardName+"(") != 1 {
+		t.Fatalf("second inline fix duplicated the helper: %v", err)
+	}
+}

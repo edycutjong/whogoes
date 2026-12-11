@@ -184,8 +184,10 @@ func TestRepoPackages(t *testing.T) {
 		},
 		"../../samples/noticeboard": {"Post:post must be 1-140 bytes": Precondition},
 		"../../samples/taproom": {
-			"SetBarkeep:only the landlord names the barkeep": Identity,
-			"SetPrice:price must be positive":                Precondition,
+			"SetBarkeep:only the landlord names the barkeep":   Identity,
+			"SetPrice:price must be positive":                  Precondition,
+			"mustBeCaller:whogoes: refused: stale realm value": Identity, // the inlined guard (v1.0.3)
+			"mustBeCaller:whogoes: refused: not the caller":    Identity,
 		},
 		"../../samples/ledgerbridge": {
 			"Settle:unauthorized":             Identity,

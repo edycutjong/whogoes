@@ -119,7 +119,7 @@ func TestSamples(t *testing.T) {
 		"tabtoken":     {owner, false, ""},
 		"strongbox":    {dep, true, ""},
 		"noticeboard":  {"", false, ""},
-		"taproom":      {dep, true, "gno.land/p/" + dep + "/whogoes"},
+		"taproom":      {dep, true, ""}, // v1.0.3: the guard is inlined, no p/whogoes import
 		"ledgerbridge": {dep, true, "gno.land/r/" + dep + "/wgt/tabtoken"},
 	}
 	for name, c := range cases {

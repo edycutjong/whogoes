@@ -8,7 +8,7 @@ import (
 
 // Version is the registry release. scripts/freeze.sh deploys only a clean
 // tree whose HEAD carries the git tag v<Version>.
-const Version = "1.0.2"
+const Version = "1.0.3"
 
 // maxWall caps the curated audits drawn on the home wall: each one is a
 // payload parse, and Render runs under the 3B query gas cap.
@@ -424,8 +424,8 @@ func home() string {
 
 	b.WriteString("## Keep them out\n\n")
 	b.WriteString("#### <gno-icon name=\"shield-check\" /> Guard the function\n\n")
-	b.WriteString("```go\nimport \"gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes\"\n\nfunc SetAdmin(cur realm, a address) {\n\twhogoes.MustBeCaller(admin, cur) // the direct caller, never the tx origin\n\tadmin = a\n}\n```\n\n")
-	b.WriteString("Three guards, each checking `rlm.IsCurrent()` first. This registry's own `AddCurator` uses one.\n\n")
+	b.WriteString("```go\nfunc SetAdmin(cur realm, a address) {\n\tmustBeCaller(admin, cur) // the direct caller, never the tx origin\n\tadmin = a\n}\n\nfunc mustBeCaller(want address, rlm realm) {\n\tif !rlm.IsCurrent() {\n\t\tpanic(\"whogoes: refused: stale realm value\")\n\t}\n\tif rlm.Previous().Address() != want {\n\t\tpanic(\"whogoes: refused: not the caller\")\n\t}\n}\n```\n\n")
+	b.WriteString("Three guards, each checking `rlm.IsCurrent()` first. On Onyx they go inside your realm: its package approver leaves a `p/` package that takes a realm value parked. This registry's own `AddCurator` uses one.\n\n")
 	b.WriteString("#### <gno-icon name=\"terminal\" /> Audit your realm\n\n")
 	b.WriteString("```bash\nwgt audit gno.land/r/you/realm \\\n  --lane local --source onyx \\\n  --out ~/wgt-runs/realm\n```\n\n")
 	b.WriteString("Reads the source on onyx-1, probes clones on a local gnodev chain at the Onyx commit and writes the matrix (run.json + every raw receipt) to the `--out` directory, outside the repo; no transaction goes to the original. Setup (gno at the Onyx commit, six local keys) is in the repo's README. Filing here is the curator's: `wgt file` publishes our own realms and third-party runs cleared by the disclosure rule. Any address can still call `FileAudit`; such a filing is listed, unverified, under community filings.\n\n")

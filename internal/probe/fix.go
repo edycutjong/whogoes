@@ -134,6 +134,15 @@ func Fix(files map[string]string, fn, class, owner, guardPath string) (map[strin
 			return nil, "", fmt.Errorf("fix: %d admin-named of %d package variables holding the admin address (%s): no automatic fix", len(named), len(cands), strings.Join(cands, ", "))
 		}
 		at := off(decl.Body.Lbrace) + 1
+		if guardPath == "" { // inline mode: Onyx's approver parks p/ packages that take a realm value
+			line := fmt.Sprintf("%s(%s, %s)", InlineGuardName, admin, cur)
+			src = src[:at] + "\n\t" + line + src[at:]
+			if !strings.Contains(src, "func "+InlineGuardName+"(") {
+				src = strings.TrimRight(src, "\n") + "\n" + inlineGuardSrc
+			}
+			out[file] = src
+			return out, fmt.Sprintf("%s: first statement %s (p/whogoes.MustBeCaller, inlined)", fn, line), nil
+		}
 		line := fmt.Sprintf("whogoes.MustBeCaller(%s, %s)", admin, cur)
 		src = src[:at] + "\n\t" + line + src[at:]
 		if !strings.Contains(src, strconv.Quote(guardPath)) {
@@ -153,6 +162,24 @@ func Fix(files map[string]string, fn, class, owner, guardPath string) (map[strin
 	}
 	return nil, "", fmt.Errorf("fix: no automatic fix for class %q", class)
 }
+
+// InlineGuardName is the realm-local copy of p/whogoes.MustBeCaller that Fix
+// appends in inline mode (guardPath ""). Its panic texts are the package's, so
+// a refusal reads the same either way.
+const InlineGuardName = "wgtMustBeCaller"
+
+const inlineGuardSrc = `
+// wgtMustBeCaller is p/whogoes.MustBeCaller, inlined by wgt fix: Onyx's package
+// approver parks p/ packages whose functions take a realm value.
+func wgtMustBeCaller(want address, rlm realm) {
+	if !rlm.IsCurrent() {
+		panic("whogoes: refused: stale realm value")
+	}
+	if rlm.Previous().Address() != want {
+		panic("whogoes: refused: not the caller")
+	}
+}
+`
 
 func dropImport(src, alias, path string) string {
 	q := strconv.Quote(path)

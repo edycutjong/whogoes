@@ -11,8 +11,6 @@ import (
 	"strings"
 
 	"gno.land/p/nt/avl/v0"
-
-	guard "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes"
 )
 
 // Personas in display order: owner direct, stranger direct, stranger via hop,
@@ -131,9 +129,10 @@ func FileAudit(cur realm, payload string) uint64 {
 }
 
 // AddCurator lets the registry admin add a curator key. The registry dogfoods
-// its own guard package: only the admin, as the direct caller, gets in.
+// its own guard (p/whogoes.MustBeCaller, kept in this realm as mustBeCaller):
+// only the admin, as the direct caller, gets in.
 func AddCurator(cur realm, a address) {
-	guard.MustBeCaller(admin, cur)
+	mustBeCaller(admin, cur)
 	if !a.IsValid() {
 		panic("invalid address")
 	}
@@ -232,4 +231,16 @@ func get(id uint64) *Audit {
 		return nil
 	}
 	return v.(*Audit)
+}
+
+// mustBeCaller is p/whogoes.MustBeCaller, kept in this realm: Onyx's package
+// approver parks p/ packages whose functions take a realm value, so on Onyx the
+// guard ships inside each realm that uses it. Same checks, same panic texts.
+func mustBeCaller(want address, rlm realm) {
+	if !rlm.IsCurrent() {
+		panic("whogoes: refused: stale realm value")
+	}
+	if rlm.Previous().Address() != want {
+		panic("whogoes: refused: not the caller")
+	}
 }

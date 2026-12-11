@@ -68,7 +68,9 @@ deploy() { # deploy <dir> <pkgpath> [gas-wanted]
   [ $ok = yes ] || { echo "deploy of $pkg failed, see $f" >&2; exit 1; }
 }
 
-deploy "$ROOT/gno/p/whogoes" "gno.land/p/$DEP/whogoes"
+# Onyx's package approver parks p/ packages that take a realm value (probed 2026-12-12),
+# so the guard package goes to the local lane only; the registry and taproom carry it inline.
+[ "$LANE" = onyx ] || deploy "$ROOT/gno/p/whogoes" "gno.land/p/$DEP/whogoes"
 for s in tabtoken strongbox noticeboard taproom ledgerbridge; do   # ledgerbridge imports tabtoken: keep last
   deploy "$ROOT/samples/$s" "gno.land/r/$DEP/wgt/$s"
 done

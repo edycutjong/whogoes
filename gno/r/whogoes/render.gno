@@ -544,5 +544,5 @@ func guards() string {
 		"| `whogoes.MustBeCaller(admin, cur)` | exactly `admin` as the direct caller | hop realms, lures, MsgRun scripts, everyone else |\n" +
 		"| `whogoes.MustBeRealm(\"gno.land/r/you/helper\", cur)` | exactly that realm path (never a prefix) | users, other realms, a helper's helper |\n" +
 		"| `whogoes.MustBeDirectUser(0, cur)` | a user's direct MsgCall (`IsUserCall`) | realms and MsgRun scripts |\n\n" +
-		"Each guard checks `rlm.IsCurrent()` first (a stale realm value is refused). This registry dogfoods it: `AddCurator` starts with `guard.MustBeCaller(admin, cur)`.\n\n[Back to the gate](" + base() + ")\n"
+		"Each guard checks `rlm.IsCurrent()` first (a stale realm value is refused).\n\n**Not deployed on onyx-1.** Onyx's package approver leaves any `p/` package whose functions take a realm value parked, so this path stays inert there. Copy the guard you need into your realm instead: about ten lines, the same checks and the same panic texts. The package source and its 16 filetests are in the repo at `gno/p/whogoes`. This registry does exactly that: `AddCurator` starts with `mustBeCaller(admin, cur)`.\n\n[Back to the gate](" + base() + ")\n"
 }
