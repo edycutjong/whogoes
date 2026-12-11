@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/local-tpwm9a/taproom/gen/013-clone -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax13/taproom -gas-fee 52589ugnot -gas-wanted 52589000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+OK!
+GAS WANTED: 52589000
+GAS USED:   5055747
+HEIGHT:     287
+STORAGE DELTA:  6504 bytes
+STORAGE FEE:    650400ugnot
+TOTAL TX COST:  702989ugnot
+EVENTS:     [{"bytes_delta":6504,"fee_delta":{"denom":"ugnot","amount":650400},"pkg_path":"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax13/taproom"}]
+INFO:       
+TX HASH:    qlyDMjc8MViRG/5jEFdUjRl3VmVvC5ULOwNEaeXc3jo=
+PKGPATH:    gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax13/taproom

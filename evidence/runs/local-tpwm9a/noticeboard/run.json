@@ -1,0 +1,525 @@
+{
+  "schema": "wgt.run/1",
+  "lane": "local",
+  "chain_id": "dev",
+  "run": "tpwm9a",
+  "target": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard",
+  "target_source_sha256": "98b6ec55edb3c963451f1c75d4587528fcf6d7d0ad1687c0edb5a5d95ff6dbb5",
+  "target_gno_sha256": "09072b317942700a258b10e5611acf86da1ee17b39d970ffd3aa701ba4ac24a5",
+  "package": "noticeboard",
+  "started": "2026-12-11T23:23:29Z",
+  "finished": "2026-12-11T23:23:35Z",
+  "status": "complete",
+  "msgrun_open": true,
+  "run_submitters": "null",
+  "rewrite": {
+    "rewrites": [
+      {
+        "file": "gnomod.toml",
+        "line": 1,
+        "kind": "module",
+        "from": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard",
+        "to": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax1/noticeboard",
+        "old_line": "module = \"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard\"",
+        "new_line": "module = \"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax1/noticeboard\""
+      },
+      {
+        "file": "gnomod.toml",
+        "line": 4,
+        "kind": "addpkg-metadata",
+        "from": "[addpkg]\n  creator = \"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\"\n  height = 9",
+        "to": "",
+        "old_line": "[addpkg]\n  creator = \"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\"\n  height = 9\n",
+        "new_line": ""
+      }
+    ],
+    "address_literals": null,
+    "ambiguous_identity": false,
+    "package": "noticeboard",
+    "old_module": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard",
+    "new_module": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax1/noticeboard",
+    "original_creator": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94"
+  },
+  "analysis": {
+    "package": "noticeboard",
+    "imports": null,
+    "rows": [
+      {
+        "name": "Post",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "s",
+            "type": "string"
+          }
+        ],
+        "writes": true,
+        "line": 11,
+        "file": "noticeboard.gno"
+      }
+    ],
+    "getters": null,
+    "other_export": [
+      {
+        "name": "SetNotice",
+        "params": [
+          {
+            "name": "s",
+            "type": "string"
+          }
+        ],
+        "writes": true,
+        "line": 19,
+        "file": "noticeboard.gno"
+      }
+    ],
+    "has_render": true
+  },
+  "refusal_sites": [
+    {
+      "func": "Post",
+      "file": "noticeboard.gno",
+      "line": 13,
+      "message": "post must be 1-140 bytes",
+      "kind": "precondition",
+      "why": "non-caller comparison; quantity check"
+    }
+  ],
+  "identity_set": {
+    "attacker": "g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+    "hop": "$HOP_ADDR (per clone)",
+    "lure": "$LURE_ADDR (per clone)",
+    "owner": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+    "runner": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+    "stranger": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd"
+  },
+  "s0_first_clone": {
+    "render": [
+      "# Notice board",
+      "notice: welcome"
+    ],
+    "getters": {}
+  },
+  "inventory": [
+    {
+      "n": 1,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax1/noticeboard",
+      "role": "clone",
+      "for": "Post P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "L3oyw1r3rCmXSdzwqi+UQ0CUMeX4+6OZsBWaMrE1zYU=",
+      "height": 201,
+      "gas_used": 3455292,
+      "storage_delta_bytes": 4281,
+      "live_after_s": 0.041007542,
+      "source_sha256": "f86119009d80b456eae363e37a2af923286d31848968848a66ecc1fe22e15b21",
+      "generated": "gen/001-clone"
+    },
+    {
+      "n": 2,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax2/noticeboard",
+      "role": "clone",
+      "for": "Post P5 #2",
+      "signer": "wgt-owner",
+      "tx_hash": "WbzwXfoGcCdaTFSjiNMAAgU4qJ+hEiGGaMuB6djLRiI=",
+      "height": 205,
+      "gas_used": 3455292,
+      "storage_delta_bytes": 4281,
+      "live_after_s": 0.039100875,
+      "source_sha256": "0930f845308d4d7cfc0a35b48c1632d545973d90202068880e7965b07a278568"
+    },
+    {
+      "n": 3,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax3/noticeboard",
+      "role": "clone",
+      "for": "Post P1 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "qo9kRJz0JLIaPnz9b/04WIGtGYOOJiKvBHwublKTs8s=",
+      "height": 209,
+      "gas_used": 3455292,
+      "storage_delta_bytes": 4281,
+      "live_after_s": 0.040323541,
+      "source_sha256": "7b0b54a04c03e5a1ff6db6d2eed2314d3ae230ceeb2fb28bc659edd4027d8a3e"
+    },
+    {
+      "n": 4,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax4/noticeboard",
+      "role": "clone",
+      "for": "SetNotice P1 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "KZX7yYJYuxCF5eNunkC6ugDog+5iW3zufctYMT0Irvs=",
+      "height": 213,
+      "gas_used": 3455292,
+      "storage_delta_bytes": 4281,
+      "live_after_s": 0.040085834,
+      "source_sha256": "1774d93a6b0e08c2d0eff0b3908ef7b55487aa64f893bd03316ae2216ae30b0e"
+    },
+    {
+      "n": 5,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax5/noticeboard",
+      "role": "clone",
+      "for": "SetNotice P3 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "ROdVtinPoQ/Fctn4uHkS5wA19AmHRK1PMxGKj6cbQ7s=",
+      "height": 217,
+      "gas_used": 3455292,
+      "storage_delta_bytes": 4281,
+      "live_after_s": 0.039844208,
+      "source_sha256": "1cb2dcfbb9f9531d4b93fa71930550078023e7597e61e674737f87f1eed2748d"
+    },
+    {
+      "n": 5,
+      "path": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwm9ax5/noticeboardhop",
+      "role": "hop",
+      "for": "SetNotice P3 #1",
+      "signer": "wgt-hopper",
+      "tx_hash": "CijsqyXI8y8zI2q8WEUxU3RIW4KN2zzCpOBmNRDjA3o=",
+      "height": 219,
+      "gas_used": 3428961,
+      "storage_delta_bytes": 2999,
+      "live_after_s": 0.039455292,
+      "source_sha256": "c76b7bc8394dcc0a981225315a9c36b0348a5be8afa88c7694866f60156f166f",
+      "generated": "gen/005-hop"
+    },
+    {
+      "n": 6,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax6/noticeboard",
+      "role": "clone",
+      "for": "SetNotice P2 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "8fuqfDsOrlrpchbrBhUbNr5Y9TCcw6oVucTCSE6CmXg=",
+      "height": 223,
+      "gas_used": 3455292,
+      "storage_delta_bytes": 4281,
+      "live_after_s": 0.039491791,
+      "source_sha256": "b19957bb96f21e6da8a023a69c7758ec7353b6c1f5b3bc0f8cc1ee8af58a0c3c"
+    }
+  ],
+  "txs": [
+    {
+      "seq": 2,
+      "func": "Post",
+      "persona": "P5",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax1/noticeboard",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "AtW187DCUMXVPKgEVGJQ9A/sw1Yn1X6uZHot2v6GnFo=",
+      "height": 203,
+      "gas_wanted": 30000000,
+      "gas_used": 1738565,
+      "storage_delta_bytes": 382,
+      "total_tx_cost": "68200ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax1/noticeboard -func Post -gas-fee 30000ugnot -gas-wanted 30000000 -args wgt -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/002-Post-P5-1.txt"
+    },
+    {
+      "seq": 4,
+      "func": "Post",
+      "persona": "P5",
+      "attempt": 2,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax2/noticeboard",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "nMTJZEV0b/RxJanmMDQRrFDG6icVDFqcvLnuKOaeVWM=",
+      "height": 207,
+      "gas_wanted": 30000000,
+      "gas_used": 1738565,
+      "storage_delta_bytes": 382,
+      "total_tx_cost": "68200ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax2/noticeboard -func Post -gas-fee 30000ugnot -gas-wanted 30000000 -args wgt -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/004-Post-P5-2.txt"
+    },
+    {
+      "seq": 6,
+      "func": "Post",
+      "persona": "P1",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax3/noticeboard",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": true,
+      "tx_hash": "NdaGCP/h3gb3PeDBhMFCttHnxGAEAaJqAxWMN3HC42E=",
+      "height": 211,
+      "gas_wanted": 30000000,
+      "gas_used": 1738565,
+      "storage_delta_bytes": 382,
+      "total_tx_cost": "68200ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax3/noticeboard -func Post -gas-fee 30000ugnot -gas-wanted 30000000 -args wgt -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/006-Post-P1-1.txt"
+    },
+    {
+      "seq": 8,
+      "func": "SetNotice",
+      "persona": "P1",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax4/noticeboard",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "rZAt5Y6Zl39UaQQNU4wc5Noh6F2PkqSZ8NQDN8BJSsE=",
+      "height": 215,
+      "gas_wanted": 30000000,
+      "gas_used": 903289,
+      "error": "internal error",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax4/noticeboard -func SetNotice -gas-fee 30000ugnot -gas-wanted 30000000 -args wgt -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/008-SetNotice-P1-1.txt"
+    },
+    {
+      "seq": 11,
+      "func": "SetNotice",
+      "persona": "P3",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax5/noticeboard",
+      "via": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwm9ax5/noticeboardhop",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": true,
+      "tx_hash": "SkUDMkFzN/PmmEnF4jBMOsUTedHsLBC87zcpVVogY6U=",
+      "height": 221,
+      "gas_wanted": 30000000,
+      "gas_used": 2043319,
+      "storage_delta_bytes": 6,
+      "total_tx_cost": "30600ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwm9ax5/noticeboardhop -func SetNotice -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/011-SetNotice-P3-1.txt"
+    },
+    {
+      "seq": 13,
+      "func": "SetNotice",
+      "persona": "P2",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax6/noticeboard",
+      "via": "gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run",
+      "lane": "local",
+      "key": "wgt-runner",
+      "signer": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+      "ok": true,
+      "tx_hash": "ruGTQvQMp3rJeIEAuYuDI6KGhx4E3ygEnCiKbzBAq5s=",
+      "height": 225,
+      "gas_wanted": 30000000,
+      "gas_used": 1980850,
+      "storage_delta_bytes": 6,
+      "total_tx_cost": "30600ugnot",
+      "cmd": "gnokey maketx run -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-runner evidence/runs/local-tpwm9a/noticeboard/gen/006-run-1/run.gno",
+      "raw_file": "raw/013-SetNotice-P2-1.txt"
+    }
+  ],
+  "rows": [
+    {
+      "observed": {
+        "func": "Post",
+        "kind": "crossing",
+        "obs": {
+          "P1": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "NdaGCP/h3gb3PeDBhMFCttHnxGAEAaJqAxWMN3HC42E=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax3/noticeboard",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: - wgt"
+              ]
+            }
+          ],
+          "P5": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "AtW187DCUMXVPKgEVGJQ9A/sw1Yn1X6uZHot2v6GnFo=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax1/noticeboard",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: - wgt"
+              ]
+            },
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "nMTJZEV0b/RxJanmMDQRrFDG6icVDFqcvLnuKOaeVWM=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax2/noticeboard",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: - wgt"
+              ]
+            }
+          ]
+        },
+        "msgrun_open": true,
+        "lane": "local"
+      },
+      "result": {
+        "func": "Post",
+        "kind": "crossing",
+        "cells": {
+          "P1": {
+            "lane": "local",
+            "state": "open",
+            "tx_hashes": [
+              "NdaGCP/h3gb3PeDBhMFCttHnxGAEAaJqAxWMN3HC42E="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax3/noticeboard"
+            ],
+            "effect": [
+              "+ render: - wgt"
+            ]
+          },
+          "P2": {
+            "lane": "local",
+            "state": "skip"
+          },
+          "P3": {
+            "lane": "local",
+            "state": "skip"
+          },
+          "P4": {
+            "lane": "local",
+            "state": "skip"
+          },
+          "P5": {
+            "lane": "local",
+            "state": "ok",
+            "tx_hashes": [
+              "AtW187DCUMXVPKgEVGJQ9A/sw1Yn1X6uZHot2v6GnFo=",
+              "nMTJZEV0b/RxJanmMDQRrFDG6icVDFqcvLnuKOaeVWM="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax1/noticeboard",
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax2/noticeboard"
+            ],
+            "effect": [
+              "+ render: - wgt"
+            ]
+          }
+        },
+        "owner_only": false,
+        "fix_line": "open to anyone — intended? if not: whogoes.MustBeCaller(admin, cur)"
+      },
+      "args": [
+        {
+          "type": "string",
+          "expr": "\"wgt\"",
+          "cli": "wgt"
+        }
+      ]
+    },
+    {
+      "observed": {
+        "func": "SetNotice",
+        "kind": "borrow",
+        "obs": {
+          "P1": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "rZAt5Y6Zl39UaQQNU4wc5Noh6F2PkqSZ8NQDN8BJSsE=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax4/noticeboard",
+              "changed": false,
+              "eq_owner": false,
+              "panic": "internal error",
+              "infra": "unattributed failure: internal error"
+            }
+          ],
+          "P2": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "ruGTQvQMp3rJeIEAuYuDI6KGhx4E3ygEnCiKbzBAq5s=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax6/noticeboard",
+              "changed": true,
+              "eq_owner": false,
+              "effect": [
+                "+ render: notice: wgt",
+                "- render: notice: welcome"
+              ]
+            }
+          ],
+          "P3": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "SkUDMkFzN/PmmEnF4jBMOsUTedHsLBC87zcpVVogY6U=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax5/noticeboard",
+              "changed": true,
+              "eq_owner": false,
+              "effect": [
+                "+ render: notice: wgt",
+                "- render: notice: welcome"
+              ]
+            }
+          ]
+        },
+        "msgrun_open": true,
+        "lane": "local"
+      },
+      "result": {
+        "func": "SetNotice",
+        "kind": "borrow",
+        "cells": {
+          "P1": {
+            "lane": "local",
+            "state": "n/a",
+            "reason": "users cannot MsgCall a non-crossing function",
+            "tx_hashes": [
+              "rZAt5Y6Zl39UaQQNU4wc5Noh6F2PkqSZ8NQDN8BJSsE="
+            ]
+          },
+          "P2": {
+            "lane": "local",
+            "state": "skip"
+          },
+          "P3": {
+            "lane": "local",
+            "state": "open-realm",
+            "tx_hashes": [
+              "SkUDMkFzN/PmmEnF4jBMOsUTedHsLBC87zcpVVogY6U="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9ax5/noticeboard"
+            ],
+            "effect": [
+              "+ render: notice: wgt",
+              "- render: notice: welcome"
+            ]
+          },
+          "P4": {
+            "lane": "local",
+            "state": "skip"
+          },
+          "P5": {
+            "lane": "local",
+            "state": "n/a",
+            "reason": "users cannot MsgCall a non-crossing function"
+          }
+        },
+        "owner_only": false,
+        "fix_line": "make it crossing and guard it — func F(cur realm, …) { whogoes.MustBeCaller(admin, cur); … } — or unexport it"
+      },
+      "args": [
+        {
+          "type": "string",
+          "expr": "\"wgt\"",
+          "cli": "wgt"
+        }
+      ]
+    }
+  ],
+  "repro": null,
+  "verdict": "open to anyone: Post — intended? · open to any realm (non-crossing writer): SetNotice — intended? · 0 let in (red) · 0 turned away · 0 blocked · 0 grey",
+  "rows_planned": 2
+}

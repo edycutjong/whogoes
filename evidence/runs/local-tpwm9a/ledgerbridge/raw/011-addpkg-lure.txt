@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/local-tpwm9a/ledgerbridge/gen/005-lure -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwm9ax5/ledgerbridgelure -gas-fee 50744ugnot -gas-wanted 50744000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-attacker
+Enter password.
+
+OK!
+GAS WANTED: 50744000
+GAS USED:   3588806
+HEIGHT:     339
+STORAGE DELTA:  3025 bytes
+STORAGE FEE:    302500ugnot
+TOTAL TX COST:  353244ugnot
+EVENTS:     [{"bytes_delta":3025,"fee_delta":{"denom":"ugnot","amount":302500},"pkg_path":"gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwm9ax5/ledgerbridgelure"}]
+INFO:       
+TX HASH:    0BsNbTkKzYAvXHfFdH1PnKOr+lqfqP6/TzB3bwquj+0=
+PKGPATH:    gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwm9ax5/ledgerbridgelure

@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir samples/taproom -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom -gas-fee 50000ugnot -gas-wanted 50000000 -chainid dev -remote http://127.0.0.1:36657 wgt-deployer
+Enter password.
+
+OK!
+GAS WANTED: 50000000
+GAS USED:   4501759
+HEIGHT:     11
+STORAGE DELTA:  5603 bytes
+STORAGE FEE:    560300ugnot
+TOTAL TX COST:  610300ugnot
+EVENTS:     [{"bytes_delta":5603,"fee_delta":{"denom":"ugnot","amount":560300},"pkg_path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom"}]
+INFO:       
+TX HASH:    qLNNbBn0mfb+k/G5+buwXOCjOAVwiN1RjlYx7wxYB8Q=
+PKGPATH:    gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom

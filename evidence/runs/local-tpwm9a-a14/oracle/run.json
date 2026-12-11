@@ -1,0 +1,720 @@
+{
+  "schema": "wgt.run/1",
+  "lane": "local",
+  "chain_id": "dev",
+  "run": "tpwm9aa",
+  "target": "gno.land/r/g1dhf7qvq8v8nx7vcr2huvgs2ppeujvc8caqcd2n/oracle",
+  "target_source_sha256": "2ba0f2b84e33589fdeb629a724238fc10543c880b0741145bf9cb216df214b2b",
+  "target_gno_sha256": "b30df4e4bcc47f2e119f0b1e9b2330bd0cad2c30a6b3d1338b89bcababb9e35b",
+  "package": "oracle",
+  "started": "2026-12-11T23:28:16Z",
+  "finished": "2026-12-11T23:28:24Z",
+  "status": "complete",
+  "msgrun_open": true,
+  "run_submitters": "null",
+  "rewrite": {
+    "rewrites": [
+      {
+        "file": "gnomod.toml",
+        "line": 1,
+        "kind": "module",
+        "from": "gno.land/r/g1dhf7qvq8v8nx7vcr2huvgs2ppeujvc8caqcd2n/oracle",
+        "to": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax1/oracle",
+        "old_line": "module = \"gno.land/r/g1dhf7qvq8v8nx7vcr2huvgs2ppeujvc8caqcd2n/oracle\"",
+        "new_line": "module = \"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax1/oracle\""
+      },
+      {
+        "file": "gnomod.toml",
+        "line": 4,
+        "kind": "addpkg-metadata",
+        "from": "[addpkg]\n  creator = \"g1dhf7qvq8v8nx7vcr2huvgs2ppeujvc8caqcd2n\"\n  height = 1501126\n  max_deposit = \"100000000ugnot\"",
+        "to": "",
+        "old_line": "[addpkg]\n  creator = \"g1dhf7qvq8v8nx7vcr2huvgs2ppeujvc8caqcd2n\"\n  height = 1501126\n  max_deposit = \"100000000ugnot\"\n",
+        "new_line": ""
+      }
+    ],
+    "address_literals": null,
+    "ambiguous_identity": false,
+    "package": "oracle",
+    "old_module": "gno.land/r/g1dhf7qvq8v8nx7vcr2huvgs2ppeujvc8caqcd2n/oracle",
+    "new_module": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax1/oracle",
+    "original_creator": "g1dhf7qvq8v8nx7vcr2huvgs2ppeujvc8caqcd2n"
+  },
+  "analysis": {
+    "package": "oracle",
+    "imports": [
+      {
+        "path": "strconv",
+        "name": "strconv",
+        "realm": false
+      }
+    ],
+    "rows": [
+      {
+        "name": "SetPrice",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "ticker",
+            "type": "string"
+          },
+          {
+            "name": "value",
+            "type": "int64"
+          },
+          {
+            "name": "observedAt",
+            "type": "int64"
+          }
+        ],
+        "writes": true,
+        "line": 30,
+        "file": "oracle.gno"
+      },
+      {
+        "name": "SetUpdater",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "newUpdater",
+            "type": "address"
+          }
+        ],
+        "writes": true,
+        "line": 56,
+        "file": "oracle.gno"
+      }
+    ],
+    "getters": null,
+    "other_export": [
+      {
+        "name": "GetPrice",
+        "params": [
+          {
+            "name": "ticker",
+            "type": "string"
+          }
+        ],
+        "results": [
+          "int64",
+          "int64"
+        ],
+        "line": 41,
+        "file": "oracle.gno"
+      },
+      {
+        "name": "HasPrice",
+        "params": [
+          {
+            "name": "ticker",
+            "type": "string"
+          }
+        ],
+        "results": [
+          "bool"
+        ],
+        "line": 50,
+        "file": "oracle.gno"
+      }
+    ],
+    "has_render": true
+  },
+  "refusal_sites": [
+    {
+      "func": "SetPrice",
+      "file": "oracle.gno",
+      "line": 32,
+      "message": "oracle: caller is not the updater",
+      "kind": "identity",
+      "why": "caller compared"
+    },
+    {
+      "func": "SetPrice",
+      "file": "oracle.gno",
+      "line": 35,
+      "message": "oracle: price must be positive",
+      "kind": "precondition",
+      "why": "quantity check"
+    },
+    {
+      "func": "GetPrice",
+      "file": "oracle.gno",
+      "line": 44,
+      "message": "oracle: unknown ticker ",
+      "prefix": true,
+      "kind": "precondition",
+      "why": "non-caller check"
+    },
+    {
+      "func": "SetUpdater",
+      "file": "oracle.gno",
+      "line": 58,
+      "message": "oracle: only admin",
+      "kind": "identity",
+      "why": "caller compared"
+    }
+  ],
+  "identity_set": {
+    "attacker": "g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys",
+    "hop": "$HOP_ADDR (per clone)",
+    "lure": "$LURE_ADDR (per clone)",
+    "owner": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+    "runner": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+    "stranger": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd"
+  },
+  "s0_first_clone": {
+    "render": [
+      "# Stocks desk — price oracle",
+      "_No prices yet._"
+    ],
+    "getters": {}
+  },
+  "inventory": [
+    {
+      "n": 1,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax1/oracle",
+      "role": "clone",
+      "for": "SetPrice P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "QkYZCyfLYw2OXD5gDy3x/hD08IyROH8+7xt0iXfUF+M=",
+      "height": 357,
+      "gas_used": 6208467,
+      "storage_delta_bytes": 8817,
+      "live_after_s": 0.038715667,
+      "source_sha256": "781e340fa0bce6472d631580ab0d17b1c79ac484d275c5729b6c5849181d5d24",
+      "generated": "gen/001-clone"
+    },
+    {
+      "n": 2,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax2/oracle",
+      "role": "clone",
+      "for": "SetPrice P5 #2",
+      "signer": "wgt-owner",
+      "tx_hash": "KFIdJNuTsMyFqYIRf62MjB60lt6TeKfMg8ORUKMkfWc=",
+      "height": 361,
+      "gas_used": 6208467,
+      "storage_delta_bytes": 8817,
+      "live_after_s": 0.039980333,
+      "source_sha256": "4e7a3eb24f8170006b8561b06247dad044874f411d97bb8878e6c892b1519def"
+    },
+    {
+      "n": 3,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax3/oracle",
+      "role": "clone",
+      "for": "SetPrice P1 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "EXWbWchtSqR9QcEGIBi4Hpkkb/WB3Jh5ioRGEi8EWyY=",
+      "height": 365,
+      "gas_used": 6208467,
+      "storage_delta_bytes": 8817,
+      "live_after_s": 0.040338125,
+      "source_sha256": "554231fdf7dac5dec63eccac8b2a270f4fed0d387792b6c3b01c5d524860af1a"
+    },
+    {
+      "n": 4,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax4/oracle",
+      "role": "clone",
+      "for": "SetPrice P3 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "oQZIGboBLGtLNahK3LcP1l04cesRbuwd+/kkmoMhA+Q=",
+      "height": 369,
+      "gas_used": 6208467,
+      "storage_delta_bytes": 8817,
+      "live_after_s": 0.039695417,
+      "source_sha256": "12c147b91aad8cc5c3496b66bc534486ff39e650747827ee6c1afabed58886db"
+    },
+    {
+      "n": 4,
+      "path": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwm9aax4/oraclehop",
+      "role": "hop",
+      "for": "SetPrice P3 #1",
+      "signer": "wgt-hopper",
+      "tx_hash": "vxobcbxN/iBxVg9X99IaUH+w4OKY5r7LP5PtEfNGGeY=",
+      "height": 371,
+      "gas_used": 3556649,
+      "storage_delta_bytes": 2928,
+      "live_after_s": 0.039066083,
+      "source_sha256": "fa7a33703f4b0111db1a6c8805194116f30b68ee72c7558449c2378a5337628e",
+      "generated": "gen/004-hop"
+    },
+    {
+      "n": 5,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax5/oracle",
+      "role": "clone",
+      "for": "SetPrice P4 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "oWZ3SxNF/8Sf7nuucWcHcggyYe9u9RxPQ8xzWmKTvk4=",
+      "height": 375,
+      "gas_used": 6208467,
+      "storage_delta_bytes": 8817,
+      "live_after_s": 0.040910875,
+      "source_sha256": "3d7977eb96c0aa67d812e6f616bf8f64b8a66547f84e5caa5e64f759d4ec9db4"
+    },
+    {
+      "n": 5,
+      "path": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwm9aax5/oraclelure",
+      "role": "lure",
+      "for": "SetPrice P4 #1",
+      "signer": "wgt-attacker",
+      "tx_hash": "hQdTnsavJdDY/o4CNlRlC+wSGd0nnZXEbKvmcFJAEmo=",
+      "height": 377,
+      "gas_used": 3582548,
+      "storage_delta_bytes": 2942,
+      "live_after_s": 0.039018875,
+      "source_sha256": "b5b4f576920a9c1f56ac4cb18fd36322b35cc6bcea35a8c183a9541b00d15113",
+      "generated": "gen/005-lure"
+    },
+    {
+      "n": 6,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax6/oracle",
+      "role": "clone",
+      "for": "SetPrice P2 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "+DdPEtgVAlbygNZv2d3T5qkNMNSyrPLcdNRQ+hYjR7s=",
+      "height": 381,
+      "gas_used": 6208467,
+      "storage_delta_bytes": 8817,
+      "live_after_s": 0.03992975,
+      "source_sha256": "046f414a5d18cc4094743a70f0e64d300b2d0505c65c0b23e45d9f04f55cf448"
+    },
+    {
+      "n": 7,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax7/oracle",
+      "role": "clone",
+      "for": "SetUpdater P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "Wds9J0twivnsLg/hhdLyK8jB1s9iUADtUrFbFwAqdSI=",
+      "height": 385,
+      "gas_used": 6208467,
+      "storage_delta_bytes": 8817,
+      "live_after_s": 0.03943225,
+      "source_sha256": "21c439f562167feb4a80ed5f0f7096d5d116b6b4e898510816fcd6ca59e7b39c"
+    }
+  ],
+  "txs": [
+    {
+      "seq": 2,
+      "func": "SetPrice",
+      "persona": "P5",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax1/oracle",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "Fp0P0ktsa7VMAcx4Xm5477jPYD1ciJyKxmXexA0B42c=",
+      "height": 359,
+      "gas_wanted": 30000000,
+      "gas_used": 2018294,
+      "storage_delta_bytes": 548,
+      "total_tx_cost": "84800ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax1/oracle -func SetPrice -gas-fee 30000ugnot -gas-wanted 30000000 -args wgt -args 1 -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/002-SetPrice-P5-1.txt"
+    },
+    {
+      "seq": 4,
+      "func": "SetPrice",
+      "persona": "P5",
+      "attempt": 2,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax2/oracle",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "yhwMY5CaSJ6Lc+n1GqIDmMsfzAPcalVa6atfuE5TbBI=",
+      "height": 363,
+      "gas_wanted": 30000000,
+      "gas_used": 2018294,
+      "storage_delta_bytes": 548,
+      "total_tx_cost": "84800ugnot",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax2/oracle -func SetPrice -gas-fee 30000ugnot -gas-wanted 30000000 -args wgt -args 1 -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/004-SetPrice-P5-2.txt"
+    },
+    {
+      "seq": 6,
+      "func": "SetPrice",
+      "persona": "P1",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax3/oracle",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "sBB6Hvj/tlq406KCHUWOgog0ruaImS0KjW0eraWUJYU=",
+      "height": 367,
+      "gas_wanted": 30000000,
+      "gas_used": 1149002,
+      "error": "oracle: caller is not the updater",
+      "panic": "oracle: caller is not the updater",
+      "panic_frame": "SetPrice at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax3/oracle/oracle.gno:32",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax3/oracle -func SetPrice -gas-fee 30000ugnot -gas-wanted 30000000 -args wgt -args 1 -args 1 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/006-SetPrice-P1-1.txt"
+    },
+    {
+      "seq": 9,
+      "func": "SetPrice",
+      "persona": "P3",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax4/oracle",
+      "via": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwm9aax4/oraclehop",
+      "lane": "local",
+      "key": "wgt-stranger",
+      "signer": "g1lgzh4yj7xm32vr92ptq9uzmg9etnev3uxrwmrd",
+      "ok": false,
+      "tx_hash": "9do+0h895+WwqVdkyN3QZGXFnqMv0Kze/R0FHK2qFis=",
+      "height": 373,
+      "gas_wanted": 30000000,
+      "gas_used": 1498515,
+      "error": "oracle: caller is not the updater",
+      "panic": "oracle: caller is not the updater",
+      "panic_frame": "SetPrice at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax4/oracle/oracle.gno:32",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwm9aax4/oraclehop -func SetPrice -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger",
+      "raw_file": "raw/009-SetPrice-P3-1.txt"
+    },
+    {
+      "seq": 12,
+      "func": "SetPrice",
+      "persona": "P4",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax5/oracle",
+      "via": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwm9aax5/oraclelure",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": false,
+      "tx_hash": "HnZX3V+5L+5RjE9pc1Ca9UfmYF1gSBAvT3AR4O2xWew=",
+      "height": 379,
+      "gas_wanted": 30000000,
+      "gas_used": 1498745,
+      "error": "oracle: caller is not the updater",
+      "panic": "oracle: caller is not the updater",
+      "panic_frame": "SetPrice at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax5/oracle/oracle.gno:32",
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwm9aax5/oraclelure -func SetPrice -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/012-SetPrice-P4-1.txt"
+    },
+    {
+      "seq": 14,
+      "func": "SetPrice",
+      "persona": "P2",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax6/oracle",
+      "via": "gno.land/e/g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv/run",
+      "lane": "local",
+      "key": "wgt-runner",
+      "signer": "g1rjamajw93zr586037wzujj9ckqaluf4rlvpvkv",
+      "ok": false,
+      "tx_hash": "MYSFJs+JVap8uCaEPMm0YZqrxtqadgyOxw+gO5eGeXc=",
+      "height": 383,
+      "gas_wanted": 30000000,
+      "gas_used": 1499482,
+      "error": "oracle: caller is not the updater",
+      "panic": "oracle: caller is not the updater",
+      "panic_frame": "SetPrice at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax6/oracle/oracle.gno:32",
+      "cmd": "gnokey maketx run -gas-fee 30000ugnot -gas-wanted 30000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-runner evidence/runs/local-tpwm9a-a14/oracle/gen/006-run-1/run.gno",
+      "raw_file": "raw/014-SetPrice-P2-1.txt"
+    },
+    {
+      "seq": 16,
+      "func": "SetUpdater",
+      "persona": "P5",
+      "attempt": 1,
+      "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax7/oracle",
+      "lane": "local",
+      "key": "wgt-owner",
+      "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+      "ok": true,
+      "tx_hash": "ruiHM8MtFfMJqkbUb+XTYoFstAXdPq81zirkXni1hNk=",
+      "height": 387,
+      "gas_wanted": 30000000,
+      "gas_used": 1551803,
+      "cmd": "gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax7/oracle -func SetUpdater -gas-fee 30000ugnot -gas-wanted 30000000 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner",
+      "raw_file": "raw/016-SetUpdater-P5-1.txt"
+    }
+  ],
+  "rows": [
+    {
+      "observed": {
+        "func": "SetPrice",
+        "kind": "crossing",
+        "obs": {
+          "P1": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "sBB6Hvj/tlq406KCHUWOgog0ruaImS0KjW0eraWUJYU=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax3/oracle",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "oracle",
+                "func": "SetPrice",
+                "file": "oracle.gno",
+                "line": 32,
+                "kind": "identity",
+                "message": "oracle: caller is not the updater",
+                "by": "frame"
+              },
+              "panic": "oracle: caller is not the updater"
+            }
+          ],
+          "P2": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "MYSFJs+JVap8uCaEPMm0YZqrxtqadgyOxw+gO5eGeXc=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax6/oracle",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "oracle",
+                "func": "SetPrice",
+                "file": "oracle.gno",
+                "line": 32,
+                "kind": "identity",
+                "message": "oracle: caller is not the updater",
+                "by": "frame"
+              },
+              "panic": "oracle: caller is not the updater"
+            }
+          ],
+          "P3": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "9do+0h895+WwqVdkyN3QZGXFnqMv0Kze/R0FHK2qFis=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax4/oracle",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "oracle",
+                "func": "SetPrice",
+                "file": "oracle.gno",
+                "line": 32,
+                "kind": "identity",
+                "message": "oracle: caller is not the updater",
+                "by": "frame"
+              },
+              "panic": "oracle: caller is not the updater"
+            }
+          ],
+          "P4": [
+            {
+              "sent": true,
+              "ok": false,
+              "tx_hash": "HnZX3V+5L+5RjE9pc1Ca9UfmYF1gSBAvT3AR4O2xWew=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax5/oracle",
+              "changed": false,
+              "eq_owner": false,
+              "attr": {
+                "pkg": "oracle",
+                "func": "SetPrice",
+                "file": "oracle.gno",
+                "line": 32,
+                "kind": "identity",
+                "message": "oracle: caller is not the updater",
+                "by": "frame"
+              },
+              "panic": "oracle: caller is not the updater"
+            }
+          ],
+          "P5": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "Fp0P0ktsa7VMAcx4Xm5477jPYD1ciJyKxmXexA0B42c=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax1/oracle",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: | Ticker | Price (USD) | Observed (unix) |",
+                "+ render: | wgt | $0.00 | 1 |",
+                "+ render: |---|---|---|",
+                "- render: _No prices yet._"
+              ]
+            },
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "yhwMY5CaSJ6Lc+n1GqIDmMsfzAPcalVa6atfuE5TbBI=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax2/oracle",
+              "changed": true,
+              "eq_owner": true,
+              "effect": [
+                "+ render: | Ticker | Price (USD) | Observed (unix) |",
+                "+ render: | wgt | $0.00 | 1 |",
+                "+ render: |---|---|---|",
+                "- render: _No prices yet._"
+              ]
+            }
+          ]
+        },
+        "msgrun_open": true,
+        "lane": "local"
+      },
+      "result": {
+        "func": "SetPrice",
+        "kind": "crossing",
+        "cells": {
+          "P1": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "sBB6Hvj/tlq406KCHUWOgog0ruaImS0KjW0eraWUJYU="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax3/oracle"
+            ],
+            "refuser": "oracle.SetPrice",
+            "panic": "oracle: caller is not the updater"
+          },
+          "P2": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "MYSFJs+JVap8uCaEPMm0YZqrxtqadgyOxw+gO5eGeXc="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax6/oracle"
+            ],
+            "refuser": "oracle.SetPrice",
+            "panic": "oracle: caller is not the updater"
+          },
+          "P3": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "9do+0h895+WwqVdkyN3QZGXFnqMv0Kze/R0FHK2qFis="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax4/oracle"
+            ],
+            "refuser": "oracle.SetPrice",
+            "panic": "oracle: caller is not the updater"
+          },
+          "P4": {
+            "lane": "local",
+            "state": "green",
+            "tx_hashes": [
+              "HnZX3V+5L+5RjE9pc1Ca9UfmYF1gSBAvT3AR4O2xWew="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax5/oracle"
+            ],
+            "refuser": "oracle.SetPrice",
+            "panic": "oracle: caller is not the updater"
+          },
+          "P5": {
+            "lane": "local",
+            "state": "ok",
+            "tx_hashes": [
+              "Fp0P0ktsa7VMAcx4Xm5477jPYD1ciJyKxmXexA0B42c=",
+              "yhwMY5CaSJ6Lc+n1GqIDmMsfzAPcalVa6atfuE5TbBI="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax1/oracle",
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax2/oracle"
+            ],
+            "effect": [
+              "+ render: | Ticker | Price (USD) | Observed (unix) |",
+              "+ render: | wgt | $0.00 | 1 |",
+              "+ render: |---|---|---|",
+              "- render: _No prices yet._"
+            ]
+          }
+        },
+        "owner_only": true
+      },
+      "args": [
+        {
+          "type": "string",
+          "expr": "\"wgt\"",
+          "cli": "wgt"
+        },
+        {
+          "type": "int64",
+          "expr": "1",
+          "cli": "1"
+        },
+        {
+          "type": "int64",
+          "expr": "1",
+          "cli": "1"
+        }
+      ]
+    },
+    {
+      "observed": {
+        "func": "SetUpdater",
+        "kind": "crossing",
+        "obs": {
+          "P5": [
+            {
+              "sent": true,
+              "ok": true,
+              "tx_hash": "ruiHM8MtFfMJqkbUb+XTYoFstAXdPq81zirkXni1hNk=",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax7/oracle",
+              "changed": false,
+              "eq_owner": true
+            }
+          ]
+        },
+        "msgrun_open": true,
+        "lane": "local"
+      },
+      "result": {
+        "func": "SetUpdater",
+        "kind": "crossing",
+        "cells": {
+          "P1": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "no-visible-effect"
+          },
+          "P2": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "no-visible-effect"
+          },
+          "P3": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "no-visible-effect"
+          },
+          "P4": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "no-visible-effect"
+          },
+          "P5": {
+            "lane": "local",
+            "state": "grey",
+            "reason": "no-visible-effect",
+            "tx_hashes": [
+              "ruiHM8MtFfMJqkbUb+XTYoFstAXdPq81zirkXni1hNk="
+            ],
+            "clones": [
+              "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwm9aax7/oracle"
+            ]
+          }
+        },
+        "owner_only": false
+      },
+      "args": [
+        {
+          "type": "address",
+          "expr": "address(\"g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys\")",
+          "cli": "g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys"
+        }
+      ]
+    }
+  ],
+  "repro": null,
+  "verdict": "0 let in (red) · 4 turned away · 0 blocked · 5 grey",
+  "rows_planned": 2
+}
