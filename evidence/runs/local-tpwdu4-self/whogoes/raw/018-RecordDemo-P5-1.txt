@@ -1,0 +1,30 @@
+# gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwdu4sx8/whogoes -func RecordDemo -gas-fee 30000ugnot -gas-wanted 30000000 -args wgt -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+GAS WANTED: 30000000
+GAS USED:   3809151
+HEIGHT:     425
+EVENTS:     []
+INFO:       vm.version=develop
+TX HASH:    Z0vEK37NR1Xhl1StU1dCM8kl0XMCbg/yyGAVAVNvevw=
+--= Error =--
+Data: demo payload must be demo2|lane|token|lure|height|hash|adminBefore|adminAfter
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"demo payload must be demo2|lane|token|lure|height|hash|adminBefore|adminAfter", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: demo payload must be demo2|lane|token|lure|height|hash|adminBefore|adminAfter
+Stacktrace:
+panic: demo payload must be demo2|lane|token|lure|height|hash|adminBefore|adminAfter
+parseDemo at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwdu4sx8/whogoes/payload.gno:349
+RecordDemo at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwdu4sx8/whogoes/registry.gno:150
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+    4  toolchain/runtime/panic.go:783
+... 27 more lines elided,events:[]
+--= /Error =--
+

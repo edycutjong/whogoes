@@ -1,0 +1,35 @@
+ok   desktop  200 overflow=   0 svg=4 broken=0 cols=3 cards=4 btn=7 form=0 raw=0 home 
+ok   desktop  200 overflow=   0 svg=2 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 audit-tabtoken 
+ok   desktop  200 overflow=   0 svg=1 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 audit-strongbox 
+ok   desktop  200 overflow=   0 svg=1 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 row-setadmin 
+ok   desktop  200 overflow=   0 svg=1 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 audit-noticeboard 
+ok   desktop  200 overflow=   0 svg=2 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 audit-taproom 
+ok   desktop  200 overflow=   0 svg=1 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 audit-ledgerbridge 
+ok   desktop  200 overflow=   0 svg=1 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 audit-a14 
+ok   desktop  200 overflow=   0 svg=1 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 audit-stress-community 
+ok   desktop  200 overflow=   0 svg=0 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 community 
+ok   desktop  200 overflow=   0 svg=0 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 rules 
+ok   desktop  200 overflow=   0 svg=0 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 guards 
+ok   desktop  200 overflow=   0 svg=0 broken=0 cols=0 cards=0 btn=1 form=1 raw=0 find-hit 
+ok   desktop  200 overflow=   0 svg=0 broken=0 cols=0 cards=0 btn=0 form=1 raw=0 find-miss 
+ok   desktop  200 overflow=   0 svg=0 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 crooked-latch 
+ok   desktop  200 overflow=   0 svg=0 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 token 
+ok   desktop  200 overflow=   0 svg=0 broken=0 cols=- cards=- btn=- form=- raw=- form-submit /r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:find?target=gno.land%2Fr%2Fg1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94%2Fwgt%2Ftabtoken
+ok   390      200 overflow=   0 svg=4 broken=0 cols=3 cards=4 btn=7 form=0 raw=0 home 
+ok   390      200 overflow=   0 svg=2 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 audit-tabtoken 
+ok   390      200 overflow=   0 svg=1 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 audit-strongbox 
+ok   390      200 overflow=   0 svg=1 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 row-setadmin 
+ok   390      200 overflow=   0 svg=1 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 audit-noticeboard 
+ok   390      200 overflow=   0 svg=2 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 audit-taproom 
+ok   390      200 overflow=   0 svg=1 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 audit-ledgerbridge 
+ok   390      200 overflow=   0 svg=1 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 audit-a14 
+ok   390      200 overflow=   0 svg=1 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 audit-stress-community 
+ok   390      200 overflow=   0 svg=0 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 community 
+ok   390      200 overflow=   0 svg=0 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 rules 
+ok   390      200 overflow=   0 svg=0 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 guards 
+ok   390      200 overflow=   0 svg=0 broken=0 cols=0 cards=0 btn=1 form=1 raw=0 find-hit 
+ok   390      200 overflow=   0 svg=0 broken=0 cols=0 cards=0 btn=0 form=1 raw=0 find-miss 
+ok   390      200 overflow=   0 svg=0 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 crooked-latch 
+ok   390      200 overflow=   0 svg=0 broken=0 cols=0 cards=0 btn=0 form=0 raw=0 token 
+ok   390      200 overflow=   0 svg=0 broken=0 cols=- cards=- btn=- form=- raw=- form-submit /r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:find?target=gno.land%2Fr%2Fg1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94%2Fwgt%2Ftabtoken
+34/34 checks ok
