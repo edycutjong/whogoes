@@ -25,6 +25,8 @@
 
 ## 📸 See it in Action
 
+**▶ Demo video (2:10, captions on):** https://youtu.be/_AYyV49fLUI
+
 The free-pint lure, then the audit that already flagged it. Real gnoweb pages of the frozen v1.0.4 registry on the local lane (`evidence/freeze/local-20261211T232212Z/screens/`: 16 registry and demo pages plus the lookup form at 1280 px and 390 px, 34/34 checks, HTTP 200, 0 horizontal overflow, 0 broken images). The same registry code is live on onyx-1: https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes
 
 | Registry home | One audit (the taproom sample) |
