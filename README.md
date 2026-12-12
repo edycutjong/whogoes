@@ -180,7 +180,7 @@ Kept as regressions after an outside review panel's claims were checked against 
 
 ### Honest limits (11)
 
-1. **Onyx coverage is partial.** The registry is live on onyx-1 and four of the five sample audits completed there; taproom's Onyx run was interrupted by onyx-1 RPC outages on 12 Dec, so its matrix, the free-pint demo and the screenshots are local-lane (gnodev at the Onyx commit). `p/whogoes` is parked on onyx-1, so the registry and taproom carry its caller check inline (see Live Deployment).
+1. **Onyx coverage is partial.** The registry is live on onyx-1 and four of five sample audits completed there. onyx-1 RPC outages on 12 Dec interrupted taproom, so its matrix, the free-pint demo and the screenshots are local-lane. `p/whogoes` is parked on onyx-1; its check is inlined (see Live Deployment).
 2. **Reachability, not intent.** A red cell proves an impostor reproduced the owner's effect. Core realms use `OriginCaller` deliberately, and fix lines are conditional ("if only the admin may act…"); `Render("rules")` says so.
 3. **Clone fidelity.** Hard-coded addresses are rewritten to sandbox personas (the report lists each rewritten line). A realm whose behaviour depends on external stateful realms is not reproducible: those functions are grey `external-realm` and get no transaction.
 4. **v1 scope is self-contained realms.** Of 60 live user realms sampled on onyx-1 (every 12th of the first 1,000 `gno.land/r/g1` paths `vm/qpaths` returned at height 1630115, rows 1 to 709: a systematic sample of that listing, not a census; `scripts/sample-qpaths.sh --height 1630115` re-draws it), 17 were cloneable and scanned.
