@@ -1,0 +1,23 @@
+{
+  "schema": "wgt.file/1",
+  "registry": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+  "lane": "onyx",
+  "chain_id": "onyx-1",
+  "kind": "seeded",
+  "payload_bytes": 2986,
+  "audit_id": 4,
+  "receipt": {
+    "lane": "onyx",
+    "key": "wgt-deployer",
+    "signer": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94",
+    "ok": true,
+    "tx_hash": "J8MaIC7oBXtQHE+nfE6xOI26xobgFbrH1/69O+636G8=",
+    "height": 1806834,
+    "gas_wanted": 139440000,
+    "gas_used": 86119787,
+    "storage_delta_bytes": 11434,
+    "total_tx_cost": "1282840ugnot",
+    "cmd": "gnokey maketx call -pkgpath gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes -func FileAudit -gas-fee 139440ugnot -gas-wanted 139440000 -args wgt1|gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard|seeded|09072b317942700a258b10e5611acf86da1ee17b39d970ffd3aa701ba4ac24a5|onyx-1|296f29ac3a70e2110bdc84c0975aa43625b31132|tpwmt6\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x1/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x17/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x18/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x2/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x29/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x3/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x30/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x31/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x32/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x4/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x44/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x5/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x68/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x69/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x80/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x81/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x92/noticeboard\nC|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x93/noticeboard\nW|Z25vbW9kLnRvbWw6MSBtb2R1bGUgcGF0aCDihpIgdGhlIHNhbmRib3ggY2xvbmUgcGF0aA==\nW|Z25vbW9kLnRvbWw6NCBjaGFpbi1hZGRlZCBbYWRkcGtnXSB0YWJsZSBzdHJpcHBlZA==\nR|Post|UG9zdChjdXIgcmVhbG0sIHMgc3RyaW5nKQ==\nX|P5|ok|||onyx-1|S40bQbSiyb2Ygv7hN9C2CMZLLdfji7R/wMkjbZ6JOSk=,MmIkw6tfMAwU2fBDZsHxGUHAhEkW40XKslPYyFCNyxk=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x29/noticeboard,gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x30/noticeboard||\nX|P1|open|||onyx-1|Nq+QPgN+PZ4wovn00bK08papuZ2N1GR2kN4Fcu4nWy8=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x31/noticeboard||b3BlbiB0byBhbnlvbmUg4oCUIGludGVuZGVkPyBpZiBub3Q6IHdob2dvZXMuTXVzdEJlQ2FsbGVyKGFkbWluLCBjdXIp\nX|P3|skip|||||||\nX|P4|skip|||||||\nX|P2|skip|||||||\nE|KyByZW5kZXI6IC0gd2d0\nR|SetNotice|U2V0Tm90aWNlKOKApik=\nX|P5|n/a|dXNlcnMgY2Fubm90IE1zZ0NhbGwgYSBub24tY3Jvc3NpbmcgZnVuY3Rpb24=||||||\nX|P1|n/a|dXNlcnMgY2Fubm90IE1zZ0NhbGwgYSBub24tY3Jvc3NpbmcgZnVuY3Rpb24=||onyx-1|+dfAXAZw804nlkShfEBFfD7N50pofNoY117pMjW56IA=|gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x92/noticeboard||\nX|P3|open-realm|||onyx-1|IkFXscYge690/x+d0VZkfo98f387fcy1f8JMlBNZ60g=|gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwmt6x93/noticeboardhop||bWFrZSBpdCBjcm9zc2luZyBhbmQgZ3VhcmQgaXQg4oCUIGZ1bmMgRihjdXIgcmVhbG0sIOKApikgeyB3aG9nb2VzLk11c3RCZUNhbGxlcihhZG1pbiwgY3VyKTsg4oCmIH0g4oCUIG9yIHVuZXhwb3J0IGl0\nX|P4|skip|||||||\nX|P2|skip|||||||\n -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast -simulate test -insecure-password-stdin -home ~/.config/gno/trespass wgt-deployer"
+  },
+  "at": "2026-12-12T13:12:01Z"
+}
