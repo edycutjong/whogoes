@@ -1,0 +1,11 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/onyx-tpwmt6/strongbox/gen/003-lure -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x3/strongboxlure -gas-fee 10669ugnot -gas-wanted 10668732 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-attacker
+Enter password.
+
+OK!
+GAS WANTED: 10668732
+GAS USED:   3278557
+HEIGHT:     1793455
+EVENTS:     []
+INFO:       
+TX HASH:    YipVrD7z2/Iv/1vX4vJPBBmsPpSamGwxyALlG2mVju0=
+PKGPATH:    gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x3/strongboxlure

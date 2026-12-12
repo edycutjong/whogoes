@@ -1,0 +1,30 @@
+# gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x92/noticeboard -func SetNotice -gas-fee 1355ugnot -gas-wanted 1354933 -args wgt -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger
+Enter password.
+GAS WANTED: 1354933
+GAS USED:   903307
+HEIGHT:     1798552
+EVENTS:     []
+INFO:       
+TX HASH:    +dfAXAZw804nlkShfEBFfD7N50pofNoY117pMjW56IA=
+--= Error =--
+Data: internal error
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:recovered: function SetNotice is non-crossing and cannot be called with MsgCall; query with vm/qeval or use MsgRun
+stack:
+goroutine 27540 [running]:
+runtime/debug.Stack()
+	/usr/local/go/src/runtime/debug/stack.go:26 +0x5e
+github.com/gnolang/gno/tm2/pkg/sdk.(*BaseApp).runTx.func1()
+	/gnoroot/tm2/pkg/sdk/baseapp.go:964 +0x1b6
+panic({0x1685f00?, 0xc31ce92060?})
+	/usr/local/go/src/runtime/panic.go:783 +0x132
+github.com/gnolang/gno/gno.land/pkg/sdk/vm.(*VMKeeper).Call(_, {{0x1d00378, 0xc19e0d0f30}, 0x2, {0x1cfd760, 0xc31b7efd30}, {0x1d00570, 0xc0e805c420}, {0xc2433c7c60, 0x6}, ...}, ...)
+	/gnoroot/gno.land/pkg/sdk/vm/keeper.go:1355 +0x1ee5
+github.com/gnolang/gno/gno.land/pkg/sdk/vm.vmHandler.handleMsgCall({_}, {{0x1d00378, 0xc19e0d0f30}, 0x2, {0x1cfd760, 0xc31b7efd30}, {0x1d00570, 0xc0e805c420}, {0xc2433c7c60, 0x6}, ...}, ...)
+	/gnoroot/gno.land/pkg/sdk/vm/handler.go:56 +0x85
+github.com/gnolang/gno/gno.land/pkg/sdk/vm.vmHandler.Process({_}, {{0x1d00378, 0xc19e0d0f30}, 0x2, {0x1cfd760, 0xc31b7efd30}, {0x1d00570, 0xc0e805c420}, {0xc2433c7c60, 0x6}, ...}, ...)
+	/gnoroot/gno.land/pkg/sdk/vm/handler.go:32 +0xfb
+github.com/gnolang/gno/tm2/pkg/sdk.(*BaseApp).runMsgs(_, {{0x1d00378, 0xc19e0d0f30}, 0x2, {0x1cfd760, 0xc31b7efd30}, {0x1d00570, 0xc0e805c420}, {0xc2433c7c60, 0x6}, ...}, ...)
+... 32 more lines elided
+--= /Error =--
+

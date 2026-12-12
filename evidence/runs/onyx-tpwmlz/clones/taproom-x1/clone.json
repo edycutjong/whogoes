@@ -1,0 +1,166 @@
+{
+  "schema": "wgt.clone/1",
+  "lane": "onyx",
+  "run": "tpwmlz",
+  "n": 1,
+  "target": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom",
+  "target_source_sha256": "2ef1166d3844cb4428b53e2279b8bc03a21061b6590243805b328f36008f4a6d",
+  "target_owned": true,
+  "clone_path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmlzx1/taproom",
+  "clone_source_sha256": "77324c3445f8fdba3fe3707b72e705bd068499c1991a74c43f31ede1a10548f3",
+  "status": "live",
+  "rewrite": {
+    "rewrites": [
+      {
+        "file": "gnomod.toml",
+        "line": 1,
+        "kind": "module",
+        "from": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom",
+        "to": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmlzx1/taproom",
+        "old_line": "module = \"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom\"",
+        "new_line": "module = \"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmlzx1/taproom\""
+      },
+      {
+        "file": "gnomod.toml",
+        "line": 4,
+        "kind": "addpkg-metadata",
+        "from": "[addpkg]\n  creator = \"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\"\n  height = 1791021\n  max_deposit = \"100000000ugnot\"",
+        "to": "",
+        "old_line": "[addpkg]\n  creator = \"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\"\n  height = 1791021\n  max_deposit = \"100000000ugnot\"\n",
+        "new_line": ""
+      },
+      {
+        "file": "taproom.gno",
+        "line": 10,
+        "kind": "address",
+        "role": "admin (only literal)",
+        "from": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94",
+        "to": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+        "old_line": "\tadmin   = address(\"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94\")",
+        "new_line": "\tadmin   = address(\"g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\")"
+      }
+    ],
+    "address_literals": [
+      "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94"
+    ],
+    "admin_literal": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94",
+    "ambiguous_identity": false,
+    "package": "taproom",
+    "old_module": "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom",
+    "new_module": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmlzx1/taproom",
+    "original_creator": "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94"
+  },
+  "analysis": {
+    "package": "taproom",
+    "imports": [
+      {
+        "path": "strconv",
+        "name": "strconv",
+        "realm": false
+      }
+    ],
+    "rows": [
+      {
+        "name": "SetBarkeep",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "a",
+            "type": "address"
+          }
+        ],
+        "writes": true,
+        "line": 16,
+        "file": "taproom.gno"
+      },
+      {
+        "name": "SetPrice",
+        "params": [
+          {
+            "name": "cur",
+            "type": "realm"
+          },
+          {
+            "name": "n",
+            "type": "int64"
+          }
+        ],
+        "writes": true,
+        "reach": [
+          "mustBeCaller"
+        ],
+        "line": 25,
+        "file": "taproom.gno"
+      }
+    ],
+    "getters": null,
+    "other_export": null,
+    "has_render": true
+  },
+  "refusal_sites": [
+    {
+      "func": "SetBarkeep",
+      "file": "taproom.gno",
+      "line": 19,
+      "message": "only the landlord names the barkeep",
+      "kind": "identity",
+      "why": "caller predicate IsUserCall(); caller compared"
+    },
+    {
+      "func": "SetPrice",
+      "file": "taproom.gno",
+      "line": 28,
+      "message": "price must be positive",
+      "kind": "precondition",
+      "why": "quantity check"
+    },
+    {
+      "func": "mustBeCaller",
+      "file": "taproom.gno",
+      "line": 42,
+      "message": "whogoes: refused: stale realm value",
+      "kind": "identity",
+      "why": "caller predicate IsCurrent()"
+    },
+    {
+      "func": "mustBeCaller",
+      "file": "taproom.gno",
+      "line": 45,
+      "message": "whogoes: refused: not the caller",
+      "kind": "identity",
+      "why": "caller compared"
+    }
+  ],
+  "typecheck_local": {
+    "lane": "local",
+    "key": "wgt-owner",
+    "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+    "ok": true,
+    "tx_hash": "kUaHNcF/b0R9bTlDIt7+Az0aT+w7rV5v4/QJ8qp1UHY=",
+    "height": 457,
+    "gas_wanted": 50000000,
+    "gas_used": 4511131,
+    "storage_delta_bytes": 5669,
+    "total_tx_cost": "616900ugnot",
+    "cmd": "gnokey maketx addpkg -pkgdir ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmlz/clones/taproom-x1/src -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmlzx1/taproom -gas-fee 50000ugnot -gas-wanted 50000000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner"
+  },
+  "addpkg": {
+    "lane": "onyx",
+    "key": "wgt-owner",
+    "signer": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+    "ok": true,
+    "tx_hash": "skF9rrIQMWoGGScRIEq8lzdVCgVg7F6q5X/2QeOQjH4=",
+    "height": 1793072,
+    "gas_wanted": 50000000,
+    "gas_used": 4138800,
+    "cmd": "gnokey maketx addpkg -pkgdir ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmlz/clones/taproom-x1/src -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmlzx1/taproom -gas-fee 50000ugnot -gas-wanted 50000000 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner"
+  },
+  "live_status": "live",
+  "live_after_s": 25.988550667,
+  "readback_sha_match": true,
+  "render_sha256": "3d2c528eb76fa896d7cba6615108de50bb41bce5a69490fdef258d5e8eafa28b",
+  "at": "2026-12-11T23:32:37Z"
+}

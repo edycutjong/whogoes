@@ -1,0 +1,14 @@
+# gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x3/noticeboard -func Post -gas-fee 2608ugnot -gas-wanted 2607847 -args wgt -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-stranger
+Enter password.
+GAS WANTED: 2607847
+GAS USED:   1429190
+HEIGHT:     1793581
+EVENTS:     []
+INFO:       vm.version=v1.8.1-rc.1
+TX HASH:    +LJN40OBAo+6lwkMC5yVPQ0b66jrUtWD14fw3TpmYqY=
+--= Error =--
+Data: storage deposit processing encountered one or more errors: lockStorageDeposit failed for realm gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x3/noticeboard: unable to transfer deposit gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x3/noticeboard, insufficient coins error
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:&fmt.wrapError{msg:"storage deposit processing encountered one or more errors: lockStorageDeposit failed for realm gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x3/noticeboard: unable to transfer deposit gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x3/noticeboard, insufficient coins error", err:(*errors.joinError)(0xc243b15908)},events:[]
+--= /Error =--
+

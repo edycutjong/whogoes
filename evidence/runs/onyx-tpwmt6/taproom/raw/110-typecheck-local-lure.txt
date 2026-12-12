@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/onyx-tpwmt6/taproom/gen/100-lure -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x100/taproomlure -gas-fee 50893ugnot -gas-wanted 50892500 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-attacker
+Enter password.
+
+OK!
+GAS WANTED: 50892500
+GAS USED:   3671997
+HEIGHT:     691
+STORAGE DELTA:  3716 bytes
+STORAGE FEE:    371600ugnot
+TOTAL TX COST:  422493ugnot
+EVENTS:     [{"bytes_delta":3716,"fee_delta":{"denom":"ugnot","amount":371600},"pkg_path":"gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x100/taproomlure"}]
+INFO:       
+TX HASH:    Kk+pL5q3hdPqj6iUbJjkjH81Dk4C3fM8mu2wZ2Fzzls=
+PKGPATH:    gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x100/taproomlure

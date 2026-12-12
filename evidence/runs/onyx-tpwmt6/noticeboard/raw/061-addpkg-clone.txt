@@ -1,0 +1,11 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/onyx-tpwmt6/noticeboard/gen/069-clone -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x69/noticeboard -gas-fee 5183ugnot -gas-wanted 5182938 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+OK!
+GAS WANTED: 5182938
+GAS USED:   3304014
+HEIGHT:     1797754
+EVENTS:     []
+INFO:       
+TX HASH:    p4CZAsIjpW4mAFJmOFvLMwUN33E5lyEp0YbUYRY5Bj0=
+PKGPATH:    gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x69/noticeboard

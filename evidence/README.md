@@ -6,9 +6,9 @@
 - **Superseded freezes:** v1.0.1 `freeze/local-20261205T080959Z/` (runs `local-tpkc0w*`, deploy `…T081004Z`, demo `…T081240Z`) and v1.0.0 `freeze/local-20261205T074728Z/` (runs `local-tpkazd*`, deploy `…T074733Z`, demo `…T074956Z`), same checks (34/34, 12/12). v1.0.2 changed only registry wording (audits versus the free pint, a kind tag per ledger row, a provenance line, the names-withheld line), not how a cell is decided.
 - **README hero and social images** (`docs/assets/`): real gnoweb frames of the earlier run `runs/local-tpk3dm/` (same 12/12 matrix as the freeze; its `run.txt` says `wgt built from 9a2bd5e+dirty`, the only uncommitted change being `.gitignore`), with `demo/local-20261205T050546Z/` and the 22 screenshots in `screens/local-20261205T050551Z/`. The hashes on those images grep to that run.
 - **Real-realm coverage:** `coverage/coverage.txt` — counts only (realm names withheld), scanned with wgt `9a2bd5e`; `git diff 9a2bd5e v1.0.2 -- cmd internal` is 3 lines in `cmd/wgt/audit.go` plus a test. The 60-path sample: `precheck/onyx/qpaths-sample.txt` (`scripts/sample-qpaths.sh --height 1630115`).
-- **Tests:** `tests/summary.txt` (go 62, gno 41, lint 0).
+- **Tests:** `tests/summary.txt` (go 63, gno 41, lint 0).
 - Every other `runs/` and `deploy/` folder below is an earlier step of the same pipeline (clone fidelity, two-clean-chain comparison, the cell planner, the mirror lane); the table says which claim each one backs.
-- **Lane honesty:** every transaction here is on a local gnodev chain at the Onyx commit, or its mirror. None is on onyx-1 yet.
+- **Lane honesty:** most transactions here are on a local gnodev chain at the Onyx commit, or its mirror. The onyx-1 evidence is in `deploy/onyx-20261211T232950Z/` (the registry and samples, live), `runs/onyx-tpwmt6/` (sample audits on onyx-1; taproom was interrupted by onyx-1 RPC outages) and `freeze/onyx-20261211T232935Z/` (the Onyx freeze log, stopped at the oracle check).
 
 Every number Who Goes There states comes from a file here. Hashes are tagged by lane and never mixed:
 **local** = gnodev built from the Onyx commit `296f29ac3` (fresh chain per run, the six testnet keys premined);

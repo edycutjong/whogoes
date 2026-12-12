@@ -1,0 +1,30 @@
+# gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x3/tabtokenlure -func Mint -gas-fee 3489ugnot -gas-wanted 3488151 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+GAS WANTED: 3488151
+GAS USED:   1449624
+HEIGHT:     1793346
+EVENTS:     []
+INFO:       vm.version=v1.8.1-rc.1
+TX HASH:    cR3+2LtXzgt+byJC7g538m/okFcXDEkj7jxcPbQTW9E=
+--= Error =--
+Data: unauthorized
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"unauthorized", args:[]interface {}(nil)}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - VM panic: unauthorized
+Stacktrace:
+panic: unauthorized
+Mint at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x3/tabtoken/tabtoken.gno:37
+Mint at gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x3/tabtokenlure/tabtokenlure.gno:7
+
+
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:88
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1521
+    4  /usr/local/go/src/runtime/panic.go:783
+... 27 more lines elided,events:[]
+--= /Error =--
+

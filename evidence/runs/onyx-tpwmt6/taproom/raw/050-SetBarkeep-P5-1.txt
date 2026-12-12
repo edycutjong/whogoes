@@ -1,0 +1,15 @@
+# gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x55/taproom -func SetBarkeep -gas-fee 2832ugnot -gas-wanted 2831937 -args g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+
+
+OK!
+GAS WANTED: 2831937
+GAS USED:   1794089
+HEIGHT:     1797393
+STORAGE DELTA:  74 bytes
+STORAGE FEE:    7400ugnot
+TOTAL TX COST:  10232ugnot
+EVENTS:     [{"bytes_delta":74,"fee_delta":{"denom":"ugnot","amount":7400},"pkg_path":"gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x55/taproom"}]
+INFO:       
+TX HASH:    9Q1JUV7EEyXKjeM0JBpiOPVh417zmt/Ta1DOelcUQ68=

@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/onyx-tpwmt6/ledgerbridge/gen/016-hop -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwmt6x16/ledgerbridgehop -gas-fee 50717ugnot -gas-wanted 50717000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-hopper
+Enter password.
+
+OK!
+GAS WANTED: 50717000
+GAS USED:   3565828
+HEIGHT:     581
+STORAGE DELTA:  3019 bytes
+STORAGE FEE:    301900ugnot
+TOTAL TX COST:  352617ugnot
+EVENTS:     [{"bytes_delta":3019,"fee_delta":{"denom":"ugnot","amount":301900},"pkg_path":"gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwmt6x16/ledgerbridgehop"}]
+INFO:       
+TX HASH:    THZnH1gXKtESelOfVXwIRi2j7HmSedS08CYEiGRojgw=
+PKGPATH:    gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwmt6x16/ledgerbridgehop

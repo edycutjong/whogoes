@@ -1,0 +1,12 @@
+# gnokey maketx call -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x5/strongbox -func Withdraw -gas-fee 2204ugnot -gas-wanted 2203378 -args 1 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+
+
+OK!
+GAS WANTED: 2203378
+GAS USED:   1468971
+HEIGHT:     1793497
+EVENTS:     []
+INFO:       
+TX HASH:    MO5G0BpDUeGWfU32RvRioR3ZJ5DmJQHrlMgVLdR6Dkc=

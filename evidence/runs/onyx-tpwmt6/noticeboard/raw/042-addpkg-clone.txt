@@ -1,0 +1,9 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/onyx-tpwmt6/noticeboard/gen/033-clone -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x33/noticeboard -gas-fee 5183ugnot -gas-wanted 5182938 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+--= Error =--
+Data: unable to call RPC method broadcast_tx_commit, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": context deadline exceeded
+Msg Traces:
+    0  gno/tm2/pkg/crypto/keys/client/broadcast.go:174 - broadcasting bytes
+    1  gno/tm2/pkg/crypto/keys/client/maketx.go:362 - broadcast tx
+--= /Error =--
+

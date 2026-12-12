@@ -1,0 +1,5 @@
+11/12 rows match · 60 cells compared · 0 false red · 0 false green · 4 other mismatches (lane onyx, 5 matrices)
+MISMATCH	taproom/SetBarkeep	P5_owner	expected=ok	got=grey:clone-failed
+MISMATCH	taproom/SetBarkeep	P1_stranger	expected=green	got=grey:clone-failed
+MISSED-RED	taproom/SetBarkeep	P3_hop	expected=red	got=grey:clone-failed
+MISSED-RED	taproom/SetBarkeep	P4_lured	expected=red	got=grey:clone-failed

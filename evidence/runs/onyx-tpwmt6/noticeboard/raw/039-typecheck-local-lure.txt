@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/onyx-tpwmt6/noticeboard/gen/032-lure -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x32/noticeboardlure -gas-fee 50824ugnot -gas-wanted 50823500 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-attacker
+Enter password.
+
+OK!
+GAS WANTED: 50823500
+GAS USED:   3580528
+HEIGHT:     595
+STORAGE DELTA:  3781 bytes
+STORAGE FEE:    378100ugnot
+TOTAL TX COST:  428924ugnot
+EVENTS:     [{"bytes_delta":3781,"fee_delta":{"denom":"ugnot","amount":378100},"pkg_path":"gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x32/noticeboardlure"}]
+INFO:       
+TX HASH:    t7nQkkSHNrwqfqX1JKo/tB7Euwk8kwxexBJQodz2Zq8=
+PKGPATH:    gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x32/noticeboardlure

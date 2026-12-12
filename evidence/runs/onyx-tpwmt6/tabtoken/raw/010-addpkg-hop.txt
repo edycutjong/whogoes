@@ -1,0 +1,11 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/onyx-tpwmt6/tabtoken/gen/003-hop -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwmt6x3/tabtokenhop -gas-fee 10662ugnot -gas-wanted 10661550 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-hopper
+Enter password.
+
+OK!
+GAS WANTED: 10661550
+GAS USED:   3363954
+HEIGHT:     1793151
+EVENTS:     []
+INFO:       
+TX HASH:    apSBqHI+6giXi2GDhLKpR95OYQeK57416wJ/gfpzrw0=
+PKGPATH:    gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwmt6x3/tabtokenhop

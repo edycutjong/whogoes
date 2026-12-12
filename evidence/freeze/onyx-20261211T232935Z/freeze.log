@@ -1,0 +1,220 @@
+# freeze v1.0.4 · commit 11f98df72a21d06b691f9a96b125c2a3e48b27fc · lane onyx · 2026-12-11T23:29:35Z · gno commit 296f29a
+ok      ./gno/p/whogoes 	0.67s
+ok      ./gno/p/whogoes 	0.73s
+ok      ./gno/r/whogoes 	5.52s
+wgt-deployer balance: 260846792 ugnot
+exists gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken (already live: not re-sent)
+exists gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/strongbox (already live: not re-sent)
+exists gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard (already live: not re-sent)
+exists gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom (already live: not re-sent)
+exists gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/ledgerbridge (already live: not re-sent)
+exists gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes (already live: not re-sent)
+pkgpath                                                               ok      height  gas_used  storage_bytes  total_cost  tx_hash  live  live_after_s
+gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken      exists  live    0
+gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/strongbox     exists  live    0
+gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard   exists  live    0
+gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom       exists  live    0
+gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/ledgerbridge  exists  live    0
+gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes           exists  live    0
+live	gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmlzx1/tabtoken	9dLiqyHtp32NQny0v4WHC8gLvvXjIkxZ03X79fUP3uc=	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmlz/clones/tabtoken-x1
+live	gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmlzx1/strongbox	LdAz5oDp4WwlMEvVIfa4CoMCmO0Ct4hkQ3dmTYV+Q78=	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmlz/clones/strongbox-x1
+live	gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmlzx1/noticeboard	wQ1uzbUCoEbgpwwGwJRBXrial6SvTiMbuyabMp3RdME=	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmlz/clones/noticeboard-x1
+live	gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmlzx1/taproom	skF9rrIQMWoGGScRIEq8lzdVCgVg7F6q5X/2QeOQjH4=	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmlz/clones/taproom-x1
+live	gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmlzx1/ledgerbridge	tBSmii5oJ48G3UU2NhHF2MiKtbBzzKUtEV+hzv6geyA=	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmlz/clones/ledgerbridge-x1
+run onyx-tpwmlz: 5/5 clones live
+registry already live on onyx-1: deploy step skipped
+wgt-attacker  need    7654500  want(1.5x)   11481750  has   10108901  top-up    1372849 ugnot
+wgt-hopper    need    8337000  want(1.5x)   12505500  has   11139985  top-up    1365515 ugnot
+wgt-owner     need   33686008  want(1.5x)   50529012  has  269685793  top-up          0 ugnot
+wgt-stranger  need      47772  want(1.5x)      71658  has      66436  top-up       5222 ugnot
+total need 49725280 ugnot (before the 1.5x margin)
+wgt-deployer has 260846792 ugnot; top-ups 2743586 + reserve 10000000
+sent 1372849 ugnot to wgt-attacker
+sent 1365515 ugnot to wgt-hopper
+sent 5222 ugnot to wgt-stranger
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken	18 txs	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/tabtoken
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/strongbox	15 txs	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/strongbox
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard	3 txs	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/noticeboard
+wgt: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom: aborted: clone-failed: addpkg gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x1/taproom: unable to call RPC method abci_query, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": context deadline exceeded (re-run with --resume)
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/ledgerbridge	2 txs	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/ledgerbridge
+7/12 rows match · 50 cells compared · 0 false red · 0 false green · 10 other mismatches (lane onyx, 5 matrices)
+MISMATCH	ledgerbridge/SetFee	P1_stranger	expected=green	got=grey:clone-failed
+MISMATCH	ledgerbridge/SetFee	P3_hop	expected=green	got=grey:infra-failure
+MISMATCH	ledgerbridge/SetFee	P4_lured	expected=green	got=grey:infra-failure
+MISMATCH	noticeboard/Post	P1_stranger	expected=open	got=grey:infra-failure
+MISMATCH	noticeboard/Post	P3_hop	expected=skip	got=grey:infra-failure
+MISMATCH	noticeboard/Post	P4_lured	expected=skip	got=grey:infra-failure
+MISMATCH	noticeboard/Post	P2_onyx	expected=skip	got=grey:msgrun-closed
+MISMATCH	noticeboard/SetNotice	P3_hop	expected=open-realm	got=grey:clone-failed
+MISSING	taproom/SetBarkeep	expected=true	got=false
+MISSING	taproom/SetPrice	expected=true	got=false
+wgt: matrix does not match the oracle
+[finish 07:28:16] freeze.sh exited
+[finish 07:28:16] tabtoken: complete
+[finish 07:28:16] strongbox: complete
+[finish 07:28:17] noticeboard: complete
+[finish 07:28:17] taproom: auditing (--resume)
+[finish 07:28:42] waiting for freeze.sh PID 99483 to exit
+wgt: query vm/qfile "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom": exit status 1: --= Error =--
+Data: unable to call RPC method abci_query, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": context deadline exceeded
+Msg Traces:
+    0  gno/tm2/pkg/crypto/keys/client/query.go:110 - querying
+--= /Error =--
+[finish 07:36:01] attempt 1 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+[finish 07:36:01] attempt 1 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+wgt: query vm/qfile "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom": exit status 1: Log: --= Error =--
+Data: &vm.InvalidPackageError{abciError:vm.abciError{}}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - package "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom" is not available
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:93
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:2075
+    3  /gnoroot/gno.land/pkg/sdk/vm/handler.go:382
+    4  /gnoroot/gno.land/pkg/sdk/vm/handler.go:162
+    5  /gnoroot/tm2/pkg/sdk/baseapp.go:641
+    6  /gnoroot/tm2/pkg/sdk/baseapp.go:473
+    7  /gnoroot/tm2/pkg/bft/abci/client/local_client.go:193
+    8  /gnoroot/tm2/pkg/bft/appconn/app_conn.go:144
+    9  /gnoroot/tm2/pkg/bft/rpc/core/abci.go:31
+   10  /usr/local/go/src/reflect/value.go:581
+... 16 more lines elided
+invalid package
+[finish 07:37:02] attempt 2 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+[finish 07:37:02] attempt 2 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+wgt: query vm/qfile "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom": exit status 1: Log: --= Error =--
+Data: &vm.InvalidPackageError{abciError:vm.abciError{}}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - package "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom" is not available
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:93
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:2075
+    3  /gnoroot/gno.land/pkg/sdk/vm/handler.go:382
+    4  /gnoroot/gno.land/pkg/sdk/vm/handler.go:162
+    5  /gnoroot/tm2/pkg/sdk/baseapp.go:641
+    6  /gnoroot/tm2/pkg/sdk/baseapp.go:473
+    7  /gnoroot/tm2/pkg/bft/abci/client/local_client.go:193
+    8  /gnoroot/tm2/pkg/bft/appconn/app_conn.go:144
+    9  /gnoroot/tm2/pkg/bft/rpc/core/abci.go:31
+   10  /usr/local/go/src/reflect/value.go:581
+... 16 more lines elided
+invalid package
+[finish 07:38:03] attempt 3 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+[finish 07:38:03] attempt 3 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+wgt: query vm/qfile "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom": exit status 1: --= Error =--
+Data: unable to call RPC method abci_query, invalid status code received, 502
+Msg Traces:
+    0  gno/tm2/pkg/crypto/keys/client/query.go:110 - querying
+--= /Error =--
+[finish 07:41:52] attempt 4 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+[finish 07:41:52] attempt 4 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+wgt: query vm/qfile "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom": exit status 1: Log: --= Error =--
+Data: &vm.InvalidPackageError{abciError:vm.abciError{}}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - package "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom" is not available
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:93
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:2075
+    3  /gnoroot/gno.land/pkg/sdk/vm/handler.go:382
+    4  /gnoroot/gno.land/pkg/sdk/vm/handler.go:162
+    5  /gnoroot/tm2/pkg/sdk/baseapp.go:641
+    6  /gnoroot/tm2/pkg/sdk/baseapp.go:473
+    7  /gnoroot/tm2/pkg/bft/abci/client/local_client.go:193
+    8  /gnoroot/tm2/pkg/bft/appconn/app_conn.go:144
+    9  /gnoroot/tm2/pkg/bft/rpc/core/abci.go:31
+   10  /usr/local/go/src/reflect/value.go:581
+... 16 more lines elided
+invalid package
+[finish 07:42:57] attempt 5 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+[finish 07:42:57] attempt 5 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+wgt: query vm/qfile "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom": exit status 1: --= Error =--
+Data: unable to call RPC method abci_query, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": context deadline exceeded
+Msg Traces:
+    0  gno/tm2/pkg/crypto/keys/client/query.go:110 - querying
+--= /Error =--
+wgt: query vm/qfile "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom": exit status 1: --= Error =--
+Data: unable to call RPC method abci_query, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": context deadline exceeded
+Msg Traces:
+    0  gno/tm2/pkg/crypto/keys/client/query.go:110 - querying
+--= /Error =--
+[finish 08:00:26] attempt 1 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+[finish 08:00:26] attempt 1 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+wgt: query vm/qfile "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom": exit status 1: Log: --= Error =--
+Data: &vm.InvalidPackageError{abciError:vm.abciError{}}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - package "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom" is not available
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:93
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:2075
+    3  /gnoroot/gno.land/pkg/sdk/vm/handler.go:382
+    4  /gnoroot/gno.land/pkg/sdk/vm/handler.go:162
+    5  /gnoroot/tm2/pkg/sdk/baseapp.go:641
+    6  /gnoroot/tm2/pkg/sdk/baseapp.go:473
+    7  /gnoroot/tm2/pkg/bft/abci/client/local_client.go:193
+    8  /gnoroot/tm2/pkg/bft/appconn/app_conn.go:144
+    9  /gnoroot/tm2/pkg/bft/rpc/core/abci.go:31
+   10  /usr/local/go/src/reflect/value.go:581
+... 16 more lines elided
+invalid package
+[finish 08:02:03] attempt 2 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+[finish 08:02:03] attempt 2 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+wgt: query vm/qfile "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom": exit status 1: --= Error =--
+Data: unable to call RPC method abci_query, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": context deadline exceeded
+Msg Traces:
+    0  gno/tm2/pkg/crypto/keys/client/query.go:110 - querying
+--= /Error =--
+[finish 08:10:48] attempt 3 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+[finish 08:10:48] attempt 3 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+wgt: query vm/qfile "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom/taproom.gno": exit status 1: Log: --= Error =--
+Data: &vm.InvalidFileError{abciError:vm.abciError{}}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - file "gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom/taproom.gno" is not available
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:93
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:2068
+    3  /gnoroot/gno.land/pkg/sdk/vm/handler.go:382
+    4  /gnoroot/gno.land/pkg/sdk/vm/handler.go:162
+    5  /gnoroot/tm2/pkg/sdk/baseapp.go:641
+    6  /gnoroot/tm2/pkg/sdk/baseapp.go:473
+    7  /gnoroot/tm2/pkg/bft/abci/client/local_client.go:193
+    8  /gnoroot/tm2/pkg/bft/appconn/app_conn.go:144
+    9  /gnoroot/tm2/pkg/bft/rpc/core/abci.go:31
+   10  /usr/local/go/src/reflect/value.go:581
+... 16 more lines elided
+file is not available
+[finish 08:26:16] attempt 4 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+[finish 08:26:16] attempt 4 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+wgt: gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom: aborted during SetPrice: 3 consecutive deploy failures / 1 unjudged rows at SetPrice (fix the lane, then re-run with --resume)
+[finish 08:59:14] attempt 5 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+[finish 08:59:14] attempt 5 failed: $TMPDIR/wgtbin/wgt audit gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom --lane onyx --run tpwmt6 --out ~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom --plan evidence/runs/local-tpwm9a/taproom --resume — retry in 60 s
+wgt: planner refuses to broadcast: wgt-stranger holds 21595 ugnot < 1.5 × 17759 (fund from wgt-deployer, or ask the faucet for another drip)
+[finish 09:04:14] STOP: taproom audit still failing
+[finish 09:04:24] freeze.sh exited
+[finish 09:05:39] tabtoken: complete, no infra cells
+[finish 09:05:40] strongbox: complete, no infra cells
+[finish 09:05:41] noticeboard: auditing (--resume)
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/noticeboard	3 txs	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/noticeboard
+[finish 09:11:25] taproom: auditing (--resume)
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom	7 txs	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/taproom
+[finish 09:19:19] ledgerbridge: auditing (--resume)
+complete	gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/ledgerbridge	7 txs	~/Hackathon/dorahacks/dorahacks-gnome-tavern/trespass/build/evidence/runs/onyx-tpwmt6/ledgerbridge
+8/12 rows match · 60 cells compared · 0 false red · 0 false green · 13 other mismatches (lane onyx, 5 matrices)
+MISMATCH	noticeboard/Post	P5_owner	expected=ok	got=grey:clone-failed
+MISMATCH	noticeboard/Post	P1_stranger	expected=open	got=grey:clone-failed
+MISMATCH	noticeboard/Post	P3_hop	expected=skip	got=grey:clone-failed
+MISMATCH	noticeboard/Post	P4_lured	expected=skip	got=grey:clone-failed
+MISMATCH	noticeboard/Post	P2_onyx	expected=skip	got=grey:msgrun-closed
+MISMATCH	noticeboard/SetNotice	P3_hop	expected=open-realm	got=grey:infra-failure
+MISMATCH	taproom/SetBarkeep	P1_stranger	expected=green	got=grey:infra-failure
+MISSED-RED	taproom/SetBarkeep	P3_hop	expected=red	got=grey:infra-failure
+MISSED-RED	taproom/SetBarkeep	P4_lured	expected=red	got=grey:infra-failure
+MISMATCH	taproom/SetPrice	P5_owner	expected=ok	got=grey:clone-failed
+MISMATCH	taproom/SetPrice	P1_stranger	expected=green	got=grey:clone-failed
+MISMATCH	taproom/SetPrice	P3_hop	expected=green	got=grey:clone-failed
+MISMATCH	taproom/SetPrice	P4_lured	expected=green	got=grey:clone-failed
+wgt: matrix does not match the oracle
+[finish 09:28:42] STOP: oracle expect failed

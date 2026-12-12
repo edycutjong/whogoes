@@ -1,0 +1,11 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/onyx-tpwmt6/ledgerbridge/gen/016-clone -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x16/ledgerbridge -gas-fee 6762ugnot -gas-wanted 6761748 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+OK!
+GAS WANTED: 6761748
+GAS USED:   3754845
+HEIGHT:     1795901
+EVENTS:     []
+INFO:       
+TX HASH:    qkKnxfIzzve/8DDnnUIk0ILr4xxP0HsKX24RmWeGXkE=
+PKGPATH:    gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x16/ledgerbridge

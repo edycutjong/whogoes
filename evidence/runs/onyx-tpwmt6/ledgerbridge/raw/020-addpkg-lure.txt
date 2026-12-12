@@ -1,0 +1,11 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/onyx-tpwmt6/ledgerbridge/gen/016-lure -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x16/ledgerbridgelure -gas-fee 10767ugnot -gas-wanted 10766418 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-attacker
+Enter password.
+
+OK!
+GAS WANTED: 10766418
+GAS USED:   3065568
+HEIGHT:     1795965
+EVENTS:     []
+INFO:       
+TX HASH:    1Ao3i2+1Or8ak90cWvbGXE63Ej70+x36H83ZWOV6SFo=
+PKGPATH:    gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x16/ledgerbridgelure

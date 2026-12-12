@@ -1,0 +1,6 @@
+# lane=onyx chain=onyx-1 run=tpwmt6 target=gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/strongbox — every hash in run.json is a onyx-lane hash
+# status=complete rows=3/3
+sample	function	P5_owner	P1_stranger	P3_hop	P4_lured	P2_onyx
+strongbox	SetKeeper	ok	green	green	green	grey:msgrun-closed
+strongbox	Withdraw	ok	green	green	green	grey:msgrun-closed
+strongbox	SetMotto	ok	green	green	green	grey:msgrun-closed

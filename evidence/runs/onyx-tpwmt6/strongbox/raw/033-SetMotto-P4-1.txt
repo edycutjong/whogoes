@@ -1,0 +1,30 @@
+# gnokey maketx call -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x3/strongboxlure -func SetMotto -gas-fee 2779ugnot -gas-wanted 2778730 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+GAS WANTED: 2778730
+GAS USED:   1368236
+HEIGHT:     1793540
+EVENTS:     []
+INFO:       vm.version=v1.8.1-rc.1
+TX HASH:    eSZGLWV+U/+Y4/jdzxMIMsQK9RfXKm0nuGuIm/Z0vQE=
+--= Error =--
+Data: keeper only, signing directly
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"keeper only, signing directly", args:[]interface {}(nil)}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - VM panic: keeper only, signing directly
+Stacktrace:
+panic: keeper only, signing directly
+SetMotto at gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x3/strongbox/strongbox.gno:41
+SetMotto at gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x3/strongboxlure/strongboxlure.gno:11
+
+
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:88
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1521
+    4  /usr/local/go/src/runtime/panic.go:783
+... 27 more lines elided,events:[]
+--= /Error =--
+

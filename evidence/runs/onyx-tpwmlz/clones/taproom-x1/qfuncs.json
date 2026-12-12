@@ -1,0 +1,45 @@
+[
+  {
+    "FuncName": "SetBarkeep",
+    "Params": [
+      {
+        "Name": "cur",
+        "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}"
+      },
+      {
+        "Name": "a",
+        "Type": "string"
+      }
+    ],
+    "Results": null
+  },
+  {
+    "FuncName": "SetPrice",
+    "Params": [
+      {
+        "Name": "cur",
+        "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}"
+      },
+      {
+        "Name": "n",
+        "Type": "int64"
+      }
+    ],
+    "Results": null
+  },
+  {
+    "FuncName": "Render",
+    "Params": [
+      {
+        "Name": ".arg_0",
+        "Type": "string"
+      }
+    ],
+    "Results": [
+      {
+        "Name": ".res.0",
+        "Type": "string"
+      }
+    ]
+  }
+]

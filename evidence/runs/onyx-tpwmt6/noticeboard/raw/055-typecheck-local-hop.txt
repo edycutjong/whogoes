@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/onyx-tpwmt6/noticeboard/gen/068-hop -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwmt6x68/noticeboardhop -gas-fee 50794ugnot -gas-wanted 50793500 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-hopper
+Enter password.
+
+OK!
+GAS WANTED: 50793500
+GAS USED:   3554560
+HEIGHT:     637
+STORAGE DELTA:  3763 bytes
+STORAGE FEE:    376300ugnot
+TOTAL TX COST:  427094ugnot
+EVENTS:     [{"bytes_delta":3763,"fee_delta":{"denom":"ugnot","amount":376300},"pkg_path":"gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwmt6x68/noticeboardhop"}]
+INFO:       
+TX HASH:    FRfFLtKS0i5p1CxbBAEeuBM79f2HoH6OMPMOpVWUsUY=
+PKGPATH:    gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwmt6x68/noticeboardhop

@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/onyx-tpwmt6/tabtoken/gen/003-hop -pkgpath gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwmt6x3/tabtokenhop -gas-fee 51098ugnot -gas-wanted 51098000 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-hopper
+Enter password.
+
+OK!
+GAS WANTED: 51098000
+GAS USED:   3928804
+HEIGHT:     467
+STORAGE DELTA:  4436 bytes
+STORAGE FEE:    443600ugnot
+TOTAL TX COST:  494698ugnot
+EVENTS:     [{"bytes_delta":4436,"fee_delta":{"denom":"ugnot","amount":443600},"pkg_path":"gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwmt6x3/tabtokenhop"}]
+INFO:       
+TX HASH:    3eUQoSFgOIaHamB5hyh4yUH3v7P4CXYz7z8tfQm3TE8=
+PKGPATH:    gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwmt6x3/tabtokenhop

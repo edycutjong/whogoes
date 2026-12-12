@@ -1,0 +1,11 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/onyx-tpwmt6/strongbox/gen/002-clone -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x2/strongbox -gas-fee 6653ugnot -gas-wanted 6652194 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+OK!
+GAS WANTED: 6652194
+GAS USED:   3933355
+HEIGHT:     1793421
+EVENTS:     []
+INFO:       
+TX HASH:    fsoaMr4fTg/LJE/wfVxbmTyZLy3Tb497CXvms/mBXbo=
+PKGPATH:    gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x2/strongbox

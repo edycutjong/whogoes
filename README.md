@@ -4,7 +4,7 @@
   <p><em>Ironclad reads the code; Who Goes There calls it.</em></p>
   <img src="docs/assets/readme-hero.png" alt="Who Goes There — a function × persona matrix where the cell that lets a lured owner in is red, with the transaction hashes that prove it (frames from the earlier run local-tpk3dm, the same matrix as the frozen run)" width="100%">
 
-  <p><strong>A Gno realm that authorises on <code>unsafe.OriginCaller()</code> can be called as its admin by any realm its admin calls in a signed transaction.</strong> Core's own doc for <code>OriginCaller</code> says so ("A malicious realm called by the EOA can act AS the EOA"); grep finds the call, not whether the guard holds. <code>wgt audit</code> clones the realm's code into a sandbox and sends real transactions at each exported crossing function it can reproduce on the clone, as the owner (the baseline) and up to four impostors (a function a stranger can already call directly is marked open and gets no further attack cells). <code>wgt file</code> files the matrix in a registry realm whose <code>Render()</code> shows every red cell with the two transaction hashes that prove it and a one-line fix, re-tested on a fixed clone. Every transaction below ran on a local gnodev chain built from the Onyx commit (onyx-1 was only read); nothing is deployed on the Onyx testnet yet (see <a href="#%EF%B8%8F-live-deployment">Live Deployment</a>).</p>
+  <p><strong>A Gno realm that authorises on <code>unsafe.OriginCaller()</code> can be called as its admin by any realm its admin calls in a signed transaction.</strong> Core's own doc for <code>OriginCaller</code> says so ("A malicious realm called by the EOA can act AS the EOA"); grep finds the call, not whether the guard holds. <code>wgt audit</code> clones the realm's code into a sandbox and sends real transactions at each exported crossing function it can reproduce on the clone, as the owner (the baseline) and up to four impostors (a function a stranger can already call directly is marked open and gets no further attack cells). <code>wgt file</code> files the matrix in a registry realm whose <code>Render()</code> shows every red cell with the two transaction hashes that prove it and a one-line fix, re-tested on a fixed clone. The registry realm is live on the Onyx testnet (onyx-1), and four of the five seeded sample audits completed there with onyx-1 transaction hashes. The fifth sample (taproom), the free-pint demo and the screenshots below come from a local gnodev chain built from the Onyx commit, and say so (see <a href="#%EF%B8%8F-live-deployment">Live Deployment</a>).</p>
 
   <br/>
 
@@ -16,7 +16,7 @@
   ![License](https://img.shields.io/badge/license-MIT-blue?style=flat)
   ![Go](https://img.shields.io/badge/Go_1.25-00ADD8?style=flat&logo=go&logoColor=white)
   ![Gno](https://img.shields.io/badge/Gno.land-Onyx_296f29ac3-1f2937?style=flat)
-  ![Tests](https://img.shields.io/badge/tests-62_go_·_41_gno-brightgreen?style=flat)
+  ![Tests](https://img.shields.io/badge/tests-63_go_·_41_gno-brightgreen?style=flat)
   ![Seeded oracle](https://img.shields.io/badge/seeded_oracle-3%2F3_reds_·_0_false_red_·_16_decidable_of_60_cells-brightgreen?style=flat)
 
 </div>
@@ -25,17 +25,17 @@
 
 ## 📸 See it in Action
 
-The free-pint lure, then the audit that already flagged it. Real gnoweb pages of the frozen v1.0.2 registry on the local lane (`evidence/freeze/local-20261205T115427Z/screens/`: 16 registry and demo pages plus the lookup form at 1280 px and 390 px, 34/34 checks, HTTP 200, 0 horizontal overflow, 0 broken images).
+The free-pint lure, then the audit that already flagged it. Real gnoweb pages of the frozen v1.0.4 registry on the local lane (`evidence/freeze/local-20261211T232212Z/screens/`: 16 registry and demo pages plus the lookup form at 1280 px and 390 px, 34/34 checks, HTTP 200, 0 horizontal overflow, 0 broken images). The same registry code is live on onyx-1: https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes
 
 | Registry home | One audit (the taproom sample) |
 |---|---|
-| <img src="evidence/freeze/local-20261205T115427Z/screens/home-desktop.png" alt="r/whogoes home, v1.0.2: the gate ledger card for SetAdmin, the fix flip and the free pint" width="100%"> | <img src="evidence/freeze/local-20261205T115427Z/screens/audit-taproom-desktop.png" alt="r/whogoes audit page: function by persona matrix with red cells and tx-hash stamps" width="100%"> |
+| <img src="evidence/freeze/local-20261211T232212Z/screens/home-desktop.png" alt="r/whogoes home, v1.0.4 on the local lane: the gate ledger card for SetAdmin, the fix flip and the free pint" width="100%"> | <img src="evidence/freeze/local-20261211T232212Z/screens/audit-taproom-desktop.png" alt="r/whogoes audit page: function by persona matrix with red cells and tx-hash stamps" width="100%"> |
 
 | One row, in detail | The lure realm ("Crooked Latch") |
 |---|---|
-| <img src="evidence/freeze/local-20261205T115427Z/screens/row-setadmin-desktop.png" alt="r/whogoes row page for SetAdmin: both tx hashes, clone paths and the fix line" width="100%"> | <img src="evidence/freeze/local-20261205T115427Z/screens/crooked-latch-desktop.png" alt="The Crooked Latch tavern page with its claim-a-free-pint call" width="100%"> |
+| <img src="evidence/freeze/local-20261211T232212Z/screens/row-setadmin-desktop.png" alt="r/whogoes row page for SetAdmin: both tx hashes, clone paths and the fix line" width="100%"> | <img src="evidence/freeze/local-20261211T232212Z/screens/crooked-latch-desktop.png" alt="The Crooked Latch tavern page with its claim-a-free-pint call" width="100%"> |
 
-**The headline demo** (`evidence/demo/local-20261205T115652Z/`, the run on the frozen registry): the owner of a token whose `SetAdmin` authorises on `OriginCaller` signs *claim a free pint* on the hostile tavern realm. The stranger calling the same function is refused (`unauthorized (origin)`). The owner's own signature hands admin to the attacker: `admin-before.txt` shows `g1dq0tr3…`, `admin-after.txt` shows `g1afhxh8…`. The registry audit of that token was filed at a lower block height than the lure was signed (`registry-home-after.txt`: "filed at height **347** < demo signature at height **437**", a snapshot taken before the stress filing that later makes `Count()` 7), so the audit was on the registry before the pint, and before the tavern itself existed: `results.tsv` row `addpkg-freepint` deploys the Crooked Latch at height 433 (filed 347 < tavern 433 < signed 437; on gnodev a block follows each transaction, so these heights prove order, not time).
+**The headline demo** (`evidence/demo/local-20261211T232843Z/`, the run on the frozen v1.0.4 registry, local lane): the owner of a token whose `SetAdmin` authorises on `OriginCaller` signs *claim a free pint* on the hostile tavern realm. The stranger calling the same function is refused (`unauthorized (origin)`). The owner's own signature hands admin to the attacker: `admin-before.txt` shows `g1dq0tr3…`, `admin-after.txt` shows `g1afhxh8…`. The registry audit of that token was filed at a lower block height than the lure was signed (`registry-home-after.txt`: "filed at height **347** < demo signature at height **437**", a snapshot taken before the stress filing that later makes `Count()` 7), so the audit was on the registry before the pint, and before the tavern itself existed: `results.tsv` row `addpkg-freepint` deploys the Crooked Latch at height 433 (filed 347 < tavern 433 < signed 437; on gnodev a block follows each transaction, so these heights prove order, not time).
 
 ## 💡 The Problem & Solution
 
@@ -95,7 +95,7 @@ The pipeline (`docs/architecture-pipeline.png`, interactive version `docs/archit
 | Layer | Technology | Where |
 |---|---|---|
 | CLI `wgt` | Go 1.25 (clone, probe codegen, persona runner, classifier, refusal attribution, fingerprinting) | `cmd/wgt`, `internal/` |
-| Guard package | Gno `p/<ns>/whogoes`: `MustBeCaller`, `MustBeRealm`, `MustBeDirectUser` | `gno/p/whogoes` |
+| Guard package | Gno `p/<ns>/whogoes`: `MustBeCaller`, `MustBeRealm`, `MustBeDirectUser` (parked on onyx-1, so the registry and taproom carry `mustBeCaller` inline) | `gno/p/whogoes` |
 | Registry realm | Gno `r/<ns>/whogoes`: filings, curators, `Render()` with SVG matrix and stamp ledger | `gno/r/whogoes` |
 | Demo realm | Gno "Crooked Latch" lure realm and its token | `gno/demo/freepint` |
 | Seeded samples | five realms with a written expected matrix (`samples/expected.tsv`) | `samples/` |
@@ -103,7 +103,7 @@ The pipeline (`docs/architecture-pipeline.png`, interactive version `docs/archit
 
 ## 🏆 Gno.land Integration
 
-The chain is the engine, not decoration. The tool uses these chain primitives, each proven by a transaction or query in `evidence/precheck/` or the filetests:
+The chain is the engine, not decoration. The tool uses these chain primitives, each proven by a transaction or query in `evidence/precheck/` or the filetests, and, all but MsgRun (closed to other signers there), on onyx-1 by the sample audits in `evidence/runs/onyx-tpwmt6/`:
 
 - `vm/qfile` and `vm/qfuncs`: read a deployed realm's source and typed ABI.
 - `vm/qpkgmeta`: wait until clone and helper realms are `live` before any probe.
@@ -116,37 +116,49 @@ The classifier is built on what the Onyx commit does, measured rather than assum
 
 ## ⛓️ Live Deployment
 
-**Landing page + pitch deck:** https://whogoes-ledger.vercel.app (static, on Vercel; the deck is at `/deck/`). The pages are in `site/`; their numbers and hashes come from `evidence/` and are local-lane hashes, like the rest of this repo.
+**Registry on the Onyx testnet (onyx-1):** https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes (realm `gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes`), with the five sample originals beside it under `…/wgt/` (`evidence/deploy/onyx-20261211T232950Z/deploy.tsv`: all six `live`; that run found them already deployed, so it holds no addpkg receipts). The deployed registry is the v1.0.3 build, and its page footer reads `registry v1.0.3`: v1.0.4 changed only the `Version` constant on the Gno side (`git diff v1.0.3 v1.0.4 -- gno/`) plus the CLI's Onyx RPC retries, so the v1.0.4 freeze found the registry and the samples already live and did not re-send them (`evidence/freeze/onyx-20261211T232935Z/freeze.log`, "already live: not re-sent").
 
-**Not on the Onyx testnet yet.** As of 2026-12-05 the Onyx faucet drip, a manual step, has not been done and the deploy key is unfunded, so every transaction hash in this repo is from a **local gnodev chain built from the Onyx commit `296f29ac3`** (lane `local`) or its mirror on a second port (lane `mirror`, not Onyx). Hashes are tagged by lane and never mixed; `evidence/README.md` says which folder backs which claim. A local-lane hash is never shown as an Onyx hash.
+**Landing page + pitch deck:** https://whogoes-ledger.vercel.app (static, on Vercel; the deck is at `/deck/`). The pages are in `site/`; their numbers and hashes come from `evidence/` and are local-lane hashes from the frozen v1.0.2 run `local-tpkmf1`.
 
-What does touch onyx-1 today is read-only: `vm/qfile`, `vm/qfuncs`, `vm/qpkgmeta` and `/status` queries (source and ABI of real realms, block cadence ≈ 3.3 s, `evidence/precheck/onyx-block-time.txt`). The Onyx half is scripted and refuses to send anything before a balance preflight: `scripts/freeze.sh --lane onyx --plan evidence/runs/local-tpkmf1` (it runs `scripts/onyx-p1a.sh`, then `scripts/registry-onyx.sh`).
+**Sample audits on onyx-1** (run `onyx-tpwmt6`, sent by `wgt` built from `11f98df`, the v1.0.4 code plus its evidence commit; planned from the local run `local-tpwm9a`). For the four complete samples every planned probe was re-sent on onyx-1 against fresh clones under the sandbox namespace (taproom's `SetBarkeep` clones did not deploy; see below); each `run.json` lists every transaction with its onyx-1 hash and height, and each `matrix.tsv` holds the resulting matrix.
 
-**onyx-1 parks new code until it is enabled.** Its `params/vm:p:code_submission_policy` is `inert` and its `pkg_approvers` param lists 7 addresses (`evidence/precheck/onyx/onyx-readonly-20261205.txt`, read-only): any key may `addpkg`, but the package is stored inert until an approver sends `MsgEnablePackage`; core's reference approver, [`contribs/gpao`](https://github.com/gnolang/gno/blob/296f29ac3a70e2110bdc84c0975aa43625b31132/contribs/gpao/README.md), typechecks the package off-chain and enables it automatically. A package that fails that typecheck stays parked, so `scripts/deploy.sh` runs `gno lint` + `gno test` before any Onyx send and polls `vm/qpkgmeta_json` until each package is `live` before deploying the next one that imports it.
-
-**Freeze (versioned deploy).** The registry carries `const Version = "1.0.2"` (`gno/r/whogoes/home.gno`); the git tag `v1.0.2` marks the frozen code. `scripts/freeze.sh` deploys only from a clean tree whose on-chain and cell-deciding code (`gno/`, `samples/`, `cmd/`, `internal/`, `go.mod`, `go.sum`) is identical to that tag (`--rehearsal`, local lane only, is the untagged pre-tag mode). It seeds the audits by script, reads `Version` back from the chain and writes `evidence/freeze/<lane>-<timestamp>/MANIFEST.md`.
-
-| Tagged v1.0.2 freeze, local lane | Result | Evidence |
+| Sample | onyx-1 result (`evidence/runs/onyx-tpwmt6/<sample>/`) | Txs in `run.json` |
 |---|---|---|
-| Version read back, oracle | on-chain `Version` 1.0.2; 12/12 rows vs `samples/expected.tsv`, 0 false red, 0 false green | `evidence/freeze/local-20261205T115427Z/MANIFEST.md`, `evidence/runs/local-tpkmf1/compare.txt` |
-| Page checks | 16 registry and demo pages plus the lookup form at 1280 and 390 px: 34/34 (status 200, no horizontal overflow, no broken image, no leaked `<gno-…>` tag, the lookup form lands on its result) | `…/MANIFEST.md`, `…/manifest.json` |
-| Render gas (MsgRun probe, `scripts/render-gas.sh`) | home 27 %, `a/1` 7 %, `a/1/f/SetAdmin` 6 %, the 32-row stress audit `a/7` 47 % of the 3B query cap | `…/render-gas.txt` |
-| Deploy cost | 14.592 GNOT: guard package and sample originals 3.945, registry 10.647 | `evidence/deploy/local-20261205T115433Z/deploy.tsv` |
+| tabtoken | 1 let in (red) · 5 turned away · 3 blocked · 3 grey. The red is `SetAdmin`, owner lured through a hostile realm, reproduced on two fresh clones (`JVaH640J…` at height 1793220, `PkLfgYlt…` at 1793248); the fix (`unsafe.OriginCaller()` → `cur.Previous().Address()`) was verified on a further clone: the same attack refused (`eBHvQJWW…`), the owner's call still served (`PhN4S+6J…`) | 18 |
+| strongbox | 0 let in (red) · 9 turned away · 0 blocked · 3 grey | 15 |
+| ledgerbridge | 0 let in (red) · 3 turned away · 0 blocked · 6 grey (`Settle` reaches another realm: `external-realm`, no tx) | 7 |
+| noticeboard | `Post` open to anyone, `SetNotice` open to any realm (non-crossing writer) · 0 let in (red) | 10 |
+| taproom | **not clean on onyx-1.** Its Onyx run was interrupted by onyx-1 RPC outages on 12 Dec (RPC timeouts during clone `addpkg`, recorded as grey `clone-failed`; `evidence/freeze/onyx-20261211T232935Z/freeze.log`). Its matrix is cited from the local lane run `local-tpwm9a`: 2 let in (red) · 1 latent (MsgRun, local) · 5 turned away | from `local-tpwm9a` |
 
-On Onyx it is the same script once the keys are funded: `scripts/freeze.sh --lane onyx --plan evidence/runs/local-tpkmf1`. The local run is only the cell plan (which rows to send, which to skip): every probe is re-sent on onyx-1 and filed with onyx-1 hashes, and the registry draws its local-lane banner only on audits filed from the local chain.
+Against the written oracle (`samples/expected.tsv`, onyx column): the four complete samples match it on all 10 of their rows, the one red included, with 0 false red and 0 false green. `wgt expect --lane onyx evidence/runs/onyx-tpwmt6` over all five reports 11 of 12 rows as written, 0 false red, 0 false green; the row that differs is taproom `SetBarkeep`, whose four non-MsgRun cells are grey `clone-failed`, the two expected reds among them (an infra grey is never counted as green or red). The grey P2 cells are `msgrun-closed`: MsgRun is closed to other signers on onyx-1 (`run_submitters` in each `run.json` holds one address), so no MsgRun is sent there.
+These Onyx audits are not filed on the onyx-1 registry yet: its home page lists 0 audits until the filing transactions land (each filing writes `evidence/runs/onyx-tpwmt6/<sample>/filed-onyx.json`). The filed audits shown in the screenshots are local-lane.
+
+**onyx-1 parks new code until it is enabled.** Its `params/vm:p:code_submission_policy` is `inert` and its `pkg_approvers` param lists 7 addresses (`evidence/precheck/onyx/onyx-readonly-20261205.txt`, read-only): any key may `addpkg`, but the package is stored inert until an approver sends `MsgEnablePackage`; core's reference approver, [`contribs/gpao`](https://github.com/gnolang/gno/blob/296f29ac3a70e2110bdc84c0975aa43625b31132/contribs/gpao/README.md), typechecks the package off-chain and enables it automatically. `scripts/deploy.sh` runs `gno lint` + `gno test` before any Onyx send and polls `vm/qpkgmeta_json` until each package is `live`. On onyx-1 the registry, the five samples and the audit clones went live, but `p/whogoes` stayed inert. Our probes point at onyx-1's approver leaving a `p/` package whose functions take a realm value parked, an inference, not a documented rule (`gno/r/whogoes/registry.gno`, the comment above `mustBeCaller`). So since v1.0.3 the registry and taproom carry the same caller check inline (`mustBeCaller`, same panic texts), `scripts/deploy.sh` skips `p/whogoes` on Onyx, and the registry's `:guards` page says so.
+
+**Freeze (versioned deploy).** The registry carries `const Version = "1.0.4"` (`gno/r/whogoes/home.gno`); the git tag `v1.0.4` marks the frozen code. `scripts/freeze.sh` deploys only from a clean tree whose on-chain and cell-deciding code (`gno/`, `samples/`, `cmd/`, `internal/`, `go.mod`, `go.sum`) is identical to that tag (`--rehearsal`, local lane only, is the untagged pre-tag mode). It seeds the audits by script, reads `Version` back from the chain and writes `evidence/freeze/<lane>-<timestamp>/MANIFEST.md`.
+
+| Tagged v1.0.4 freeze, local lane | Result | Evidence |
+|---|---|---|
+| Version read back, oracle | on-chain `Version` 1.0.4; 12/12 rows vs `samples/expected.tsv`, 0 false red, 0 false green | `evidence/freeze/local-20261211T232212Z/MANIFEST.md`, `evidence/runs/local-tpwm9a/compare.txt` |
+| Page checks | 16 registry and demo pages plus the lookup form at 1280 and 390 px: 34/34 (status 200, no horizontal overflow, no broken image, no leaked `<gno-…>` tag, the lookup form lands on its result) | `…/MANIFEST.md`, `…/screens.txt` |
+| Render gas (MsgRun probe, `scripts/render-gas.sh`) | home 27 %, `a/1` 7 %, `a/1/f/SetAdmin` 6 %, the 32-row stress audit `a/7` 47 % of the 3B query cap | `…/render-gas.txt` |
+| Deploy cost (local lane, Onyx gas prices) | 14.713 GNOT: guard package and sample originals 4.006, registry 10.707 | `evidence/deploy/local-20261211T232218Z/deploy.tsv` |
+
+The local run is only the Onyx cell plan (which rows to send, which to skip): every probe is re-sent on onyx-1 and carries onyx-1 hashes. Hashes are tagged by lane and never mixed (`evidence/README.md` says which folder backs which claim); a local-lane hash is never shown as an Onyx hash, and the registry draws its local-lane banner only on audits filed from the local chain.
 
 ## 📊 Engineering Rigor
 
 | Metric | Value | Where |
 |---|---|---|
-| Go tests (functions passed / failed) | 62 / 0 | `evidence/tests/summary.txt` |
+| Go tests (functions passed / failed) | 63 / 0 | `evidence/tests/summary.txt` |
 | Gno tests, `p/` + `r/` unit and filetests | 41 / 0 | `evidence/tests/summary.txt` |
 | `gno lint` | exit 0 | `evidence/tests/summary.txt` |
-| Sample matrix vs written oracle | 12 / 12 rows, 60 cells (12 rows × 5 personas) as written; of the 24 hop and lured-owner cells (the only columns that can turn red) 16 were decidable: the 3 expected reds and 13 greens, **0 false red, 0 false green** | `evidence/runs/local-tpkmf1/compare.txt` (the frozen v1.0.2 run), `wgt expect` |
-| Two clean chains | identical matrices, outcomes, gas and panics at the frozen v1.0.2 (runs `local-tpkmf1` and `local-tpkmku`: 70 txs, 64 observations, 0 differences); the guard package, the five sample originals and the registry deploy with identical tx hashes on both chains (7 of 7, `evidence/deploy/local-20261205T115433Z`, `…T115802Z`) | `evidence/runs/compare-local-tpkmf1-tpkmku.txt` |
+| Sample matrix vs written oracle | 12 / 12 rows, 60 cells (12 rows × 5 personas) as written; of the 24 hop and lured-owner cells (the only columns that can turn red) 16 were decidable: the 3 expected reds and 13 greens, **0 false red, 0 false green** | `evidence/runs/local-tpwm9a/compare.txt` (the frozen v1.0.4 run; the same at v1.0.2, `local-tpkmf1`), `wgt expect` |
+| Sample matrix on onyx-1 | the 4 complete samples: 10 / 10 rows as written; their 12 decidable hop and lured-owner cells are 1 red and 11 greens, **0 false red, 0 false green**; taproom not completed on onyx-1 (RPC outages, see Live Deployment) | `evidence/runs/onyx-tpwmt6/*/matrix.tsv`, `wgt expect --lane onyx` |
+| Two clean chains | identical matrices, outcomes, gas and panics at the earlier frozen v1.0.2 (runs `local-tpkmf1` and `local-tpkmku`: 70 txs, 64 observations, 0 differences); the guard package, the five sample originals and the registry deploy with identical tx hashes on both chains (7 of 7, `evidence/deploy/local-20261205T115433Z`, `…T115802Z`) | `evidence/runs/compare-local-tpkmf1-tpkmku.txt` |
 | Real realms scanned as local clones | 17 of 17 cloneable (of 60 sampled), 0 red; 10 had a decidable attack cell, 7 were fully grey (scanned with wgt `9a2bd5e`; its diff to v1.0.2 in `cmd/` and `internal/` is 3 lines in `cmd/wgt/audit.go` plus a test) | `evidence/coverage/coverage.txt` (counts only) |
-| Rendered pages | 34 / 34 checks (16 pages plus the lookup form, at 1280 and 390 px): HTTP 200, 0 overflow, 0 broken images | `evidence/freeze/local-20261205T115427Z/MANIFEST.md` |
-| Registry stress | 32-row, 57 KB audit renders without running out of gas on the local gnodev query path (47 % of the 3B query cap, measured at the freeze) | `evidence/runs/local-tpkmf1/stress/`, `evidence/freeze/local-20261205T115427Z/MANIFEST.md` |
+| Rendered pages | 34 / 34 checks (16 pages plus the lookup form, at 1280 and 390 px): HTTP 200, 0 overflow, 0 broken images | `evidence/freeze/local-20261211T232212Z/MANIFEST.md` (v1.0.4, local lane) |
+| Registry stress | 32-row, 57 KB audit renders without running out of gas on the local gnodev query path (47 % of the 3B query cap, measured at the freeze) | `evidence/runs/local-tpwm9a/stress/`, `evidence/freeze/local-20261211T232212Z/MANIFEST.md` |
 
 The sample matrix is committed in git before the first audit run and changed only with evidence. One disagreement between the written expectation and a blind oracle derived from source alone was settled by a hand-written transaction (`evidence/oracle/settle-*`), not by editing the table.
 
@@ -168,7 +180,7 @@ Kept as regressions after an outside review panel's claims were checked against 
 
 ### Honest limits (11)
 
-1. **No Onyx deployment yet.** All evidence is local-lane (gnodev at the Onyx commit) or mirror; the Onyx half waits on faucet funding. Then each package must be enabled by an onyx-1 approver before it goes live (see Live Deployment).
+1. **Onyx coverage is partial.** The registry is live on onyx-1 and four of the five sample audits completed there; taproom's Onyx run was interrupted by onyx-1 RPC outages on 12 Dec, so its matrix, the free-pint demo and the screenshots are local-lane (gnodev at the Onyx commit). `p/whogoes` is parked on onyx-1, so the registry and taproom carry its caller check inline (see Live Deployment).
 2. **Reachability, not intent.** A red cell proves an impostor reproduced the owner's effect. Core realms use `OriginCaller` deliberately, and fix lines are conditional ("if only the admin may act…"); `Render("rules")` says so.
 3. **Clone fidelity.** Hard-coded addresses are rewritten to sandbox personas (the report lists each rewritten line). A realm whose behaviour depends on external stateful realms is not reproducible: those functions are grey `external-realm` and get no transaction.
 4. **v1 scope is self-contained realms.** Of 60 live user realms sampled on onyx-1 (every 12th of the first 1,000 `gno.land/r/g1` paths `vm/qpaths` returned at height 1630115, rows 1 to 709: a systematic sample of that listing, not a census; `scripts/sample-qpaths.sh --height 1630115` re-draws it), 17 were cloneable and scanned.
@@ -206,7 +218,7 @@ wgt expect evidence/runs/<run>                  # compare a run with samples/exp
 wgt analyze gno.land/r/alice/token              # static read only: which rows would be probed, which are external
 ```
 
-The local lane needs no testnet GNOT (the six addresses are premined on gnodev), but it does need those six local keys. The Onyx lane needs funded testnet keys and is scripted, not yet run: the planner dry-run measured the cost in `evidence/`. `scripts/freeze.sh --lane onyx` (with the local gnodev lane up for its pre-send checks) wraps the whole Onyx half: `scripts/onyx-p1a.sh` (balance preflight, then `deploy.sh`), then `scripts/registry-onyx.sh` (sample audits via `scripts/onyx-audit.sh`, filings, coverage, then the free-pint demo on onyx-1 via `scripts/demo-pint.sh`, then screenshots).
+The local lane needs no testnet GNOT (the six addresses are premined on gnodev), but it does need those six local keys. The Onyx lane needs funded testnet keys; it ran as `onyx-tpwmt6` (see Live Deployment). `scripts/freeze.sh --lane onyx` (with the local gnodev lane up for its pre-send checks) wraps the whole Onyx half: `scripts/onyx-p1a.sh` (balance preflight, then `deploy.sh`), then `scripts/registry-onyx.sh` (sample audits via `scripts/onyx-audit.sh`, filings, coverage, then the free-pint demo on onyx-1 via `scripts/demo-pint.sh`, then screenshots).
 
 **Before you deploy:** load your realm on the local gnodev chain and run `wgt audit gno.land/r/<you>/realm --lane local --out ~/wgt-runs/realm`; `--source` defaults to the audit lane, so the source and ABI are read from that same local chain. That is how the five seeded samples are audited.
 
@@ -255,7 +267,8 @@ docs/               architecture.html / .png, README and BUIDL assets
 - [x] Guard package with 16 filetests; registry realm with an SVG matrix and a fix line per red
 - [x] Sample matrix equals the written oracle: 0 false red, 0 false green
 - [x] Free-pint lure demo with the audit filed before the lure
-- [ ] Onyx deployment of the registry and the sample audits (waiting on faucet funding)
+- [x] Registry live on onyx-1; four of the five sample audits completed there with onyx-1 hashes
+- [ ] taproom's audit and the free-pint demo on onyx-1 (taproom interrupted by RPC outages); `p/whogoes` enabled by an onyx-1 approver
 - [ ] An audit filed by an address that is not ours
 - [ ] Disclose real-realm findings to their authors, then publish them
 - [x] CI workflow, LICENSE, SECURITY and CONTRIBUTING
@@ -263,10 +276,12 @@ docs/               architecture.html / .png, README and BUIDL assets
 
 ## 📽️ Demo Materials
 
-- Free-pint evidence: `evidence/demo/local-20261205T115652Z/`
-- Registry screenshots at 1280 px and 390 px: `evidence/freeze/local-20261205T115427Z/screens/` (frozen v1.0.2)
+- Registry on onyx-1: https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes; sample audits on onyx-1: `evidence/runs/onyx-tpwmt6/`
+- Free-pint evidence (local lane): `evidence/demo/local-20261211T232843Z/`
+- Registry screenshots at 1280 px and 390 px: `evidence/freeze/local-20261211T232212Z/screens/` (frozen v1.0.4, local lane)
 - Architecture: `docs/architecture.html`, `docs/architecture.png`, `docs/architecture-pipeline.png`
-- Demo video and live links: not published yet
+- Landing page + deck: https://whogoes-ledger.vercel.app
+- Demo video: not published yet
 
 ## 📄 License
 

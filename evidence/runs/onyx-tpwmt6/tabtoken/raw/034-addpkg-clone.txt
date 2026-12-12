@@ -1,0 +1,11 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/onyx-tpwmt6/tabtoken/gen/008-clone -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x8/tabtoken -gas-fee 7930ugnot -gas-wanted 7929247 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+OK!
+GAS WANTED: 7929247
+GAS USED:   4546234
+HEIGHT:     1793295
+EVENTS:     []
+INFO:       
+TX HASH:    JOjY5zEWUEPLUNKPo1MieuQ+4kqiXfpYeGjP1RxSmy0=
+PKGPATH:    gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x8/tabtoken

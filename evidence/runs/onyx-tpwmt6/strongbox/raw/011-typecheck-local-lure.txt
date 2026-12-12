@@ -1,0 +1,14 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/onyx-tpwmt6/strongbox/gen/003-lure -pkgpath gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x3/strongboxlure -gas-fee 50998ugnot -gas-wanted 50997500 -chainid dev -remote http://127.0.0.1:36657 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-attacker
+Enter password.
+
+OK!
+GAS WANTED: 50997500
+GAS USED:   3816866
+HEIGHT:     501
+STORAGE DELTA:  4491 bytes
+STORAGE FEE:    449100ugnot
+TOTAL TX COST:  500098ugnot
+EVENTS:     [{"bytes_delta":4491,"fee_delta":{"denom":"ugnot","amount":449100},"pkg_path":"gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x3/strongboxlure"}]
+INFO:       
+TX HASH:    H0Ytg6O1JD0I6uSdpI8R0h7LIIPXa4iyT7mMhlSEqFo=
+PKGPATH:    gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x3/strongboxlure

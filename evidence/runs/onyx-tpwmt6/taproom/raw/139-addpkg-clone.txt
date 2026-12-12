@@ -1,0 +1,11 @@
+# gnokey maketx addpkg -pkgdir evidence/runs/onyx-tpwmt6/taproom/gen/149-clone -pkgpath gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x149/taproom -gas-fee 7584ugnot -gas-wanted 7583620 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast -simulate skip -insecure-password-stdin -home ~/.config/gno/trespass wgt-owner
+Enter password.
+
+OK!
+GAS WANTED: 7583620
+GAS USED:   4141429
+HEIGHT:     1803113
+EVENTS:     []
+INFO:       
+TX HASH:    4SU59+4gmTFrexbA9mMLuQvNKEto0joRZhNsflvvAlI=
+PKGPATH:    gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x149/taproom
