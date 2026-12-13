@@ -220,3 +220,55 @@ func TestEncodeBorrowSignatureAndRedProofs(t *testing.T) {
 		t.Fatalf("a red cell with one tx twice was encoded: %v", err)
 	}
 }
+
+// TestResumeReRunsALaneFaultInAFixProof: a red row whose fix proof met a lane
+// fault (an RPC read that timed out) is re-run on --resume, not frozen as
+// "not verified"; the target's own panic in a fix proof is kept (a2a r08).
+func TestResumeReRunsALaneFaultInAFixProof(t *testing.T) {
+	b, err := os.ReadFile(filepath.Join("..", "..", "evidence", "runs", "onyx-tpwmt6", "tabtoken", "run.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	l, err := lane.ByName("onyx")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		infra string
+		kept  bool
+	}{
+		{"", true},
+		{"fingerprint after: read killed after 30s", false},
+		{classify.InfraRuntimeError + "gno.land/r/x at x.gno:3 (no panic(…) site)", true},
+	} {
+		var prev RunRecord
+		if err := json.Unmarshal(b, &prev); err != nil {
+			t.Fatal(err)
+		}
+		if len(prev.Fix) == 0 {
+			t.Fatal("the onyx tabtoken run has no fix proof")
+		}
+		fn := prev.Fix[0].Func
+		for _, o := range prev.Fix[0].Attacks {
+			o.Infra = c.infra
+			break
+		}
+		nb, _ := json.Marshal(prev)
+		dir := t.TempDir()
+		os.WriteFile(filepath.Join(dir, "run.json"), nb, 0o644)
+		a := &auditor{dir: dir, run: prev.Run, l: l,
+			rec: &RunRecord{Lane: prev.Lane, ChainID: prev.ChainID, Target: prev.Target, TargetGnoSHA: prev.TargetGnoSHA}}
+		if err := a.resume(); err != nil {
+			t.Fatal(err)
+		}
+		kept := false
+		for _, r := range a.rec.Rows {
+			if r.Result.Func == fn {
+				kept = true
+			}
+		}
+		if kept != c.kept {
+			t.Fatalf("fix attack infra %q: row %s kept %v, want %v", c.infra, fn, kept, c.kept)
+		}
+	}
+}

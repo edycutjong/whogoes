@@ -1387,8 +1387,19 @@ func (a *auditor) resume() error {
 	// frozen; the target's own panic is a result, kept like any other
 	keep := map[string]bool{}
 	var rows []RowRec
+	fixLaneFault := map[string]bool{} // a fix proof the lane failed to judge is re-run with its row (a2a r08)
+	for _, x := range r.Fix {
+		if classify.LaneFault(x.Baseline) {
+			fixLaneFault[x.Func] = true
+		}
+		for _, o := range x.Attacks {
+			if classify.LaneFault(o) {
+				fixLaneFault[x.Func] = true
+			}
+		}
+	}
 	for _, row := range r.Rows {
-		ok := true
+		ok := !fixLaneFault[row.Result.Func]
 		for _, obs := range row.Row.Obs {
 			for _, o := range obs {
 				if classify.LaneFault(o) {
