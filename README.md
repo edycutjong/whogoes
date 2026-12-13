@@ -342,6 +342,7 @@ JUDGE.md            the judge's page as Markdown: claim, the judge's path, recei
   - 1:07 how the audit works, shown from the frozen run's own record (`run.txt`, `clone.diff`), not a new execution;
   - 1:40 looking a realm up on the ledger;
   - 1:45 the fix: the attack refused, the owner's direct call still works. The voice-over says "a fresh clone" and "every red"; the receipts show two fixed clones, one call each, and the re-test covers mechanical edits and the owner's direct call only (limit 2).
+- Hackathon and launch: built for the [Gnome Tavern hackathon on DoraHacks](https://dorahacks.io/hackathon/gnome-tavern/detail) · BUIDL page: https://dorahacks.io/build/54354 · launch post on X: https://x.com/edycutjong/status/2132230307319599582
 - Release with `wgt` binaries and SHA-256 sums: https://github.com/edycutjong/whogoes/releases/latest (they carry our six persona addresses and predate the review hardening; to audit your own realm, build from source with your own keys, Getting Started)
 
 ## 📄 License
