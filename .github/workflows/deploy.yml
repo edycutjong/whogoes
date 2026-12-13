@@ -44,7 +44,7 @@ permissions:
 env:
   SITE_URL: https://whogoes.edycu.dev
   REGISTRY: https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes
-  CLAIM: "Knocks on each crossing function of your Gno realm as up to four impostors, and stamps who got in with the tx hashes that prove it."
+  CLAIM: "Knocks on each crossing function of your Gno realm it can reproduce, as up to four impostors, and stamps who got in with the tx hashes that prove it."
 
 jobs:
   production:

@@ -53,7 +53,7 @@ jobs:
     name: judge page and JUDGE.md carry the claim
     runs-on: ubuntu-latest
     env:
-      CLAIM: "Knocks on each crossing function of your Gno realm as up to four impostors, and stamps who got in with the tx hashes that prove it."
+      CLAIM: "Knocks on each crossing function of your Gno realm it can reproduce, as up to four impostors, and stamps who got in with the tx hashes that prove it."
     steps:
       - uses: actions/checkout@v4
       - run: |

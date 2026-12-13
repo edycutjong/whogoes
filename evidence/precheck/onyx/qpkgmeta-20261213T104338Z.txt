@@ -1,0 +1,18 @@
+# onyx-1 package status, read-only (vm/qpkgmeta_json: a query, no key, no transaction), 2026-12-13T10:43:38Z
+# a2a r07: the chain's own record that p/whogoes was sent and is stored inert, beside the registry and a sample that are live
+
+$ gnokey query vm/qpkgmeta_json -data gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes -remote https://rpc.onyx.testnets.gno.land:443
+height: 0
+data: {"path":"gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes","status":"inert","creator":"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94","height":1786926,"max_deposit":"100000000ugnot","reason":"waiting for a package approver to enable it","pending":true}
+
+$ gnokey query vm/qpkgmeta_json -data gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes -remote https://rpc.onyx.testnets.gno.land:443
+height: 0
+data: {"path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes","status":"live","creator":"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94","height":1791039,"max_deposit":"100000000ugnot"}
+
+$ gnokey query vm/qpkgmeta_json -data gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom -remote https://rpc.onyx.testnets.gno.land:443
+height: 0
+data: {"path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/taproom","status":"live","creator":"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94","height":1791021,"max_deposit":"100000000ugnot"}
+
+# when p/whogoes was sent: the header time of its height, read-only (/block), 2026-12-13T10:53:21Z
+$ curl -s 'https://rpc.onyx.testnets.gno.land/block?height=1786926' | jq -r '.result.block.header | .height + " " + .time'
+1786926 2026-12-11T17:23:26.801785245Z

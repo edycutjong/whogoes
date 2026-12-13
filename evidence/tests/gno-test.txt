@@ -35,7 +35,7 @@ hop realm as the wanted caller: 8 0 0 g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug
 --- PASS: ./gno/p/whogoes/z15_empty_realm_path_filetest.gno (gas: 596990)
 === RUN   ./gno/p/whogoes/z16_realm_address_caller_filetest.gno
 --- PASS: ./gno/p/whogoes/z16_realm_address_caller_filetest.gno (gas: 707012, storage: gno.land/r/wgttest/guarded:+10b)
-ok      ./gno/p/whogoes 	0.78s
+ok      ./gno/p/whogoes 	0.81s
 1 1 1
 red green
 true true false
@@ -50,7 +50,7 @@ true true
 1 true true
 true true
 === RUN   TestWallTallies
---- PASS: TestWallTallies (0.16s)
+--- PASS: TestWallTallies (0.17s)
 --- GAS:  1053071584
 === RUN   TestWallCap
 --- PASS: TestWallCap (0.44s)
@@ -62,13 +62,13 @@ true true
 --- PASS: TestFindLookup (0.10s)
 --- GAS:  602922341
 === RUN   TestGasProbeSeedOnly
---- PASS: TestGasProbeSeedOnly (0.15s)
+--- PASS: TestGasProbeSeedOnly (0.17s)
 --- GAS:  922633320
 === RUN   TestGasProbeSeedAndHome
 --- PASS: TestGasProbeSeedAndHome (0.32s)
 --- GAS:  1975508912
 === RUN   TestFixFlip
---- PASS: TestFixFlip (0.12s)
+--- PASS: TestFixFlip (0.11s)
 --- GAS:  831077340
 === RUN   TestNamedLine
 --- PASS: TestNamedLine (0.00s)
@@ -83,19 +83,19 @@ true true
 --- PASS: TestParseRejects (0.59s)
 --- GAS:  4170188101
 === RUN   TestStampsOnlyCuratedRedGreen
---- PASS: TestStampsOnlyCuratedRedGreen (0.07s)
+--- PASS: TestStampsOnlyCuratedRedGreen (0.08s)
 --- GAS:  538484795
 === RUN   TestVerdictLine
 --- PASS: TestVerdictLine (0.05s)
 --- GAS:  354511601
 === RUN   TestThirtyTwoRows
---- PASS: TestThirtyTwoRows (0.60s)
+--- PASS: TestThirtyTwoRows (0.61s)
 --- GAS:  3754977137
 === RUN   TestReasonIsNotMarkdown
 --- PASS: TestReasonIsNotMarkdown (0.04s)
 --- GAS:  293847793
 === RUN   TestRedRowMatchesRedCount
---- PASS: TestRedRowMatchesRedCount (0.08s)
+--- PASS: TestRedRowMatchesRedCount (0.09s)
 --- GAS:  555361476
 === RUN   TestRulesNameEveryState
 --- PASS: TestRulesNameEveryState (0.00s)
@@ -117,4 +117,4 @@ true true
 --- PASS: ./gno/r/whogoes/z06_lane_mismatch_filetest.gno (gas: 21025765)
 === RUN   ./gno/r/whogoes/z07_note_community_filetest.gno
 --- PASS: ./gno/r/whogoes/z07_note_community_filetest.gno (gas: 54501060)
-ok      ./gno/r/whogoes 	5.54s
+ok      ./gno/r/whogoes 	5.61s
