@@ -8,7 +8,7 @@
 - **Real-realm coverage:** `coverage/coverage.txt` — counts only (realm names withheld), scanned with wgt `9a2bd5e`; `git diff 9a2bd5e v1.0.2 -- cmd internal` is 3 lines in `cmd/wgt/audit.go` plus a test. The 60-path sample: `precheck/onyx/qpaths-sample.txt` (`scripts/sample-qpaths.sh --height 1630115`).
 - **Tests:** `tests/summary.txt` (go 63, gno 41, lint 0).
 - Every other `runs/` and `deploy/` folder below is an earlier step of the same pipeline (clone fidelity, two-clean-chain comparison, the cell planner, the mirror lane); the table says which claim each one backs.
-- **Lane honesty:** most transactions here are on a local gnodev chain at the Onyx commit, or its mirror. The onyx-1 evidence is in `deploy/onyx-20261211T232950Z/` (the registry and samples, live), `runs/onyx-tpwmt6/` (sample audits on onyx-1; taproom was interrupted by onyx-1 RPC outages) and `freeze/onyx-20261211T232935Z/` (the Onyx freeze log, stopped at the oracle check).
+- **Lane honesty:** most transactions here are on a local gnodev chain at the Onyx commit, or its mirror. The onyx-1 evidence is in `deploy/onyx-20261211T232950Z/` (the registry and samples, live), `runs/onyx-tpwmt6/` (sample audits on onyx-1; taproom did not finish: after RPC timeouts on 12 Dec its SetBarkeep clone stayed inert on onyx-1, so that row is grey `clone-failed`) and `freeze/onyx-20261211T232935Z/` (the Onyx freeze log, stopped at the oracle check).
 
 Every number Who Goes There states comes from a file here. Hashes are tagged by lane and never mixed:
 **local** = gnodev built from the Onyx commit `296f29ac3` (fresh chain per run, the six testnet keys premined);
