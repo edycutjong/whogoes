@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.1](https://github.com/edycutjong/whogoes/compare/v1.1.0...v1.1.1) (2026-12-13)
+
+
+### Documentation
+
+* link the dev.to write-up ([1585941](https://github.com/edycutjong/whogoes/commit/1585941be9b26cbb7ccab1c3008a8accdd80cde2))
+* link the DoraHacks BUIDL page and the launch post on X ([d454685](https://github.com/edycutjong/whogoes/commit/d4546853e10a92f3775e804ddf87b8a24b8f65ee))
+* **readme:** launch badges for the hackathon, BUIDL, dev.to write-up and X post; tests badge 95 go ([3584903](https://github.com/edycutjong/whogoes/commit/35849036ce39aa68a160adf6dc970ebf3ddbbc53))
+* **readme:** use the animated hero ([770683c](https://github.com/edycutjong/whogoes/commit/770683cc49005b6a42723a464c129ff31cc50a7d))
+
 ## [1.1.0](https://github.com/edycutjong/whogoes/compare/v1.0.4...v1.1.0) (2026-12-13)
 
 
