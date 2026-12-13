@@ -12,8 +12,13 @@ import (
 	"github.com/edycutjong/whogoes/internal/analyze"
 )
 
-// adminName is how a variable that holds the admin reads (as in rewrite).
-var adminName = regexp.MustCompile(`(?i)admin|owner|keeper|barkeep`)
+// adminName is how a variable that holds the admin reads (as in rewrite);
+// adminExact is the whole name of one that is nothing else (admin, ownerAddr),
+// never a fee sink or a share that merely contains the word (feeOwner).
+var (
+	adminName  = regexp.MustCompile(`(?i)admin|owner|keeper|barkeep`)
+	adminExact = regexp.MustCompile(`(?i)^(admin|owner|keeper|barkeep)(addr|address)?$`)
+)
 
 // Fix applies a red row's fix line to a clone's (already rewritten) sources:
 //
@@ -48,6 +53,25 @@ func Fix(files map[string]string, fn, class, owner, guardPath string) (map[strin
 	cur := decl.Type.Params.List[0].Names[0].Name
 	src := files[file]
 	off := func(p token.Pos) int { return fset.Position(p).Offset }
+	// A crossing function that never reads its realm value declares it "_",
+	// the idiomatic shape of an OriginCaller check (func SetAdmin(_ realm, …)).
+	// "_" cannot be read, so the fix names the parameter "cur" (the only other
+	// name Gno accepts for it) before using it. The rename sits before the body,
+	// so it runs after the body edits (their offsets are later) and before any
+	// import edit (those are earlier).
+	nameAt, renamed := -1, ""
+	if cur == "_" {
+		if usesName(decl, "cur") {
+			return nil, "", fmt.Errorf("fix: %s declares its realm parameter _ and uses the name cur for something else: no automatic fix", fn)
+		}
+		nameAt, cur, renamed = off(decl.Type.Params.List[0].Names[0].Pos()), "cur", " (realm parameter _ named cur)"
+	}
+	nameCur := func(s string) string {
+		if nameAt < 0 {
+			return s
+		}
+		return s[:nameAt] + cur + s[nameAt+1:]
+	}
 	switch {
 	case class == "origin-trust":
 		alias := ""
@@ -77,17 +101,21 @@ func Fix(files map[string]string, fn, class, owner, guardPath string) (map[strin
 		for _, sp := range spans {
 			src = src[:sp[0]] + cur + ".Previous().Address()" + src[sp[1]:]
 		}
+		src = nameCur(src)
 		if !usesIdent(src, alias) {
 			src = dropImport(src, alias, "chain/runtime/unsafe")
 		}
 		out[file] = src
-		return out, fmt.Sprintf("%s: unsafe.OriginCaller() → %s.Previous().Address() (%d site(s))", fn, cur, len(spans)), nil
+		return out, fmt.Sprintf("%s: unsafe.OriginCaller() → %s.Previous().Address() (%d site(s))%s", fn, cur, len(spans), renamed), nil
 	case strings.HasPrefix(class, "realm-trust"):
-		// Every package-level var/const initialised from the owner's address,
-		// in sorted file order (never map order); the guard binds the one whose
-		// name reads as the admin (admin|owner|keeper|barkeep) when exactly one
-		// does, otherwise refuse: a guard bound to the wrong variable would still
-		// be "verified" on a fresh clone, where every candidate holds the owner.
+		// Every package-level var/const initialised to exactly the owner's
+		// address (address("…") or "…"), in sorted file order (never map order).
+		// The guard binds the one the function's own caller check compares
+		// (p.Address() != admin) when exactly one is; when none is, the one whose
+		// name reads as the admin when exactly one does and its whole name is
+		// an admin name; otherwise refuse: a guard bound to the wrong variable
+		// would still be "verified" on a fresh clone, where every candidate
+		// holds the owner (a2a r04, r07).
 		var cands, named []string
 		names := make([]string, 0, len(parsed))
 		for n := range parsed {
@@ -103,16 +131,7 @@ func Fix(files map[string]string, fn, class, owner, guardPath string) (map[strin
 				for _, sp := range g.Specs {
 					vs := sp.(*ast.ValueSpec)
 					for i, v := range vs.Values {
-						found := false
-						ast.Inspect(v, func(n ast.Node) bool {
-							if bl, ok := n.(*ast.BasicLit); ok && bl.Kind == token.STRING {
-								if s, _ := strconv.Unquote(bl.Value); s == owner {
-									found = true
-								}
-							}
-							return true
-						})
-						if found && i < len(vs.Names) {
+						if ownerLit(v, owner) && i < len(vs.Names) {
 							cands = append(cands, vs.Names[i].Name)
 							if adminName.MatchString(vs.Names[i].Name) {
 								named = append(named, vs.Names[i].Name)
@@ -122,29 +141,39 @@ func Fix(files map[string]string, fn, class, owner, guardPath string) (map[strin
 				}
 			}
 		}
+		cmp := compared(decl, cands)
 		admin := ""
 		switch {
-		case len(named) == 1:
-			admin = named[0]
+		case len(cmp) == 1:
+			admin = cmp[0]
 		case len(cands) == 0:
 			return nil, "", fmt.Errorf("fix: no package variable holds the admin address")
+		case len(cmp) == 0 && len(named) == 1 && adminExact.MatchString(named[0]):
+			admin = named[0]
 		default:
 			// the clone gives every candidate the owner's address, so a re-attack
-			// cannot tell the admin from a fee sink: bind only an admin-named var
-			return nil, "", fmt.Errorf("fix: %d admin-named of %d package variables holding the admin address (%s): no automatic fix", len(named), len(cands), strings.Join(cands, ", "))
+			// cannot tell the admin from a fee sink: bind only what the function
+			// compares, or a lone var named as nothing but the admin
+			return nil, "", fmt.Errorf("fix: %d admin-named and %d compared of %d package variables holding the admin address (%s): no automatic fix",
+				len(named), len(cmp), len(cands), strings.Join(cands, ", "))
 		}
 		at := off(decl.Body.Lbrace) + 1
-		if guardPath == "" { // inline mode: Onyx's approver parks p/ packages that take a realm value
+		// the guard is a statement of its own line, also in a one-line body
+		end := "\n"
+		if strings.HasPrefix(strings.TrimLeft(src[at:], " \t"), "\n") {
+			end = ""
+		}
+		if guardPath == "" { // inline mode: p/whogoes stayed inert on onyx-1 (inferred cause: p/ packages that take a realm value are parked)
 			line := fmt.Sprintf("%s(%s, %s)", InlineGuardName, admin, cur)
-			src = src[:at] + "\n\t" + line + src[at:]
+			src = nameCur(src[:at] + "\n\t" + line + end + src[at:])
 			if !strings.Contains(src, "func "+InlineGuardName+"(") {
 				src = strings.TrimRight(src, "\n") + "\n" + inlineGuardSrc
 			}
 			out[file] = src
-			return out, fmt.Sprintf("%s: first statement %s (p/whogoes.MustBeCaller, inlined)", fn, line), nil
+			return out, fmt.Sprintf("%s: first statement %s (p/whogoes.MustBeCaller, inlined)%s", fn, line, renamed), nil
 		}
 		line := fmt.Sprintf("whogoes.MustBeCaller(%s, %s)", admin, cur)
-		src = src[:at] + "\n\t" + line + src[at:]
+		src = nameCur(src[:at] + "\n\t" + line + end + src[at:])
 		if !strings.Contains(src, strconv.Quote(guardPath)) {
 			i := strings.Index(src, "\npackage ")
 			j := 0
@@ -158,9 +187,23 @@ func Fix(files map[string]string, fn, class, owner, guardPath string) (map[strin
 			src = src[:k+1] + "\nimport " + strconv.Quote(guardPath) + "\n" + src[k+1:]
 		}
 		out[file] = src
-		return out, fmt.Sprintf("%s: first statement %s", fn, line), nil
+		return out, fmt.Sprintf("%s: first statement %s%s", fn, line, renamed), nil
 	}
 	return nil, "", fmt.Errorf("fix: no automatic fix for class %q", class)
+}
+
+// usesName reports whether any identifier in fn's declaration (a parameter, a
+// local, or a package-level name the body reads) is name: naming the realm
+// parameter so would redeclare or shadow it.
+func usesName(fn *ast.FuncDecl, name string) bool {
+	found := false
+	ast.Inspect(fn, func(n ast.Node) bool {
+		if id, ok := n.(*ast.Ident); ok && id.Name == name {
+			found = true
+		}
+		return !found
+	})
+	return found
 }
 
 // InlineGuardName is the realm-local copy of p/whogoes.MustBeCaller that Fix
@@ -169,8 +212,8 @@ func Fix(files map[string]string, fn, class, owner, guardPath string) (map[strin
 const InlineGuardName = "wgtMustBeCaller"
 
 const inlineGuardSrc = `
-// wgtMustBeCaller is p/whogoes.MustBeCaller, inlined by wgt fix: Onyx's package
-// approver parks p/ packages whose functions take a realm value.
+// wgtMustBeCaller is p/whogoes.MustBeCaller, inlined by wgt fix: p/whogoes
+// stayed inert on onyx-1, so the guard ships inside the realm.
 func wgtMustBeCaller(want address, rlm realm) {
 	if !rlm.IsCurrent() {
 		panic("whogoes: refused: stale realm value")
@@ -181,18 +224,103 @@ func wgtMustBeCaller(want address, rlm realm) {
 }
 `
 
+// dropImport removes the import of path from src: the whole declaration when
+// it is the only spec (import "x" or import ( "x" )), else the spec's line with
+// its trailing comment. It works on the AST, so an aliased, commented or
+// one-line import is found the same way; on a parse error src is unchanged
+// and the typecheck says why.
 func dropImport(src, alias, path string) string {
-	q := strconv.Quote(path)
-	lines := strings.Split(src, "\n")
-	var keep []string
-	for _, l := range lines {
-		t := strings.TrimSpace(l)
-		if t == q || t == "import "+q || t == alias+" "+q || t == "import "+alias+" "+q {
-			continue
-		}
-		keep = append(keep, l)
+	fset, parsed, err := analyze.Parse(map[string]string{"f.gno": src})
+	if err != nil {
+		return src
 	}
-	return strings.Join(keep, "\n")
+	off := func(p token.Pos) int { return fset.Position(p).Offset }
+	for _, f := range parsed {
+		for _, d := range f.Decls {
+			g, ok := d.(*ast.GenDecl)
+			if !ok || g.Tok != token.IMPORT {
+				continue
+			}
+			for _, sp := range g.Specs {
+				is := sp.(*ast.ImportSpec)
+				if p, _ := strconv.Unquote(is.Path.Value); p != path {
+					continue
+				}
+				from, to := off(is.Pos()), off(is.End())
+				if is.Comment != nil {
+					to = off(is.Comment.End())
+				}
+				if len(g.Specs) == 1 {
+					from, to = off(g.Pos()), off(g.End())
+				}
+				// take the whole line when nothing else is on it
+				ls := strings.LastIndexByte(src[:from], '\n') + 1
+				le := strings.IndexByte(src[to:], '\n')
+				if le < 0 {
+					le = len(src) - to
+				}
+				if strings.TrimSpace(src[ls:from]) == "" && strings.TrimSpace(src[to:to+le]) == "" {
+					from, to = ls, to+le
+					if to < len(src) {
+						to++
+					}
+				}
+				return src[:from] + src[to:]
+			}
+		}
+	}
+	return src
+}
+
+// ownerLit reports whether v is exactly the owner's address: address("g1…")
+// or the bare string literal, never a struct, slice or call that contains it.
+func ownerLit(v ast.Expr, owner string) bool {
+	if c, ok := v.(*ast.CallExpr); ok && len(c.Args) == 1 {
+		if id, ok := c.Fun.(*ast.Ident); ok && id.Name == "address" {
+			v = c.Args[0]
+		}
+	}
+	bl, ok := v.(*ast.BasicLit)
+	if !ok || bl.Kind != token.STRING {
+		return false
+	}
+	s, _ := strconv.Unquote(bl.Value)
+	return s == owner
+}
+
+// compared lists the candidates that fn's body compares with an address read
+// from a realm value (x.Address() == v or v != x.Address()): the variable its
+// own caller check trusts.
+func compared(fn *ast.FuncDecl, cands []string) []string {
+	is := map[string]bool{}
+	for _, c := range cands {
+		is[c] = true
+	}
+	seen := map[string]bool{}
+	var out []string
+	addrCall := func(e ast.Expr) bool {
+		c, ok := e.(*ast.CallExpr)
+		if !ok || len(c.Args) != 0 {
+			return false
+		}
+		s, ok := c.Fun.(*ast.SelectorExpr)
+		return ok && s.Sel.Name == "Address"
+	}
+	ast.Inspect(fn.Body, func(n ast.Node) bool {
+		b, ok := n.(*ast.BinaryExpr)
+		if !ok || (b.Op != token.EQL && b.Op != token.NEQ) {
+			return true
+		}
+		for _, pair := range [][2]ast.Expr{{b.X, b.Y}, {b.Y, b.X}} {
+			if id, ok := pair[1].(*ast.Ident); ok && addrCall(pair[0]) && is[id.Name] && !seen[id.Name] {
+				seen[id.Name] = true
+				out = append(out, id.Name)
+			}
+		}
+		return true
+	})
+	sort.Strings(out)
+	return out
 }
 
 // usesIdent reports whether src still has a selector on the import name

@@ -165,7 +165,7 @@ func TestFixRealmTrustAcrossFilesAndLoneSink(t *testing.T) {
 }
 
 // Inline mode (guardPath ""), what wgt audit uses since v1.0.3: Onyx's package
-// approver parks p/ packages that take a realm value, so a fixed clone that
+// approver left p/whogoes inert (we infer: p/ packages that take a realm value), so a fixed clone that
 // imported p/whogoes would never go live there.
 func TestFixRealmTrustInline(t *testing.T) {
 	owner := "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug"
@@ -196,5 +196,143 @@ func TestFixRealmTrustInline(t *testing.T) {
 	out2, _, err := Fix(out, "Mint", "realm-trust", owner, "")
 	if err != nil || strings.Count(out2["x.gno"], "func "+InlineGuardName+"(") != 1 {
 		t.Fatalf("second inline fix duplicated the helper: %v", err)
+	}
+}
+
+// a2a r07: a crossing function that never reads its realm value declares it
+// "_" (the idiomatic shape of an OriginCaller check); the fix must name it
+// before reading it, or the fixed clone does not compile and the fix is never
+// verified.
+func TestFixUnderscoreRealmParam(t *testing.T) {
+	owner := "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug"
+	src := map[string]string{"x.gno": `package tok
+
+import "chain/runtime/unsafe"
+
+var admin = address("` + owner + `")
+
+var fee int64
+
+func SetAdmin(_ realm, a address) {
+	if unsafe.OriginCaller() != admin {
+		panic("unauthorized (origin)")
+	}
+	admin = a
+}
+
+func SetFee(_ realm, n int64) {
+	cur := n
+	fee = cur
+}
+`}
+	out, desc, err := Fix(src, "SetAdmin", "origin-trust", owner, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := out["x.gno"]
+	if !strings.Contains(s, "func SetAdmin(cur realm, a address) {") || !strings.Contains(s, "if cur.Previous().Address() != admin {") ||
+		strings.Contains(s, "_.Previous()") || strings.Contains(s, `"chain/runtime/unsafe"`) || !strings.Contains(desc, "named cur") {
+		t.Fatalf("origin fix on a _ realm parameter (%s):\n%s", desc, s)
+	}
+	if !strings.Contains(s, "func SetFee(_ realm, n int64) {") {
+		t.Fatalf("the fix renamed another function's parameter:\n%s", s)
+	}
+	if _, _, err := analyze.Parse(out); err != nil {
+		t.Fatalf("fixed source does not parse: %v", err)
+	}
+	// realm-trust on a _ parameter: named cur, the inline guard reads it
+	out, desc, err = Fix(map[string]string{"x.gno": strings.Replace(src["x.gno"], "\tcur := n\n\tfee = cur\n", "\tfee = n\n", 1)}, "SetFee", "realm-trust", owner, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s = out["x.gno"]
+	if !strings.Contains(s, "func SetFee(cur realm, n int64) {") || !strings.Contains(s, InlineGuardName+"(admin, cur)") || !strings.Contains(desc, "named cur") {
+		t.Fatalf("realm-trust fix on a _ realm parameter (%s):\n%s", desc, s)
+	}
+	if _, _, err := analyze.Parse(out); err != nil {
+		t.Fatalf("fixed source does not parse: %v", err)
+	}
+	// SetFee uses the name cur for a local: Gno accepts no other name for the
+	// realm parameter, so there is no automatic fix (never a clone that cannot compile)
+	if _, _, err := Fix(src, "SetFee", "realm-trust", owner, ""); err == nil || !strings.Contains(err.Error(), "uses the name cur") {
+		t.Fatalf("want a refusal when cur is taken, got %v", err)
+	}
+}
+
+// The guard binds the variable the function's own caller check compares, not
+// a name that merely contains "owner"; with no comparison, only a lone var
+// whose whole name is an admin name is bound; a value that only contains the
+// owner's address (a struct, a slice) is never a candidate (a2a r07).
+func TestFixRealmTrustBindsWhatTheCheckCompares(t *testing.T) {
+	owner := "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug"
+	src := func(vars, body string) map[string]string {
+		return map[string]string{"gnomod.toml": "module = \"gno.land/r/x/y\"\n", "a.gno": "package y\n\n" + vars +
+			"\nfunc Set(cur realm, a address) {\n" + body + "\t_ = a\n}\n"}
+	}
+	vars := `var boss = address("` + owner + `")` + "\n" + `var ownerWallet = address("` + owner + `")` + "\n"
+	check := "\tp := cur.Previous()\n\tif p.IsUserCall() && p.Address() != boss {\n\t\tpanic(\"no\")\n\t}\n"
+	out, _, err := Fix(src(vars, check), "Set", "realm-trust", owner, "")
+	if err != nil || !strings.Contains(out["a.gno"], InlineGuardName+"(boss, cur)") {
+		t.Fatalf("want the compared var boss: %v\n%s", err, out["a.gno"])
+	}
+	if _, _, err := Fix(src(vars, ""), "Set", "realm-trust", owner, ""); err == nil {
+		t.Fatal("ownerWallet only contains an admin word: no compare, no exact name, must refuse")
+	}
+	sub := `var feeOwner = address("` + owner + `")` + "\n"
+	if _, _, err := Fix(src(sub, ""), "Set", "realm-trust", owner, ""); err == nil {
+		t.Fatal("a lone feeOwner must not be bound as the admin")
+	}
+	exact := `var ownerAddr = address("` + owner + `")` + "\n" + `var treasury = address("` + owner + `")` + "\n"
+	if out, _, err := Fix(src(exact, ""), "Set", "realm-trust", owner, ""); err != nil || !strings.Contains(out["a.gno"], InlineGuardName+"(ownerAddr, cur)") {
+		t.Fatalf("want ownerAddr: %v", err)
+	}
+	both := vars + `var x = address("` + owner + `")` + "\n"
+	twoCmp := "\tif cur.Previous().Address() != boss && cur.Previous().Address() != x {\n\t\tpanic(\"no\")\n\t}\n"
+	if _, _, err := Fix(src(both, twoCmp), "Set", "realm-trust", owner, ""); err == nil {
+		t.Fatal("two compared candidates must refuse")
+	}
+	lit := "type cfg struct{ Admin address }\n\nvar conf = cfg{Admin: address(\"" + owner + "\")}\nvar admins = []address{address(\"" + owner + "\")}\n"
+	if _, _, err := Fix(src(lit, ""), "Set", "realm-trust", owner, ""); err == nil || !strings.Contains(err.Error(), "no package variable") {
+		t.Fatalf("a struct or slice holding the address is not the admin var: %v", err)
+	}
+}
+
+// A one-line body still gets the guard as a statement of its own (QA: it used
+// to be glued to the first statement and the fixed clone did not parse).
+func TestFixRealmTrustOneLineBody(t *testing.T) {
+	owner := "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug"
+	files := map[string]string{"gnomod.toml": "module = \"gno.land/r/x/y\"\n",
+		"a.gno": "package y\n\nvar admin = address(\"" + owner + "\")\n\nfunc Set(cur realm, a address) { _ = a }\n"}
+	out, _, err := Fix(files, "Set", "realm-trust", owner, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := analyze.Parse(out); err != nil {
+		t.Fatalf("fixed one-line body does not parse: %v\n%s", err, out["a.gno"])
+	}
+}
+
+// The unsafe import is dropped however it is written: with a trailing
+// comment, as the only spec of a group, or as a lone import line (a2a r07).
+func TestFixDropsCommentedImport(t *testing.T) {
+	owner := "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug"
+	body := "\n\nvar admin = address(\"" + owner + "\")\n\nfunc S(cur realm, a address) {\n\tif unsafe.OriginCaller() != admin {\n\t\tpanic(\"no\")\n\t}\n\t_ = strings.ToLower(\"\")\n}\n"
+	for name, imp := range map[string]string{
+		"grouped, commented": "import (\n\t\"strings\"\n\t\"chain/runtime/unsafe\" // for OriginCaller\n)",
+		"lone, commented":    "import \"strings\"\nimport \"chain/runtime/unsafe\" // origin",
+		"only spec of group": "import \"strings\"\nimport (\n\t\"chain/runtime/unsafe\"\n)",
+	} {
+		src := "package x\n\n" + imp + body
+		out, _, err := Fix(map[string]string{"x.gno": src}, "S", "origin-trust", owner, "")
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		s := out["x.gno"]
+		if strings.Contains(s, "chain/runtime/unsafe") || !strings.Contains(s, "\"strings\"") {
+			t.Fatalf("%s: import not dropped cleanly:\n%s", name, s)
+		}
+		if _, _, err := analyze.Parse(out); err != nil {
+			t.Fatalf("%s: does not parse: %v\n%s", name, err, s)
+		}
 	}
 }
