@@ -1,0 +1,2 @@
+# Captured third-party pages are evidence, not this project's source: keep them out of the language stats.
+evidence/screens/** linguist-vendored

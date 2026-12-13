@@ -1,0 +1,89 @@
+{
+ "what": "gnoweb page bodies of the onyx-1 registry, fetched read-only with plain HTTP GETs (curl; no key, no transaction)",
+ "lane": "onyx",
+ "chain_id": "onyx-1",
+ "note": "each body is the registry's own render and carries the text scripts/check-onyx-live.py checks for; saved_utc is the file's write time",
+ "pages": [
+  {
+   "url": "https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+   "file": "home.html",
+   "bytes": 124476,
+   "sha256": "f7b475e4ddef98819c95bdabc1e488afe07603ef53e37b076b49dd88381a452a",
+   "saved_utc": "2026-12-13T08:40:05Z",
+   "expected_text_found": {
+    "registry v1.0.3 · 4 audits filed": true,
+    "JVaH640J": true
+   }
+  },
+  {
+   "url": "https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:a/1",
+   "file": "a-1.html",
+   "bytes": 84171,
+   "sha256": "b3418038ace91895e996168423cc6453e6e1c5342ba3097fe5cbe4d04f29818a",
+   "saved_utc": "2026-12-13T08:40:06Z",
+   "expected_text_found": {
+    "Audit 1": true,
+    "tabtoken": true,
+    "LET IN": true,
+    "height 1806827": true
+   }
+  },
+  {
+   "url": "https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:a/1/f/SetAdmin",
+   "file": "a-1-f-SetAdmin.html",
+   "bytes": 81880,
+   "sha256": "aeb89a613537a7f7012077a1d4e886fb5070143f7b83c42e44d53b4b963ba7ac",
+   "saved_utc": "2026-12-13T08:40:07Z",
+   "expected_text_found": {
+    "JVaH640J": true,
+    "PkLfgYlt": true
+   }
+  },
+  {
+   "url": "https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:a/2",
+   "file": "a-2.html",
+   "bytes": 70667,
+   "sha256": "6e7dd79eef3d2833816e93f869a57755f6eb8ffa7862ba95bf63d916baa56cf6",
+   "saved_utc": "2026-12-13T08:40:10Z",
+   "expected_text_found": {
+    "Audit 2": true,
+    "strongbox": true,
+    "height 1806830": true
+   }
+  },
+  {
+   "url": "https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:a/3",
+   "file": "a-3.html",
+   "bytes": 69637,
+   "sha256": "bbfe9255bff89c1914ef2ed98bdd5be983bab83b72b058bdf540e7be90045ea7",
+   "saved_utc": "2026-12-13T08:40:11Z",
+   "expected_text_found": {
+    "Audit 3": true,
+    "ledgerbridge": true,
+    "height 1806832": true
+   }
+  },
+  {
+   "url": "https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:a/4",
+   "file": "a-4.html",
+   "bytes": 70623,
+   "sha256": "cc1740cfb1db8f039c45d915a92319c99ee46594f1201b0abeb0a96148c8515d",
+   "saved_utc": "2026-12-13T08:40:12Z",
+   "expected_text_found": {
+    "Audit 4": true,
+    "noticeboard": true,
+    "height 1806834": true
+   }
+  },
+  {
+   "url": "https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:rules",
+   "file": "rules.html",
+   "bytes": 66971,
+   "sha256": "36bcbceb47ed9fea1c62003fafb22ad6975e1ea22dfef3d2e62373c742eecb03",
+   "saved_utc": "2026-12-13T08:40:09Z",
+   "expected_text_found": {
+    "How a cell is decided": true
+   }
+  }
+ ]
+}
