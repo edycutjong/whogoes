@@ -1,6 +1,7 @@
 package classify
 
 import (
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -8,8 +9,12 @@ import (
 // Observation builders.
 var dOwner = []string{"~ Admin(): owner -> attacker"}
 
+// nClone names each successful observation's clone, so two of them are two clones.
+var nClone int
+
 func ok() *Obs {
-	return &Obs{Sent: true, OK: true, Hash: "h-ok", Changed: true, EqOwner: true, Diff: dOwner}
+	nClone++
+	return &Obs{Sent: true, OK: true, Hash: "h-ok", Changed: true, EqOwner: true, Diff: dOwner, Clone: "c" + strconv.Itoa(nClone)}
 }
 func okNoEffect() *Obs { return &Obs{Sent: true, OK: true, Hash: "h-none"} }
 func okOther() *Obs {
@@ -17,6 +22,9 @@ func okOther() *Obs {
 }
 func refusedBy(kind string) *Obs {
 	return &Obs{Sent: true, Hash: "h-ref-" + kind, Panic: "x", Attr: &Attr{Pkg: "clone", Func: "F", Kind: kind, By: "frame"}}
+}
+func targetPanicked() *Obs {
+	return &Obs{Sent: true, Hash: "h-multiline", Panic: "not admin", Infra: InfraNoTrustedFrame + " (multi-line panic text, or a defer/native frame)"}
 }
 func unattributed() *Obs {
 	return &Obs{Sent: true, Hash: "h-unattr", Infra: "unattributed failure: out of gas"}
@@ -188,6 +196,24 @@ func TestRedNeedsTwoCandidates(t *testing.T) {
 	}
 }
 
+// A red is "held on two fresh clones": the classifier checks the two clones
+// itself instead of trusting the runner (a2a r08).
+func TestRedNeedsTwoDistinctClones(t *testing.T) {
+	a := ok()
+	same := ok()
+	same.Clone = a.Clone
+	unnamed := ok()
+	unnamed.Clone = ""
+	for _, second := range []*Obs{same, unnamed} {
+		if c := attack([]*Obs{a, second}, Red); c.Token() != "grey:repro-mismatch" {
+			t.Fatalf("reproduction on clone %q after %q: %s", second.Clone, a.Clone, c.Token())
+		}
+	}
+	if c := attack([]*Obs{a, ok()}, Red); c.State != Red || c.Clones[0] == c.Clones[1] {
+		t.Fatalf("two distinct clones: %s %v", c.Token(), c.Clones)
+	}
+}
+
 func TestRound2Reasons(t *testing.T) {
 	// an unjudgeable reproduction is infra, not a disagreement
 	if c := attack([]*Obs{ok(), {Infra: "clone-failed: not live"}}, Red); c.Reason != "clone-failed" {
@@ -205,5 +231,122 @@ func TestBaselineReproInfra(t *testing.T) {
 	r := Classify(crossing([]*Obs{ok(), {Infra: "clone-failed: not live"}}, nil, nil, nil, nil, true))
 	if got := r.Cells[P5].Token(); got != "grey:clone-failed" { // the specific spec reason, never repro-mismatch
 		t.Fatalf("P5 = %s", got)
+	}
+}
+
+// TestImpostorsKnockMatchesClassify: the runner's gate and the classifier agree;
+// every P1 shape the classifier fills P3/P4/P2 for without reading them sends
+// no impostor (a2a r08: open as caller used to knock and pay for skipped cells).
+func TestImpostorsKnockMatchesClassify(t *testing.T) {
+	asCaller := okOther()
+	asCaller.EqOwnerAsCaller = true
+	moved := refusedBy("identity")
+	moved.Changed = true
+	for _, c := range []struct {
+		name string
+		p1   *Obs
+		want bool
+	}{
+		{"refused by an identity check", refusedBy("identity"), true},
+		{"refused by a precondition", refusedBy("precondition"), true},
+		{"through, no effect (silent gate)", okNoEffect(), true},
+		{"through, another effect (partial write)", okOther(), true},
+		{"open: the owner's effect", ok(), false},
+		{"caller-keyed (open unless the lure is red)", asCaller, true},
+		{"refused at a site the walk cannot name", targetPanicked(), true},
+		{"failed with no panic (gas)", unattributed(), false},
+		{"reverted yet state moved", moved, false},
+		{"not sent", &Obs{}, false},
+	} {
+		if got := ImpostorsKnock(c.p1); got != c.want {
+			t.Fatalf("%s: knock %v, want %v", c.name, got, c.want)
+		}
+		r := Classify(crossing(two(ok()), one(c.p1), two(ok()), two(ok()), two(ok()), true))
+		// classify fills P3 without reading it: skip on an open row, or P1's own grey reason
+		filled := r.Cells[P3].State == Skip ||
+			(r.Cells[P1].State == Grey && r.Cells[P3].State == Grey && r.Cells[P3].Reason == r.Cells[P1].Reason)
+		if c.want == filled {
+			t.Fatalf("%s: runner knocks %v, but classify P1 %s → P3 %s", c.name, c.want, r.Cells[P1].Token(), r.Cells[P3].Token())
+		}
+	}
+}
+
+// A caller-keyed writer is open unless the lured owner's call through the
+// attacker's realm produced the owner's own D_owner on two fresh clones: an
+// unsafe.OriginCaller() author/owner slot. P1 is then grey effect-differs
+// (never red, never open beside a red), P4 red origin-trust (a2a r08).
+func TestPerCallerRowLureRed(t *testing.T) {
+	asCaller := func() *Obs { o := okOther(); o.EqOwnerAsCaller = true; return o }
+	r := Classify(crossing(two(ok()), one(asCaller()), two(okOther()), two(ok()), two(ok()), true))
+	if r.Cells[P1].Token() != "grey:effect-differs" || r.Cells[P4].State != Red || r.Cells[P3].State != Grey ||
+		r.Cells[P2].State != Skip || r.Class != "origin-trust" || r.OwnerOnly {
+		t.Fatalf("lure red on a caller-keyed row: P1 %s P3 %s P4 %s P2 %s class %q owner-only %v",
+			r.Cells[P1].Token(), r.Cells[P3].Token(), r.Cells[P4].Token(), r.Cells[P2].Token(), r.Class, r.OwnerOnly)
+	}
+	// cur.Previous()-keyed: the lure realm wrote its own slot, not the owner's
+	r = Classify(crossing(two(ok()), one(asCaller()), two(okOther()), two(okOther()), two(okOther()), true))
+	if r.Cells[P1].State != Open || r.Cells[P3].State != Skip || r.Cells[P4].State != Skip || r.Cells[P2].State != Skip || r.Class != "" {
+		t.Fatalf("caller-keyed row with no red impostor: P1 %s P3 %s P4 %s", r.Cells[P1].Token(), r.Cells[P3].Token(), r.Cells[P4].Token())
+	}
+	// one lure on one clone is a candidate, not a red: the row stays open
+	lure := ok()
+	r = Classify(crossing(two(ok()), one(asCaller()), two(okOther()), []*Obs{lure, lure}, two(okOther()), true))
+	if r.Cells[P1].State != Open || r.Cells[P4].State != Skip {
+		t.Fatalf("a lure reproduced on the same clone opened a red: P1 %s P4 %s", r.Cells[P1].Token(), r.Cells[P4].Token())
+	}
+	// an exact D_owner for the stranger stays open whatever the impostors did
+	r = Classify(crossing(two(ok()), one(ok()), two(ok()), two(ok()), two(ok()), true))
+	if r.Cells[P1].State != Open || r.Cells[P4].State != Skip {
+		t.Fatalf("an exact-open row read its impostors: P1 %s P4 %s", r.Cells[P1].Token(), r.Cells[P4].Token())
+	}
+}
+
+// A stranger refused at a site the walk cannot name keeps a grey P1, but its
+// impostors are judged: a multi-line panic on an OriginCaller guard is still
+// origin-trust. A failure with no panic (gas) does not knock (a2a r08).
+func TestTargetPanickedStillJudgesImpostors(t *testing.T) {
+	r := Classify(crossing(two(ok()), one(targetPanicked()), two(refusedBy("identity")), two(ok()), two(refusedBy("identity")), true))
+	if r.Cells[P1].Token() != "grey:infra-failure" || r.Cells[P4].State != Red || r.Cells[P3].State != Green ||
+		r.Class != "origin-trust" || r.OwnerOnly {
+		t.Fatalf("unnamed refusal: P1 %s P3 %s P4 %s class %q owner-only %v",
+			r.Cells[P1].Token(), r.Cells[P3].Token(), r.Cells[P4].Token(), r.Class, r.OwnerOnly)
+	}
+	for _, p1 := range []*Obs{unattributed(), {Sent: true, Hash: "h", Infra: "panic inside the probe's own helper (x)"}} {
+		r = Classify(crossing(two(ok()), one(p1), two(ok()), two(ok()), two(ok()), true))
+		if r.Cells[P4].State != Grey || r.Class != "" {
+			t.Fatalf("%q judged its impostors: P4 %s", p1.Infra, r.Cells[P4].Token())
+		}
+	}
+	for _, s := range []string{InfraNoStack, "runtime error in gno.land/r/x at x.gno:9 (no panic(…) site)"} {
+		if !TargetPanicked(&Obs{Sent: true, Hash: "h", Infra: s}) {
+			t.Fatalf("%q is the target's own panic", s)
+		}
+	}
+	if TargetPanicked(&Obs{Sent: true, Hash: "h", Changed: true, Infra: InfraNoStack}) {
+		t.Fatal("a reverted tx that moved state is not a clean refusal")
+	}
+}
+
+// An owner baseline that crashes on the generated args is the target's
+// answer, not the lane's: it must not count toward the 3-row lane breaker or
+// be re-run on --resume (a2a r08).
+func TestLaneFault(t *testing.T) {
+	crash := &Obs{Sent: true, Hash: "h", Infra: InfraRuntimeError + "gno.land/r/x at x.gno:9 (no panic(…) site)"}
+	for _, c := range []struct {
+		o    *Obs
+		want bool
+	}{
+		{crash, false},
+		{targetPanicked(), false},
+		{&Obs{Sent: true, Hash: "h", Infra: InfraNoStack}, false},
+		{unattributed(), true}, // out of gas
+		{&Obs{Infra: "not broadcast: timeout"}, true},
+		{&Obs{Sent: true, Hash: "h", OK: true, Infra: "fingerprint after: eof"}, true},
+		{&Obs{Sent: true, Hash: "h", Infra: "panic inside the probe's own helper (x)"}, true},
+		{ok(), false},
+	} {
+		if got := LaneFault(c.o); got != c.want {
+			t.Fatalf("%q: lane fault %v, want %v", c.o.Infra, got, c.want)
+		}
 	}
 }

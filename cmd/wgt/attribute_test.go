@@ -1,11 +1,13 @@
 package main
 
 import (
+	"fmt"
 	"os"
 	"strings"
 	"testing"
 
 	"github.com/edycutjong/whogoes/internal/analyze"
+	"github.com/edycutjong/whogoes/internal/classify"
 	"github.com/edycutjong/whogoes/internal/fetch"
 	"github.com/edycutjong/whogoes/internal/gnokey"
 	"github.com/edycutjong/whogoes/internal/refusal"
@@ -70,21 +72,18 @@ func TestAttributeHelperPanic(t *testing.T) {
 	}
 }
 
-// Without a frame, panic text must match a constant panic site in the
-// function's reach; otherwise the failure is unattributed.
+// Without a frame, panic text is never attributed, whatever site it equals.
 func TestAttributeText(t *testing.T) {
 	a := &auditor{rep: &analyze.Report{Package: "tok"}, psites: map[string][]refusal.Site{},
 		sites: []refusal.Site{{Func: "Mint", Message: "unauthorized", Kind: "identity"}, {Func: "helper", Message: "short", Kind: "precondition"},
 			{Func: "Other", Message: "nope", Kind: "identity"}, {Func: "Mint", Message: "bad: ", Prefix: true, Kind: "precondition"}}}
 	f := analyze.Func{Name: "Mint", Reach: []string{"helper"}}
-	for msg, want := range map[string]string{"unauthorized": "identity", "short": "precondition", "bad: 7": "precondition", "nope": "", "out of gas": ""} {
-		at, _ := a.attribute(gnokey.Receipt{PanicMsg: msg}, f, "c", "")
-		got := ""
-		if at != nil {
-			got = at.Kind
-		}
-		if got != want {
-			t.Errorf("%q: kind %q, want %q", msg, got, want)
+	// panic text with no stack block is never matched to a site, even one it
+	// equals exactly or by prefix (a2a r08: the text fallback is gone)
+	for _, msg := range []string{"unauthorized", "short", "bad: 7", "nope"} {
+		at, infra := a.attribute(gnokey.Receipt{Raw: "panic: " + msg + "\n", PanicMsg: msg}, f, "c", "")
+		if at != nil || !strings.HasPrefix(infra, classify.InfraNoStack) {
+			t.Errorf("%q: attributed %+v (%q), want unattributed", msg, at, infra)
 		}
 	}
 }
@@ -117,5 +116,109 @@ func TestAttributeForgedFrameIsUnattributed(t *testing.T) {
 	at, infra := a.attribute(gnokey.ParseReceipt(forged), analyze.Func{Name: "SetAdminOrigin"}, clone, "")
 	if at != nil || !strings.Contains(infra, "no trusted top frame") {
 		t.Fatalf("forged frame attributed: %+v %q", at, infra)
+	}
+}
+
+// TestSiteOnLine: two panics on one line are told apart by their text; a text
+// that picks neither leaves the refusal unclassified instead of donating the
+// first site's kind (a2a r08).
+func TestSiteOnLine(t *testing.T) {
+	sites := []refusal.Site{
+		{Func: "F", File: "x.gno", Line: 7, Message: "auth", Kind: refusal.Identity},
+		{Func: "F", File: "x.gno", Line: 7, Message: "need ", Prefix: true, Kind: refusal.Precondition},
+		{Func: "G", File: "x.gno", Line: 9, Message: "only admin", Kind: refusal.Identity},
+	}
+	for _, c := range []struct {
+		line int
+		msg  string
+		want string
+	}{
+		{7, "auth", refusal.Identity},
+		{7, "need 5", refusal.Precondition},
+		{7, "something else", refusal.Unclassified},
+		{9, "anything", refusal.Identity}, // one site on the line: today's behaviour
+		{8, "auth", ""},
+	} {
+		got := siteOnLine(sites, "x.gno", c.line, c.msg)
+		if (got == nil) != (c.want == "") || got != nil && got.Kind != c.want {
+			t.Fatalf("line %d %q: %+v, want %q", c.line, c.msg, got, c.want)
+		}
+	}
+}
+
+// TestHelperParamGuardFedBySender: a refusal in a helper that compares the
+// caller with its own parameter is identity when the audited function passes
+// it the admin, unclassified when it passes the sender's own argument, in the
+// package and through a p/ guard (a2a r08).
+func TestHelperParamGuardFedBySender(t *testing.T) {
+	const guardPath = "gno.land/p/demo/whogoes"
+	src := map[string]string{"x.gno": `package x
+
+import (
+	"fmt"
+	"chain/runtime/unsafe"
+
+	guard "gno.land/p/demo/whogoes"
+)
+
+var admin address
+
+func check(expected address) {
+	if unsafe.OriginCaller() != expected { panic("unauthorized") }
+}
+
+func F1(cur realm, claimed address) { check(claimed) }
+func F2(cur realm, to address)      { check(admin) }
+func F5(cur realm, claimed address) { guard.MustBeCaller(claimed, cur) }
+func F6(cur realm, to address)      { guard.MustBeCaller(admin, cur) }
+`}
+	gsrc := map[string]string{"whogoes.gno": `package whogoes
+
+func MustBeCaller(want address, rlm realm) {
+	if rlm.Previous().Address() != want {
+		panic("not the caller")
+	}
+}
+`}
+	sites, err := refusal.Sites(src)
+	if err != nil {
+		t.Fatal(err)
+	}
+	gsites, err := refusal.Sites(gsrc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fed, err := refusal.SenderFed(src)
+	if err != nil {
+		t.Fatal(err)
+	}
+	a := &auditor{rep: &analyze.Report{Package: "x"}, sites: sites, fed: fed, psites: map[string][]refusal.Site{guardPath: gsites}}
+	frame := func(msg, fn, path string, line int) gnokey.Receipt {
+		return gnokey.ParseReceipt(fmt.Sprintf("--= Error =--\n    0  errors.go:103 - VM panic: %s\nStacktrace:\npanic: %s\n%s at %s:%d\n", msg, msg, fn, path, line))
+	}
+	line := func(ss []refusal.Site, msg string) int {
+		for _, s := range ss {
+			if s.Message == msg {
+				return s.Line
+			}
+		}
+		t.Fatalf("no site %q", msg)
+		return 0
+	}
+	clone := "gno.land/r/x"
+	for _, c := range []struct {
+		f    string
+		r    gnokey.Receipt
+		want string
+	}{
+		{"F1", frame("unauthorized", "check", clone+"/x.gno", line(sites, "unauthorized")), refusal.Unclassified},
+		{"F2", frame("unauthorized", "check", clone+"/x.gno", line(sites, "unauthorized")), refusal.Identity},
+		{"F5", frame("not the caller", "MustBeCaller", guardPath+"/whogoes.gno", line(gsites, "not the caller")), refusal.Unclassified},
+		{"F6", frame("not the caller", "MustBeCaller", guardPath+"/whogoes.gno", line(gsites, "not the caller")), refusal.Identity},
+	} {
+		at, infra := a.attribute(c.r, analyze.Func{Name: c.f}, clone, "")
+		if at == nil || at.Kind != c.want {
+			t.Errorf("%s: %+v %q, want %s", c.f, at, infra, c.want)
+		}
 	}
 }

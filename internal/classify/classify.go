@@ -74,7 +74,8 @@ type Obs struct {
 	// EqOwnerAsCaller (P1 only): not EqOwner, but equal to D_owner once the
 	// stranger's own address is read as the owner's — a caller-keyed writer
 	// (Register, Post) that gave the stranger the owner's effect for
-	// themselves. Open, never red (a2a r04).
+	// themselves. Never red (a2a r04); open unless an impostor is red, when
+	// it is grey effect-differs (a2a r08).
 	EqOwnerAsCaller bool `json:"eq_owner_as_caller,omitempty"`
 	// Unstable: the clone's reads could not be trusted. Kept for old run files;
 	// since a2a r03 a getter that moves with no tx is dropped (Volatile), not fatal.
@@ -176,6 +177,70 @@ func RedCandidate(o *Obs) bool {
 	return o != nil && o.Sent && o.OK && o.Changed && o.EqOwner && !o.Unstable && !o.Partial && o.Infra == ""
 }
 
+// ImpostorsKnock: the runner sends P3/P4/P2 only when the stranger's direct
+// call (P1) leaves the row owner-only by the rules below: refused by the clone
+// with an attributed panic that moved no state, or through without the owner's
+// effect (a silent gate, a partial write). It is the exact complement of the
+// cases where classify fills P3/P4/P2 without reading them (open, open as
+// caller, grey), so no tx is sent for a cell that cannot appear (a2a r08).
+func ImpostorsKnock(s *Obs) bool {
+	if s == nil || !s.Sent || s.Unstable || s.Partial {
+		return false
+	}
+	if !s.OK {
+		return !s.Changed && (s.Attr != nil && s.Infra == "" || TargetPanicked(s))
+	}
+	return s.Infra == "" && !(s.Changed && s.EqOwner)
+}
+
+// The target's own code panicked in a tx that landed, but no panic(…) site
+// could be named: the VM printed a stack with no trusted top frame, the panic
+// text came with no stack block at all, or the frame was a runtime error in the target.
+// cmd/wgt builds these Infra strings from the same constants.
+const (
+	InfraNoTrustedFrame = "unattributed failure: no trusted top frame in the VM stack"
+	InfraNoStack        = "unattributed failure: panic text with no VM stack block"
+	InfraRuntimeError   = "runtime error in "
+)
+
+// LaneFault: o could not be judged for a reason outside the target (not
+// broadcast, fingerprint read failed, clone not live, a panic in the probe's
+// own helper, a failure with no panic). A landed tx that the target's own code
+// panicked on is not one, at any persona: it says something about the target
+// (an owner baseline that crashes on the generated args is baseline-refused),
+// so it neither trips the lane breaker nor is re-run on --resume (a2a r08).
+func LaneFault(o *Obs) bool {
+	if o == nil || o.Infra == "" {
+		return false
+	}
+	if o.Sent && !o.OK {
+		for _, p := range []string{InfraNoTrustedFrame, InfraNoStack, InfraRuntimeError} {
+			if strings.HasPrefix(o.Infra, p) {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+// TargetPanicked: s is a landed, reverted stranger tx that the target refused
+// at a site the walk cannot name. P1 stays grey (no stamp from an unnamed
+// site), but the impostors still knock: an origin-trusting guard whose panic
+// text spans two lines is the same bug as one whose text does not (a2a r08).
+// A tx that never landed, failed without a panic (gas, internal error), or
+// panicked in the probe's helper is not one.
+func TargetPanicked(s *Obs) bool {
+	if s == nil || !s.Sent || s.OK || s.Changed || s.Attr != nil || s.Unstable || s.Partial {
+		return false
+	}
+	for _, p := range []string{InfraNoTrustedFrame, InfraNoStack, InfraRuntimeError} {
+		if strings.HasPrefix(s.Infra, p) {
+			return true
+		}
+	}
+	return false
+}
+
 // refused classifies a failed tx on an owner-only row.
 func refused(o *Obs) Cell {
 	if o.Attr == nil || o.Infra != "" {
@@ -217,7 +282,9 @@ func attack(obs []*Obs, win string) Cell {
 		c.Effect = o.Diff
 		return c
 	}
-	if len(obs) < 2 || !RedCandidate(obs[1]) {
+	// the rule is "held on two fresh clones": a reproduction that names no clone,
+	// or the first one again, is not a second clone, whatever the runner meant
+	if len(obs) < 2 || !RedCandidate(obs[1]) || obs[1].Clone == "" || obs[1].Clone == o.Clone {
 		var r *Obs
 		if len(obs) > 1 {
 			r = obs[1]
@@ -346,7 +413,12 @@ func classify(r Row) Result {
 
 	// Stranger, direct.
 	s := first(r.Obs[P1])
+	knockOnly := false // P1 is filled, not owner-only, but the impostors' cells are read
+	perCaller := false // the stranger's call went through: "MsgRun admitted where MsgCall was refused" cannot apply
 	switch {
+	case TargetPanicked(s):
+		set(P1, grey("infra-failure", s))
+		knockOnly = true
 	case s == nil || !s.Sent || s.Infra != "" || s.Unstable || s.Partial:
 		reason := "infra-failure"
 		if s != nil && s.Unstable {
@@ -362,7 +434,27 @@ func classify(r Row) Result {
 			set(P2, c)
 		}
 		return res
-	case s.OK && s.Changed && (s.EqOwner || s.EqOwnerAsCaller):
+	case s.OK && s.Changed && s.EqOwnerAsCaller:
+		// a caller-keyed writer (Register, Post): the stranger got the owner's
+		// effect for themselves, which is open by design whether the realm keys
+		// on cur.Previous() or on unsafe.OriginCaller(). Only the lured owner
+		// tells them apart: an origin-keyed writer gives the lure realm the
+		// owner's own D_owner. If an impostor is red on two fresh clones, P1 is
+		// grey effect-differs (never red, and never open beside a red); if none
+		// is, the row is open and its impostor cells skip (a2a r08)
+		if attack(r.Obs[P3], Red).State != Red && attack(r.Obs[P4], Red).State != Red {
+			set(P1, Cell{State: Open, Hashes: []string{s.Hash}, Clones: []string{s.Clone}, Effect: s.Diff})
+			for _, p := range []string{P3, P4, P2} {
+				set(p, Cell{State: Skip})
+			}
+			res.Fix = "open to anyone — intended? if not: whogoes.MustBeCaller(admin, cur)"
+			return res
+		}
+		c := grey("effect-differs", s)
+		c.Effect = s.Diff
+		set(P1, c)
+		knockOnly, perCaller = true, true
+	case s.OK && s.Changed && s.EqOwner:
 		set(P1, Cell{State: Open, Hashes: []string{s.Hash}, Clones: []string{s.Clone}, Effect: s.Diff})
 		for _, p := range []string{P3, P4, P2} {
 			set(p, Cell{State: Skip})
@@ -370,35 +462,39 @@ func classify(r Row) Result {
 		res.Fix = "open to anyone — intended? if not: whogoes.MustBeCaller(admin, cur)"
 		return res
 	}
-	var c1 Cell
-	if s.OK {
-		// The stranger's tx went through WITHOUT the owner's effect: a silent
-		// `return` gate, or a partial write (a counter, a log line). The gate
-		// held for D_owner, so the impostors still knock — the lure may get
-		// exactly what the stranger could not (a2a r03).
-		c1 = grey("no-visible-effect", s)
-		if s.Changed {
-			c1 = grey("effect-differs", s)
-			c1.Effect = s.Diff
+	if !knockOnly {
+		var c1 Cell
+		if s.OK {
+			// The stranger's tx went through WITHOUT the owner's effect: a silent
+			// `return` gate, or a partial write (a counter, a log line). The gate
+			// held for D_owner, so the impostors still knock — the lure may get
+			// exactly what the stranger could not (a2a r03).
+			c1 = grey("no-visible-effect", s)
+			if s.Changed {
+				c1 = grey("effect-differs", s)
+				c1.Effect = s.Diff
+			}
+		} else {
+			c1 = refused(s)
 		}
-	} else {
-		c1 = refused(s)
+		set(P1, c1)
+		if !s.OK && c1.State == Grey { // not refused by the clone itself: the row is not owner-only
+			for _, p := range []string{P3, P4, P2} {
+				set(p, Cell{State: Grey, Reason: c1.Reason})
+			}
+			if c := p2grey(); c.State != "" {
+				set(P2, c)
+			}
+			return res
+		}
+		res.OwnerOnly = true
 	}
-	set(P1, c1)
-	if !s.OK && c1.State == Grey { // not refused by the clone itself: the row is not owner-only
-		for _, p := range []string{P3, P4, P2} {
-			set(p, Cell{State: Grey, Reason: c1.Reason})
-		}
-		if c := p2grey(); c.State != "" {
-			set(P2, c)
-		}
-		return res
-	}
-	res.OwnerOnly = true
 	set(P3, attack(r.Obs[P3], Red))
 	set(P4, attack(r.Obs[P4], Red))
 	if c := p2grey(); c.State != "" {
 		set(P2, c)
+	} else if perCaller {
+		set(P2, Cell{State: Skip})
 	} else {
 		set(P2, attack(r.Obs[P2], Latent))
 	}

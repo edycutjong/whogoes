@@ -116,22 +116,24 @@ type Repro struct {
 }
 
 type auditor struct {
-	src      *gnokey.Client // where the target's source is read from (default: the audit lane)
-	c        *gnokey.Client
-	l        lane.Lane
-	run, dir string
-	target   string
-	pkg      *fetch.Package
-	rep      *analyze.Report
-	sites    []refusal.Site
-	psites   map[string][]refusal.Site
-	adminLit string
-	n, seq   int
-	rec      *RunRecord
-	getters  []analyze.Func
-	byst     []string
-	partial  bool
-	genSeq   int
+	src         *gnokey.Client // where the target's source is read from (default: the audit lane)
+	c           *gnokey.Client
+	l           lane.Lane
+	run, dir    string
+	target      string
+	pkg         *fetch.Package
+	rep         *analyze.Report
+	sites       []refusal.Site
+	prevRewrite *rewrite.Result            // the --resume checkpoint's rewrite, compared with this run's
+	fed         map[string]map[string]bool // crossing function → helpers it passes a sender-chosen value (refusal.SenderFed)
+	psites      map[string][]refusal.Site
+	adminLit    string
+	n, seq      int
+	rec         *RunRecord
+	getters     []analyze.Func
+	byst        []string
+	partial     bool
+	genSeq      int
 	// plan: the finished local run of the same target (Onyx cell planner).
 	plan *RunRecord
 	// shared: the clone that takes the cells the local lane saw refused.
@@ -216,6 +218,9 @@ func cmdAudit(args []string) error {
 		return err
 	}
 	if a.sites, err = refusal.Sites(a.pkg.Files); err != nil {
+		return err
+	}
+	if a.fed, err = refusal.SenderFed(a.pkg.Files); err != nil {
 		return err
 	}
 	a.rec = &RunRecord{Schema: "wgt.run/1", Lane: l.Name, ChainID: l.ChainID, Run: *run, Target: a.target,
@@ -335,6 +340,13 @@ func (a *auditor) audit(fix bool) error {
 		return err
 	}
 	rec.Rewrite = rw
+	if a.prevRewrite != nil {
+		was, _ := json.Marshal(a.prevRewrite)
+		now, _ := json.Marshal(rw)
+		if string(was) != string(now) {
+			return fmt.Errorf("--resume: the checkpoint's clones were rewritten differently (another --admin-literal or wgt version): start a new --run")
+		}
+	}
 	os.WriteFile(filepath.Join(a.dir, "clone.diff"), []byte(rewrite.Diff(rw, a.target, a.clonePath(1))), 0o644)
 	switch {
 	case rw.Ambiguous:
@@ -463,11 +475,12 @@ func (a *auditor) audit(fix bool) error {
 					s = cell(classify.P1, 1)
 				}
 				// the impostors knock when the stranger's direct call did not get
-				// D_owner: refused by the clone (attributed), or went through
-				// without the owner's effect (silent gate, partial write)
-				refusedByClone := !s.OK && s.Attr != nil
-				silentGate := s.OK && !(s.Changed && s.EqOwner)
-				if s.Sent && (refusedByClone || silentGate) && s.Infra == "" && !s.Unstable && !s.Partial {
+				// the owner's exact D_owner: refused by the clone (at a named site
+				// or not), through without the owner's effect, or the owner's
+				// effect only for themselves (a caller-keyed writer, where only
+				// the lure tells cur.Previous() from OriginCaller). One predicate
+				// with the classifier's P1 rule (a2a r08)
+				if classify.ImpostorsKnock(s) {
 					personas := []string{classify.P3, classify.P4}
 					if runOK {
 						personas = append(personas, classify.P2)
@@ -490,7 +503,7 @@ func (a *auditor) audit(fix bool) error {
 		for _, obs := range row.Obs {
 			for _, o := range obs {
 				any = true
-				allInfra = allInfra && o.Infra != ""
+				allInfra = allInfra && classify.LaneFault(o)
 			}
 		}
 		if any && allInfra {
@@ -814,7 +827,7 @@ func (a *auditor) attribute(r gnokey.Receipt, f analyze.Func, clone, via string)
 		// frame from it: the panic text spans lines or repeats the stack header
 		// (the realm's own bytes), or the top frame is a defer or native one.
 		// Text in that output is the target's, so it never decides a refusal.
-		return nil, "unattributed failure: no trusted top frame in the VM stack (multi-line panic text, or a defer/native frame)"
+		return nil, classify.InfraNoTrustedFrame + " (multi-line panic text, or a defer/native frame)"
 	}
 	if m := reFrameFull.FindStringSubmatch(r.PanicFrame); m != nil {
 		pkg, file := m[2], m[3]
@@ -834,58 +847,66 @@ func (a *auditor) attribute(r gnokey.Receipt, f analyze.Func, clone, via string)
 		if pkg == clone {
 			label = a.rep.Package
 		}
-		for _, s := range sites {
-			if s.File == file && s.Line == line {
-				return &classify.Attr{Pkg: label, Func: s.Func, File: file, Line: line, Kind: s.Kind, Message: r.PanicMsg, By: "frame"}, ""
+		if at := siteOnLine(sites, file, line, r.PanicMsg); at != nil {
+			kind := at.Kind
+			if kind == refusal.Identity && at.Why == refusal.WhyCallerVsParam {
+				// the helper compares the caller with its own parameter: a guard
+				// only if this function did not hand it the sender's own choice
+				key := at.Func
+				if pkg != clone {
+					key = pkg + "." + at.Func
+				}
+				if a.fed[f.Name][key] {
+					kind = refusal.Unclassified
+				}
 			}
+			return &classify.Attr{Pkg: label, Func: at.Func, File: file, Line: line, Kind: kind, Message: r.PanicMsg, By: "frame"}, ""
 		}
 		// the frame is at no panic(…) call site: a runtime error (nil
-		// dereference, index out of range, …), not a refusal — it must never
-		// make a row owner-only, so it is grey infra-failure
-		return nil, fmt.Sprintf("runtime error in %s at %s:%d (no panic(…) site)", label, file, line)
+		// dereference, index out of range, …), not a refusal — it never makes
+		// the row owner-only (P1 grey infra-failure); the impostors still knock
+		return nil, fmt.Sprintf(classify.InfraRuntimeError+"%s at %s:%d (no panic(…) site)", label, file, line)
 	}
-	msg := r.PanicMsg
-	if msg == "" {
+	if r.PanicMsg == "" {
 		return nil, "unattributed failure: " + firstNonEmpty(r.ErrorData, "no panic text")
 	}
-	// text fallback: sites in this function, the package functions it reaches,
-	// and the p/ functions it calls.
-	allowed := map[string]bool{f.Name: true}
-	for _, x := range f.Reach {
-		allowed[x] = true
-	}
-	var hit []classify.Attr
-	match := func(pkg string, s refusal.Site) {
-		if s.Dynamic {
-			return
-		}
-		if s.Message == msg || (s.Prefix && strings.HasPrefix(msg, s.Message)) {
-			hit = append(hit, classify.Attr{Pkg: pkg, Func: s.Func, File: s.File, Line: s.Line, Kind: s.Kind, Message: msg, By: "text"})
-		}
-	}
-	for _, s := range a.sites {
-		if allowed[s.Func] {
-			match(a.rep.Package, s)
-		}
-	}
-	for _, pc := range f.PkgCalls {
-		i := strings.LastIndex(pc, ".")
-		for _, s := range a.psites[pc[:i]] {
-			if s.Func == pc[i+1:] {
-				match(pc[:i], s)
+	// panic text with no stack block to read a frame from: the text is the
+	// target's own bytes, so it is shown and never matched to a site (a2a r08:
+	// a text-match fallback stood here, unused by every committed run and at
+	// odds with "attributed only from the VM's own stack block")
+	return nil, classify.InfraNoStack + " (the text is never matched to a site)"
+}
+
+// siteOnLine picks the panic(…) site a trusted frame points at. Two panics on
+// one line (if bad { panic("auth") } else { panic("need " + n) }) are told
+// apart by the panic text; when the text does not pick exactly one and their
+// kinds differ, the refusal is the clone's but its kind is unclassified, as in
+// the text fallback (a2a r08: the first site on the line used to win).
+func siteOnLine(sites []refusal.Site, file string, line int, msg string) *refusal.Site {
+	var on, said []refusal.Site
+	for _, s := range sites {
+		if s.File == file && s.Line == line {
+			on = append(on, s)
+			if !s.Dynamic && (s.Message == msg || s.Prefix && strings.HasPrefix(msg, s.Message)) {
+				said = append(said, s)
 			}
 		}
 	}
-	if len(hit) == 0 {
-		return nil, "unattributed failure: panic text matches no call site"
+	switch {
+	case len(on) == 0:
+		return nil
+	case len(on) == 1:
+		return &on[0]
+	case len(said) == 1:
+		return &said[0]
 	}
-	at := hit[0]
-	for _, h := range hit[1:] {
-		if h.Kind != at.Kind {
+	at := on[0]
+	for _, s := range on[1:] {
+		if s.Kind != at.Kind {
 			at.Kind = refusal.Unclassified
 		}
 	}
-	return &at, ""
+	return &at
 }
 
 func verdict(rows []RowRec) string {
@@ -981,8 +1002,13 @@ func (a *auditor) fixCheck(f analyze.Func, call probe.Call, res classify.Result,
 		return fr
 	}
 	fr.Sites = sites
-	oldSites, hadGuard := a.sites, a.psites[guard] != nil
-	a.sites = sites
+	fed, err := refusal.SenderFed(probeFiles)
+	if err != nil {
+		fr.Why = err.Error()
+		return fr
+	}
+	oldSites, oldFed, hadGuard := a.sites, a.fed, a.psites[guard] != nil
+	a.sites, a.fed = sites, fed
 	if guard != "" && !hadGuard {
 		if p, err := fetch.Fetch(a.c, guard); err == nil {
 			a.psites[guard], _ = refusal.Sites(fetch.GnoFiles(p.Files))
@@ -992,7 +1018,7 @@ func (a *auditor) fixCheck(f analyze.Func, call probe.Call, res classify.Result,
 		out, _, err := probe.Fix(in, f.Name, res.Class, lane.Owner.Address, guard)
 		return out, err
 	}
-	defer func() { a.sites, a.override = oldSites, nil }()
+	defer func() { a.sites, a.fed, a.override = oldSites, oldFed, nil }()
 	fr.Baseline = a.cell(f, call, classify.P5, 1, dOwner)
 	fr.Baseline.EqOwner = fr.Baseline.Changed && fingerprint.Equal(fr.Baseline.Diff, dOwner)
 	ok := fr.Baseline.OK && fr.Baseline.EqOwner
@@ -1343,22 +1369,29 @@ func (a *auditor) resume() error {
 	if err := json.Unmarshal(b, prev); err != nil {
 		return err
 	}
-	if prev.Run != a.run || prev.Lane != a.l.Name || prev.TargetGnoSHA != a.rec.TargetGnoSHA {
-		return fmt.Errorf("checkpoint is run %s lane %s source %s; this is run %s lane %s source %s",
-			prev.Run, prev.Lane, prev.TargetGnoSHA, a.run, a.l.Name, a.rec.TargetGnoSHA)
+	// the checkpoint's rows and hashes are kept, so it must be the same
+	// observation: run, lane, chain, target path and source (the rewrite is
+	// compared once audit has computed it). A chain reset under the same
+	// lane name, or another realm with the same bytes, starts a new run (a2a r08)
+	if prev.Run != a.run || prev.Lane != a.l.Name || prev.ChainID != a.rec.ChainID ||
+		prev.Target != a.rec.Target || prev.TargetGnoSHA != a.rec.TargetGnoSHA {
+		return fmt.Errorf("checkpoint is run %s lane %s chain %s target %s source %s; this is run %s lane %s chain %s target %s source %s",
+			prev.Run, prev.Lane, prev.ChainID, prev.Target, prev.TargetGnoSHA, a.run, a.l.Name, a.rec.ChainID, a.rec.Target, a.rec.TargetGnoSHA)
 	}
+	a.prevRewrite = prev.Rewrite
 	r := a.rec
 	r.Started, r.Rows, r.Txs, r.Inventory, r.Repro, r.Fix = prev.Started, prev.Rows, prev.Txs, prev.Inventory, prev.Repro, prev.Fix
 	r.Shared, r.Divergences, r.LaneDisagreements, r.S0 = prev.Shared, prev.Divergences, prev.LaneDisagreements, prev.S0
 	r.Resumed = append(prev.Resumed, now())
-	// a row with any observation that could not be judged is re-run, never frozen
+	// a row with any observation the lane failed to judge is re-run, never
+	// frozen; the target's own panic is a result, kept like any other
 	keep := map[string]bool{}
 	var rows []RowRec
 	for _, row := range r.Rows {
 		ok := true
 		for _, obs := range row.Row.Obs {
 			for _, o := range obs {
-				if o.Infra != "" {
+				if classify.LaneFault(o) {
 					ok = false
 				}
 			}
