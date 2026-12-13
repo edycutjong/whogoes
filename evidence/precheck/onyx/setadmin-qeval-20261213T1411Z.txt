@@ -1,0 +1,21 @@
+# onyx-1, audit 1's SetAdmin clones read back, read-only (vm/qeval: a query, no key, no transaction), 13 Dec 2026
+# a2a r10: the state behind the red read from the chain, not from run.json. onyx-1 was degraded that day
+# (precheck/onyx/gnoweb-probe-20261213T1334Z.txt): three earlier runs got answers for 3, 6 and 5 of the 7 clones, every
+# answer ok and none DIFF; the run below, started 14:11 UTC, got all 7.
+
+$ scripts/check-onyx-red.sh
+onyx-1 · https://rpc.onyx.testnets.gno.land:443 · audit 1 (tabtoken) · row SetAdmin · 2026-12-13T14:11:05Z
+ok    x1  owner baseline, signed by the owner      WAtgFQAV… at 1793120
+      admin ("g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys" .uverse.address)
+ok    x2  owner baseline, second clone            QAI229Cs… at 1793136
+      admin ("g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys" .uverse.address)
+ok    x3  stranger + hop realm, both refused      tTnV11GM… / B6GbAkvX…
+      admin ("g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug" .uverse.address)
+ok    x4  RED: owner lured through tabtokenlure   JVaH640J… at 1793220
+      admin ("g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys" .uverse.address)
+ok    x5  RED: same knock, a second fresh clone   PkLfgYlt… at 1793248
+      admin ("g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys" .uverse.address)
+ok    x6  fixed clone, owner's own call served    PhN4S+6J… at 1793263
+      admin ("g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys" .uverse.address)
+ok    x7  fixed clone, the same lure refused      eBHvQJWW… at 1793291
+      admin ("g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug" .uverse.address)

@@ -1,0 +1,38 @@
+# onyx-1 registry source vs git tags, read-only (vm/qfile: a query, no key, no transaction), 13 Dec 2026
+# a2a r10: the README's "the deployed registry is the v1.0.3 build" read back from the chain, not only from the page footer
+
+$ scripts/check-onyx-registry.sh
+onyx-1 · https://rpc.onyx.testnets.gno.land:443 · gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes vs tag v1.0.3 (3cd47ca) · 2026-12-13T14:10:43Z
+same  gnomod.toml  sha256 5e2466837cea6004…  + the [addpkg] block onyx-1 appended:
+        [addpkg]
+          creator = "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94"
+          height = 1791039
+          max_deposit = "100000000ugnot"
+same  home.gno     sha256 7ff26cf011761645…  23152 bytes
+same  payload.gno  sha256 27a5d02c0a87e8a3…  14228 bytes
+same  registry.gno sha256 171fcdc03fa05939…  8544 bytes
+same  render.gno   sha256 02f12a4781e7636f…  19827 bytes
+same  stamps.gno   sha256 20f3c950cd949471…  6536 bytes
+same  svg.gno      sha256 43b752a0386868f4…  12822 bytes
+not deployed (tests): 10 files
+all 7 deployed files match tag v1.0.3
+
+$ TAG=v1.0.4 scripts/check-onyx-registry.sh
+onyx-1 · https://rpc.onyx.testnets.gno.land:443 · gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes vs tag v1.0.4 (cd0770d) · 2026-12-13T14:16:25Z
+same  gnomod.toml  sha256 5e2466837cea6004…  + the [addpkg] block onyx-1 appended:
+        [addpkg]
+          creator = "g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94"
+          height = 1791039
+          max_deposit = "100000000ugnot"
+DIFF  home.gno    
+        11c11
+        v1.0.4 < const Version = "1.0.4"
+        ---
+        onyx-1 > const Version = "1.0.3"
+same  payload.gno  sha256 27a5d02c0a87e8a3…  14228 bytes
+same  registry.gno sha256 171fcdc03fa05939…  8544 bytes
+same  render.gno   sha256 02f12a4781e7636f…  19827 bytes
+same  stamps.gno   sha256 20f3c950cd949471…  6536 bytes
+same  svg.gno      sha256 43b752a0386868f4…  12822 bytes
+not deployed (tests): 10 files
+a deployed file differs from tag v1.0.4
