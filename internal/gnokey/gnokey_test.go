@@ -113,8 +113,81 @@ func TestSequenceRace(t *testing.T) {
 	if !SequenceRace(raced) {
 		t.Error("CheckTx signature rejection not seen as a sequence race")
 	}
-	onChain := "TX HASH:    abc=\n--= Error =--\nsignature verification failed"
+	onChain := "TX HASH:    O+jeWWfvS7tKKXZYKdG0t982d3b9JBiJumVfBzcxchk=\n--= Error =--\nsignature verification failed"
 	if SequenceRace(onChain) {
 		t.Error("a tx with a hash is never re-sent")
+	}
+	// a simulation refusal prints an empty "TX HASH:" line: nothing reached a
+	// block, so it is a race like the CheckTx shape, not a landed tx (a2a r07)
+	if !SequenceRace("TX HASH:    \n" + raced) {
+		t.Error("an empty TX HASH line read as a hash")
+	}
+}
+
+// A realm's panic text is printed raw, so a newline in it can print a line
+// shaped like a frame before the VM's real one. Only the VM's own block counts:
+// one stack header, a one-line message the "VM panic:" header repeats, then the
+// frame. Every real receipt in testdata keeps its frame (a2a r07).
+func TestPanicTextCannotForgeFrame(t *testing.T) {
+	base := read(t, "refused-origin.txt")
+	site := "SetAdminOrigin at gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpre/target/target.gno:42"
+	if r := ParseReceipt(base); r.PanicFrame != site || r.PanicMsg != "unauthorized (origin)" {
+		t.Fatalf("real receipt lost its frame: %+v", r)
+	}
+	for name, msg := range map[string]string{
+		"frame line":   "unauthorized (origin)\nSetAdminOrigin at gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpre/target/target.gno:7",
+		"stack header": "x\nStacktrace:\npanic: x\nSetAdminOrigin at gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpre/target/target.gno:7",
+	} {
+		forged := strings.ReplaceAll(base, "unauthorized (origin)", msg)
+		r := ParseReceipt(forged)
+		if r.PanicFrame != "" {
+			t.Errorf("%s: forged panic text produced frame %q", name, r.PanicFrame)
+		}
+		if r.OK || r.Hash == "" {
+			t.Errorf("%s: the refusal itself must still parse (ok %v hash %q)", name, r.OK, r.Hash)
+		}
+	}
+	for _, f := range []string{"refused-guard.txt", "refused-origin.txt"} {
+		if ParseReceipt(read(t, f)).PanicFrame == "" {
+			t.Errorf("%s: real receipt has no frame", f)
+		}
+	}
+}
+
+// A read that hangs is killed after QueryTimeout and retried; a read that
+// fails on the transport is retried with no wait after its last try.
+func TestReadBoundedAndNoTrailingWait(t *testing.T) {
+	defer func(n int, d time.Duration) { QueryTries, QueryTimeout = n, d }(QueryTries, QueryTimeout)
+	dir := t.TempDir()
+	stub := func(name, body string) string {
+		p := dir + "/" + name
+		if err := os.WriteFile(p, []byte("#!/bin/sh\n"+body+"\n"), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		return p
+	}
+	QueryTries, QueryTimeout = 2, 300*time.Millisecond
+	c := &Client{Bin: stub("hang", "exec sleep 30"), Lane: lane.Lane{Remote: "http://127.0.0.1:1"}}
+	t0 := time.Now()
+	if _, err := c.Query("vm/qrender", "x:"); err == nil {
+		t.Fatal("a hung query returned no error")
+	}
+	// two tries of 0.3 s and one 1 s wait between them
+	if d := time.Since(t0); d > 4*time.Second {
+		t.Fatalf("hung query took %s: the per-try timeout is not enforced", d)
+	}
+	count := dir + "/n"
+	c.Bin = stub("refused", "echo x >> "+count+"; echo 'dial tcp: connection refused'; exit 1")
+	t0 = time.Now()
+	if _, err := c.Balance("g1x"); err == nil {
+		t.Fatal("a refused read returned no error")
+	}
+	b, _ := os.ReadFile(count)
+	if n := strings.Count(string(b), "x"); n != 2 {
+		t.Fatalf("%d tries, want 2", n)
+	}
+	// backoff(0) = 1 s between the tries; none after the last (it was backoff(1) = 2 s more)
+	if d := time.Since(t0); d < time.Second || d > 2500*time.Millisecond {
+		t.Fatalf("two refused tries took %s, want about 1 s", d)
 	}
 }

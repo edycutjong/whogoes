@@ -63,7 +63,7 @@ func TestAttributeFrameInClone(t *testing.T) {
 
 // A panic inside the probe's own hop is infra, never green.
 func TestAttributeHelperPanic(t *testing.T) {
-	r := gnokey.ParseReceipt("--= Error =--\npanic: boom\nF at gno.land/r/h/w1x1/tokhop/tokhop.gno:7\n")
+	r := gnokey.ParseReceipt("--= Error =--\n    0  errors.go:103 - VM panic: boom\nStacktrace:\npanic: boom\nF at gno.land/r/h/w1x1/tokhop/tokhop.gno:7\n")
 	a := &auditor{rep: &analyze.Report{Package: "tok"}, psites: map[string][]refusal.Site{}}
 	if at, infra := a.attribute(r, analyze.Func{Name: "F"}, "gno.land/r/o/w1x1/tok", "gno.land/r/h/w1x1/tokhop"); at != nil || !strings.Contains(infra, "helper") {
 		t.Fatalf("attr %+v infra %q", at, infra)
@@ -93,10 +93,29 @@ func TestAttributeText(t *testing.T) {
 // (nil dereference, index out of range): never a refusal, so it can never
 // make a row owner-only (QA r1 J5).
 func TestAttributeRuntimeErrorIsInfra(t *testing.T) {
-	r := gnokey.ParseReceipt("--= Error =--\nStacktrace:\nTransfer at gno.land/r/o/w1x1/tok/tok.gno:99\n")
+	r := gnokey.ParseReceipt("--= Error =--\n    0  errors.go:103 - VM panic: index out of range\nStacktrace:\npanic: index out of range\nTransfer at gno.land/r/o/w1x1/tok/tok.gno:99\n")
 	a := &auditor{rep: &analyze.Report{Package: "tok"}, psites: map[string][]refusal.Site{},
 		sites: []refusal.Site{{Func: "Transfer", File: "tok.gno", Line: 12, Message: "insufficient balance", Kind: "precondition"}}}
 	if at, infra := a.attribute(r, analyze.Func{Name: "Transfer"}, "gno.land/r/o/w1x1/tok", ""); at != nil || !strings.Contains(infra, "runtime error") {
 		t.Fatalf("runtime error attributed: %+v %q", at, infra)
+	}
+}
+
+// A panic text that prints a frame-shaped line on its own is never attributed,
+// even when the forged frame names a real identity panic site in the clone: the
+// cell can only go grey, never green (a2a r07).
+func TestAttributeForgedFrameIsUnattributed(t *testing.T) {
+	sites := sitesOf(t, "../../evidence/precheck/realms/target")
+	a := &auditor{rep: &analyze.Report{Package: "target"}, sites: sites, psites: map[string][]refusal.Site{}}
+	clone := "gno.land/r/" + dep + "/wgtpre/target"
+	b, err := os.ReadFile("../../internal/gnokey/testdata/refused-origin.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// a non-identity panic whose text carries the identity site's frame line
+	forged := strings.ReplaceAll(string(b), "unauthorized (origin)", "amount too large\nSetAdminOrigin at "+clone+"/target.gno:42")
+	at, infra := a.attribute(gnokey.ParseReceipt(forged), analyze.Func{Name: "SetAdminOrigin"}, clone, "")
+	if at != nil || !strings.Contains(infra, "no trusted top frame") {
+		t.Fatalf("forged frame attributed: %+v %q", at, infra)
 	}
 }

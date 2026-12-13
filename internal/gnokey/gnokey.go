@@ -7,6 +7,7 @@ package gnokey
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -46,21 +47,9 @@ func New(l lane.Lane) *Client {
 }
 
 // Query runs `gnokey query <path> -data <data>` and returns the data payload.
-// RPC transport errors are retried with backoff (QueryTries tries).
+// RPC transport errors and timeouts are retried (see read).
 func (c *Client) Query(path, data string) (string, error) {
-	var out []byte
-	var err error
-	for try := 0; try < QueryTries; try++ {
-		cmd := exec.Command(c.Bin, "query", path, "-data", data, "-remote", c.Lane.Remote)
-		out, err = cmd.CombinedOutput()
-		if err == nil {
-			break
-		}
-		if !retryable(string(out)) {
-			break
-		}
-		time.Sleep(backoff(try))
-	}
+	out, err := c.read(path, "-data", data)
 	s := string(out)
 	if err != nil {
 		return "", fmt.Errorf("query %s %q: %v: %s", path, data, err, strings.TrimSpace(s))
@@ -72,19 +61,60 @@ func (c *Client) Query(path, data string) (string, error) {
 	return strings.TrimSuffix(s[i+len("data: "):], "\n"), nil // gnokey adds one newline
 }
 
+// read runs `gnokey query <args…> -remote <lane>` up to QueryTries times. Each
+// try is killed after QueryTimeout; a try that timed out or failed on the
+// transport (retryable) is tried again after backoff, and the last try is
+// never followed by a wait (a2a r07).
+func (c *Client) read(args ...string) ([]byte, error) {
+	args = append(append([]string{"query"}, args...), "-remote", c.Lane.Remote)
+	var out []byte
+	var err error
+	for try := 0; try < QueryTries; try++ {
+		if try > 0 {
+			time.Sleep(backoff(try - 1))
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), QueryTimeout)
+		cmd := exec.CommandContext(ctx, c.Bin, args...)
+		cmd.WaitDelay = time.Second // a child that keeps the pipe open cannot outlive the kill
+		out, err = cmd.CombinedOutput()
+		timedOut := ctx.Err() == context.DeadlineExceeded
+		cancel()
+		if err == nil {
+			return out, nil
+		}
+		if timedOut {
+			out = append(out, fmt.Sprintf("\n(gnokey query killed after %s)", QueryTimeout)...)
+			continue
+		}
+		if !retryable(string(out)) {
+			break
+		}
+	}
+	return out, err
+}
+
 // RaceWait is how long Tx waits before re-sending after a sequence race.
 var RaceWait = 3 * time.Second
 
-// SequenceRace reports a CheckTx signature rejection with no tx hash: the
-// account sequence was read before the previous block committed.
+// SequenceRace reports a signature rejection with no tx hash: the account
+// sequence was read before the previous block committed, and nothing reached a
+// block. A CheckTx rejection prints no "TX HASH:" line at all
+// (testdata/race-retried.txt) and a simulation refusal prints an empty one
+// (testdata/sim-refused.txt); only a well-formed hash means the tx may have
+// landed, so only that blocks a re-send.
 func SequenceRace(out string) bool {
-	return strings.Contains(out, "signature verification failed") && !strings.Contains(out, "TX HASH:")
+	return strings.Contains(out, "signature verification failed") && !reHash.MatchString(out)
 }
 
-// QueryTries bounds read retries. Public testnet RPCs drop out for minutes at a
-// time (onyx-1, 2026-12-11: deadline-exceeded bursts mid-run), so reads wait up
-// to ~2.5 minutes before giving up.
-var QueryTries = 7
+// QueryTries and QueryTimeout bound reads. Public testnet RPCs drop out for
+// minutes at a time (onyx-1, 2026-12-11: deadline-exceeded bursts mid-run), so
+// a read gets 7 tries, each killed after 30 s, with 1+2+4+8+16+32 = 63 s of
+// waits between them: it gives up within 7×30 s + 63 s ≈ 4.5 minutes, and
+// within about a minute when the RPC refuses fast.
+var (
+	QueryTries   = 7
+	QueryTimeout = 30 * time.Second
+)
 
 func backoff(try int) time.Duration {
 	d := time.Duration(1<<try) * time.Second
@@ -125,8 +155,8 @@ type Receipt struct {
 
 var (
 	// [ \t]+, never \s+: gnokey prints an empty "TX HASH:" line when a tx is
-	// refused before it reaches a block (simulation, CheckTx), and \s+ would
-	// step over the newline and read the next line's "--=" as the hash.
+	// refused in simulation (testdata/sim-refused.txt), and \s+ would step
+	// over the newline and read the next line's "--=" as the hash.
 	reHeight  = regexp.MustCompile(`(?m)^HEIGHT:[ \t]+(\d+)`)
 	reWanted  = regexp.MustCompile(`(?m)^GAS WANTED:[ \t]+(\d+)`)
 	reUsed    = regexp.MustCompile(`(?m)^GAS USED:[ \t]+(\d+)`)
@@ -135,8 +165,44 @@ var (
 	reCost    = regexp.MustCompile(`(?m)^TOTAL TX COST:[ \t]+(\S+)`)
 	reData    = regexp.MustCompile(`(?m)^Data: (.*)$`)
 	rePanic   = regexp.MustCompile(`(?m)^panic: (.*)$`)
-	reFrame   = regexp.MustCompile(`(?m)^(\S+) at (gno\.land/\S+\.gno:\d+)`)
+	reFrame   = regexp.MustCompile(`^(\S+) at (gno\.land/\S+\.gno:\d+)[ \t]*$`)
 )
+
+// stackHead is where the VM's own stack trace starts in a refused tx's output:
+// gno.land/pkg/sdk/vm/keeper.go prints "VM panic: <msg>\nStacktrace:\npanic:
+// <msg>\n<innermost frame>\n…", with <msg> as the realm's raw bytes.
+const stackHead = "\nStacktrace:\npanic: "
+
+// stackTop reads the panic message and the innermost frame from that block.
+// The message is the audited realm's own text, printed unescaped: a newline in
+// it can print a line shaped like a frame (or a second stack header) anywhere
+// before the real one. So the block counts only when it occurs once, the
+// message is one line, and the "VM panic:" header right before it repeats that
+// line exactly; otherwise there is no frame, and the refusal is never
+// attributed (a2a r07).
+func stackTop(raw string) (msg, frame string, ok bool) {
+	i := strings.Index(raw, stackHead)
+	if i < 0 || strings.Count(raw, stackHead) != 1 {
+		return "", "", false
+	}
+	rest := raw[i+len(stackHead):]
+	nl := strings.IndexByte(rest, '\n')
+	if nl < 0 {
+		return "", "", false
+	}
+	msg, rest = rest[:nl], rest[nl+1:]
+	if !strings.HasSuffix(raw[:i], "VM panic: "+msg) {
+		return "", "", false
+	}
+	if nl = strings.IndexByte(rest, '\n'); nl >= 0 {
+		rest = rest[:nl]
+	}
+	m := reFrame.FindStringSubmatch(rest)
+	if m == nil {
+		return strings.TrimSpace(msg), "", true // a defer or native frame: the message, no site
+	}
+	return strings.TrimSpace(msg), m[1] + " at " + m[2], true
+}
 
 // attempt2 separates a sequence-race retry from the rejected first attempt in
 // a stored transcript (Raw). It is a label for readers only: receipts are never
@@ -164,11 +230,10 @@ func ParseReceipt(raw string) Receipt {
 	if m := reData.FindStringSubmatch(raw); m != nil {
 		r.ErrorData = strings.TrimSpace(m[1])
 	}
-	if m := rePanic.FindStringSubmatch(raw); m != nil {
-		r.PanicMsg = strings.TrimSpace(m[1])
-	}
-	if m := reFrame.FindStringSubmatch(raw); m != nil {
-		r.PanicFrame = m[1] + " at " + m[2]
+	if msg, frame, ok := stackTop(raw); ok {
+		r.PanicMsg, r.PanicFrame = msg, frame
+	} else if m := rePanic.FindStringSubmatch(raw); m != nil {
+		r.PanicMsg = strings.TrimSpace(m[1]) // shown, never matched to a frame
 	}
 	r.OK = strings.Contains(raw, "\nOK!") && !strings.Contains(raw, "--= Error =--")
 	return r
@@ -350,15 +415,7 @@ func (c *Client) WaitLive(pkgpath string, timeout time.Duration) (string, float6
 
 // Balance returns the ugnot balance of addr ("" when the account is unknown).
 func (c *Client) Balance(addr string) (string, error) {
-	var out []byte
-	var err error
-	for try := 0; try < QueryTries; try++ {
-		out, err = exec.Command(c.Bin, "query", "bank/balances/"+addr, "-remote", c.Lane.Remote).CombinedOutput()
-		if err == nil || !retryable(string(out)) {
-			break
-		}
-		time.Sleep(backoff(try))
-	}
+	out, err := c.read("bank/balances/" + addr)
 	if err != nil {
 		return "", fmt.Errorf("balance %s: %v: %s", addr, err, out)
 	}

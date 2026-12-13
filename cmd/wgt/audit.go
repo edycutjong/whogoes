@@ -809,7 +809,14 @@ var reFrameFull = regexp.MustCompile(`(?m)^(\S+) at (gno\.land/\S+)/([^/\s]+\.gn
 // attribute decides whether a failed tx was refused by the clone (or a p/
 // package it imports) and at which panic site; otherwise it names why not.
 func (a *auditor) attribute(r gnokey.Receipt, f analyze.Func, clone, via string) (*classify.Attr, string) {
-	if m := reFrameFull.FindStringSubmatch(r.Raw); m != nil {
+	if r.PanicFrame == "" && strings.Contains(r.Raw, "\nStacktrace:\n") {
+		// the VM printed a stack, but gnokey.ParseReceipt could not read its top
+		// frame from it: the panic text spans lines or repeats the stack header
+		// (the realm's own bytes), or the top frame is a defer or native one.
+		// Text in that output is the target's, so it never decides a refusal.
+		return nil, "unattributed failure: no trusted top frame in the VM stack (multi-line panic text, or a defer/native frame)"
+	}
+	if m := reFrameFull.FindStringSubmatch(r.PanicFrame); m != nil {
 		pkg, file := m[2], m[3]
 		line, _ := strconv.Atoi(m[4])
 		var sites []refusal.Site
@@ -961,7 +968,7 @@ type FixRec struct {
 
 func (a *auditor) fixCheck(f analyze.Func, call probe.Call, res classify.Result, dOwner []string) FixRec {
 	fr := FixRec{Func: f.Name, Class: res.Class, FixLine: res.Fix, Attacks: map[string]*classify.Obs{}}
-	guard := "" // inline the guard: Onyx's approver parks p/ packages that take a realm value, so a clone importing p/whogoes would never go live
+	guard := "" // inline the guard: p/whogoes stayed inert on onyx-1 (our inference: its approver parks p/ packages that take a realm value), so a clone importing it might never go live
 	probeFiles, applied, err := probe.Fix(mustRewrite(a), f.Name, res.Class, lane.Owner.Address, guard)
 	if err != nil {
 		fr.Why = err.Error()
