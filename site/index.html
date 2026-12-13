@@ -255,6 +255,8 @@ h3{font:400 24px/1.2 var(--font-display);margin:0 0 8px;color:var(--paper)}
 /* knocks (bento) */
 .knocks{background:linear-gradient(180deg,var(--ink),#191510 30%,var(--ink))}
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:40px}
+.knock-safe{margin:18px 0 0;max-width:72em;font-size:12.5px;color:#BDB09A}
+.knock-safe code{color:var(--paper)}
 .card{position:relative;background:#1b1612;border:1px solid #33291f;border-radius:var(--radius);padding:24px 24px 22px;display:flex;flex-direction:column;gap:10px;transition:border-color .25s,transform .25s}
 .card:hover{border-color:#6b5434;transform:translateY(-2px)}
 .card p{margin:0;color:#CFC3AC;font-size:16.5px}
@@ -501,7 +503,7 @@ footer a:hover{color:var(--lantern)}
 
 <section class="knocks" id="knocks" aria-labelledby="h-knocks"><div class="wrap">
   <h2 id="h-knocks">Four impostors, and the owner to compare them with.</h2>
-  <p class="lede">Each crossing function that stays inside the realm is called on fresh clones, first by the owner, twice, to set the effect to beat, then by a stranger. If the stranger is refused, or gets through without the owner's own effect (a <code>Register</code> that writes their own name), the hop realm, the lure and the MsgRun script knock too, with the same arguments. Audits knock only on clones under our own keys; the one exception is the free-pint demo, which runs against our own sample original. No third-party realm is ever sent a transaction.</p>
+  <p class="lede">Each crossing function that stays inside the realm is called on fresh clones: first by the owner, twice, to set the effect to beat, then by a stranger. If the stranger is refused, or gets in without the owner's own effect, the hop realm, the lure and the MsgRun script knock too, with the same arguments.</p>
   <div class="bento">
 <article class="card c-lure"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 10h16v20a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3z"/><path d="M25 14h4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-4"/><path d="M9 15h16"/><path d="M14 4v3M19 3v4"/><path d="M33 33l-6-6m0 0v5m0-5h5" stroke="#F0725A"/></svg><span class="k">THE HEADLINE KNOCK</span>
 <h3>The owner, lured through a hostile realm</h3>
@@ -522,6 +524,7 @@ footer a:hover{color:var(--lantern)}
 <p>The baseline: the owner's own call on a fresh clone, twice. Its effect is what an impostor has to match.</p>
 <p class="verdict">baseline · araq7+TIKL…</p><span class="chip">D_owner</span></article>
   </div>
+  <p class="cap knock-safe">Audits knock only on clones under our own keys; the one exception is the free-pint demo, which runs against our own sample original. No third-party realm is ever sent a transaction. Getting in “without the owner's own effect” means, for example, a <code>Register</code> that writes the stranger's own name.</p>
 </div></section>
 
 <section class="rules" id="rules" aria-labelledby="h-rules"><div class="wrap">
@@ -551,7 +554,7 @@ footer a:hover{color:var(--lantern)}
   <div class="grid2">
     <div>
       <h2 id="h-fix">One line, and the door holds.</h2>
-      <p class="lede">The audit writes the fix line, applies it to fresh clones, and knocks again as the lured owner. Refused, at the fixed line: <code>KgvQBfxJAo…</code>. The owner's own call, on a second fixed clone, still works: <code>3TlYt4ln3F…</code>. It re-tests the attack and the owner's direct call, not callers that come through a realm (README limit 2).</p>
+      <p class="lede">It writes the fix line, applies it to fresh clones, and knocks again as the lured owner. Refused, at the fixed line: <code>KgvQBfxJAo…</code>. The owner's own call, on a second fixed clone, still works: <code>3TlYt4ln3F…</code>. It re-tests the attack and the owner's direct call, not callers coming through a realm (README limit 2).</p>
 <figure style="margin:26px 0 0"><pre class="diff" aria-label="The fix applied on the fixed clone"><span class="ctx"> func SetAdmin(cur realm, a address) {</span><span class="rm">-    if unsafe.OriginCaller() != admin {</span><span class="ad">+    if cur.Previous().Address() != admin {</span><span class="ctx">         panic(&quot;unauthorized (origin)&quot;)</span><span class="ctx">     }</span><span class="ctx">     admin = a</span></pre><figcaption class="cap">samples/tabtoken/tabtoken.gno, as the audit patched its fixed clones (run.json → fix.applied); the patched clone also drops the now-unused <code>unsafe</code> import, so its refusal frame is line 28</figcaption></figure>
     </div>
     <div>
