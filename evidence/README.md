@@ -9,6 +9,7 @@
 - **Tests:** `tests/summary.txt` (go 63, gno 41, lint 0).
 - Every other `runs/` and `deploy/` folder below is an earlier step of the same pipeline (clone fidelity, two-clean-chain comparison, the cell planner, the mirror lane); the table says which claim each one backs.
 - **Lane honesty:** most transactions here are on a local gnodev chain at the Onyx commit, or its mirror. The onyx-1 evidence is in `deploy/onyx-20261211T232950Z/` (the registry and samples, live), `runs/onyx-tpwmt6/` (sample audits on onyx-1; taproom did not finish: after RPC timeouts on 12 Dec its SetBarkeep clone stayed inert on onyx-1, so that row is grey `clone-failed`) and `freeze/onyx-20261211T232935Z/` (the Onyx freeze log, stopped at the oracle check).
+- **onyx-1 captures (judge's page):** `screens/onyx-20261213T074925Z/` — the live registry home (gnoweb, dark scheme) and the gnoscan receipt of `JVaH640J…` (onyx-1 block 1793220), captured read-only by Playwright on 13 Dec 2026 at 07:49 UTC (1280 px viewport, 3×); `capture-meta.json` holds both HTTP 200s and the receipt's page text. Recompressed losslessly (pixels unchanged).
 
 Every number Who Goes There states comes from a file here. Hashes are tagged by lane and never mixed:
 **local** = gnodev built from the Onyx commit `296f29ac3` (fresh chain per run, the six testnet keys premined);

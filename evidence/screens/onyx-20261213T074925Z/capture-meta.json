@@ -1,0 +1,202 @@
+{
+ "captured_utc": "2026-12-13T07:49:25.459Z",
+ "pages": {
+  "home": {
+   "url": "https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes",
+   "status": 200,
+   "boxes": [
+    {
+     "alt": "gate ledger: SetAdmin",
+     "x": 40,
+     "y": 607.53125,
+     "w": 762,
+     "h": 340
+    },
+    {
+     "alt": "SetAdmin as deployed: LET IN on two fresh clones",
+     "x": 40,
+     "y": 995.53125,
+     "w": 382,
+     "h": 246
+    },
+    {
+     "alt": "SetAdmin on a fixed clone: the same attack TURNED AWAY, the owner's own call still works",
+     "x": 468,
+     "y": 995.53125,
+     "w": 382,
+     "h": 246
+    },
+    {
+     "alt": "every knock on the ledger, 4 curated audits: noticeboard (stranger 1 open, via hop realm 1 open); tabtoken (owner lured 1 let in); every other judged cell turned away, blocked or not reproducible (cells a persona did not try are dashes)",
+     "x": 40,
+     "y": 2458.96875,
+     "w": 738,
+     "h": 384
+    }
+   ],
+   "bg": "rgba(0, 0, 0, 0)",
+   "title": "whogoes · realm by g1uc...5u94 - gno.land"
+  },
+  "gnoscan": {
+   "url": "https://gnoscan.io/transactions/details?txhash=JVaH640JZmdgyv%2Fz3eLQEIjcxZuOcSqCYboxL5LP2pY%3D&chainId=onyx-1",
+   "status": 200,
+   "rows": [
+    {
+     "t": "Summary",
+     "x": 82,
+     "y": 228,
+     "w": 85.921875,
+     "h": 28
+    },
+    {
+     "t": "Status",
+     "x": 82,
+     "y": 274,
+     "w": 169.609375,
+     "h": 24
+    },
+    {
+     "t": "Success",
+     "x": 267.609375,
+     "y": 276,
+     "w": 52.5625,
+     "h": 20
+    },
+    {
+     "t": "Timestamp",
+     "x": 82,
+     "y": 339,
+     "w": 169.609375,
+     "h": 24
+    },
+    {
+     "t": "Tx Hash (base64)",
+     "x": 82,
+     "y": 469,
+     "w": 169.609375,
+     "h": 24
+    },
+    {
+     "t": "JVaH640JZmdgyv/z3eLQEIjcxZuOcSqCYboxL5LP2pY=",
+     "x": 267.609375,
+     "y": 471,
+     "w": 342.1875,
+     "h": 20
+    },
+    {
+     "t": "Network",
+     "x": 82,
+     "y": 534,
+     "w": 169.609375,
+     "h": 24
+    },
+    {
+     "t": "onyx-1",
+     "x": 251.609375,
+     "y": 532,
+     "w": 73.03125,
+     "h": 28
+    },
+    {
+     "t": "Block",
+     "x": 82,
+     "y": 599,
+     "w": 169.609375,
+     "h": 24
+    },
+    {
+     "t": "1793220",
+     "x": 267.609375,
+     "y": 601,
+     "w": 55.078125,
+     "h": 20
+    },
+    {
+     "t": "Transaction Fee",
+     "x": 82,
+     "y": 664,
+     "w": 169.609375,
+     "h": 24
+    },
+    {
+     "t": "Messages",
+     "x": 82,
+     "y": 957,
+     "w": 91.9375,
+     "h": 28
+    },
+    {
+     "t": "SetAdmin",
+     "x": 106,
+     "y": 1033,
+     "w": 78.90625,
+     "h": 28
+    },
+    {
+     "t": "by",
+     "x": 189.375,
+     "y": 1033,
+     "w": 18.84375,
+     "h": 28
+    },
+    {
+     "t": "g1dq0t...ypdjug",
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    {
+     "t": "Type",
+     "x": 82,
+     "y": 1111,
+     "w": 169.609375,
+     "h": 24
+    },
+    {
+     "t": "Function",
+     "x": 82,
+     "y": 1176,
+     "w": 169.609375,
+     "h": 24
+    },
+    {
+     "t": "SetAdmin",
+     "x": 267.609375,
+     "y": 1178,
+     "w": 60.765625,
+     "h": 20
+    },
+    {
+     "t": "Pkg Name",
+     "x": 82,
+     "y": 1241,
+     "w": 169.609375,
+     "h": 24
+    },
+    {
+     "t": "gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x4/tabtokenlure",
+     "x": 267.609375,
+     "y": 1310,
+     "w": 530.171875,
+     "h": 16
+    },
+    {
+     "t": "Caller",
+     "x": 82,
+     "y": 1371,
+     "w": 169.609375,
+     "h": 24
+    },
+    {
+     "t": "g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug",
+     "x": 267.609375,
+     "y": 1375,
+     "w": 269.734375,
+     "h": 16
+    }
+   ],
+   "text": "Home\nBlockchain\nTokens\nNFTs\nRealms\nOnyx\nTransaction Details\nSummary\nStatus\nSuccess\nTimestamp\n2026-12-12 06:41:20 (UTC+7)\n1 day ago\nTx Hash\n255687EB8D09666760CAFFF3DDE2D01088DCC59B8E712A8261BA312F92CFDA96\nTx Hash (base64)\nJVaH640JZmdgyv/z3eLQEIjcxZuOcSqCYboxL5LP2pY=\nNetwork\nonyx-1\nBlock\n1793220\nTransaction Fee\n0.003242GNOT\n(< $0.001)\nGas (Used/Wanted)\n2,161,086/3,241,504 (66.67%)\nStorage Deposit\n0.0005GNOT (5 byte)(< $0.001)\nMemo\n-\nMessages\nEvents\n1\nSetAdmin\nby\ng1dq0t...ypdjug\nType\n/vm.m_call\nFunction\nSetAdmin\nPkg Name\ntabtokenlure\nPkg Path\ngno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x4/tabtokenlure\nCaller\ng1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug\nArguments\n-\nSend\n-\nShow Logs\nPowered by Gno.land Blockchain\n@ 2026 GnoScan\nTerms of Service\nContact\nFeedback\nCommunity:"
+  }
+ }
+}
