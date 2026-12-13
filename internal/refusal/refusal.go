@@ -6,15 +6,16 @@
 //     unsafe.PreviousRealm(), or a local assigned from one, and its .Address()
 //     / .PkgPath()) compared with == / != ; a predicate method on it (IsUser,
 //     IsUserCall, IsUserRun, IsCode, IsCurrent, IsEphemeral); or a boolean
-//     membership test keyed by a caller value (allowlist.Has(caller),
-//     !allowed[caller], or _, ok := m[caller]; !ok when m is provably a SET:
-//     a package map of bool / struct{} values, or a tree only ever Set to
-//     true / struct{}{}).
+//     membership test keyed by a caller value (allowlist.Has(caller) on a
+//     package-level container that is not provably a record, !allowed[caller],
+//     or _, ok := m[caller]; !ok when m is provably a SET: a package map of
+//     bool / struct{} values, or a tree only ever Set to true / struct{}{}).
 //   - precondition: any other check, including a caller-keyed value compared
 //     as a quantity (balances[caller] < n) or a missing entry in a provable
 //     RECORD container (_, ok := balances[caller]; a tree Set to amounts):
 //     the caller lacked something, no guard refused it. A comma-ok lookup in a
-//     container the walk cannot type is unclassified.
+//     container the walk cannot type, and a Has(caller) on a parameter, local,
+//     imported value or field, are unclassified.
 //   - unclassified: the walk cannot decide (mixed caller and non-caller
 //     conditions, an address parameter compared with no knowledge of where it
 //     came from, an unconditional panic, a caller value used another way).
@@ -91,8 +92,10 @@ func Sites(files map[string]string) ([]Site, error) {
 			}
 			w := &walker{fset: fset, consts: consts, pkgs: aliases, fn: fd, file: name,
 				realmVars: map[string]bool{}, callerVals: map[string]bool{}, addrParams: map[string]bool{}, flags: map[string]bool{},
-				txArgs: map[string]bool{}, boolKind: map[string]string{}, containers: containers, flagSrc: map[string]string{}}
+				txArgs: map[string]bool{}, boolKind: map[string]string{}, containers: containers, flagSrc: map[string]string{},
+				imports: importNames(f)}
 			w.params(fd.Type.Params)
+			w.rebound = reboundNames(fd)
 			w.collectLocals(fd.Body)
 			w.walk(fd.Body, nil)
 			out = append(out, w.sites...)
@@ -243,7 +246,65 @@ type walker struct {
 	flagSrc    map[string]string // comma-ok result → the container it looked up ("" when not a plain name)
 	containers map[string]string // package-level container → "set" | "record" (see containerKinds)
 	boolKind   map[string]string // boolean locals built from a caller value: the kind of their expression
+	imports    []string          // the walked file's import names (last path element or alias)
+	rebound    map[string]bool   // names bound twice, or assigned with = / op= / ++, in this function
+	plain      map[string]bool   // parameters of a non-crossing function (its caller's code chose them)
 	sites      []Site
+}
+
+// localName: name is declared inside the function being walked (a parameter,
+// a result, a := or var local), so it is not a package-level container.
+func (w *walker) localName(name string) bool {
+	for _, fl := range []*ast.FieldList{w.fn.Recv, w.fn.Type.Params, w.fn.Type.Results} {
+		if fl == nil {
+			continue
+		}
+		for _, f := range fl.List {
+			for _, n := range f.Names {
+				if n.Name == name {
+					return true
+				}
+			}
+		}
+	}
+	found := false
+	ast.Inspect(w.fn.Body, func(x ast.Node) bool {
+		switch d := x.(type) {
+		case *ast.AssignStmt:
+			if d.Tok == token.DEFINE {
+				for _, l := range d.Lhs {
+					if id, ok := l.(*ast.Ident); ok && id.Name == name {
+						found = true
+					}
+				}
+			}
+		case *ast.ValueSpec:
+			for _, n := range d.Names {
+				if n.Name == name {
+					found = true
+				}
+			}
+		case *ast.RangeStmt:
+			for _, e := range []ast.Expr{d.Key, d.Value} {
+				if id, ok := e.(*ast.Ident); ok && id.Name == name && d.Tok == token.DEFINE {
+					found = true
+				}
+			}
+		}
+		return !found
+	})
+	return found
+}
+
+// imported: name is an import of the walked file (pkg.Has(caller) is a call
+// into another package, not a lookup in a container of this one).
+func (w *walker) imported(name string) bool {
+	for _, im := range w.imports {
+		if im == name {
+			return true
+		}
+	}
+	return false
 }
 
 func (w *walker) params(fl *ast.FieldList) {
@@ -255,6 +316,14 @@ func (w *walker) params(fl *ast.FieldList) {
 		if crossing && i > 0 {
 			for _, n := range f.Names {
 				w.txArgs[n.Name] = true
+			}
+		}
+		if !crossing && !analyze.IsRealmType(f.Type) {
+			if w.plain == nil {
+				w.plain = map[string]bool{}
+			}
+			for _, n := range f.Names {
+				w.plain[n.Name] = true
 			}
 		}
 		for _, n := range f.Names {
@@ -313,10 +382,20 @@ func (w *walker) collectLocals(body *ast.BlockStmt) {
 						}
 					}
 				}
-			case *ast.ValueSpec:
+			case *ast.ValueSpec: // var x = v is x := v
 				for i, n := range s.Names {
-					if i < len(s.Values) && w.isCaller(s.Values[i]) {
+					if i >= len(s.Values) {
+						continue
+					}
+					switch v := s.Values[i]; {
+					case w.isCaller(v):
 						mark(w.callerVals, n)
+					case w.isTxArg(v):
+						mark(w.txArgs, n)
+					case w.mentionsCaller(v) && w.boolKind[n.Name] == "":
+						k, _ := w.condKind([]ast.Expr{v})
+						w.boolKind[n.Name] = k
+						changed = true
 					}
 				}
 			}
@@ -388,6 +467,13 @@ var membership = map[string]bool{"Has": true, "Contains": true, "IsMember": true
 // leafKind classifies one boolean leaf of a condition.
 func (w *walker) leafKind(e ast.Expr) (string, string) {
 	e = unparen(e)
+	// the walk keys locals by name, not by binding: a tracked name that is
+	// bound twice or reassigned (ok := caller-keyed lookup, later
+	// if ok := n <= max; x := caller; x = fee) may not mean here what it meant
+	// where it was tracked, so its condition is never stamped (a2a r08)
+	if n := w.reboundTracked(e); n != "" {
+		return Unclassified, "local " + n + " is re-bound or reassigned in this function (the walk is not flow-sensitive)"
+	}
 	switch x := e.(type) {
 	case *ast.BinaryExpr:
 		switch x.Op {
@@ -397,6 +483,12 @@ func (w *walker) leafKind(e ast.Expr) (string, string) {
 				// sender, so caller == arg is not a guard on who may act.
 				if w.isTxArg(x.X) || w.isTxArg(x.Y) {
 					return Unclassified, "caller compared with a transaction argument"
+				}
+				// a helper's own parameter (MustBeCaller(want, rlm)): identity
+				// only if the audited function passes it a value the sender
+				// did not choose; cmd/wgt checks that call site (SenderFed)
+				if w.isPlainParam(x.X) || w.isPlainParam(x.Y) {
+					return Identity, WhyCallerVsParam
 				}
 				return Identity, "caller compared"
 			}
@@ -422,7 +514,16 @@ func (w *walker) leafKind(e ast.Expr) (string, string) {
 				return Identity, "caller predicate " + sel.Sel.Name + "()"
 			}
 			if membership[sel.Sel.Name] && len(x.Args) == 1 && w.isCaller(x.Args[0]) {
-				if c, ok := unparen(sel.X).(*ast.Ident); ok && w.containers[c.Name] == "record" {
+				// a package allowlist (A5: !curators.Has(caller) is green) unless
+				// the container is provably a record. A receiver that is no
+				// package-level name (a parameter, a local, an imported value, a
+				// field like st.accounts) cannot be typed: an account tree passed
+				// in is "no account", not a guard, so it stays neutral (a2a r08)
+				c, ok := unparen(sel.X).(*ast.Ident)
+				if !ok || w.localName(c.Name) || w.imported(c.Name) {
+					return Unclassified, "caller membership " + sel.Sel.Name + "() on a value the walk cannot type (not a package-level container)"
+				}
+				if w.containers[c.Name] == "record" {
 					return Precondition, "caller has no entry (" + c.Name + "." + sel.Sel.Name + "() on a record container)"
 				}
 				return Identity, "caller membership " + sel.Sel.Name + "()"
@@ -655,4 +756,292 @@ func (w *walker) message(e ast.Expr) (string, bool) {
 		}
 	}
 	return "", false
+}
+
+// importNames lists the names a file's imports are referred to by.
+func importNames(f *ast.File) []string {
+	var out []string
+	for _, im := range f.Imports {
+		p, _ := strconv.Unquote(im.Path.Value)
+		n := p[strings.LastIndex(p, "/")+1:]
+		if im.Name != nil {
+			n = im.Name.Name
+		}
+		out = append(out, n)
+	}
+	return out
+}
+
+// WhyCallerVsParam marks an identity site whose comparison is against the
+// helper's own parameter: cmd/wgt keeps it identity only when the audited
+// function does not feed that helper a value the transaction's sender chose.
+const WhyCallerVsParam = "caller compared with a helper's parameter"
+
+func (w *walker) isPlainParam(e ast.Expr) bool {
+	id, ok := unparen(e).(*ast.Ident)
+	return ok && w.plain[id.Name] && !w.rebound[id.Name]
+}
+
+// reboundTracked: the first name in e that the walk tracks toward a stamp (a
+// caller value, a caller-keyed lookup flag, a caller-built boolean) and that
+// is re-bound or reassigned in the function. Transaction arguments are left
+// out: they only ever move a verdict to unclassified, so a re-bound one
+// (p = strings.TrimSpace(p)) changes nothing.
+func (w *walker) reboundTracked(e ast.Expr) string {
+	found := ""
+	ast.Inspect(e, func(x ast.Node) bool {
+		id, ok := x.(*ast.Ident)
+		if !ok || found != "" || !w.rebound[id.Name] {
+			return found == ""
+		}
+		if w.callerVals[id.Name] || w.flags[id.Name] || w.boolKind[id.Name] != "" {
+			found = id.Name
+		}
+		return false
+	})
+	return found
+}
+
+// reboundNames: names a function binds more than once (parameters, results,
+// :=, var, range, closure parameters) or assigns after binding (=, op=, ++/--).
+func reboundNames(fd *ast.FuncDecl) map[string]bool {
+	count, out := map[string]int{}, map[string]bool{}
+	bind := func(id *ast.Ident) {
+		if id != nil && id.Name != "_" {
+			count[id.Name]++
+		}
+	}
+	fields := func(fl *ast.FieldList) {
+		if fl == nil {
+			return
+		}
+		for _, f := range fl.List {
+			for _, n := range f.Names {
+				bind(n)
+			}
+		}
+	}
+	fields(fd.Recv)
+	fields(fd.Type.Params)
+	fields(fd.Type.Results)
+	ast.Inspect(fd.Body, func(x ast.Node) bool {
+		switch s := x.(type) {
+		case *ast.AssignStmt:
+			for _, l := range s.Lhs {
+				if id, ok := unparen(l).(*ast.Ident); ok {
+					if s.Tok == token.DEFINE {
+						bind(id)
+					} else if id.Name != "_" {
+						out[id.Name] = true
+					}
+				}
+			}
+		case *ast.ValueSpec:
+			for _, n := range s.Names {
+				bind(n)
+			}
+		case *ast.RangeStmt:
+			for _, e := range []ast.Expr{s.Key, s.Value} {
+				if id, ok := e.(*ast.Ident); ok {
+					if s.Tok == token.DEFINE {
+						bind(id)
+					} else if id.Name != "_" {
+						out[id.Name] = true
+					}
+				}
+			}
+		case *ast.IncDecStmt:
+			if id, ok := unparen(s.X).(*ast.Ident); ok {
+				out[id.Name] = true
+			}
+		case *ast.FuncLit:
+			fields(s.Type.Params)
+			fields(s.Type.Results)
+		}
+		return true
+	})
+	for n, c := range count {
+		if c > 1 {
+			out[n] = true
+		}
+	}
+	return out
+}
+
+// SenderFed maps each crossing function to the helpers it passes a value the
+// transaction's sender chose (one of its arguments, or a local built from
+// one), followed through the package's own helpers: an in-package callee is
+// keyed by its name, a call into an imported package by "<import path>.<Func>".
+// A refusal at a WhyCallerVsParam site in a fed helper compares the caller
+// with the sender's own choice, as caller == arg does in the function itself,
+// so it is unclassified, never identity (a2a r08).
+func SenderFed(files map[string]string) (map[string]map[string]bool, error) {
+	_, parsed, err := analyze.Parse(files)
+	if err != nil {
+		return nil, err
+	}
+	decls := map[string]*ast.FuncDecl{}
+	imports := map[*ast.File]map[string]string{}
+	fileOf := map[*ast.FuncDecl]*ast.File{}
+	for _, f := range parsed {
+		im := map[string]string{}
+		for _, spec := range f.Imports {
+			p, _ := strconv.Unquote(spec.Path.Value)
+			n := p[strings.LastIndex(p, "/")+1:]
+			if spec.Name != nil {
+				n = spec.Name.Name
+			}
+			im[n] = p
+		}
+		imports[f] = im
+		for _, d := range f.Decls {
+			if fd, ok := d.(*ast.FuncDecl); ok && fd.Recv == nil && fd.Body != nil {
+				decls[fd.Name.Name], fileOf[fd] = fd, f
+			}
+		}
+	}
+	// tainted names inside fd: the given parameters, then any local whose
+	// right-hand side mentions a tainted name (to a fixpoint)
+	taint := func(fd *ast.FuncDecl, seed map[string]bool) map[string]bool {
+		t := map[string]bool{}
+		for k := range seed {
+			t[k] = true
+		}
+		for changed := true; changed; {
+			changed = false
+			ast.Inspect(fd.Body, func(x ast.Node) bool {
+				var lhs []ast.Expr
+				var rhs []ast.Expr
+				switch s := x.(type) {
+				case *ast.AssignStmt:
+					lhs, rhs = s.Lhs, s.Rhs
+				case *ast.ValueSpec:
+					for _, n := range s.Names {
+						lhs = append(lhs, n)
+					}
+					rhs = s.Values
+				default:
+					return true
+				}
+				hot := false
+				for _, r := range rhs {
+					if mentions(r, t) {
+						hot = true
+					}
+				}
+				if hot {
+					for _, l := range lhs {
+						if id, ok := unparen(l).(*ast.Ident); ok && id.Name != "_" && !t[id.Name] {
+							t[id.Name], changed = true, true
+						}
+					}
+				}
+				return true
+			})
+		}
+		return t
+	}
+	out := map[string]map[string]bool{}
+	for name, fd := range decls {
+		ps := fd.Type.Params
+		if ps == nil || len(ps.List) == 0 || !analyze.IsRealmType(ps.List[0].Type) {
+			continue
+		}
+		seed := map[string]bool{}
+		for i, f := range ps.List {
+			if i == 0 {
+				continue
+			}
+			for _, n := range f.Names {
+				seed[n.Name] = true
+			}
+		}
+		fed := map[string]bool{}
+		seen := map[string]bool{}
+		var visit func(fd *ast.FuncDecl, hot map[string]bool)
+		visit = func(fd *ast.FuncDecl, hot map[string]bool) {
+			t := taint(fd, hot)
+			ast.Inspect(fd.Body, func(x ast.Node) bool {
+				c, ok := x.(*ast.CallExpr)
+				if !ok {
+					return true
+				}
+				var idx []int
+				for i, a := range c.Args {
+					if mentions(a, t) {
+						idx = append(idx, i)
+					}
+				}
+				if len(idx) == 0 {
+					return true
+				}
+				switch fn := unparen(c.Fun).(type) {
+				case *ast.Ident:
+					g := decls[fn.Name]
+					if g == nil {
+						return true
+					}
+					fed[fn.Name] = true
+					next := map[string]bool{}
+					i := 0
+					for _, f := range g.Type.Params.List {
+						names := f.Names
+						if len(names) == 0 {
+							i++
+							continue
+						}
+						for _, n := range names {
+							for _, k := range idx {
+								if k == i || (k > i && isVariadic(f)) {
+									next[n.Name] = true
+								}
+							}
+							i++
+						}
+					}
+					key := fn.Name + "|" + strings.Join(sortedKeys(next), ",")
+					if !seen[key] {
+						seen[key] = true
+						visit(g, next)
+					}
+				case *ast.SelectorExpr:
+					if id, ok := fn.X.(*ast.Ident); ok {
+						if p, ok := imports[fileOf[fd]][id.Name]; ok {
+							fed[p+"."+fn.Sel.Name] = true
+						}
+					}
+				}
+				return true
+			})
+		}
+		visit(fd, seed)
+		out[name] = fed
+	}
+	return out, nil
+}
+
+// mentions: e uses one of the names in t.
+func mentions(e ast.Expr, t map[string]bool) bool {
+	hit := false
+	ast.Inspect(e, func(x ast.Node) bool {
+		if id, ok := x.(*ast.Ident); ok && t[id.Name] {
+			hit = true
+		}
+		return !hit
+	})
+	return hit
+}
+
+func isVariadic(f *ast.Field) bool {
+	_, ok := f.Type.(*ast.Ellipsis)
+	return ok
+}
+
+func sortedKeys(m map[string]bool) []string {
+	var out []string
+	for k := range m {
+		out = append(out, k)
+	}
+	sort.Strings(out)
+	return out
 }
