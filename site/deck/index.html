@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <!--
-  Who Goes There · pitch deck · v1.0.2 · figures from evidence/ at bb1f316.
+  Who Goes There · pitch deck · v1.0.2 · figures from evidence/ at 6aca5ad.
   Keys: → / Space / PageDown next (steps through slide 6 first) · ← previous · Home / End · Esc overview grid ·
   P presenter (speaker notes in the bottom 20 %) · C contrast debug. Swipe on touch screens.
   Print: Ctrl/Cmd+P → 10 pages at 16 × 9 in (zoom .8, backgrounds on); slide 6 prints its final step.
@@ -443,7 +443,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 </ol>
 <p class="gl-foot">run tpkmf1 · 2026-12-05 11:54 UTC · 21 probe transactions · gno 296f29a</p>
 </figure></div></div>
-<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence bb1f316 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">01 / 10</span></div>
+<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence 6aca5ad · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">01 / 10</span></div>
 <aside class="speaker-notes">Open on the ledger: this is one real audit of our sample token. Four impostors knocked on SetAdmin; three were turned away at line 29, the lured owner was let in, twice, on two fresh clones. Every hash here is local lane.</aside>
 </section>
 <section class="slide " id="s2" data-n="2" aria-label="Slide 2 of 10">
@@ -460,7 +460,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <div class="s-reads exhibit">
 <div class="s-read"><b>SetAdmin · tabtoken.gno:28</b><code><i>28</i>if unsafe.OriginCaller() != admin {</code><span class="s-li">▲ asks the signer · the lured owner is let in</span></div>
 <div class="s-read"><b>Mint · tabtoken.gno:36</b><code><i>36</i>if cur.Previous().Address() != admin {</code><span class="s-ta">■ asks the calling realm · the lured owner is turned away</span></div></div>
-<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence bb1f316 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">02 / 10</span></div>
+<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence 6aca5ad · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">02 / 10</span></div>
 <aside class="speaker-notes">The owner signs one transaction on a stranger's page. Inside SetAdmin the origin is still the owner, so an OriginCaller check passes. Mint's guard, eight lines down at line 36, asks who called it, and the lured owner is refused there.</aside>
 </section>
 <section class="slide " id="s3" data-n="3" aria-label="Slide 3 of 10">
@@ -493,7 +493,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <span class="s-lab" style="left:0">height 347</span><span class="s-lab s-b">height 437</span>
 <span class="s-mid">audit filed first</span>
 <span class="s-sub" style="left:0">LET IN ×2 on the ledger</span><span class="s-sub s-b">owner signs ClaimPint</span></div></div>
-<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence bb1f316 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">03 / 10</span></div>
+<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence 6aca5ad · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">03 / 10</span></div>
 <aside class="speaker-notes">Same lure, two signers. The stranger is refused by the token itself at line 29. The owner gets a pint and loses admin at height 437. The audit had filed LET IN at height 347, before the tavern was even deployed (height 433), on the same chain (on gnodev a block follows each transaction, so the heights prove order, not time).</aside>
 </section>
 <section class="slide " id="s4" data-n="4" aria-label="Slide 4 of 10">
@@ -501,7 +501,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <p class="s-kick">As built</p>
 <h2>Read. Clone. Knock. Judge.</h2></div>
 <div class="s-flow" aria-label="Pipeline: four stages"><div class="s-st"><i class="exhibit">01</i><b>read</b><code class="pk exhibit">internal/fetch</code><strong>60</strong><span>live <span class="n">onyx-1</span> realms sampled, read-only</span><em class="exhibit">vm/qfile · vm/qfuncs · no tx on <span class="n">onyx-1</span></em></div><div class="s-st"><i class="exhibit">02</i><b>clone</b><code class="pk exhibit">internal/rewrite</code><strong>13</strong><span>lines of clone.diff: the whole edit</span><em class="exhibit">module path → …/wtpkmf1x1/tabtoken</em></div><div class="s-st"><i class="exhibit">03</i><b>knock</b><code class="pk exhibit">internal/probe · gnokey</code><strong>21</strong><span>probe transactions on tabtoken, one receipt each</span><em class="exhibit">as owner, stranger, hop, lured owner, MsgRun</em></div><div class="s-st s-red"><i class="exhibit">04</i><b>judge</b><code class="pk exhibit">internal/classify → wgt file</code><strong>0</strong><span>false red in the 16 deciding cells · 3 of 3 planted reds · 60 checked</span><em class="exhibit">classify is the only code that may write red</em></div></div>
-<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence bb1f316 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">04 / 10</span></div>
+<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence 6aca5ad · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">04 / 10</span></div>
 <aside class="speaker-notes">Four stages. fetch reads a realm's files and typed ABI with vm/qfile and vm/qfuncs; onyx-1 is only ever read. rewrite moves it under our namespace: clone.diff, 13 lines, is the whole edit. probe and gnokey send every knock as a real transaction, 21 on tabtoken, each with its raw receipt. classify is a pure function and the only code that can write a red cell; across the five seeded samples it matched a written expectation on 60 cells (16 of them able to decide, all 3 planted reds found), 0 false red (evidence/runs/local-tpkmf1/compare.txt). wgt file then files the matrix to the registry, which renders it with Render().</aside>
 </section>
 <section class="slide " id="s5" data-n="5" aria-label="Slide 5 of 10">
@@ -516,7 +516,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <div class="s-per"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 6h20v24a4 4 0 0 1-4 4H8"/><path d="M8 34a4 4 0 0 0 4-4V10a4 4 0 0 0-4-4 4 4 0 0 0-4 4v4h8"/><path d="M16 16h9M16 21h9M16 26h5"/></svg><h3>Via MsgRun</h3><p class="s-how exhibit"><b>MsgRun</b>stranger → e/…/run → clone</p><dl class="exhibit"><div><dt>previous</dt><dd>gno.land/e/…/run</dd></div><div><dt>origin</dt><dd class="o">the runner</dd></div></dl><p class="s-v"><span class="s-ta">■ turned away</span></p><p class="s-hh exhibit">o8RHOMx3ND… · :29<br><span class="n">onyx-1</span> allowlists MsgRun to one address</p></div>
 </div>
 <p class="s-pers-cap exhibit">previous = cur.Previous() · origin = unsafe.OriginCaller(), as each caller measured them (Whoami receipts, evidence/precheck/README.md) · verdicts from run local-tpkmf1</p>
-<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence bb1f316 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">05 / 10</span></div>
+<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence 6aca5ad · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">05 / 10</span></div>
 <aside class="speaker-notes">tabtoken's SetAdmin asks the origin. Read the origin row: only the lured owner's origin is the owner, so only the lure gets in. These readouts come from the precheck's Whoami receipts, where a target realm recorded how it saw each caller. Every persona sends the same attacker-chosen arguments; the owner goes first, twice, on fresh clones: that effect is what an impostor must reproduce. The lured owner's two hashes come from the audit's generated lure realm, tabtokenlure, on clones wtpkmf1x5 and wtpkmf1x6. onyx-1 allowlists MsgRun to one address (evidence/precheck/onyx/onyx-readonly.txt), so that column is judged on the local lane.</aside>
 </section>
 <section class="slide " id="s6" data-n="6" aria-label="Slide 6 of 10" data-steps="4" data-step="4">
@@ -540,7 +540,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <div class="cx-mid"><span>line 28 becomes</span><code>cur.Previous()<br>.Address()</code><svg viewBox="0 0 170 34" aria-hidden="true"><path d="M2 17h156M142 4l18 13-18 13" fill="none" stroke="currentColor" stroke-width="3"/></svg><span>same lure,<br>re‑knocked</span></div>
 <div class="cx-p cx-fix"><small><b>Fixed clone</b> · same lure <span class="exhibit">· raw 019, 022</span></small><span class="cx-st">TURNED AWAY</span><span class="cx-h exhibit">refused KgvQBfxJAo…<br>owner direct still served 3TlYt4ln3F…</span></div>
 </div>
-<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence bb1f316 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">06 / 10</span></div>
+<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence 6aca5ad · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">06 / 10</span></div>
 <aside class="speaker-notes">Press right to knock. Each row stamps in the order of the raw receipts: owner twice, stranger, hop, lured owner, MsgRun. One red cell. The last press is the fix re-knock, recorded right after the SetAdmin row (raw 019 owner, raw 022 lure): the same lure on the fixed clone, refused, while the owner's own call still works.</aside>
 </section>
 <section class="slide s-paper" id="s7" data-n="7" aria-label="Slide 7 of 10">
@@ -550,7 +550,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <figure class="s-cd exhibit"><pre aria-label="clone.diff for run local-tpkmf1"><span class="hd">--- gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken/gnomod.toml</span><span class="hd">+++ gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x1/tabtoken/gnomod.toml</span><span class="hk">@@ -1 +1 @@ module</span><span class="rm">-module = &quot;gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken&quot;</span><span class="ad">+module = &quot;gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x1/tabtoken&quot;</span><span class="hk">@@ -4 @@ addpkg-metadata (written by the chain; the clone gets its own)</span><span class="rm">-[addpkg]</span><span class="rm">-  creator = &quot;g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94&quot;</span><span class="rm">-  height = 5</span><span class="rm">-</span><span class="hd">--- gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgt/tabtoken/tabtoken.gno</span><span class="hd">+++ gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpkmf1x1/tabtoken/tabtoken.gno</span><span class="cm"># line 11: admin (only literal) literal is already g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug, unchanged</span></pre>
 <figcaption>evidence/runs/local-tpkmf1/tabtoken/clone.diff · all 13 lines, verbatim</figcaption></figure>
 <p class="s-own exhibit"><code>// Only owned paths ever receive a transaction (spec: &quot;only clones are attacked&quot;).</code><small class="exhibit">internal/lane/lane.go:66</small></p>
-<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence bb1f316 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">07 / 10</span></div>
+<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence 6aca5ad · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">07 / 10</span></div>
 <aside class="speaker-notes">A fresh clone is the deployed code under our own namespace. clone.diff is the whole edit: the module path moves to our clone path, the chain's addpkg metadata is dropped, and the one admin literal, line 11, already names our owner key, so it stays. The audit also writes one lure realm per clone: gen/005-lure/tabtokenlure.gno imports the clone wtpkmf1x5 and calls target.SetAdmin(cross(cur), address of the attacker). The deploy step refuses any path outside our six keys (lane.Owned), so every knock lands on our copy and no live realm is ever sent a transaction.</aside>
 </section>
 <section class="slide " id="s8" data-n="8" aria-label="Slide 8 of 10">
@@ -565,7 +565,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <p class="s-wsrc exhibit">Whoami receipts, owner via pint · evidence/precheck/README.md</p>
 <p class="s-proof exhibit">fixed clone · lured owner <span class="s-ta">refused</span> KgvQBfxJAo…<br>owner direct, still served 3TlYt4ln3F…</p>
 </div></div>
-<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence bb1f316 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">08 / 10</span></div>
+<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence 6aca5ad · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">08 / 10</span></div>
 <aside class="speaker-notes">Line 28 is the fix. Through the hostile realm the origin is still the owner, so OriginCaller lets the lure in; the previous realm is the hostile realm, so cur.Previous().Address() refuses it. The audit applied this line to fresh clones and knocked again: the lured owner was refused at line 28 and the owner's own call was still served. The patch also drops the now-unused unsafe import. For new code, p/whogoes ships three guards, each pinned by filetests: MustBeCaller(admin, cur) checks the immediate caller, never the origin; MustBeRealm(pkgpath, cur) wants an exact realm path; MustBeDirectUser(0, cur) refuses MsgRun scripts.</aside>
 </section>
 <section class="slide s-paper" id="s9" data-n="9" aria-label="Slide 9 of 10">
@@ -574,7 +574,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
 <h2>What it does not do.</h2></div>
 <ol class="s-lims"><li><p><b>Onyx coverage is partial.</b> The registry is live on <span class="n">onyx-1</span> and four of five sample audits completed there. taproom did not finish: after RPC timeouts on 12 Dec, its last <code>SetBarkeep</code> clone stayed inert on <span class="n">onyx-1</span> (not live after 300 s), so its matrix, the free-pint demo and the screenshots are local-lane. <code>p/whogoes</code> is parked on <span class="n">onyx-1</span>; its check is inlined (see Live Deployment).</p><cite class="exhibit">README · Honest limit 1 of 11</cite></li><li><p><b><span class="n">v1</span> scope is self-contained realms.</b> Of 60 live user realms sampled on <span class="n">onyx-1</span> (every 12th of the first 1,000 <code>gno.land/r/g1</code> paths <code>vm/qpaths</code> returned at height 1630115, rows 1 to 709: a systematic sample of that listing, not a census; <code>scripts/sample-qpaths.sh --height 1630115</code> re-draws it), 17 were cloneable and scanned.</p><cite class="exhibit">README · Honest limit 4 of 11</cite></li><li><p><b>Guards check the immediate caller only.</b> A helper realm calling on behalf of a user is the helper; a chain of helpers is not followed.</p><cite class="exhibit">README · Honest limit 8 of 11</cite></li></ol>
 <div class="s-pending exhibit"><b>On <span class="n">onyx-1</span> · registry live · 4 of 5 sample audits · taproom from the local lane</b><code>evidence/runs/onyx-tpwmt6/</code></div></div>
-<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence bb1f316 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">09 / 10</span></div>
+<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence 6aca5ad · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">09 / 10</span></div>
 <aside class="speaker-notes">Three of the README's eleven limits, quoted whole. The hashes in this deck are local lane: gnodev built from the Onyx commit. The registry is live on onyx-1, and four of the five sample audits completed there with onyx-1 hashes, in evidence/runs/onyx-tpwmt6. taproom's onyx-1 run did not finish: after RPC timeouts on 12 December, its last SetBarkeep clone stayed inert on onyx-1, so its matrix comes from the local lane. v1 covers self-contained realms. Guards check the immediate caller only.</aside>
 </section>
 <section class="slide glow" id="s10" data-n="10" aria-label="Slide 10 of 10">
@@ -586,7 +586,7 @@ body.debug-contrast .slide :is(h1,h2,h3,p,li,span,b,code,small,dt,dd){outline:1p
     --source onyx --out ~/wgt-runs/&lt;realm&gt;</p>
 <p class="s-links exhibit">whogoes.edycu.dev<br><span>judges</span> whogoes.edycu.dev/judge/<br><span>source</span> github.com/edycutjong/whogoes</p></div>
 <div class="s-qr exhibit"><svg viewBox="0 0 29 29" width="100%" height="100%" role="img" aria-label="QR code for https://whogoes.edycu.dev" class="segno"><path fill="#ede3cf" d="M0 0h29v29h-29z"/><path class="qrline" stroke="#15120f" d="M2 2.5h7m5 0h3m3 0h7m-25 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h4m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h3m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h3m6 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h2m1 0h1m2 0h3m-17 1h1m5 0h1m1 0h1m1 0h1m2 0h2m2 0h2m2 0h3m-24 1h1m1 0h1m5 0h1m3 0h1m1 0h3m2 0h5m-22 1h3m1 0h1m3 0h4m1 0h2m2 0h3m1 0h2m-25 1h2m5 0h2m1 0h2m2 0h2m2 0h2m1 0h1m2 0h1m-25 1h1m2 0h4m1 0h1m2 0h2m2 0h1m2 0h1m5 0h1m-25 1h1m2 0h3m3 0h1m2 0h1m1 0h3m2 0h1m3 0h1m-24 1h1m3 0h4m1 0h2m1 0h1m1 0h4m1 0h3m1 0h2m-25 1h1m1 0h2m1 0h1m2 0h2m2 0h1m4 0h1m1 0h1m1 0h2m1 0h1m-25 1h1m1 0h2m1 0h4m1 0h1m1 0h2m1 0h6m1 0h1m-15 1h3m1 0h2m2 0h1m3 0h1m-21 1h7m2 0h4m3 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m2 0h3m3 0h2m3 0h1m2 0h2m-25 1h1m1 0h3m1 0h1m2 0h2m2 0h8m1 0h1m-23 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h2m1 0h2m4 0h2m-25 1h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h1m4 0h2m1 0h1m-25 1h1m5 0h1m2 0h2m5 0h5m3 0h1m-25 1h7m1 0h1m1 0h3m3 0h1m4 0h1m2 0h1"/></svg><p>whogoes.edycu.dev</p></div></div>
-<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence bb1f316 · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">10 / 10</span></div>
+<div class="s-foot"><span>Who Goes There · <span class="ver">v1.0.2</span> · evidence 6aca5ad · local lane, gnodev @ Onyx 296f29a</span><span class="s-num">10 / 10</span></div>
 <aside class="speaker-notes">The ask: run it on your own realm before mainnet. v1 covers self-contained realms; --source onyx reads the source and ABI from onyx-1 and sends no transaction there; every knock goes to a clone on your local gnodev. The local lane needs no testnet GNOT, only the six local keys. Scan for the landing page.</aside>
 </section>
 </div>

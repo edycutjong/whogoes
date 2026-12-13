@@ -4,7 +4,7 @@
 
 *Ironclad reads the code; Who Goes There calls it.*
 
-This file mirrors https://whogoes.edycu.dev/judge/ (generated from the same evidence, at `bb1f316`). No wallet, no clone, no key: every page on the path is read-only. Every figure names its lane: **onyx-1** is the public Onyx testnet; **local** is a gnodev chain built from the Onyx commit `296f29a`.
+This file mirrors https://whogoes.edycu.dev/judge/ (generated from the same evidence, at `6aca5ad`). No wallet, no clone, no key: every page on the path is read-only. Every figure names its lane: **onyx-1** is the public Onyx testnet; **local** is a gnodev chain built from the Onyx commit `296f29a`.
 
 ## The 30-second path
 
@@ -70,7 +70,7 @@ It re-compares a committed run with the written oracle and must reproduce `compa
 
 1. **taproom did not finish on onyx-1.** After RPC timeouts on 12 Dec its last `SetBarkeep` clone stayed inert (not live after 300 s); taproom's matrix here is local-lane. *(README · limit 1)*
 2. **The free pint is local lane only.** Heights 347 < 433 < 437 are on gnodev at the Onyx commit; it has not run on onyx-1. *(README · limit 1)*
-3. **`p/whogoes` is not live on onyx-1.** Our `addpkg` of it (height 1786926, 11 Dec 17:23 UTC) stayed inert, "waiting for a package approver to enable it" (the chain's record, read back on 13 Dec: `evidence/precheck/onyx/qpkgmeta-20261213T104338Z.txt`); the registry and taproom carry its check inline. Why: our probes suggest the approver parks `p/` packages whose functions take a realm value, an inference, not a documented rule (the on-chain `:guards` page states it unhedged). *(README · Live Deployment)*
+3. **`p/whogoes` is not live on onyx-1.** Our `addpkg` of it (height 1786926, 11 Dec 17:23 UTC) stayed inert, "waiting for a package approver to enable it" (the chain's record, read back on 13 Dec: `evidence/precheck/onyx/qpkgmeta-20261213T104338Z.txt`); the registry and taproom carry its check inline. Why: our 12 Dec controls, still on chain (a plain `p/` function and a realm whose helper takes a realm value are live; three `p/` packages taking a realm value are inert: `evidence/precheck/onyx/approver-controls-20261213.txt`), suggest the approver parks `p/` packages whose functions take a realm value, an inference, not a documented rule (the on-chain `:guards` page states it unhedged). *(README · Live Deployment)*
 4. **Self-filed so far.** Every registry filing was made by our own keys; no outside address has filed an audit yet. *(README · limit 10)*
 5. **MsgRun is closed on onyx-1.** Its `run_submitters` list holds one address, so that column is grey `msgrun-closed` there; its results are local-lane. *(README · limit 5)*
 

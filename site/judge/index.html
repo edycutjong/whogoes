@@ -468,7 +468,7 @@ evidence is consistent, not that the product works.</p>
   <ol class="lims">
 <li><span class="no">LIMIT 1</span><p><b>taproom did not finish on <span class="o1">onyx-1</span>.</b> After RPC timeouts on 12 Dec its last <code>SetBarkeep</code> clone stayed inert (not live after 300 s); taproom's matrix here is local-lane.</p><cite>README · limit 1</cite></li>
 <li><span class="no">LIMIT 2</span><p><b>The free pint is local lane only.</b> Heights 347 &lt; 433 &lt; 437 are on gnodev at the Onyx commit; it has not run on <span class="o1">onyx-1</span>.</p><cite>README · limit 1</cite></li>
-<li><span class="no">LIMIT 3</span><p><b><code>p/whogoes</code> is not live on <span class="o1">onyx-1</span>.</b> Our <code>addpkg</code> of it (height 1786926, 11 Dec 17:23 UTC) stayed inert, "waiting for a package approver to enable it" (the chain's record, read back on 13 Dec: <code>evidence/precheck/onyx/qpkgmeta-20261213T104338Z.txt</code>); the registry and taproom carry its check inline. Why: our probes suggest the approver parks <code>p/</code> packages whose functions take a realm value, an inference, not a documented rule (the on-chain <code>:guards</code> page states it unhedged).</p><cite>README · Live Deployment</cite></li>
+<li><span class="no">LIMIT 3</span><p><b><code>p/whogoes</code> is not live on <span class="o1">onyx-1</span>.</b> Our <code>addpkg</code> of it (height 1786926, 11 Dec 17:23 UTC) stayed inert, "waiting for a package approver to enable it" (the chain's record, read back on 13 Dec: <code>evidence/precheck/onyx/qpkgmeta-20261213T104338Z.txt</code>); the registry and taproom carry its check inline. Why: our 12 Dec controls, still on chain (a plain <code>p/</code> function and a realm whose helper takes a realm value are live; three <code>p/</code> packages taking a realm value are inert: <code>evidence/precheck/onyx/approver-controls-20261213.txt</code>), suggest the approver parks <code>p/</code> packages whose functions take a realm value, an inference, not a documented rule (the on-chain <code>:guards</code> page states it unhedged).</p><cite>README · Live Deployment</cite></li>
 <li><span class="no">LIMIT 4</span><p><b>Self-filed so far.</b> Every registry filing was made by our own keys; no outside address has filed an audit yet.</p><cite>README · limit 10</cite></li>
 <li><span class="no">LIMIT 5</span><p><b>MsgRun is closed on <span class="o1">onyx-1</span>.</b> Its <code>run_submitters</code> list holds one address, so that column is grey <code>msgrun-closed</code> there; its results are local-lane.</p><cite>README · limit 5</cite></li>
   </ol>
@@ -505,7 +505,7 @@ evidence is consistent, not that the product works.</p>
 <footer><div class="wrap">
   <span>Who Goes There · MIT · built for the Gnome Tavern hackathon</span>
   <span><a href="../">Landing</a> · <a href="../deck/">Deck</a> · <a href="../architecture/">Architecture</a> · <a href="https://github.com/edycutjong/whogoes/blob/main/JUDGE.md">JUDGE.md</a> · <a href="https://github.com/edycutjong/whogoes/tree/main/evidence">Evidence</a></span>
-  <span>page figures from evidence at <code>bb1f316</code> · release v1.0.4</span>
+  <span>page figures from evidence at <code>6aca5ad</code> · release v1.0.4</span>
 </div></footer>
 <script>
 (()=>{

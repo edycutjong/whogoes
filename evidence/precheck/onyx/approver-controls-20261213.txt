@@ -1,0 +1,76 @@
+# onyx-1 approver controls, read-only (gnokey query: no key, no transaction), 2026-12-13 between 10:55Z and 11:32Z
+# a2a r07: our 12 Dec deploy probes from the deployer key are still on chain. What each one holds is shown where the chain
+# serves it (vm/qfile answers only for live packages; for an inert one it returns 'package ... is not available').
+# Live: p/wgtping (a plain function) and r/wgtpingc (a realm whose helper takes a realm value). Inert: p/wgtpinga, p/wgtpingb,
+# p/whogoes/v1, p/whogoes. That a p/ package taking a realm value is what stays parked is our inference from these
+# controls; the inert packages' sources cannot be read back, and their contents (one function taking a realm value each,
+# per our deploy log) are not otherwise on record.
+
+$ gnokey query vm/qpkgmeta_json -data gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtping -remote https://rpc.onyx.testnets.gno.land:443
+height: 0
+data: {"path":"gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtping","status":"live","creator":"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94","height":1787237,"max_deposit":"100000000ugnot"}
+
+$ gnokey query vm/qfile -data gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtping -remote https://rpc.onyx.testnets.gno.land:443
+height: 0
+data: gnomod.toml
+wgtping.gno
+
+$ gnokey query vm/qfile -data gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtping/wgtping.gno -remote https://rpc.onyx.testnets.gno.land:443
+height: 0
+data: // Package wgtping is a deploy probe for Who Goes There (oracle approval check).
+package wgtping
+
+func Ping() string { return "pong" }
+
+$ gnokey query vm/qpkgmeta_json -data gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpingc -remote https://rpc.onyx.testnets.gno.land:443
+height: 0
+data: {"path":"gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpingc","status":"live","creator":"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94","height":1787322,"max_deposit":"100000000ugnot"}
+
+$ gnokey query vm/qfile -data gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpingc -remote https://rpc.onyx.testnets.gno.land:443
+height: 0
+data: gnomod.toml
+wgtpingc.gno
+
+$ gnokey query vm/qfile -data gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpingc/wgtpingc.gno -remote https://rpc.onyx.testnets.gno.land:443
+height: 0
+data: // Package wgtpingc is a deploy probe: a realm-local guard helper that takes the realm value.
+package wgtpingc
+
+var admin = address("g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94")
+var n int
+
+func mustBeCaller(want address, rlm realm) {
+	if !rlm.IsCurrent() {
+		panic("stale")
+	}
+	if rlm.Previous().Address() != want {
+		panic("not the caller")
+	}
+}
+
+func Bump(cur realm) {
+	mustBeCaller(admin, cur)
+	n++
+}
+
+func Render(_ string) string { return "probe" }
+
+$ gnokey query vm/qpkgmeta_json -data gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpinga -remote https://rpc.onyx.testnets.gno.land:443
+height: 0
+data: {"path":"gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpinga","status":"inert","creator":"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94","height":1787255,"max_deposit":"100000000ugnot","reason":"waiting for a package approver to enable it","pending":true}
+
+$ gnokey query vm/qpkgmeta_json -data gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpingb -remote https://rpc.onyx.testnets.gno.land:443
+height: 0
+data: {"path":"gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpingb","status":"inert","creator":"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94","height":1787257,"max_deposit":"100000000ugnot","reason":"waiting for a package approver to enable it","pending":true}
+
+$ gnokey query vm/qpkgmeta_json -data gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/v1 -remote https://rpc.onyx.testnets.gno.land:443
+height: 0
+data: {"path":"gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes/v1","status":"inert","creator":"g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94","height":1787163,"max_deposit":"100000000ugnot","reason":"waiting for a package approver to enable it","pending":true}
+
+$ gnokey query vm/qfile -data gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpinga -remote https://rpc.onyx.testnets.gno.land:443
+Log: --= Error =--
+Data: &vm.InvalidPackageError{abciError:vm.abciError{}}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - package "gno.land/p/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/wgtpinga" is not available
+
+# p/whogoes itself: qpkgmeta-20261213T104338Z.txt (inert, height 1786926)
