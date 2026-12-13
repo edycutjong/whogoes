@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For judges · Who Goes There</title>
+<meta name="description" content="Knocks on each crossing function of your Gno realm as up to four impostors, and stamps who got in with the tx hashes that prove it.">
+<meta name="author" content="Edy Cu">
+<meta name="theme-color" content="#15120F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Who Goes There">
+<meta property="og:title" content="Who Goes There, for judges: six live pages and the file behind each">
+<meta property="og:description" content="Knocks on each crossing function of your Gno realm as up to four impostors, and stamps who got in with the tx hashes that prove it.">
+<meta property="og:url" content="https://whogoes.edycu.dev/judge/">
+<meta property="og:image" content="https://whogoes.edycu.dev/assets/og-card.png?v=dfe7e142dd">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="You signed for a free pint. The ledger saw it coming. Beside it, the gate ledger for tabtoken.SetAdmin: stranger, hop realm and MsgRun turned away; the owner lured through a hostile realm let in, twice.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@edycutjong">
+<meta name="twitter:title" content="Who Goes There, for judges">
+<meta name="twitter:image" content="https://whogoes.edycu.dev/assets/og-card.png?v=dfe7e142dd">
+<link rel="canonical" href="https://whogoes.edycu.dev/judge/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/im-fell-english.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/vollkorn.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* shared.css — tokens + components shared by the landing and the deck (inlined at build time). */
+@font-face{font-family:"IM Fell English SC";src:url("../assets/fonts/im-fell-english-sc.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IM Fell English";src:url("../assets/fonts/im-fell-english-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"IM Fell English";src:url("../assets/fonts/im-fell-english.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Vollkorn";src:url("../assets/fonts/vollkorn.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Vollkorn";src:url("../assets/fonts/vollkorn-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Spline Sans Mono";src:url("../assets/fonts/spline-sans-mono.woff2") format("woff2");font-weight:400 600;font-display:swap}
+:root{
+  /* surface: night wood + lamplight */
+  --ink:#15120F; --wood:#231D17; --rule:#3A3128; --paper:#EDE3CF; --muted:#A79C88; --lantern:#E9A93B;
+  --paper-ink:#2A2119; --paper-rule:#CDBD9D; --paper-muted:#6B5D45;
+  /* cell states: each also has a word and a shape (state: colour never alone) */
+  --turned-away:#1F5E3B; /* state: green, TURNED AWAY ■ */
+  --let-in:#D9472F;      /* state: red, LET IN ▲ */
+  --blocked:#8A7A5C;     /* state: BLOCKED □ */
+  --grey-cell:#6F6A62;   /* state: NOT REPRODUCIBLE ○ */
+  --open:#4C6C8C;        /* state: OPEN TO ANYONE ◇ */
+  --latent:#7D62A3;      /* state: LATENT ◐ */
+  --ta-on-ink:#5FB083;   /* TURNED AWAY word on the night ground (contrast) */
+  --li-on-ink:#F0725A;   /* LET IN word on the night ground (contrast) */
+  --let-in-ink:#B3301A;  /* LET IN stamp ink on ledger paper (contrast 4.9:1) */
+  --font-display:"IM Fell English SC","IM Fell English",Georgia,serif; /* ledger headings, stamps */
+  --font-italic:"IM Fell English",Georgia,serif;                        /* the one highlighted phrase */
+  --font-headline:"IM Fell English",Georgia,serif;                      /* h1 only: mixed-case roman of the display face */
+  --font-body:"Vollkorn",Georgia,serif;
+  --font-data:"Spline Sans Mono",ui-monospace,monospace;                /* hashes, code, heights, counts */
+  --radius:2px; --stamp-rotate:-4deg;
+}
+*,*::before,*::after{box-sizing:border-box}
+::selection{background:var(--lantern);color:var(--ink)}
+:focus-visible{outline:2px solid var(--lantern);outline-offset:3px}
+.n,.num{font-family:var(--font-data);font-variant-numeric:tabular-nums lining-nums;font-variant-ligatures:none}
+code,.mono{font-family:var(--font-data);font-size:.86em;font-variant-ligatures:none}
+
+/* ---- the gate ledger card (hero object; same markup on the deck cover) ---- */
+.gl{position:relative;margin:0;background:var(--paper);color:var(--paper-ink);padding:22px 26px 16px 70px;border-radius:var(--radius);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),0 2px 0 #fff4 inset,0 0 0 1px #c9b994 inset;
+  background-image:linear-gradient(90deg,transparent 46px,#b9472f55 46px 47px,transparent 47px 50px,#b9472f55 50px 51px,transparent 51px),
+    repeating-linear-gradient(0deg,transparent 0 31px,#d8c9a8 31px 32px)}
+.gl-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:400 13px/1.3 var(--font-display);letter-spacing:.1em;color:#7a5a20;border-bottom:1px solid #b9a37a;padding-bottom:8px}
+.gl-lane{font:500 10.5px/1.3 var(--font-data);letter-spacing:.04em;color:#5A4C36;text-transform:none;background:#e0d2b4;padding:2px 6px}
+.gl-target{font:400 12px/1.4 var(--font-data);color:var(--paper-muted);margin:10px 0 0;overflow-wrap:anywhere}
+.gl-target b{color:var(--paper-ink);font-weight:600}
+.gl-sig{font:500 17px/1.3 var(--font-data);margin:4px 0 6px;color:var(--paper-ink)}
+.gl-rows{list-style:none;margin:0;padding:0}
+.gl-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:64px;padding:8px 0;border-bottom:1px solid var(--paper-rule)}
+.gl-n{position:absolute;left:-52px;top:50%;transform:translateY(-50%);font:600 11px var(--font-data);color:var(--paper-muted)}
+.gl-who{font:600 16.5px/1.25 var(--font-body)}
+.gl-who small{display:block;font:400 11.5px/1.45 var(--font-data);color:var(--paper-muted);margin-top:3px;overflow-wrap:anywhere;font-variant-ligatures:none}
+.gl-row.is-red .gl-who{color:#9b2c1a}
+.gl-st{justify-self:end;white-space:nowrap;font:400 19px/1 var(--font-display);letter-spacing:.06em;padding:5px 11px 4px;border:3px double currentColor;transform:rotate(var(--stamp-rotate));border-radius:3px}
+.gl-st.ta{color:var(--turned-away)}
+.gl-st.li{color:var(--let-in-ink);font-size:26px;border-width:4px;padding:6px 13px 5px}
+.gl-st.base{color:var(--paper-muted);border:1px solid currentColor;font:500 11px var(--font-data);letter-spacing:.12em;transform:none}
+.gl-st .x{font:600 13px var(--font-data);margin-left:4px;letter-spacing:0}
+.gl-fix{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 0;padding-top:10px;border-top:1px dashed #b9a37a}
+.gl-fix p{margin:0;font:400 12px/1.45 var(--font-data);color:var(--paper-muted);max-width:42ch}
+.gl-fix p b{color:var(--paper-ink)}
+.gl-btn{appearance:none;border:1px solid var(--paper-ink);background:transparent;color:var(--paper-ink);font:600 12px var(--font-data);padding:8px 12px;cursor:pointer;border-radius:var(--radius);transition:background .2s,color .2s,transform .15s}
+.gl-btn:hover{background:var(--paper-ink);color:var(--paper)}
+.gl-btn:active{transform:translateY(1px)}
+.gl-btn:focus-visible{outline-color:var(--paper-ink)}
+.gl-foot{margin:10px 0 0;font:400 11px var(--font-data);color:var(--paper-muted)}
+/* fix state: the lured owner re-knocks on the fixed clone */
+.gl .fixed-only{display:none}
+.gl[data-fix="on"] .fixed-only{display:inline-block}
+.gl[data-fix="on"] small.fixed-only{display:block}
+.gl[data-fix="on"] .gl-row.is-red .gl-who{color:var(--paper-ink)}
+.gl[data-fix="on"] .deployed-only{display:none}
+/* replay: JS arms (stamps hidden), then stamps each row at its recorded order; markup = settled */
+.gl.armed .gl-st{opacity:0}
+.gl.armed .gl-row.on .gl-st{animation:thud .42s cubic-bezier(.2,1.7,.4,1) forwards}
+.gl.armed .gl-row.on.is-red .gl-st{animation-duration:.55s}
+@keyframes thud{0%{opacity:0;transform:rotate(var(--stamp-rotate)) scale(1.9)}60%{opacity:1}100%{opacity:1;transform:rotate(var(--stamp-rotate)) scale(1)}}
+.gl.flip .gl-row.is-red .gl-st{animation:thud .5s cubic-bezier(.2,1.7,.4,1)}
+
+/* ---- terminal: real gnokey receipts, selected lines in file order ---- */
+.term{background:#0E0C0A;border:1px solid var(--rule);border-radius:var(--radius);font:400 12.5px/1.65 var(--font-data);color:#CFC4AE;overflow:hidden;font-variant-ligatures:none}
+.term-bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 14px;border-bottom:1px solid var(--rule);font-size:11px;color:var(--muted);background:#1a1612}
+.term-body{padding:14px 16px;overflow-x:auto;max-width:100%}
+.term-body p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.term .cmd{color:var(--paper)}
+.term .cmd::before{content:"$ ";color:var(--lantern)}
+.term .cmd2{color:var(--paper);padding-left:2ch}
+.term .c{color:#8C826F}
+.term .t-ok{color:var(--paper)}
+.term .t-li{color:var(--li-on-ink)}
+.term .t-ta{color:var(--ta-on-ink)}
+.term .gap{height:10px}
+.term.armed .term-body p{opacity:0}
+.term.armed .term-body p.on{opacity:1;transition:opacity .18s}
+
+/* ---- chips, browser frame ---- */
+.chip{display:inline-block;font:500 11px/1 var(--font-data);letter-spacing:.02em;color:var(--lantern);border:1px solid #5a4526;padding:6px 8px;border-radius:var(--radius);background:#1c1712}
+.bf{margin:0;border:1px solid var(--rule);border-radius:4px;background:#fff;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.bf-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#e9e6e1;font:500 11px var(--font-data);color:#4a4640;border-bottom:1px solid #d6d1c8}
+.bf-bar span{background:#fff;border-radius:3px;padding:3px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.bf img{display:block;width:100%;height:auto}
+.bf figcaption,.cap{font:400 11.5px/1.5 var(--font-data);color:var(--muted);margin-top:10px}
+
+/* ---- code excerpt with line numbers ---- */
+.code{margin:0;background:#0E0C0A;border:1px solid var(--rule);border-radius:var(--radius);padding:14px 0;font:400 13px/1.7 var(--font-data);color:#CFC4AE;overflow-x:auto;font-variant-ligatures:none}
+.code span.l{display:block;padding:0 16px 0 0;white-space:pre}
+.code span.l::before{content:attr(data-n);display:inline-block;width:3.2em;padding-right:1em;text-align:right;color:#857A66}
+.code .kw{color:#E9C37A}
+.code .cm{color:#8A8070;font-style:italic}
+.code span.l.mark-li{background:linear-gradient(90deg,#D9472F2e,transparent 80%);box-shadow:inset 3px 0 0 var(--let-in)}
+.code span.l.mark-ta{background:linear-gradient(90deg,#1F5E3B55,transparent 80%);box-shadow:inset 3px 0 0 var(--ta-on-ink)}
+.code .tag{float:right;margin-left:12px;font:600 10.5px var(--font-data);letter-spacing:.06em;padding-right:4px}
+.code .tag.li{color:var(--li-on-ink)}.code .tag.ta{color:var(--ta-on-ink)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.gl.armed .gl-st,.term.armed .term-body p{opacity:1!important}}
+@media print{.gl.armed .gl-st,.term.armed .term-body p{opacity:1!important;animation:none!important;transition:none!important}}
+
+/* ---- judge page: the landing's night-watch world, set for one reader ---- */
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:76px;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 18px/1.6 var(--font-body);font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--lantern);text-underline-offset:3px;text-decoration-thickness:1px;transition:color .2s,text-decoration-color .2s,border-color .2s,background .2s}
+a:hover{text-decoration-thickness:2px}
+img{max-width:100%}
+p{margin:0 0 1em}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--lantern);color:var(--ink);padding:8px 12px;z-index:20}
+.skip:focus{left:8px}
+.nav{position:sticky;top:0;z-index:10;background:rgba(21,18,15,.86);backdrop-filter:blur(8px);border-bottom:1px solid #2c251e}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none;font:400 21px var(--font-display);letter-spacing:.02em}
+.brand img{width:30px;height:30px}
+.brand small{font:500 11px var(--font-data);letter-spacing:.14em;text-transform:uppercase;color:var(--lantern);border-left:1px solid #4a3d2f;padding-left:10px;margin-left:2px}
+.brand:hover small{color:var(--paper)}
+.nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font:500 12.5px var(--font-data);letter-spacing:.04em}
+.nav ul a{color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+.nav ul a:hover{color:var(--paper);border-bottom-color:var(--lantern)}
+.nav .gh{font:600 12.5px var(--font-data);color:var(--ink);background:var(--lantern);padding:9px 14px;border-radius:var(--radius);text-decoration:none;transition:filter .2s,transform .15s}
+.nav .gh:hover{filter:brightness(1.1)}
+.nav .gh:active{transform:translateY(1px)}
+/* hero: the claim, and what step 1 looks like on onyx-1 */
+.hero{position:relative;overflow:hidden;padding:60px 0 76px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(620px 520px at 78% 42%,rgba(233,169,59,.2),transparent 64%),
+  radial-gradient(900px 600px at 8% 112%,rgba(233,169,59,.06),transparent 60%),
+  repeating-linear-gradient(0deg,transparent 0 47px,rgba(237,227,207,.035) 47px 48px)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .4  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>")}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:52px;align-items:center}
+.eyebrow{font:500 11.5px/1.4 var(--font-data);letter-spacing:.2em;text-transform:uppercase;color:var(--lantern);margin:0 0 22px}
+.eyebrow::before{content:"";display:inline-block;width:26px;height:1px;background:var(--lantern);vertical-align:middle;margin-right:12px}
+h1.claim{margin:0;font:400 clamp(30px,2.95vw,44px)/1.14 var(--font-headline);letter-spacing:-.004em;color:var(--paper);text-wrap:pretty;max-width:22em}
+.kick{margin:22px 0 0;font:italic 400 23px/1.35 var(--font-italic);color:#D9CDB6}
+.kick em{color:var(--lantern);text-shadow:0 0 36px rgba(233,169,59,.32)}
+.sub{margin:22px 0 0;color:#D2C6AF;max-width:36em;font-size:18px;line-height:1.55}
+.sub b{color:var(--paper);font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.btn{display:inline-flex;align-items:center;gap:9px;font:600 13.5px var(--font-data);padding:13px 18px;border-radius:var(--radius);text-decoration:none;border:1px solid #4a3d2f;color:var(--paper);background:#1d1813;transition:border-color .2s,background .2s,transform .15s,filter .2s}
+.btn:hover{border-color:var(--lantern);background:#261f18}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--lantern);color:var(--ink);border-color:var(--lantern)}
+.btn.primary:hover{filter:brightness(1.08);background:var(--lantern)}
+.btn svg{width:16px;height:16px;flex:none}
+.status{display:flex;align-items:flex-start;gap:12px;margin:24px 0 0;font:400 12px/1.6 var(--font-data);color:var(--muted);max-width:44em}
+.status .dot{width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--lantern);box-shadow:0 0 0 4px rgba(233,169,59,.15);flex:none}
+.status b{color:var(--paper);font-weight:500}
+.mat{position:relative;padding:30px 28px 22px;border-radius:6px;background:radial-gradient(120% 80% at 50% 0%,rgba(233,169,59,.16),transparent 60%),repeating-linear-gradient(91deg,rgba(0,0,0,.2) 0 2px,transparent 2px 9px,rgba(255,220,170,.035) 9px 11px,transparent 11px 23px),linear-gradient(180deg,#2a2119,#1b1510);box-shadow:0 50px 120px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,230,190,.07)}
+.mat::before{content:"";position:absolute;left:50%;top:-140px;width:420px;height:340px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(233,169,59,.26),transparent);pointer-events:none}
+.mat .bf{transform:rotate(.6deg)}
+.mat .cap{color:#BDB09A;margin-top:16px}
+.bf.dk{background:#121110;border-color:#2e2822}
+.bf.dk .bf-bar{background:#1d1a17;color:#BDB09A;border-bottom-color:#2e2822}
+.bf.dk .bf-bar span{background:#121110;color:#D9CDB6}
+.bf img+img{border-top:1px solid #e6e1d8}
+/* sections */
+section{padding:100px 0}
+.folio{font:500 11.5px var(--font-data);letter-spacing:.18em;text-transform:uppercase;color:var(--lantern);margin:0 0 14px}
+h2{font:400 clamp(32px,3.4vw,50px)/1.06 var(--font-display);margin:0 0 16px;color:var(--paper);text-wrap:balance}
+h3{font:400 23px/1.2 var(--font-display);margin:0 0 8px;color:var(--paper)}
+.lede{font-size:18.5px;color:#D2C6AF;max-width:40em}
+/* the path: a page of the gate ledger, one entry per page to open */
+.path-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:start;margin-top:38px}
+.watch{position:relative;margin:0;background:var(--paper);color:var(--paper-ink);padding:20px 26px 16px 70px;border-radius:var(--radius);
+  box-shadow:0 40px 90px rgba(0,0,0,.62),0 2px 0 #fff4 inset,0 0 0 1px #c9b994 inset;
+  background-image:linear-gradient(90deg,transparent 46px,#b9472f55 46px 47px,transparent 47px 50px,#b9472f55 50px 51px,transparent 51px),
+    repeating-linear-gradient(0deg,transparent 0 31px,#d8c9a8 31px 32px)}
+.watch-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:400 13px/1.3 var(--font-display);letter-spacing:.1em;color:#7a5a20;border-bottom:1px solid #b9a37a;padding-bottom:8px;margin:0}
+.watch-head span:last-child{font:500 10.5px/1.3 var(--font-data);letter-spacing:.04em;color:#5A4C36;background:#e0d2b4;padding:2px 6px}
+.steps{list-style:none;margin:0;padding:0}
+.step{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:15px 0 14px;border-bottom:1px solid var(--paper-rule);transition:background .2s}
+.step:last-child{border-bottom:0}
+.step:hover{background:linear-gradient(90deg,rgba(233,169,59,.16),transparent 88%)}
+.st-n{position:absolute;left:-52px;top:17px;font:600 12px var(--font-data);color:var(--paper-muted)}
+.st-go{justify-self:start;font:600 18.5px/1.3 var(--font-body);color:var(--paper-ink);text-decoration:none;border-bottom:1px solid #b9a37a}
+.st-go::after{content:"\2197";display:inline-block;margin-left:6px;font:500 .78em var(--font-data);color:#8a5a12;transition:transform .2s}
+.st-go:hover{color:#7d2a14;border-bottom-color:currentColor}
+.st-go:hover::after{transform:translate(2px,-2px)}
+.st-lane{grid-column:2;grid-row:1;align-self:start;font:500 10.5px/1.3 var(--font-data);color:#5A4C36;background:#e0d2b4;padding:3px 7px;white-space:nowrap}
+.st-lane.loc{background:transparent;box-shadow:inset 0 0 0 1px #b9a37a;color:var(--paper-muted)}
+.st-see{grid-column:1 / -1;margin:2px 0 0;font-size:16px;line-height:1.5;color:#3d3226}
+.st-see code{font-size:.84em;color:var(--paper-ink);background:#e6dabf;padding:0 3px}
+.st-rc{grid-column:1 / -1;justify-self:start;margin-top:2px;font:400 11.5px/1.5 var(--font-data);color:var(--paper-muted);text-decoration:none;border-bottom:1px dotted #a08b62;overflow-wrap:anywhere}
+.st-rc::before{content:"receipt on GitHub \2192  ";color:#8a5a12}
+.st-rc:hover{color:var(--paper-ink);border-bottom-style:solid;border-bottom-color:var(--paper-ink)}
+.slow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;margin:26px 0 0;padding:16px 18px;border:1px solid #4a3d2f;border-left:3px solid var(--lantern);background:#1b1612;border-radius:var(--radius);font-size:16px;color:#D2C6AF}
+.slow svg{width:22px;height:22px;color:var(--lantern);margin-top:3px}
+.slow p{margin:0}.slow b{color:var(--paper);font-weight:600}
+.shots{display:grid;gap:28px;min-width:0}
+.shots .cap code{font-size:1em}
+.shots .bf figcaption{margin:0;padding:12px 14px 14px;background:#1b1612;border-top:1px solid var(--rule);color:#BDB09A}
+.shots .bf.dk figcaption{background:#171411}
+/* receipts band (wood) */
+.receipts{background:var(--wood);border-block:1px solid #3a3128;position:relative}
+.receipts::before,.receipts::after{content:"";position:absolute;left:0;right:0;height:3px;border-block:1px solid #3a3128}
+.receipts::before{top:4px}.receipts::after{bottom:4px}
+.counters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:34px;border-top:1px solid #3a3128}
+.rc{padding:30px 24px 26px;border-left:1px solid #3a3128}
+.rc:first-child{border-left:0;padding-left:0}
+.rc>b{display:block;font:400 54px/1 var(--font-data);color:var(--paper);letter-spacing:-.02em}
+.rc>b small{font-size:.5em;color:var(--muted);letter-spacing:0;margin-left:2px}
+.rc span.t{display:block;margin-top:12px;font-size:15.5px;line-height:1.45;color:#D2C6AF}
+.rc a{display:inline-block;margin-top:10px;font:400 11px var(--font-data);color:var(--muted);text-decoration:none;border-bottom:1px dotted #6b5d45;overflow-wrap:anywhere}
+.rc a:hover{color:var(--lantern);border-bottom-color:var(--lantern)}
+.lane{display:inline-block;font:500 10.5px/1.3 var(--font-data);letter-spacing:.02em;padding:2px 7px;border-radius:var(--radius);white-space:nowrap;color:var(--lantern);box-shadow:inset 0 0 0 1px #6b5226;background:#1c1712}
+.lane.loc{color:#BDB09A;box-shadow:inset 0 0 0 1px #4a3d2f;background:transparent}
+.lane.repo{color:#BDB09A;box-shadow:inset 0 0 0 1px #4a3d2f;background:transparent}
+.rc .lane{margin-bottom:14px}
+.rx .lane{justify-self:start}
+.rx{list-style:none;margin:44px 0 0;padding:0;border-top:1px solid #3a3128}
+.rx li{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,290px);gap:6px 26px;padding:17px 0;border-bottom:1px solid #3a3128;align-items:baseline}
+.rx p{margin:0;font-size:16.5px;line-height:1.55;color:#DCD0B9}
+.rx p code{color:var(--paper)}
+.rx p a{color:var(--paper);text-decoration-color:#8a6a33}
+.rx p a:hover{color:var(--lantern);text-decoration-color:var(--lantern)}
+.rx .f{justify-self:end;text-align:right;font:400 11.5px/1.5 var(--font-data);color:var(--muted);text-decoration:none;border-bottom:1px dotted #6b5d45;overflow-wrap:anywhere}
+.rx .f:hover{color:var(--lantern);border-bottom-color:var(--lantern)}
+/* reproduce */
+.terms{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:28px;margin-top:36px;align-items:start}
+.tcol{min-width:0}
+.tcol h3{margin-bottom:12px}
+.tcol h3 small{display:block;margin-top:6px;font:500 11px var(--font-data);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tcol.ci h3 small{color:#BDB09A}
+.term .cmd{white-space:pre-wrap}
+.term .out{color:var(--ta-on-ink)}
+.tfoot{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-top:12px}
+.tfoot .cap{margin:0}
+.tfoot a,.status a,.slow a{color:var(--lantern);text-decoration-color:rgba(233,169,59,.55)}
+.tfoot a:hover,.status a:hover,.slow a:hover{color:var(--paper);text-decoration-color:var(--paper)}
+.copybtn{appearance:none;flex:none;font:600 12px var(--font-data);color:var(--paper);background:transparent;border:1px solid #4a3d2f;padding:9px 12px;border-radius:var(--radius);cursor:pointer;transition:border-color .2s,color .2s}
+.copybtn:hover{border-color:var(--lantern);color:var(--lantern)}
+.tcol.ci .term{border-style:dashed}
+/* honest band (paper) */
+.honest{background:var(--paper);color:var(--paper-ink);position:relative;
+  background-image:linear-gradient(90deg,transparent calc(50% - 645px),#b9472f44 calc(50% - 645px) calc(50% - 644px),transparent 0),linear-gradient(0deg,#d8c9a8 1px,transparent 1px);background-size:auto,100% 36px;background-position:0 0,0 100%;background-repeat:no-repeat,no-repeat}
+.honest .folio{color:#8a5a12}
+.honest h2{color:var(--paper-ink)}
+.lims{list-style:none;margin:34px 0 0;padding:0;border-top:2px solid var(--paper-ink)}
+.lims li{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,190px);gap:6px 28px;padding:20px 0 18px;border-bottom:1px solid var(--paper-rule);align-items:baseline}
+.lims .no{font:600 11px var(--font-data);letter-spacing:.14em;color:#8a5a12}
+.lims p{margin:0;font-size:17.5px;line-height:1.55;color:var(--paper-ink);max-width:64ch}
+.lims p b{font-weight:600}
+.lims p code{background:#e2d5b8;padding:0 3px}
+.lims cite{justify-self:end;text-align:right;font:normal 400 11.5px var(--font-data);color:var(--paper-muted)}
+.lims-all{margin:22px 0 0;font:500 13px var(--font-data)}
+.honest a{color:#7a4a0c}
+.honest a:hover{color:var(--paper-ink)}
+/* criteria map */
+.map{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}
+.map li{padding:28px 24px 26px 0;margin-right:24px;border-right:1px solid var(--rule)}
+.map li:last-child{border-right:0;margin-right:0}
+.map .w{display:block;font:400 60px/1 var(--font-data);color:var(--paper);letter-spacing:-.02em}
+.map .w small{font-size:.42em;color:var(--muted);margin-left:2px}
+.map h3{margin:16px 0 6px}
+.map q{display:block;font:italic 400 15px/1.5 var(--font-body);color:#BDB09A;quotes:none;margin-bottom:16px}
+.map ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.map ul li{display:block;padding:9px 0;margin:0;border:0;border-bottom:1px solid #2c251e}
+.map ul a{font:400 13px/1.45 var(--font-data);color:#D9CDB6;text-decoration:none}
+.map ul a::before{content:"\2192  ";color:var(--lantern)}
+.map ul a:hover{color:var(--lantern)}
+/* links */
+.links{background:linear-gradient(180deg,var(--ink),#191510 40%,var(--ink))}
+.tiles{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tiles a{display:block;height:100%;padding:18px 20px 16px;background:#1b1612;border:1px solid #33291f;border-radius:var(--radius);text-decoration:none;transition:border-color .2s,transform .2s,background .2s}
+.tiles a:hover{border-color:var(--lantern);background:#211b15;transform:translateY(-2px)}
+.tiles b{display:block;font:400 21px/1.2 var(--font-display);color:var(--paper);letter-spacing:.02em}
+.tiles .u{display:block;margin-top:6px;font:400 12px/1.5 var(--font-data);color:var(--muted);overflow-wrap:anywhere}
+.tiles a:hover .u{color:var(--lantern)}
+footer{border-top:1px solid var(--rule);padding:30px 0 40px;font:400 12px/1.7 var(--font-data);color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--lantern)}
+.o1{font-family:var(--font-data);font-size:.88em;letter-spacing:0;font-variant-ligatures:none}
+:is(.status,.cap,.lane,.st-lane,.st-rc,.watch-head,.tiles .u,.rc a,.f,cite,.map ul a,code) .o1{font-size:inherit}
+/* responsive */
+@media (max-width:1080px){
+  .nav ul{display:none}
+  .hero .wrap,.path-grid,.terms{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{gap:36px}
+  .counters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rc:nth-child(3){border-left:0;padding-left:0}
+  .rc:nth-child(n+3){border-top:1px solid #3a3128}
+  .rx li{grid-template-columns:96px minmax(0,1fr)}
+  .rx .f{grid-column:2;justify-self:start;text-align:left}
+  .map{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .map li:nth-child(2){border-right:0;margin-right:0}
+  .map>li:nth-child(n+3){border-top:1px solid var(--rule)}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lims li{grid-template-columns:110px minmax(0,1fr)}
+  .lims cite{grid-column:2;justify-self:start;text-align:left}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .wrap{width:calc(100% - 36px)}
+  section{padding:68px 0}
+  .hero{padding:34px 0 52px}
+  .brand small,.gh .long{display:none}
+  .brand{font-size:18px;white-space:nowrap}
+  .nav .gh{padding:8px 11px}
+  h1.claim{font-size:28px;line-height:1.18}
+  .kick{font-size:20px}
+  .mat{padding:16px 10px 14px;margin-inline:-6px}
+  .mat .bf{transform:none}
+  .watch{padding:14px 14px 10px 44px;background-image:linear-gradient(90deg,transparent 30px,#b9472f55 30px 31px,transparent 31px 34px,#b9472f55 34px 35px,transparent 35px)}
+  .st-n{left:-42px;font-size:10.5px}
+  .step{grid-template-columns:minmax(0,1fr)}
+  .st-lane{grid-column:1;grid-row:auto;justify-self:start}
+  .st-go{font-size:17px}
+  .counters{grid-template-columns:minmax(0,1fr)}
+  .rc,.rc:nth-child(3){border-left:0;padding:24px 0;border-top:1px solid #3a3128}.rc:first-child{border-top:0}
+  .rc>b{font-size:46px}
+  .rx li,.lims li{grid-template-columns:minmax(0,1fr)}
+  .rx .f,.lims cite{grid-column:1}
+  .map,.tiles{grid-template-columns:minmax(0,1fr)}
+  .map li,.map li:nth-child(2){border-right:0;margin-right:0;border-top:1px solid var(--rule)}
+  .map li:first-child{border-top:0}
+  .tfoot{flex-direction:column}
+}
+@media print{.nav,.skip,.copybtn{display:none}.hero::after{display:none}section{padding:40px 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/icon.svg" alt="" width="30" height="30">Who Goes There<small>for judges</small></a>
+  <nav aria-label="Sections"><ul>
+    <li><a href="#path">The path</a></li><li><a href="#receipts">Receipts</a></li><li><a href="#reproduce">Reproduce</a></li>
+    <li><a href="#limits">Limits</a></li><li><a href="#criteria">Criteria</a></li><li><a href="../">Landing</a></li><li><a href="../deck/">Deck</a></li>
+  </ul></nav>
+  <a class="gh" href="https://github.com/edycutjong/whogoes"><span class="long">Source on </span>GitHub</a>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="claim"><div class="wrap">
+  <div>
+    <p class="eyebrow">For judges · Gnome Tavern · Tool</p>
+    <h1 class="claim" id="claim">Knocks on each crossing function of your Gno realm as up to four impostors, and stamps who got in with the tx hashes that prove it.</h1>
+    <p class="kick">Ironclad reads the code; <em>Who Goes There calls it.</em></p>
+    <p class="sub">Below: six live pages to open in order, the file behind every number, the command to run it on your own realm, and what it does not do yet. <b>No wallet, no clone, no key</b>: every page on the path is read-only.</p>
+    <div class="ctas">
+      <a class="btn primary" href="#path"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Start the path</a>
+      <a class="btn" href="https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 6h12M6 6v7.5" stroke="currentColor" stroke-width="1.4"/></svg>Registry on <span class="o1">onyx-1</span></a>
+      <a class="btn" href="https://youtu.be/_AYyV49fLUI"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Video, 2:10</a>
+    </div>
+    <p class="status"><span class="dot" aria-hidden="true"></span><span>Every figure names its lane. <b><span class="o1">onyx-1</span></b> is the public Onyx testnet; <b>local</b> is a gnodev chain built from the Onyx commit <code>296f29a</code>. The registry's pages are re-read every day, read-only, by the repo's <a href="https://github.com/edycutjong/whogoes/deployments"><span class="o1">onyx-1</span> deployment check</a>.</span></p>
+  </div>
+  <div class="mat">
+    <figure class="bf dk" style="margin:0"><div class="bf-bar"><span>onyx.testnets.gno.land/r/g1uc47…5u94/whogoes</span></div><img src="../assets/img/onyx-ledger.webp" width="1140" height="513" alt="The registry home on onyx-1, its gate ledger for SetAdmin: stranger, direct, TURNED AWAY, entry tTnV11GMNWXr…; stranger via hop realm, TURNED AWAY, entry B6GbAkvXHpm5…; owner, lured through a hostile realm, LET IN, entries JVaH640JZmdg… and PkLfgYlt86Q+…, two fresh clones"></figure>
+    <p class="cap">Step 1 as <span class="o1">onyx-1</span> served it, 13 Dec 2026, 07:49 UTC (<code>evidence/screens/onyx-20261213T074925Z/</code>).</p>
+  </div>
+</div></section>
+
+<section class="pathsec" id="path" aria-labelledby="h-path"><div class="wrap">
+  <p class="folio">The 30-second path</p>
+  <h2 id="h-path">Six pages, in order.</h2>
+  <p class="lede">Under each, the file in the repo that holds the same hashes.</p>
+  <div class="path-grid">
+    <div>
+      <figure class="watch" style="margin:0">
+        <figcaption class="watch-head"><span>The watch order</span><span>open in order · read-only</span></figcaption>
+        <ol class="steps">
+<li class="step"><span class="st-n">01</span><a class="st-go" href="https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes">Registry home</a><span class="st-lane"><span class="o1">onyx-1</span></span><p class="st-see">Its gate ledger for <code>SetAdmin</code>, the fix panels, and the footer <code>registry v1.0.3 · 4 audits filed</code>.</p><a class="st-rc" href="https://github.com/edycutjong/whogoes/blob/main/evidence/screens/onyx-20261213T084005Z-html/fetch-meta.json">evidence/<wbr>screens/<wbr>onyx-20261213T084005Z-html/<wbr> (page bodies)</a></li>
+<li class="step"><span class="st-n">02</span><a class="st-go" href="https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:a/1">Audit 1: tabtoken</a><span class="st-lane"><span class="o1">onyx-1</span></span><p class="st-see">Its matrix: one red cell, the owner lured through a hostile realm on <code>SetAdmin</code>; the same knock on <code>Mint</code> is turned away. Below it, the fix line, verified on a fixed clone.</p><a class="st-rc" href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/tabtoken/matrix.tsv">evidence/<wbr>runs/<wbr>onyx-tpwmt6/<wbr>tabtoken/<wbr>matrix.tsv</a></li>
+<li class="step"><span class="st-n">03</span><a class="st-go" href="https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:a/1/f/SetAdmin">The SetAdmin row</a><span class="st-lane"><span class="o1">onyx-1</span></span><p class="st-see">Every hash of the row, the owner's baseline included, and the two fresh clones the lure got into.</p><a class="st-rc" href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/tabtoken/run.json">evidence/<wbr>runs/<wbr>onyx-tpwmt6/<wbr>tabtoken/<wbr>run.json</a></li>
+<li class="step"><span class="st-n">04</span><a class="st-go" href="https://gnoscan.io/transactions/details?txhash=JVaH640JZmdgyv%2Fz3eLQEIjcxZuOcSqCYboxL5LP2pY%3D&amp;chainId=onyx-1">The receipt on gnoscan</a><span class="st-lane"><span class="o1">onyx-1</span> · gnoscan</span><p class="st-see"><code>JVaH640J…</code> on an explorer we do not run: Success at block 1793220, the owner's address calling <code>SetAdmin</code> on a hostile realm.</p><a class="st-rc" href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/tabtoken/run.json">evidence/<wbr>runs/<wbr>onyx-tpwmt6/<wbr>tabtoken/<wbr>run.json</a></li>
+<li class="step"><span class="st-n">05</span><a class="st-go" href="https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:rules">How a cell is decided</a><span class="st-lane"><span class="o1">onyx-1</span></span><p class="st-see">Red needs an impostor to get the owner's exact effect on two fresh clones; green needs a refusal decided by who the caller is; blocked, open and grey are never counted as either.</p><a class="st-rc" href="https://github.com/edycutjong/whogoes#red-green-grey">README.md · Red, green, grey</a></li>
+<li class="step"><span class="st-n">06</span><a class="st-go" href="../#pint">The free pint</a><span class="st-lane loc">local lane</span><p class="st-see">The story on the landing page: the audit was filed at height 347, the tavern deployed at 433, the owner signed at 437, on the v1.0.2 freeze (the v1.0.4 rerun below has the same heights). Heights prove order, not time.</p><a class="st-rc" href="https://github.com/edycutjong/whogoes/tree/main/evidence/demo/local-20261205T115652Z">evidence/<wbr>demo/<wbr>local-20261205T115652Z/<wbr></a></li>
+        </ol>
+      </figure>
+      <div class="slow" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 3h6M10 3v2M14 3v2M7 7h10l-1 11H8z"/><path d="M12 10v4M9 21h6"/></svg><p><b>If an <span class="o1">onyx-1</span> page is slow.</b> The public testnet's RPC timed out on us on 12 Dec (<a href="https://github.com/edycutjong/whogoes/blob/main/evidence/freeze/onyx-20261211T232935Z/freeze.log">freeze.log</a>). Each receipt holds the same hashes and heights, and GitHub serves it.</p></div>
+    </div>
+    <div class="shots">
+      <figure class="bf" style="margin:0"><div class="bf-bar"><span>gnoscan.io · transaction details · <span class="o1">onyx-1</span></span></div><img src="../assets/img/gnoscan-summary.webp" width="960" height="522" alt="gnoscan transaction details for JVaH640JZmdgyv/z3eLQEIjcxZuOcSqCYboxL5LP2pY=: Status Success, Network onyx-1, Block 1793220" loading="lazy"><img src="../assets/img/gnoscan-message.webp" width="960" height="496" alt="The same transaction's message: SetAdmin by g1dq0t…ypdjug, type /vm.m_call, package tabtokenlure at gno.land/r/g1afhxh8kh6yh99gs6nagwk20xqr990yxmhtstys/wtpwmt6x4/tabtokenlure, caller g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug" loading="lazy"><figcaption class="cap">Step 4 as gnoscan served it, 13 Dec 2026, 07:49 UTC: Success at block 1793220.</figcaption></figure>
+      <figure class="bf dk" style="margin:0"><div class="bf-bar"><span>…/whogoes · one edit turns this attack away</span></div><img src="../assets/img/onyx-fix.webp" width="1140" height="351" alt="Registry home on onyx-1: as deployed, LET IN, entries JVaH640JZm… and PkLfgYlt86…, unsafe.OriginCaller() struck out; fixed clone, same attack, TURNED AWAY, refused eBHvQJWWyN…, owner ok PhN4S+6JTM…, cur.Previous().Address()" loading="lazy"><figcaption class="cap">Lower on step 1: the fix, tested on a fresh <span class="o1">onyx-1</span> clone. The attack is refused at 1793291; the owner still gets in at 1793263.</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="receipts" id="receipts" aria-labelledby="h-rx"><div class="wrap">
+  <p class="folio">The receipt block</p>
+  <h2 id="h-rx">Every number, with its file and its lane.</h2>
+  <div class="counters">
+<div class="rc"><span class="lane"><span class="o1">onyx-1</span></span><b><span class="num" data-to="4">4</span></b><span class="t">audits filed on the <span class="o1">onyx-1</span> registry by the curator key: tabtoken 1806827, strongbox 1806830, ledgerbridge 1806832, noticeboard 1806834</span><a href="https://github.com/edycutjong/whogoes/tree/main/evidence/runs/onyx-tpwmt6">evidence/<wbr>runs/<wbr>onyx-tpwmt6/<wbr>*/<wbr>filed-onyx.json</a></div>
+<div class="rc"><span class="lane"><span class="o1">onyx-1</span></span><b><span class="num" data-to="10">10</span><small>/10</small></b><span class="t">rows of the four complete samples match the written matrix on <span class="o1">onyx-1</span>: 0 false red, 0 false green (<code>compare.txt</code> counts all five: 11/12, the miss is taproom's grey <code>SetBarkeep</code>)</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/compare.txt">evidence/<wbr>runs/<wbr>onyx-tpwmt6/<wbr>compare.txt</a></div>
+<div class="rc"><span class="lane"><span class="o1">onyx-1</span></span><b><span class="num" data-to="50">50</span></b><span class="t"><span class="o1">onyx-1</span> transactions in those four <code>run.json</code> files, each with hash and height</span><a href="https://github.com/edycutjong/whogoes/tree/main/evidence/runs/onyx-tpwmt6">evidence/<wbr>runs/<wbr>onyx-tpwmt6/<wbr></a></div>
+<div class="rc"><span class="lane loc">local</span><b><span class="num" data-to="12">12</span><small>/12</small></b><span class="t">rows on the local lane at v1.0.4: 60 of 60 cells as written, 0 false red, 0 false green</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/local-tpwm9a/compare.txt">evidence/<wbr>runs/<wbr>local-tpwm9a/<wbr>compare.txt</a></div>
+  </div>
+  <ul class="rx" aria-label="Receipts">
+<li><span class="lane"><span class="o1">onyx-1</span></span><p>The planted red: <code>tabtoken.SetAdmin</code>, the owner lured through a hostile realm, let in on two fresh clones: <a href="https://gnoscan.io/transactions/details?txhash=JVaH640JZmdgyv%2Fz3eLQEIjcxZuOcSqCYboxL5LP2pY%3D&chainId=onyx-1"><code>JVaH640J…</code></a> at 1793220, <a href="https://gnoscan.io/transactions/details?txhash=PkLfgYlt86Q%2BbMpsFSRL3OOVPOTXkXDWHlDnGF6Bu2w%3D&chainId=onyx-1"><code>PkLfgYlt…</code></a> at 1793248.</p><a class="f" href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/tabtoken/run.json">evidence/<wbr>runs/<wbr>onyx-tpwmt6/<wbr>tabtoken/<wbr>run.json</a></li>
+<li><span class="lane"><span class="o1">onyx-1</span></span><p>The fix, <code>unsafe.OriginCaller()</code> → <code>cur.Previous().Address()</code>, on a further clone: the attack refused, <a href="https://gnoscan.io/transactions/details?txhash=eBHvQJWWyNvgJAp%2BpdrRzyemyy6zyNGe8VUbrW54U2w%3D&chainId=onyx-1"><code>eBHvQJWW…</code></a> at 1793291; the owner's call served, <a href="https://gnoscan.io/transactions/details?txhash=PhN4S%2B6JTMFd%2FikfR9aN97mrcriHrBj2RD2h28vgZLo%3D&chainId=onyx-1"><code>PhN4S+6J…</code></a> at 1793263.</p><a class="f" href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/tabtoken/run.json">evidence/<wbr>runs/<wbr>onyx-tpwmt6/<wbr>tabtoken/<wbr>run.json</a></li>
+<li><span class="lane"><span class="o1">onyx-1</span></span><p>12 decidable hop and lured-owner cells across the four complete samples: 1 red (the planted one), 11 green.</p><a class="f" href="https://github.com/edycutjong/whogoes/tree/main/evidence/runs/onyx-tpwmt6">evidence/<wbr>runs/<wbr>onyx-tpwmt6/<wbr></a></li>
+<li><span class="lane"><span class="o1">onyx-1</span></span><p>taproom did not finish. Its <code>SetPrice</code> row completed (all three impostors turned away); its last <code>SetBarkeep</code> clone stayed inert (not live after 300 s), so that row is grey <code>clone-failed</code> and taproom was not filed. <code>run.json</code> reads <code>complete</code> because the run closed with that row grey.</p><a class="f" href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/taproom/run.json">evidence/<wbr>runs/<wbr>onyx-tpwmt6/<wbr>taproom/<wbr>run.json</a></li>
+<li><span class="lane loc">local</span><p>The free pint on the frozen v1.0.4 registry: the stranger refused, the owner's signature gave the attacker admin; filed 347 &lt; tavern 433 &lt; signed 437.</p><a class="f" href="https://github.com/edycutjong/whogoes/tree/main/evidence/demo/local-20261211T232843Z">evidence/<wbr>demo/<wbr>local-20261211T232843Z/<wbr></a></li>
+<li><span class="lane repo">repo</span><p>63 Go test functions and 41 Gno tests pass, <code>gno lint</code> exits 0; CI re-runs them on every push.</p><a class="f" href="https://github.com/edycutjong/whogoes/blob/main/evidence/tests/summary.txt">evidence/<wbr>tests/<wbr>summary.txt</a></li>
+<li><span class="lane loc">local</span><p>17 of 60 sampled live <span class="o1">onyx-1</span> realms were cloneable and scanned as local clones: 0 red, 8 open cells, realm names withheld; one with no red or open cell is named on the local-lane ledger (audit 6).</p><a class="f" href="https://github.com/edycutjong/whogoes/blob/main/evidence/coverage/coverage.txt">evidence/<wbr>coverage/<wbr>coverage.txt</a></li>
+  </ul>
+</div></section>
+
+<section class="repro" id="reproduce" aria-labelledby="h-repro"><div class="wrap">
+  <h2 id="h-repro">Run it on your own realm.</h2>
+  <p class="lede">The release binary is the real path; the replay CI runs daily is kept apart from it.</p>
+  <div class="terms">
+<div class="tcol"><h3>The real path<small>your realm · your local chain</small></h3>
+<code hidden id="c-real">gh release download v1.0.4 -R edycutjong/whogoes -p &#x27;wgt_v1.0.4_darwin_arm64.tar.gz*&#x27;
+shasum -a 256 -c wgt_v1.0.4_darwin_arm64.tar.gz.sha256
+tar xzf wgt_v1.0.4_darwin_arm64.tar.gz
+./wgt_v1.0.4_darwin_arm64/wgt audit gno.land/r/&lt;you&gt;/realm --lane local --out ~/wgt-runs/realm</code><figure class="term" style="margin:0"><div class="term-bar"><span>wgt v1.0.4 · release binary</span><span>macOS arm64 shown</span></div><div class="term-body"><p class="cmd">gh release download v1.0.4 -R edycutjong/whogoes -p &#x27;wgt_v1.0.4_darwin_arm64.tar.gz*&#x27;</p><p class="cmd">shasum -a 256 -c wgt_v1.0.4_darwin_arm64.tar.gz.sha256</p><p class="out">wgt_v1.0.4_darwin_arm64.tar.gz: OK</p><p class="cmd">tar xzf wgt_v1.0.4_darwin_arm64.tar.gz</p><p class="cmd">./wgt_v1.0.4_darwin_arm64/wgt audit gno.land/r/&lt;you&gt;/realm --lane local --out ~/wgt-runs/realm</p></div></figure>
+<div class="tfoot"><p class="cap">Needs <code>gnokey</code>, a gnodev built from the Onyx commit <code>296f29ac3</code> and six local keys
+(<a href="https://github.com/edycutjong/whogoes#-getting-started">README, Getting Started</a>; no key-creation script yet). Every knock goes to clones on your own chain.
+Other platforms: the <a href="https://github.com/edycutjong/whogoes/releases/tag/v1.0.4">release</a>, SHA-256 each.</p>
+<button class="copybtn" type="button" data-copy="c-real">Copy</button></div></div>
+<div class="tcol ci"><h3>The deterministic replay<small>not the product · no chain</small></h3>
+<code hidden id="c-ci">git clone https://github.com/edycutjong/whogoes &amp;&amp; cd whogoes
+go run ./cmd/wgt expect --lane local evidence/runs/local-tpwm9a</code><figure class="term" style="margin:0"><div class="term-bar"><span>replay · no chain</span><span>what CI runs daily</span></div><div class="term-body"><p class="cmd">git clone https://github.com/edycutjong/whogoes &amp;&amp; cd whogoes</p><p class="cmd">go run ./cmd/wgt expect --lane local evidence/runs/local-tpwm9a</p><p class="out">12/12 rows match · 60 cells compared · 0 false red · 0 false green · 0 other mismatches (lane local, 5 matrices)</p></div></figure>
+<div class="tfoot"><p class="cap">It re-compares a committed run with the oracle (<code>samples/expected.tsv</code>) and must reproduce
+<code>compare.txt</code> byte for byte, as the <a href="https://github.com/edycutjong/whogoes/actions/workflows/evidence.yml">evidence workflow</a> does daily. It proves the
+evidence is consistent, not that the product works.</p>
+<button class="copybtn" type="button" data-copy="c-ci">Copy</button></div></div>
+  </div>
+</div></section>
+
+<section class="honest" id="limits" aria-labelledby="h-lim"><div class="wrap">
+  <p class="folio">Honest by design</p>
+  <h2 id="h-lim">What it does not do yet.</h2>
+  <ol class="lims">
+<li><span class="no">LIMIT 1</span><p><b>taproom did not finish on <span class="o1">onyx-1</span>.</b> After RPC timeouts on 12 Dec its last <code>SetBarkeep</code> clone stayed inert (not live after 300 s); taproom's matrix here is local-lane.</p><cite>README · limit 1</cite></li>
+<li><span class="no">LIMIT 2</span><p><b>The free pint is local lane only.</b> Heights 347 &lt; 433 &lt; 437 are on gnodev at the Onyx commit; it has not run on <span class="o1">onyx-1</span>.</p><cite>README · limit 1</cite></li>
+<li><span class="no">LIMIT 3</span><p><b><code>p/whogoes</code> is not live on <span class="o1">onyx-1</span>.</b> Our <code>addpkg</code> of it on 12 Dec stayed inert, waiting for an approver (receipt not committed); the registry and taproom carry its check inline. Why: our probes suggest the approver parks <code>p/</code> packages whose functions take a realm value, an inference, not a documented rule (the on-chain <code>:guards</code> page states it unhedged).</p><cite>README · Live Deployment</cite></li>
+<li><span class="no">LIMIT 4</span><p><b>Self-filed so far.</b> Every registry filing was made by our own keys; no outside address has filed an audit yet.</p><cite>README · limit 10</cite></li>
+<li><span class="no">LIMIT 5</span><p><b>MsgRun is closed on <span class="o1">onyx-1</span>.</b> Its <code>run_submitters</code> list holds one address, so that column is grey <code>msgrun-closed</code> there; its results are local-lane.</p><cite>README · limit 5</cite></li>
+  </ol>
+  <p class="lims-all"><a href="https://github.com/edycutjong/whogoes#honest-limits-11">All eleven limits, in the README</a></p>
+</div></section>
+
+<section class="crit" id="criteria" aria-labelledby="h-crit"><div class="wrap">
+  <h2 id="h-crit">Where each criterion is answered.</h2>
+  <p class="lede">The listing's four criteria, and where each is met.</p>
+  <ol class="map">
+<li><span class="w"><span class="num" data-to="40">40</span><small>%</small></span><h3>Technical quality</h3><q>correct, clear code that works as described in the deployment</q><ul><li><a href="https://github.com/edycutjong/whogoes/tree/main/evidence/runs/onyx-tpwmt6">the <span class="o1">onyx-1</span> run files, every tx with hash and height</a></li><li><a href="https://github.com/edycutjong/whogoes#red-green-grey">the cell rule: red, green, grey</a></li><li><a href="https://github.com/edycutjong/whogoes#attacks-defeated">attacks defeated, each with its test</a></li><li><a href="../architecture/">architecture: every box greps to a code line</a></li><li><a href="https://github.com/edycutjong/whogoes/actions">CI: go + gno tests, oracle re-compare, gitleaks</a></li></ul></li>
+<li><span class="w"><span class="num" data-to="20">20</span><small>%</small></span><h3>User appeal</h3><q>something people would want to use or share, with a clear and polished experience</q><ul><li><a href="https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes">the registry, read in gnoweb with no wallet</a></li><li><a href="#reproduce">one command on your own realm</a></li><li><a href="../">the landing page</a></li></ul></li>
+<li><span class="w"><span class="num" data-to="20">20</span><small>%</small></span><h3>Creativity</h3><q>an original idea, or a fresh take on what can be built on Gno.land</q><ul><li><a href="https://github.com/edycutjong/whogoes/blob/main/docs/COMPARISON.md">calling instead of reading: the comparison</a></li><li><a href="../#knocks">four impostors, one a lure it writes itself</a></li><li><a href="../#pint">filed before the tavern existed</a></li></ul></li>
+<li><span class="w"><span class="num" data-to="20">20</span><small>%</small></span><h3>Docs and demo</h3><q>a clear README and a demo that clearly shows what the product does</q><ul><li><a href="https://github.com/edycutjong/whogoes#readme">README</a></li><li><a href="https://youtu.be/_AYyV49fLUI">demo video, 2:10</a></li><li><a href="../deck/">pitch deck</a></li><li><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/README.md">evidence index</a></li><li><a href="https://github.com/edycutjong/whogoes/blob/main/JUDGE.md">this page as JUDGE.md</a></li></ul></li>
+  </ol>
+</div></section>
+
+<section class="links" id="links" aria-labelledby="h-links"><div class="wrap">
+  <h2 id="h-links">Everything, one click each.</h2>
+  <ul class="tiles">
+<li><a href="https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes"><b>Registry</b><span class="u"><span class="o1">onyx-1</span> · onyx.testnets.gno.land/<wbr>r/<wbr>g1uc47…5u94/<wbr>whogoes</span></a></li>
+<li><a href="https://github.com/edycutjong/whogoes"><b>Source</b><span class="u">github.com/<wbr>edycutjong/<wbr>whogoes</span></a></li>
+<li><a href="https://youtu.be/_AYyV49fLUI"><b>Demo video</b><span class="u">youtu.be/<wbr>_AYyV49fLUI · 2:10, captions on</span></a></li>
+<li><a href="../"><b>Landing</b><span class="u">whogoes.edycu.dev</span></a></li>
+<li><a href="../deck/"><b>Pitch deck</b><span class="u">whogoes.edycu.dev/<wbr>deck/<wbr></span></a></li>
+<li><a href="https://github.com/edycutjong/whogoes/releases/tag/v1.0.4"><b>Release</b><span class="u">v1.0.4 · wgt binaries for 5 platforms, SHA-256 each</span></a></li>
+<li><a href="../architecture/"><b>Architecture</b><span class="u">whogoes.edycu.dev/<wbr>architecture/<wbr></span></a></li>
+<li><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/README.md"><b>Evidence</b><span class="u">evidence/<wbr>README.md: which file backs which claim</span></a></li>
+<li><a href="https://github.com/edycutjong/whogoes/blob/main/JUDGE.md"><b>JUDGE.md</b><span class="u">this page, in the repo</span></a></li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Who Goes There · MIT · built for the Gnome Tavern hackathon</span>
+  <span><a href="../">Landing</a> · <a href="../deck/">Deck</a> · <a href="../architecture/">Architecture</a> · <a href="https://github.com/edycutjong/whogoes/blob/main/JUDGE.md">JUDGE.md</a> · <a href="https://github.com/edycutjong/whogoes/tree/main/evidence">Evidence</a></span>
+  <span>page figures from evidence at <code>832655a</code> · release v1.0.4</span>
+</div></footer>
+<script>
+(()=>{
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.copy).textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600)})}
+}));
+const gl=document.getElementById('ledger');
+function replay(){
+  if(rm||!gl)return;
+  const rows=[...gl.querySelectorAll('.gl-row')];
+  gl.classList.add('armed');rows.forEach(r=>r.classList.remove('on'));
+  rows.forEach(r=>setTimeout(()=>r.classList.add('on'),+r.dataset.at));
+  const end=Math.max(...rows.map(r=>+r.dataset.at))+800;
+  setTimeout(()=>{gl.classList.remove('armed');rows.forEach(r=>r.classList.remove('on'))},end);
+}
+const fb=document.getElementById('fixbtn');
+if(fb)fb.addEventListener('click',()=>{
+  const on=gl.dataset.fix!=='on';gl.dataset.fix=on?'on':'off';fb.setAttribute('aria-pressed',String(on));
+  fb.textContent=on?'Show it as deployed':'Apply the one-line fix';
+  if(!rm){gl.classList.remove('flip');void gl.offsetWidth;gl.classList.add('flip')}
+});
+if(document.readyState==='complete')setTimeout(replay,150);else addEventListener('load',()=>setTimeout(replay,150));
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target;
+  if(el.matches('.num')){
+    const to=+el.dataset.to,t0=performance.now();
+    const step=t=>{const k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  }else if(el.matches('.term')){
+    const ps=[...el.querySelectorAll('.term-body p')];el.classList.add('armed');
+    ps.forEach((p,i)=>setTimeout(()=>p.classList.add('on'),120*i));
+    setTimeout(()=>{el.classList.remove('armed');ps.forEach(p=>p.classList.remove('on'))},120*ps.length+400);
+  }
+}),{threshold:.35});
+if(!rm)document.querySelectorAll('.num[data-to],.term').forEach(el=>io.observe(el));
+addEventListener('beforeprint',()=>{document.querySelectorAll('details').forEach(d=>d.open=true)});
+})();
+</script>
+</body>
+</html>

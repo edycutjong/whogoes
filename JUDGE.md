@@ -1,0 +1,96 @@
+# ⚖️ Who Goes There — for judges
+
+**Knocks on each crossing function of your Gno realm as up to four impostors, and stamps who got in with the tx hashes that prove it.**
+
+*Ironclad reads the code; Who Goes There calls it.*
+
+This file mirrors https://whogoes.edycu.dev/judge/ (generated from the same evidence, at `832655a`). No wallet, no clone, no key: every page on the path is read-only. Every figure names its lane: **onyx-1** is the public Onyx testnet; **local** is a gnodev chain built from the Onyx commit `296f29a`.
+
+## The 30-second path
+
+Open these in order. Under each, the file in this repo that holds the same hashes.
+
+1. **[Registry home](https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes)** · onyx-1 — Its gate ledger for `SetAdmin`, the fix panels, and the footer `registry v1.0.3 · 4 audits filed`.  
+   receipt: [evidence/screens/onyx-20261213T084005Z-html/ (page bodies)](https://github.com/edycutjong/whogoes/blob/main/evidence/screens/onyx-20261213T084005Z-html/fetch-meta.json)
+2. **[Audit 1: tabtoken](https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:a/1)** · onyx-1 — Its matrix: one red cell, the owner lured through a hostile realm on `SetAdmin`; the same knock on `Mint` is turned away. Below it, the fix line, verified on a fixed clone.  
+   receipt: [evidence/runs/onyx-tpwmt6/tabtoken/matrix.tsv](https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/tabtoken/matrix.tsv)
+3. **[The SetAdmin row](https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:a/1/f/SetAdmin)** · onyx-1 — Every hash of the row, the owner's baseline included, and the two fresh clones the lure got into.  
+   receipt: [evidence/runs/onyx-tpwmt6/tabtoken/run.json](https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/tabtoken/run.json)
+4. **[The receipt on gnoscan](https://gnoscan.io/transactions/details?txhash=JVaH640JZmdgyv%2Fz3eLQEIjcxZuOcSqCYboxL5LP2pY%3D&chainId=onyx-1)** · onyx-1 · gnoscan — `JVaH640J…` on an explorer we do not run: Success at block 1793220, the owner's address calling `SetAdmin` on a hostile realm.  
+   receipt: [evidence/runs/onyx-tpwmt6/tabtoken/run.json](https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/tabtoken/run.json)
+5. **[How a cell is decided](https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:rules)** · onyx-1 — Red needs an impostor to get the owner's exact effect on two fresh clones; green needs a refusal decided by who the caller is; blocked, open and grey are never counted as either.  
+   receipt: [README.md · Red, green, grey](https://github.com/edycutjong/whogoes#red-green-grey)
+6. **[The free pint](https://whogoes.edycu.dev/#pint)** · local lane — The story on the landing page: the audit was filed at height 347, the tavern deployed at 433, the owner signed at 437, on the v1.0.2 freeze (the v1.0.4 rerun below has the same heights). Heights prove order, not time.  
+   receipt: [evidence/demo/local-20261205T115652Z/](https://github.com/edycutjong/whogoes/tree/main/evidence/demo/local-20261205T115652Z)
+
+> **If an onyx-1 page is slow:** onyx-1 is a public testnet, and its RPC timed out on us on 12 Dec ([freeze.log](https://github.com/edycutjong/whogoes/blob/main/evidence/freeze/onyx-20261211T232935Z/freeze.log)). The receipt under each step holds the same hashes and heights, and GitHub serves it even when the testnet does not.
+
+Captures of steps 1 and 4 as onyx-1 and gnoscan served them (13 Dec 2026, 07:49 UTC): [`evidence/screens/onyx-20261213T074925Z/`](https://github.com/edycutjong/whogoes/tree/main/evidence/screens/onyx-20261213T074925Z); the page bodies of steps 1, 2, 3 and 5 as gnoweb served them an hour later: [`evidence/screens/onyx-20261213T084005Z-html/`](https://github.com/edycutjong/whogoes/tree/main/evidence/screens/onyx-20261213T084005Z-html).
+
+## The receipt block
+
+| Lane | Receipt | File |
+|---|---|---|
+| onyx-1 | **4** audits filed on the onyx-1 registry by the curator key: tabtoken 1806827, strongbox 1806830, ledgerbridge 1806832, noticeboard 1806834 | [evidence/runs/onyx-tpwmt6/*/filed-onyx.json](https://github.com/edycutjong/whogoes/tree/main/evidence/runs/onyx-tpwmt6) |
+| onyx-1 | **10/10** rows of the four complete samples match the written matrix on onyx-1: 0 false red, 0 false green (`compare.txt` counts all five: 11/12, the miss is taproom's grey `SetBarkeep`) | [evidence/runs/onyx-tpwmt6/compare.txt](https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/compare.txt) |
+| onyx-1 | **50** onyx-1 transactions in those four `run.json` files, each with hash and height | [evidence/runs/onyx-tpwmt6/](https://github.com/edycutjong/whogoes/tree/main/evidence/runs/onyx-tpwmt6) |
+| local | **12/12** rows on the local lane at v1.0.4: 60 of 60 cells as written, 0 false red, 0 false green | [evidence/runs/local-tpwm9a/compare.txt](https://github.com/edycutjong/whogoes/blob/main/evidence/runs/local-tpwm9a/compare.txt) |
+| onyx-1 | The planted red: `tabtoken.SetAdmin`, the owner lured through a hostile realm, let in on two fresh clones: [`JVaH640J…`](https://gnoscan.io/transactions/details?txhash=JVaH640JZmdgyv%2Fz3eLQEIjcxZuOcSqCYboxL5LP2pY%3D&chainId=onyx-1) at 1793220, [`PkLfgYlt…`](https://gnoscan.io/transactions/details?txhash=PkLfgYlt86Q%2BbMpsFSRL3OOVPOTXkXDWHlDnGF6Bu2w%3D&chainId=onyx-1) at 1793248. | [evidence/runs/onyx-tpwmt6/tabtoken/run.json](https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/tabtoken/run.json) |
+| onyx-1 | The fix, `unsafe.OriginCaller()` → `cur.Previous().Address()`, on a further clone: the attack refused, [`eBHvQJWW…`](https://gnoscan.io/transactions/details?txhash=eBHvQJWWyNvgJAp%2BpdrRzyemyy6zyNGe8VUbrW54U2w%3D&chainId=onyx-1) at 1793291; the owner's call served, [`PhN4S+6J…`](https://gnoscan.io/transactions/details?txhash=PhN4S%2B6JTMFd%2FikfR9aN97mrcriHrBj2RD2h28vgZLo%3D&chainId=onyx-1) at 1793263. | [evidence/runs/onyx-tpwmt6/tabtoken/run.json](https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/tabtoken/run.json) |
+| onyx-1 | 12 decidable hop and lured-owner cells across the four complete samples: 1 red (the planted one), 11 green. | [evidence/runs/onyx-tpwmt6/](https://github.com/edycutjong/whogoes/tree/main/evidence/runs/onyx-tpwmt6) |
+| onyx-1 | taproom did not finish. Its `SetPrice` row completed (all three impostors turned away); its last `SetBarkeep` clone stayed inert (not live after 300 s), so that row is grey `clone-failed` and taproom was not filed. `run.json` reads `complete` because the run closed with that row grey. | [evidence/runs/onyx-tpwmt6/taproom/run.json](https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/taproom/run.json) |
+| local | The free pint on the frozen v1.0.4 registry: the stranger refused, the owner's signature gave the attacker admin; filed 347 < tavern 433 < signed 437. | [evidence/demo/local-20261211T232843Z/](https://github.com/edycutjong/whogoes/tree/main/evidence/demo/local-20261211T232843Z) |
+| repo | 63 Go test functions and 41 Gno tests pass, `gno lint` exits 0; CI re-runs them on every push. | [evidence/tests/summary.txt](https://github.com/edycutjong/whogoes/blob/main/evidence/tests/summary.txt) |
+| local | 17 of 60 sampled live onyx-1 realms were cloneable and scanned as local clones: 0 red, 8 open cells, realm names withheld; one with no red or open cell is named on the local-lane ledger (audit 6). | [evidence/coverage/coverage.txt](https://github.com/edycutjong/whogoes/blob/main/evidence/coverage/coverage.txt) |
+
+## Reproduce
+
+**The real path** (your realm, your local chain; macOS arm64 shown, other platforms on the [v1.0.4 release](https://github.com/edycutjong/whogoes/releases/tag/v1.0.4)):
+
+```bash
+gh release download v1.0.4 -R edycutjong/whogoes -p 'wgt_v1.0.4_darwin_arm64.tar.gz*'
+shasum -a 256 -c wgt_v1.0.4_darwin_arm64.tar.gz.sha256
+tar xzf wgt_v1.0.4_darwin_arm64.tar.gz
+./wgt_v1.0.4_darwin_arm64/wgt audit gno.land/r/<you>/realm --lane local --out ~/wgt-runs/realm
+```
+
+Needs `gnokey`, a gnodev built from the Onyx commit `296f29ac3` and six local keys ([README, Getting Started](https://github.com/edycutjong/whogoes#-getting-started); no key-creation script ships yet). Every knock goes to clones on your own chain.
+
+**The deterministic replay** (not the product, no chain; the evidence workflow runs it daily):
+
+```bash
+git clone https://github.com/edycutjong/whogoes && cd whogoes
+go run ./cmd/wgt expect --lane local evidence/runs/local-tpwm9a
+# → 12/12 rows match · 60 cells compared · 0 false red · 0 false green · 0 other mismatches (lane local, 5 matrices)
+```
+
+It re-compares a committed run with the written oracle and must reproduce `compare.txt` byte for byte. It proves the evidence is consistent, not that the product works.
+
+## Honest limits (top 5 of 11)
+
+1. **taproom did not finish on onyx-1.** After RPC timeouts on 12 Dec its last `SetBarkeep` clone stayed inert (not live after 300 s); taproom's matrix here is local-lane. *(README · limit 1)*
+2. **The free pint is local lane only.** Heights 347 < 433 < 437 are on gnodev at the Onyx commit; it has not run on onyx-1. *(README · limit 1)*
+3. **`p/whogoes` is not live on onyx-1.** Our `addpkg` of it on 12 Dec stayed inert, waiting for an approver (receipt not committed); the registry and taproom carry its check inline. Why: our probes suggest the approver parks `p/` packages whose functions take a realm value, an inference, not a documented rule (the on-chain `:guards` page states it unhedged). *(README · Live Deployment)*
+4. **Self-filed so far.** Every registry filing was made by our own keys; no outside address has filed an audit yet. *(README · limit 10)*
+5. **MsgRun is closed on onyx-1.** Its `run_submitters` list holds one address, so that column is grey `msgrun-closed` there; its results are local-lane. *(README · limit 5)*
+
+All eleven: [README, Honest limits](https://github.com/edycutjong/whogoes#honest-limits-11).
+
+## Where each criterion is answered
+
+| Weight | Criterion (listing wording) | Where to look |
+|---|---|---|
+| 40 % | **Technical quality**: correct, clear code that works as described in the deployment | [the onyx-1 run files, every tx with hash and height](https://github.com/edycutjong/whogoes/tree/main/evidence/runs/onyx-tpwmt6) · [the cell rule: red, green, grey](https://github.com/edycutjong/whogoes#red-green-grey) · [attacks defeated, each with its test](https://github.com/edycutjong/whogoes#attacks-defeated) · [architecture: every box greps to a code line](https://whogoes.edycu.dev/architecture/) · [CI: go + gno tests, oracle re-compare, gitleaks](https://github.com/edycutjong/whogoes/actions) |
+| 20 % | **User appeal**: something people would want to use or share, with a clear and polished experience | [the registry, read in gnoweb with no wallet](https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes) · [one command on your own realm](https://whogoes.edycu.dev/judge/#reproduce) · [the landing page](https://whogoes.edycu.dev/) |
+| 20 % | **Creativity**: an original idea, or a fresh take on what can be built on Gno.land | [calling instead of reading: the comparison](https://github.com/edycutjong/whogoes/blob/main/docs/COMPARISON.md) · [four impostors, one a lure it writes itself](https://whogoes.edycu.dev/#knocks) · [filed before the tavern existed](https://whogoes.edycu.dev/#pint) |
+| 20 % | **Docs and demo**: a clear README and a demo that clearly shows what the product does | [README](https://github.com/edycutjong/whogoes#readme) · [demo video, 2:10](https://youtu.be/_AYyV49fLUI) · [pitch deck](https://whogoes.edycu.dev/deck/) · [evidence index](https://github.com/edycutjong/whogoes/blob/main/evidence/README.md) · [this page as JUDGE.md](https://github.com/edycutjong/whogoes/blob/main/JUDGE.md) |
+
+## Links
+
+- Registry on onyx-1: https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes
+- Source: https://github.com/edycutjong/whogoes
+- Demo video (2:10): https://youtu.be/_AYyV49fLUI
+- Landing: https://whogoes.edycu.dev · pitch deck: https://whogoes.edycu.dev/deck/ · judge page: https://whogoes.edycu.dev/judge/
+- Release v1.0.4 (wgt binaries, SHA-256 each): https://github.com/edycutjong/whogoes/releases/tag/v1.0.4
+- Architecture: https://whogoes.edycu.dev/architecture/
+- Evidence index: [evidence/README.md](evidence/README.md)

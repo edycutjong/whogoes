@@ -8,7 +8,10 @@
 
   <br/>
 
-  [![Built for Gnome Tavern](https://img.shields.io/badge/DoraHacks-Gnome_Tavern-8b5cf6?style=for-the-badge)](https://dorahacks.io/hackathon/gnome-tavern/detail)
+  [![For Judges](https://img.shields.io/badge/⚖️_For-Judges-e9a93b?style=for-the-badge)](https://whogoes.edycu.dev/judge/)
+  [![Live on onyx-1](https://img.shields.io/badge/🚀_Live-onyx--1_registry-06b6d4?style=for-the-badge)](https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes)
+  [![Pitch Deck](https://img.shields.io/badge/📊_Pitch-Deck-f59e0b?style=for-the-badge)](https://whogoes.edycu.dev/deck/)
+  [![Demo Video](https://img.shields.io/badge/🎬_Demo-Video-ef4444?style=for-the-badge)](https://youtu.be/_AYyV49fLUI)
 
   <br/>
 
@@ -22,6 +25,7 @@
   ![Gno](https://img.shields.io/badge/Gno.land-Onyx_296f29ac3-1f2937?style=flat)
   ![Tests](https://img.shields.io/badge/tests-63_go_·_41_gno-brightgreen?style=flat)
   ![Seeded oracle](https://img.shields.io/badge/seeded_oracle-3%2F3_reds_·_0_false_red_·_16_decidable_of_60_cells-brightgreen?style=flat)
+  [![Built for Gnome Tavern](https://img.shields.io/badge/DoraHacks-Gnome_Tavern-8b5cf6?style=flat)](https://dorahacks.io/hackathon/gnome-tavern/detail)
 
 </div>
 
@@ -98,7 +102,7 @@ The rule that matters most is the second: **a false red is the failure that woul
 
 <img src="docs/architecture.png" alt="Architecture: which persona touches which function of the clone, the real tabtoken.SetAdmin row, and its verified fix" width="100%">
 
-The pipeline (`docs/architecture-pipeline.png`, interactive version `docs/architecture.html`, served at https://whogoes-ledger.vercel.app/architecture/; every box greps to a code line, checked by `scripts/check-architecture.sh`: 32 elements, 76 greps, 0 failures):
+The pipeline (`docs/architecture-pipeline.png`, interactive version `docs/architecture.html`, served at https://whogoes.edycu.dev/architecture/; every box greps to a code line, checked by `scripts/check-architecture.sh`: 32 elements, 76 greps, 0 failures):
 
 `vm/qfile` + `vm/qfuncs` → clone with address rewrite → `addpkg` under the sandbox namespace → probe codegen (hop, lure, MsgRun sources) → five-persona runner → differential classifier → twice-from-clean re-verification → fix check → registry realm `Render()`.
 
@@ -125,6 +129,8 @@ The chain is the engine, not decoration. The tool uses these chain primitives, e
 The classifier is built on what the Onyx commit does, measured rather than assumed: a hop realm shows `PreviousRealm` ≠ user; a MsgRun script appears as `gno.land/e/<runner>/run` with `IsUserCall=false`; an exported non-crossing setter cannot be MsgCalled but is writable by any hop realm or MsgRun script through declaring-borrow (`evidence/experiments/s3-boundary-*`).
 
 ## ⛓️ Live Deployment
+
+**No wallet needed anywhere: every registry page is a read-only gnoweb render.** For judges, https://whogoes.edycu.dev/judge/ (mirrored in [JUDGE.md](JUDGE.md)) is the 30-second path: the live onyx-1 pages in order, each with the GitHub receipt behind it, which loads even when the testnet is slow.
 
 **Registry on the Onyx testnet (onyx-1):** https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes (realm `gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes`), with the five sample originals beside it under `…/wgt/` (`evidence/deploy/onyx-20261211T232950Z/deploy.tsv`: all six `live`; that run found them already deployed, so it holds no addpkg receipts). The deployed registry is the v1.0.3 build, and its page footer reads `registry v1.0.3`: v1.0.4 changed only the `Version` constant on the Gno side (`git diff v1.0.3 v1.0.4 -- gno/`) plus the CLI's Onyx RPC retries, so the v1.0.4 freeze found the registry and the samples already live and did not re-send them (`evidence/freeze/onyx-20261211T232935Z/freeze.log`, "already live: not re-sent").
 
@@ -280,6 +286,8 @@ samples/            five seeded realms, expected.tsv (the oracle), oracle-blind.
 scripts/            local and Onyx lanes, deploy, audit, demo, tests
 evidence/           receipts, run JSON, screenshots, test logs — every number here greps to this folder
 docs/               architecture.html / .png, README and BUIDL assets
+site/               the landing, deck, judge's page and architecture page, as deployed (static)
+JUDGE.md            the judge's page as Markdown: claim, 30-second path, receipts, limits
 ```
 
 ## 🗺️ Roadmap
@@ -301,8 +309,10 @@ docs/               architecture.html / .png, README and BUIDL assets
 - Free-pint evidence (local lane): `evidence/demo/local-20261211T232843Z/`
 - Registry screenshots at 1280 px and 390 px: `evidence/freeze/local-20261211T232212Z/screens/` (frozen v1.0.4, local lane)
 - Architecture: `docs/architecture.html`, `docs/architecture.png`, `docs/architecture-pipeline.png`
-- Landing page + deck: https://whogoes-ledger.vercel.app
-- Demo video: not published yet
+- For judges (the 30-second path, no wallet, no clone): https://whogoes.edycu.dev/judge/, mirrored in [JUDGE.md](JUDGE.md)
+- Landing page: https://whogoes.edycu.dev · pitch deck: https://whogoes.edycu.dev/deck/
+- Demo video (2:10, captions on): https://youtu.be/_AYyV49fLUI
+- Release with `wgt` binaries and SHA-256 sums: https://github.com/edycutjong/whogoes/releases/latest
 
 ## 📄 License
 
