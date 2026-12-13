@@ -25,7 +25,7 @@
   ![Go](https://img.shields.io/badge/Go_1.25-00ADD8?style=flat&logo=go&logoColor=white)
   ![Gno](https://img.shields.io/badge/Gno.land-Onyx_296f29ac3-1f2937?style=flat)
   ![Tests](https://img.shields.io/badge/tests-93_go_·_41_gno-brightgreen?style=flat)
-  ![Seeded oracle](https://img.shields.io/badge/seeded_oracle-3%2F3_reds_·_0_false_red_·_16_decidable_of_60_cells-brightgreen?style=flat)
+  ![Seeded oracle](https://img.shields.io/badge/seeded_oracle_(local)-3%2F3_reds_·_0_false_red_·_16_decidable_of_60_cells-brightgreen?style=flat)
   [![Built for Gnome Tavern](https://img.shields.io/badge/DoraHacks-Gnome_Tavern-8b5cf6?style=flat)](https://dorahacks.io/hackathon/gnome-tavern/detail)
 
 </div>
@@ -87,13 +87,15 @@ Core named the first class itself: at the Onyx commit, [`chain/runtime/unsafe`](
 | **owner, lured through a hostile realm** (headline) | owner signs a call on an attacker realm, which calls the clone | the guard trusts the signer, or any realm, while the owner signs → red |
 | **stranger, via MsgRun** | a MsgRun script calls the clone | the guard admits `IsUser()` run realms → **latent** (MsgRun is closed to other signers on onyx-1 and gnoland-1 (their `run_submitters` lists hold 1 and 3 addresses), so on the Onyx page this cell is grey `msgrun-closed`) |
 
+In `matrix.tsv`, `run.json` and on the registry the columns are coded P5 owner, P1 stranger direct, P3 hop realm, P4 lured owner, P2 MsgRun.
+
 ### Red, green, grey
 
 | State | Rule (all must hold) | Evidence shown |
 |---|---|---|
-| 🟥 **red — let in** | the row is owner-only, the persona's tx succeeded, its state change equals the owner's, **and that held on two fresh clones** | both tx hashes, both clone paths, the fix line |
-| 🟩 **green — turned away** | the persona's tx was an *attributed identity* refusal (a panic from the clone's own caller check, or from a `p/` guard it calls) and the state stayed unchanged | the refusal's tx hash and its panic text |
-| ⬜ **blocked** | refused by a precondition (balance, allowance) or by a refusal the classifier cannot attribute to a caller check | refusal hash, reason. Never counted as turned away |
+| 🟥 **red — let in** | the stranger calling directly did not get the owner's own effect (refused, or the effect only in their own name, limit 6), the persona's tx succeeded, its state change equals the owner's, **and that held on two fresh clones** | both tx hashes, both clone paths, the fix line |
+| 🟩 **green — turned away** | the persona's tx was an *attributed identity* refusal (a panic from the clone's own check on who is calling, or on who signed when it reads `unsafe.OriginCaller()`, or from a `p/` guard it calls) and the state stayed unchanged | the refusal's tx hash and its panic text |
+| ⬜ **blocked** | refused by a precondition (balance, allowance) or by a refusal the classifier cannot attribute to an identity check | refusal hash, reason. Never counted as turned away |
 | 🟨 **open** | the stranger called it directly and succeeded: no guard against strangers (any-realm for exported non-crossing setters) | the stranger's hash and the effect. Never red, because intent is unknowable |
 | ⬛ **grey — not reproducible in sandbox** | anything else, with one named reason (`external-realm`, `baseline-refused`, `no-visible-effect`, `effect-differs`, `arg-type`, …) | the reason. A function that reaches an imported `r/` realm gets **no tx at all** |
 
@@ -103,7 +105,7 @@ The rule that matters most is the second: **a false red is the failure that woul
 
 <img src="docs/architecture.png" alt="Architecture: which persona touches which function of the clone, the real tabtoken.SetAdmin row, and its verified fix" width="100%">
 
-The pipeline (`docs/architecture-pipeline.png`, interactive version `docs/architecture.html`, served at https://whogoes.edycu.dev/architecture/; every box greps to a code line, checked by `scripts/check-architecture.sh`: 32 elements, 76 greps, 0 failures):
+The pipeline (`docs/architecture-pipeline.png`, interactive version `docs/architecture.html`, served at https://whogoes.edycu.dev/architecture/; every box greps to a code line, checked by `scripts/check-architecture.sh`: 32 elements, 77 greps, 0 failures):
 
 `vm/qfile` + `vm/qfuncs` → clone with address rewrite → `addpkg` under the sandbox namespace → probe codegen (hop, lure, MsgRun sources) → five-persona runner → differential classifier → twice-from-clean re-verification → fix check → registry realm `Render()`.
 
@@ -139,13 +141,15 @@ The classifier is built on what the Onyx commit does, measured rather than assum
 
 **Sample audits on onyx-1** (run `onyx-tpwmt6`, sent by `wgt` built from `11f98df`, the v1.0.4 code plus its evidence commit; planned from the local run `local-tpwm9a`). For the four complete samples every planned probe was re-sent on onyx-1 against fresh clones under the sandbox namespace (taproom's `SetBarkeep` row never reached a verdict; see below); each `run.json` lists every transaction with its onyx-1 hash and height, and each `matrix.tsv` holds the resulting matrix.
 
-| Sample | onyx-1 result (`evidence/runs/onyx-tpwmt6/<sample>/`) | Txs in `run.json` |
+| Sample | onyx-1 result (`evidence/runs/onyx-tpwmt6/<sample>/`) | Probe txs + clone, hop and lure deploys in `run.json` |
 |---|---|---|
-| tabtoken | 1 let in (red) · 5 turned away · 3 blocked · 3 grey. The red is `SetAdmin`, owner lured through a hostile realm, reproduced on two fresh clones (`JVaH640J…` at height 1793220, `PkLfgYlt…` at 1793248); the fix (`unsafe.OriginCaller()` → `cur.Previous().Address()`) was verified on two further fixed clones, one call each: the same attack refused (`eBHvQJWW…`, its clone's only tx), the owner's call still served (`PhN4S+6J…`) | 18 |
-| strongbox | 0 let in (red) · 9 turned away · 0 blocked · 3 grey | 15 |
-| ledgerbridge | 0 let in (red) · 3 turned away · 0 blocked · 6 grey (`Settle` reaches another realm: `external-realm`, no tx) | 7 |
-| noticeboard | `Post` open to anyone, `SetNotice` open to any realm (non-crossing writer) · 0 let in (red) | 10 |
+| tabtoken | 1 let in (red) · 5 turned away · 3 blocked · 3 grey. The red is `SetAdmin`, owner lured through a hostile realm, reproduced on two fresh clones (`JVaH640J…` at height 1793220, `PkLfgYlt…` at 1793248); the fix (`unsafe.OriginCaller()` → `cur.Previous().Address()`) was verified on two further fixed clones, one call each: the same attack refused (`eBHvQJWW…`, its clone's only tx), the owner's call still served (`PhN4S+6J…`) | 18 + 16 |
+| strongbox | 0 let in (red) · 9 turned away · 0 blocked · 3 grey | 15 + 9 |
+| ledgerbridge | 0 let in (red) · 3 turned away · 0 blocked · 6 grey (`Settle` reaches another realm: `external-realm`, no tx) | 7 + 8 |
+| noticeboard | `Post` open to anyone, `SetNotice` open to any realm (non-crossing writer) · 0 let in (red) | 10 + 28 |
 | taproom | **did not finish on onyx-1.** After RPC timeouts on 12 Dec (`evidence/freeze/onyx-20261211T232935Z/freeze.log`), its last `SetBarkeep` clone stayed inert on onyx-1 (`run.json`: `clone-failed: … not live after 300s (last status inert)`), so that row is grey `clone-failed`. The runner had retried it on fresh clones and its earlier `SetBarkeep` transactions landed (all listed in `run.json`, whose `status` reads `complete` because the run closed with that row grey), but the row never reached a verdict, so none of them is counted; its `SetPrice` row did complete on onyx-1 (stranger, hop realm and lured owner turned away). Its matrix is cited from the local lane run `local-tpwm9a`: 2 let in (red) · 1 latent (MsgRun, local) · 5 turned away | from `local-tpwm9a` |
+
+The four complete samples' `run.json` files log 50 probe txs and 61 clone, hop and lure deploys: 111 onyx-1 hashes, each with its height.
 
 Against the written oracle (`samples/expected.tsv`, onyx column): the four complete samples match it on all 10 of their rows, the one red included, with 0 false red and 0 false green. `wgt expect --lane onyx evidence/runs/onyx-tpwmt6` over all five reports 11 of 12 rows as written, 0 false red, 0 false green; the row that differs is taproom `SetBarkeep`, whose four non-MsgRun cells are grey `clone-failed`, the two expected reds among them (an infra grey is never counted as green or red). The grey P2 cells are `msgrun-closed`: MsgRun is closed to other signers on onyx-1 (`run_submitters` in each `run.json` holds one address), so no MsgRun is sent there.
 The four are filed on the onyx-1 registry, signed by the curator key: audits 1 to 4 (tabtoken, strongbox, ledgerbridge, noticeboard) at heights 1806827, 1806830, 1806832 and 1806834 (`evidence/runs/onyx-tpwmt6/<sample>/filed-onyx.json`); the registry footer reads `4 audits filed · 4 by the curator` (`FileAudit` is open to any address, so the total can grow without us; the curator count cannot). taproom is not filed on onyx-1. The free-pint demo and the screenshots are local-lane.
@@ -173,13 +177,15 @@ The local run is only the Onyx cell plan (which rows to send, which to skip): ev
 | Sample matrix vs written oracle | 12 / 12 rows, 60 cells (12 rows × 5 personas) as written; of the 24 hop and lured-owner cells (the only columns that can turn red) 16 were decidable: the 3 expected reds and 13 greens, **0 false red, 0 false green** | `evidence/runs/local-tpwm9a/compare.txt` (the frozen v1.0.4 run; the same at v1.0.2, `local-tpkmf1`), `wgt expect` |
 | Sample matrix on onyx-1 | the 4 complete samples: 10 / 10 rows as written; their 12 decidable hop and lured-owner cells are 1 red and 11 greens, **0 false red, 0 false green**; taproom did not finish on onyx-1 (its last `SetBarkeep` clone stayed inert after RPC timeouts, see Live Deployment) | `evidence/runs/onyx-tpwmt6/*/matrix.tsv`, `wgt expect --lane onyx` |
 | Two clean chains | identical matrices, outcomes, gas and panics at the earlier frozen v1.0.2 (runs `local-tpkmf1` and `local-tpkmku`: 70 txs, 64 observations, 0 differences); the guard package, the five sample originals and the registry deploy with identical tx hashes on both chains (7 of 7, `evidence/deploy/local-20261205T115433Z`, `…T115802Z`) | `evidence/runs/compare-local-tpkmf1-tpkmku.txt` |
-| Real realms scanned as local clones | 17 of 17 cloneable (of 60 sampled), 0 red; 10 had a decidable attack cell, 7 were fully grey (scanned with wgt `9a2bd5e`; its diff to v1.0.2 in `cmd/` and `internal/` is 3 lines in `cmd/wgt/audit.go` plus a test) | `evidence/coverage/coverage.txt` (counts only) |
+| Real realms scanned as local clones | 17 of 17 cloneable (of 60 sampled), 0 red, and none of the 17 calls `OriginCaller`, so this measures false reds, not detection; 10 had a decidable attack cell, 7 were fully grey (scanned with wgt `9a2bd5e`; its diff to v1.0.2 in `cmd/` and `internal/` is 3 lines in `cmd/wgt/audit.go` plus a test) | `evidence/coverage/coverage.txt` (counts only) |
 | Rendered pages | 34 / 34 checks (16 pages plus the lookup form, at 1280 and 390 px): HTTP 200, 0 overflow, 0 broken images | `evidence/freeze/local-20261211T232212Z/MANIFEST.md` (v1.0.4, local lane) |
 | Registry stress | 32-row, 57 KB audit renders without running out of gas on the local gnodev query path (47 % of the 3B query cap, measured at the freeze) | `evidence/runs/local-tpwm9a/stress/`, `evidence/freeze/local-20261211T232212Z/MANIFEST.md` |
 
 The sample matrix is committed in git before the first audit run and changed only with evidence. One disagreement between the written expectation and a blind oracle derived from source alone was settled by a hand-written transaction (`evidence/oracle/settle-*`), not by editing the table.
 
 ### Attacks defeated
+
+Some of these controls came from reviews after tag v1.0.4 (listed under Freeze): they are in HEAD, not in the v1.0.4 binaries or the runs that filed audits 1 to 4, and none changes a committed cell.
 
 | Control | Why it is load-bearing | Test |
 |---|---|---|
@@ -207,9 +213,9 @@ Kept as regressions after an outside review panel's claims were checked against 
 1. **Onyx coverage is partial.** The registry is live on onyx-1 and four of five sample audits completed there. taproom did not finish: after RPC timeouts on 12 Dec, its last `SetBarkeep` clone stayed inert on onyx-1 (not live after 300 s), so its matrix, the free-pint demo and the screenshots are local-lane. `p/whogoes` is parked on onyx-1; its check is inlined (see Live Deployment).
 2. **Reachability, not intent.** A red cell proves an impostor reproduced the owner's effect. Core realms use `OriginCaller` deliberately, and fix lines are conditional ("if only the admin may act…"); `Render("rules")` says so. A verified origin-trust fix shows the lured owner refused and the owner's direct call still served on fixed clones; for a direct call `cur.Previous().Address()` equals `unsafe.OriginCaller()`, so that baseline does not test legitimate callers that come through a realm, and the rewrite changes every `OriginCaller()` in the function, not only the check.
 3. **Clone fidelity.** Hard-coded addresses are rewritten to sandbox personas (the report lists each rewritten line). A realm whose behaviour depends on external stateful realms is not reproducible: those functions are grey `external-realm` and get no transaction.
-4. **v1 scope is self-contained realms.** Of 60 live user realms sampled on onyx-1 (every 12th of the first 1,000 `gno.land/r/g1` paths `vm/qpaths` returned at height 1630115, rows 1 to 709: a systematic sample of that listing, not a census; `scripts/sample-qpaths.sh --height 1630115` re-draws it), 17 were cloneable and scanned.
+4. **v1 scope is self-contained realms.** Of 60 live user realms sampled on onyx-1 (every 12th of the first 1,000 `gno.land/r/g1` paths `vm/qpaths` returned at height 1630115, rows 1 to 709: a systematic sample of that listing, not a census; `scripts/sample-qpaths.sh --height 1630115` re-draws it), 17 were cloneable and scanned. The other 43: 31 import an `r/` realm, 7 a user `p/` package, 4 have no crossing function, 1 is over 20 KB. None of the 17 calls `OriginCaller` (3 import `chain/runtime/unsafe`), so their 0 red tests for false reds, not detection; detection is measured on the seeded samples (`evidence/coverage/coverage.txt`).
 5. **MsgRun is closed to other signers on onyx-1 and gnoland-1 (their `run_submitters` lists hold 1 and 3 addresses)**, so that persona is a *latent* column on the local lane and grey on Onyx.
-6. **Open rows get no attack cells.** If a stranger can call a function directly, its other cells are not judged. Exported non-crossing setters are "open — any realm"; a guarded one is grey (v1 does not judge guarded borrow rows).
+6. **Exact-open rows get no attack cells.** If a stranger calling a function directly gets the owner's own effect, the row is open and its other cells are not judged. A writer that records its effect in the caller's own name (a `Register`, a `Post`) is open too, but the hop realm, the lure and the MsgRun script still knock: only the lured owner tells `cur.Previous()` from `unsafe.OriginCaller()` there, and a lure that writes the owner's own slot on two fresh clones is red, with the stranger's cell grey `effect-differs` (HEAD; v1.0.4, which ran audits 1 to 4, sent those knocks but filed them as skip). Exported non-crossing setters are "open — any realm"; a guarded one is grey (v1 does not judge guarded borrow rows).
 7. **Refusal classification is static.** A `panic` site the AST walk cannot decide is `blocked`, never green. The rule errs toward neutral.
 8. **Guards check the immediate caller only.** A helper realm calling on behalf of a user is the helper; a chain of helpers is not followed.
 9. **Real third-party reds stay private.** A red on someone else's realm is shown publicly only after its author has been told. The 17 real-realm scans found 0 red and 8 open cells (realm names withheld); one non-sample realm is named publicly, on the local-lane ledger only (audit 6; not filed on onyx-1), because every attack cell was green, blocked or grey. That rule binds the curator: `FileAudit` is open to any address, so a community filing about anyone's realm is public on its filer's word (shown under a banner, with no stamps).
@@ -248,6 +254,8 @@ The local lane needs no testnet GNOT (the six addresses are premined on gnodev),
 **Before you deploy:** load your realm on the local gnodev chain and run `wgt audit gno.land/r/<you>/realm --lane local --out ~/wgt-runs/realm`; `--source` defaults to the audit lane, so the source and ABI are read from that same local chain. That is how the five seeded samples are audited.
 
 ### Use the guard package
+
+On a local chain, import it as below. On onyx-1 `p/whogoes` is stored but inert, waiting for a package approver (Live Deployment, above), so an onyx-1 realm cannot import it yet; the registry and taproom inline the same check.
 
 ```go
 import "gno.land/p/<ns>/whogoes"
@@ -322,8 +330,16 @@ JUDGE.md            the judge's page as Markdown: claim, 30-second path, receipt
 - Architecture: `docs/architecture.html`, `docs/architecture.png`, `docs/architecture-pipeline.png`
 - For judges (the 30-second path, no wallet, no clone): https://whogoes.edycu.dev/judge/, mirrored in [JUDGE.md](JUDGE.md)
 - Landing page: https://whogoes.edycu.dev · pitch deck: https://whogoes.edycu.dev/deck/
-- Demo video (2:10, captions on): https://youtu.be/_AYyV49fLUI
-- Release with `wgt` binaries and SHA-256 sums: https://github.com/edycutjong/whogoes/releases/latest
+- Demo video (2:10, captions on): https://youtu.be/_AYyV49fLUI. All of it is local lane (gnodev at the Onyx commit, the chain replayed from tag v1.0.2, a badge on every frame):
+  - 0:00 the free pint, signed on camera: the stranger's claim is refused, the owner's signature hands admin to the attacker;
+  - 0:24 the registry had filed that cell red before the tavern existed (its card: filed at height 347 < signed at 437);
+  - 0:31 the audit's own generated lure beside our hand-written tavern, and its receipts on two fresh clones;
+  - 0:45 why: `SetAdmin` asks who signed, `Mint` asks who called;
+  - 0:57 a balance refusal is never stamped as a guard;
+  - 1:08 how the audit works, shown from the frozen run's own record (`run.txt`, `clone.diff`), not a new execution;
+  - 1:40 looking a realm up on the ledger;
+  - 1:45 the fix on a fresh clone: the attack refused, the owner's call still works.
+- Release with `wgt` binaries and SHA-256 sums: https://github.com/edycutjong/whogoes/releases/latest (they carry our six persona addresses and predate the review hardening; to audit your own realm, build from source with your own keys, Getting Started)
 
 ## 📄 License
 

@@ -7,4 +7,5 @@ with >= 1 decidable attack cell: 10
 fully grey: 7 (top grey cell reasons: baseline-refused 128, no-visible-effect 43)
 classifier: wgt 9a2bd5e (run local-r04qa)
 red cells found: 0 · latent: 0 · open cells: 8 — withheld from every public surface until the authors are told
+bug class in the scanned code: 3 of 17 import chain/runtime/unsafe, 0 of 17 call OriginCaller (a scan with none can show false reds, not detection; detection is measured on the seeded samples)
 cov1|60|17|10|7|0|8|dG9wIGdyZXk6IGJhc2VsaW5lLXJlZnVzZWQgMTI4LCBuby12aXNpYmxlLWVmZmVjdCA0MyDCtyBzY2FubmVkIHdpdGggd2d0IDlhMmJkNWU=
