@@ -4,13 +4,26 @@
 
 *Ironclad reads the code; Who Goes There calls it.*
 
+## The 30-second read: three live pages
+
+1. **[Registry on onyx-1](https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes)** · onyx-1 — The gate ledger for `SetAdmin`: a stranger and a hop realm TURNED AWAY; the owner, lured through a hostile realm, LET IN on two fresh clones.
+2. **[The receipt on gnoscan](https://gnoscan.io/transactions/details?txhash=JVaH640JZmdgyv%2Fz3eLQEIjcxZuOcSqCYboxL5LP2pY%3D&chainId=onyx-1)** · onyx-1 · gnoscan — `JVaH640J…`: Success at block 1793220, the owner's address calling `SetAdmin` on the lure `wgt` generated, on an explorer we do not run.
+3. **[The fix, re-tested](https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:a/1)** · onyx-1 — `unsafe.OriginCaller()` → `cur.Previous().Address()` on two fixed clones: the lure refused at 1793291, the owner's direct call served at 1793263.
+
+**Receipts**, each with its file:
+
+- **4** audits filed on the onyx-1 registry · onyx-1 · [evidence/runs/onyx-tpwmt6/*/filed-onyx.json](https://github.com/edycutjong/whogoes/tree/main/evidence/runs/onyx-tpwmt6)
+- **10/10** rows of the four complete samples match the written matrix: 0 false red, 0 false green · onyx-1 · [evidence/runs/onyx-tpwmt6/compare.txt](https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/compare.txt)
+- **111** onyx-1 tx hashes, each with its height · onyx-1 · [evidence/runs/onyx-tpwmt6/](https://github.com/edycutjong/whogoes/tree/main/evidence/runs/onyx-tpwmt6)
+- **12/12** rows on the local lane at v1.0.4, 60 cells as written · local · [evidence/runs/local-tpwm9a/compare.txt](https://github.com/edycutjong/whogoes/blob/main/evidence/runs/local-tpwm9a/compare.txt)
+
 This file mirrors https://whogoes.edycu.dev/judge/ (generated from the same evidence, at `c5f3fb8`). No wallet, no clone, no key: every page on the path is read-only. Every figure names its lane: **onyx-1** is the public Onyx testnet; **local** is a gnodev chain built from the Onyx commit `296f29a`.
 
-## The judge's path: six pages
+## The full path: six pages
 
 Open these in order. Under each, the file in this repo that holds the same hashes.
 
-1. **[Registry home](https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes)** · onyx-1 — Its gate ledger for `SetAdmin`, the fix panels, and the footer `registry v1.0.3 · 4 audits filed · 4 by the curator`: any address may file, so the total can grow without us; the curator count cannot. Its guard note names Onyx's package approver as the reason `p/whogoes` is not live there (stored inert since height 1786926): our inference (limit 3).  
+1. **[Registry home](https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes)** · onyx-1 — Its gate ledger for `SetAdmin`, the fix panels, and the footer `registry v1.0.3 · 4 audits filed · 4 by the curator`: any address may file, so the total can grow without us; the curator count cannot. Its guard note on `p/whogoes` is limit 4 below.  
    receipt: [evidence/screens/onyx-20261213T074925Z/home-dark-3x.png (this page, captured)](https://github.com/edycutjong/whogoes/blob/main/evidence/screens/onyx-20261213T074925Z/home-dark-3x.png)
 2. **[Audit 1: tabtoken](https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:a/1)** · onyx-1 — Its matrix: one red cell, the owner lured through a hostile realm on `SetAdmin`; the same knock on `Mint` is turned away. Below it, the fix line, re-tested on two fixed clones, one call each: one refuses the lure, the other still serves the owner's direct call.  
    receipt: [evidence/runs/onyx-tpwmt6/tabtoken/matrix.tsv](https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/tabtoken/matrix.tsv)
@@ -43,6 +56,11 @@ Captures of steps 1 and 4 as onyx-1 and gnoscan served them (13 Dec 2026, 07:49 
 | local | The free pint on the frozen v1.0.4 registry: the stranger refused, the owner's signature gave the attacker admin; filed 347 < tavern 433 < signed 437. | [evidence/demo/local-20261211T232843Z/](https://github.com/edycutjong/whogoes/tree/main/evidence/demo/local-20261211T232843Z) |
 | repo | 95 Go test functions and 41 Gno tests pass, `gno lint` exits 0; CI re-runs them on every push. | [evidence/tests/summary.txt](https://github.com/edycutjong/whogoes/blob/main/evidence/tests/summary.txt) |
 | local | 17 of 60 sampled live onyx-1 realms were cloneable and scanned as local clones: 0 red, 8 open cells, realm names withheld; one with no red or open cell is named on the local-lane ledger (audit 6). None of the 17 calls `OriginCaller`, so this measures false reds, not detection. | [evidence/coverage/coverage.txt](https://github.com/edycutjong/whogoes/blob/main/evidence/coverage/coverage.txt) |
+
+### Which code made which evidence
+
+| Lane | Receipt | File |
+|---|---|---|
 | onyx-1 | Which code made the onyx-1 evidence: audits 1 to 4 were run by `wgt` built from `11f98df` (the v1.0.4 code plus its evidence commit). | [evidence/runs/onyx-tpwmt6/](https://github.com/edycutjong/whogoes/tree/main/evidence/runs/onyx-tpwmt6) |
 | onyx-1 | Which code the registry runs, read back from onyx-1 (`vm/qfile`, read-only): its six `.gno` files are byte-identical to tag v1.0.3, the version its footer shows; against v1.0.4 only the `Version` line differs. Re-check it with `scripts/check-onyx-registry.sh`. | [evidence/precheck/onyx/registry-qfile-20261213.txt](https://github.com/edycutjong/whogoes/blob/main/evidence/precheck/onyx/registry-qfile-20261213.txt) |
 | local | Which code made the local evidence: the local figures on this page are the frozen v1.0.4 run `local-tpwm9a`; the landing page, the deck and the video show the earlier frozen v1.0.2 run `local-tpkmf1`; the README hero's frames are the earlier local run `local-tpk3dm`, whose five matrices equal that run's. | [evidence/runs/local-tpwm9a/](https://github.com/edycutjong/whogoes/tree/main/evidence/runs/local-tpwm9a) |
