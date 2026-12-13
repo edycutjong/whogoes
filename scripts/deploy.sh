@@ -42,7 +42,11 @@ wait_live() {
   done; echo "${s:-no-status} $(( $(date +%s)-t0 ))"; return 1; }
 
 deploy() { # deploy <dir> <pkgpath> [gas-wanted]
-  local dir=$1 pkg=$2 gw=${3:-50000000} f="$OUT/raw/$(basename "$2").txt"
+  # the raw file is named for the whole path: p/…/whogoes and r/…/whogoes both
+  # end in whogoes, and the registry's receipt overwrote the guard's (a2a r07)
+  local dir=$1 pkg=$2 gw=${3:-50000000} rel=${2#gno.land/}
+  local f="$OUT/raw/${rel//\//_}.txt" p
+  p=$f   # the attempt the fields are read from
   if gnokey query vm/qpkgmeta_json -data "$pkg" -remote "$RPC" 2>&1 | grep -q '"status":"live"'; then
     echo -e "$pkg\texists\t\t\t\t\t\tlive\t0" >> "$LOG"; echo "exists $pkg (already live: not re-sent)"; return 0
   fi
@@ -54,14 +58,15 @@ deploy() { # deploy <dir> <pkgpath> [gas-wanted]
     sleep 3; echo "# retry after a sequence race" >> "$f"
     gnokey maketx addpkg -pkgdir "$dir" -pkgpath "$pkg" -gas-fee $(( (gw+999)/1000 ))ugnot -gas-wanted $gw \
       -chainid "$CHAIN" -remote "$RPC" -broadcast -simulate skip -insecure-password-stdin -home "$GNOHOME" \
-      wgt-deployer < "$GNOHOME/.password" > "$f.retry" 2>&1; cat "$f.retry" >> "$f"; mv "$f.retry" "$f.last"
-    grep -q '^OK!' "$f.last" && ! grep -q -- '--= Error =--' "$f.last" && cp "$f.last" "$f"; rm -f "$f.last"
+      wgt-deployer < "$GNOHOME/.password" > "$f.retry" 2>&1; cat "$f.retry" >> "$f"
+    p=$f.retry   # both attempts stay in $f (as wgt keeps them); the fields come from the retry
   fi
-  local ok=no; grep -q '^OK!' "$f" && ! grep -q -- '--= Error =--' "$f" && ok=yes
+  local ok=no; grep -q '^OK!' "$p" && ! grep -q -- '--= Error =--' "$p" && ok=yes
   local h g s c x live="-" after="-"
-  h=$(awk '/^HEIGHT:/{print $2; exit}' "$f"); g=$(awk '/^GAS USED:/{print $3; exit}' "$f")
-  s=$(awk '/^STORAGE DELTA:/{print $3; exit}' "$f"); c=$(awk '/^TOTAL TX COST:/{print $4; exit}' "$f")
-  x=$(awk '/^TX HASH:/{print $3; exit}' "$f")
+  h=$(awk '/^HEIGHT:/{print $2; exit}' "$p"); g=$(awk '/^GAS USED:/{print $3; exit}' "$p")
+  s=$(awk '/^STORAGE DELTA:/{print $3; exit}' "$p"); c=$(awk '/^TOTAL TX COST:/{print $4; exit}' "$p")
+  x=$(awk '/^TX HASH:/{print $3; exit}' "$p")
+  [ "$p" = "$f" ] || rm -f "$p"
   if [ $ok = yes ]; then read -r live after < <(wait_live "$pkg"); [ "$live" = live ] || ok=not-live; fi
   echo -e "$pkg\t$ok\t${h:-}\t${g:-}\t${s:-}\t${c:-}\t${x:-}\t$live\t$after" >> "$LOG"
   echo "$ok $pkg ${x:-no-hash} live=$live"
