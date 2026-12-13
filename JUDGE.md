@@ -4,7 +4,7 @@
 
 *Ironclad reads the code; Who Goes There calls it.*
 
-This file mirrors https://whogoes.edycu.dev/judge/ (generated from the same evidence, at `6aca5ad`). No wallet, no clone, no key: every page on the path is read-only. Every figure names its lane: **onyx-1** is the public Onyx testnet; **local** is a gnodev chain built from the Onyx commit `296f29a`.
+This file mirrors https://whogoes.edycu.dev/judge/ (generated from the same evidence, at `b44ddf9`). No wallet, no clone, no key: every page on the path is read-only. Every figure names its lane: **onyx-1** is the public Onyx testnet; **local** is a gnodev chain built from the Onyx commit `296f29a`.
 
 ## The 30-second path
 
@@ -40,21 +40,21 @@ Captures of steps 1 and 4 as onyx-1 and gnoscan served them (13 Dec 2026, 07:49 
 | onyx-1 | 12 decidable hop and lured-owner cells across the four complete samples: 1 red (the planted one), 11 green. | [evidence/runs/onyx-tpwmt6/](https://github.com/edycutjong/whogoes/tree/main/evidence/runs/onyx-tpwmt6) |
 | onyx-1 | taproom did not finish. Its `SetPrice` row completed (all three impostors turned away); its last `SetBarkeep` clone stayed inert (not live after 300 s), so that row is grey `clone-failed` and taproom was not filed. `run.json` reads `complete` because the run closed with that row grey. | [evidence/runs/onyx-tpwmt6/taproom/run.json](https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/taproom/run.json) |
 | local | The free pint on the frozen v1.0.4 registry: the stranger refused, the owner's signature gave the attacker admin; filed 347 < tavern 433 < signed 437. | [evidence/demo/local-20261211T232843Z/](https://github.com/edycutjong/whogoes/tree/main/evidence/demo/local-20261211T232843Z) |
-| repo | 70 Go test functions and 41 Gno tests pass, `gno lint` exits 0; CI re-runs them on every push. | [evidence/tests/summary.txt](https://github.com/edycutjong/whogoes/blob/main/evidence/tests/summary.txt) |
+| repo | 93 Go test functions and 41 Gno tests pass, `gno lint` exits 0; CI re-runs them on every push. | [evidence/tests/summary.txt](https://github.com/edycutjong/whogoes/blob/main/evidence/tests/summary.txt) |
 | local | 17 of 60 sampled live onyx-1 realms were cloneable and scanned as local clones: 0 red, 8 open cells, realm names withheld; one with no red or open cell is named on the local-lane ledger (audit 6). | [evidence/coverage/coverage.txt](https://github.com/edycutjong/whogoes/blob/main/evidence/coverage/coverage.txt) |
 
 ## Reproduce
 
-**The real path** (your realm, your local chain; macOS arm64 shown, other platforms on the [v1.0.4 release](https://github.com/edycutjong/whogoes/releases/tag/v1.0.4)):
+**The real path** (your realm, your local chain, built from source):
 
 ```bash
-gh release download v1.0.4 -R edycutjong/whogoes -p 'wgt_v1.0.4_darwin_arm64.tar.gz*'
-shasum -a 256 -c wgt_v1.0.4_darwin_arm64.tar.gz.sha256
-tar xzf wgt_v1.0.4_darwin_arm64.tar.gz
-./wgt_v1.0.4_darwin_arm64/wgt audit gno.land/r/<you>/realm --lane local --out ~/wgt-runs/realm
+git clone https://github.com/edycutjong/whogoes && cd whogoes
+$EDITOR internal/lane/lane.go scripts/lib.sh   # your six keys' addresses
+go build -o wgt ./cmd/wgt
+./wgt audit gno.land/r/<you>/realm --lane local --out ~/wgt-runs/realm
 ```
 
-Needs `gnokey`, a gnodev built from the Onyx commit `296f29ac3` and six local keys. Their addresses are fixed in `internal/lane/lane.go` and `scripts/lib.sh` and only we hold those keys, so on your machine the six addresses must first be replaced with keys you create ([README, Getting Started](https://github.com/edycutjong/whogoes#-getting-started); no key bootstrap ships yet, and this has not been tried on a second machine). Every knock goes to clones on your own chain.
+Needs Go 1.25, `gnokey`, a gnodev built from the Onyx commit `296f29ac3` and six local keys. Their addresses are compiled into `internal/lane/lane.go` (and listed in `scripts/lib.sh`) and only we hold those keys, so the six must first be replaced with keys you create, which is why this path builds from source ([README, Getting Started](https://github.com/edycutjong/whogoes#-getting-started); no key bootstrap ships yet, and this has not been tried on a second machine). Every knock goes to clones on your own chain. The [v1.0.4 release](https://github.com/edycutjong/whogoes/releases/tag/v1.0.4) binaries (SHA-256 each) carry our addresses and predate the review hardening listed under Freeze in the README.
 
 **The deterministic replay** (not the product, no chain; the evidence workflow runs it daily):
 
@@ -66,7 +66,7 @@ go run ./cmd/wgt expect --lane local evidence/runs/local-tpwm9a
 
 It re-compares a committed run with the written oracle and must reproduce `compare.txt` byte for byte. It proves the evidence is consistent, not that the product works.
 
-## Honest limits (top 5 of 11)
+## Honest limits (top 5 of 12)
 
 1. **taproom did not finish on onyx-1.** After RPC timeouts on 12 Dec its last `SetBarkeep` clone stayed inert (not live after 300 s); taproom's matrix here is local-lane. *(README · limit 1)*
 2. **The free pint is local lane only.** Heights 347 < 433 < 437 are on gnodev at the Onyx commit; it has not run on onyx-1. *(README · limit 1)*
@@ -74,7 +74,7 @@ It re-compares a committed run with the written oracle and must reproduce `compa
 4. **Self-filed so far.** Every registry filing was made by our own keys; no outside address has filed an audit yet. *(README · limit 10)*
 5. **MsgRun is closed on onyx-1.** Its `run_submitters` list holds one address, so that column is grey `msgrun-closed` there; its results are local-lane. *(README · limit 5)*
 
-All eleven: [README, Honest limits](https://github.com/edycutjong/whogoes#honest-limits-11).
+All twelve: [README, Honest limits](https://github.com/edycutjong/whogoes#honest-limits-12).
 
 ## Where each criterion is answered
 

@@ -432,7 +432,7 @@ footer a:hover{color:var(--lantern)}
 <li><span class="lane"><span class="o1">onyx-1</span></span><p>12 decidable hop and lured-owner cells across the four complete samples: 1 red (the planted one), 11 green.</p><a class="f" href="https://github.com/edycutjong/whogoes/tree/main/evidence/runs/onyx-tpwmt6">evidence/<wbr>runs/<wbr>onyx-tpwmt6/<wbr></a></li>
 <li><span class="lane"><span class="o1">onyx-1</span></span><p>taproom did not finish. Its <code>SetPrice</code> row completed (all three impostors turned away); its last <code>SetBarkeep</code> clone stayed inert (not live after 300 s), so that row is grey <code>clone-failed</code> and taproom was not filed. <code>run.json</code> reads <code>complete</code> because the run closed with that row grey.</p><a class="f" href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/taproom/run.json">evidence/<wbr>runs/<wbr>onyx-tpwmt6/<wbr>taproom/<wbr>run.json</a></li>
 <li><span class="lane loc">local</span><p>The free pint on the frozen v1.0.4 registry: the stranger refused, the owner's signature gave the attacker admin; filed 347 &lt; tavern 433 &lt; signed 437.</p><a class="f" href="https://github.com/edycutjong/whogoes/tree/main/evidence/demo/local-20261211T232843Z">evidence/<wbr>demo/<wbr>local-20261211T232843Z/<wbr></a></li>
-<li><span class="lane repo">repo</span><p>70 Go test functions and 41 Gno tests pass, <code>gno lint</code> exits 0; CI re-runs them on every push.</p><a class="f" href="https://github.com/edycutjong/whogoes/blob/main/evidence/tests/summary.txt">evidence/<wbr>tests/<wbr>summary.txt</a></li>
+<li><span class="lane repo">repo</span><p>93 Go test functions and 41 Gno tests pass, <code>gno lint</code> exits 0; CI re-runs them on every push.</p><a class="f" href="https://github.com/edycutjong/whogoes/blob/main/evidence/tests/summary.txt">evidence/<wbr>tests/<wbr>summary.txt</a></li>
 <li><span class="lane loc">local</span><p>17 of 60 sampled live <span class="o1">onyx-1</span> realms were cloneable and scanned as local clones: 0 red, 8 open cells, realm names withheld; one with no red or open cell is named on the local-lane ledger (audit 6).</p><a class="f" href="https://github.com/edycutjong/whogoes/blob/main/evidence/coverage/coverage.txt">evidence/<wbr>coverage/<wbr>coverage.txt</a></li>
   </ul>
 </div></section>
@@ -442,15 +442,15 @@ footer a:hover{color:var(--lantern)}
   <p class="lede">The release binary is the real path; the replay CI runs daily is kept apart from it.</p>
   <div class="terms">
 <div class="tcol"><h3>The real path<small>your realm · your local chain</small></h3>
-<code hidden id="c-real">gh release download v1.0.4 -R edycutjong/whogoes -p &#x27;wgt_v1.0.4_darwin_arm64.tar.gz*&#x27;
-shasum -a 256 -c wgt_v1.0.4_darwin_arm64.tar.gz.sha256
-tar xzf wgt_v1.0.4_darwin_arm64.tar.gz
-./wgt_v1.0.4_darwin_arm64/wgt audit gno.land/r/&lt;you&gt;/realm --lane local --out ~/wgt-runs/realm</code><figure class="term" style="margin:0"><div class="term-bar"><span>wgt v1.0.4 · release binary</span><span>macOS arm64 shown</span></div><div class="term-body"><p class="cmd">gh release download v1.0.4 -R edycutjong/whogoes -p &#x27;wgt_v1.0.4_darwin_arm64.tar.gz*&#x27;</p><p class="cmd">shasum -a 256 -c wgt_v1.0.4_darwin_arm64.tar.gz.sha256</p><p class="out">wgt_v1.0.4_darwin_arm64.tar.gz: OK</p><p class="cmd">tar xzf wgt_v1.0.4_darwin_arm64.tar.gz</p><p class="cmd">./wgt_v1.0.4_darwin_arm64/wgt audit gno.land/r/&lt;you&gt;/realm --lane local --out ~/wgt-runs/realm</p></div></figure>
-<div class="tfoot"><p class="cap">Needs <code>gnokey</code>, a gnodev built from the Onyx commit <code>296f29ac3</code> and six local keys.
-Their addresses are fixed in <code>internal/lane/lane.go</code> and <code>scripts/lib.sh</code> and only we hold those keys, so on
-your machine the six addresses must first be replaced with keys you create (<a href="https://github.com/edycutjong/whogoes#-getting-started">README, Getting Started</a>;
+<code hidden id="c-real">git clone https://github.com/edycutjong/whogoes &amp;&amp; cd whogoes
+$EDITOR internal/lane/lane.go scripts/lib.sh   # your six keys&#x27; addresses
+go build -o wgt ./cmd/wgt
+./wgt audit gno.land/r/&lt;you&gt;/realm --lane local --out ~/wgt-runs/realm</code><figure class="term" style="margin:0"><div class="term-bar"><span>wgt · built from source</span><span>your keys, your chain</span></div><div class="term-body"><p class="cmd">git clone https://github.com/edycutjong/whogoes &amp;&amp; cd whogoes</p><p class="cmd">$EDITOR internal/lane/lane.go scripts/lib.sh   # your six keys&#x27; addresses</p><p class="cmd">go build -o wgt ./cmd/wgt</p><p class="cmd">./wgt audit gno.land/r/&lt;you&gt;/realm --lane local --out ~/wgt-runs/realm</p></div></figure>
+<div class="tfoot"><p class="cap">Needs Go 1.25, <code>gnokey</code>, a gnodev built from the Onyx commit <code>296f29ac3</code> and six local keys.
+Their addresses are compiled into <code>internal/lane/lane.go</code> (and listed in <code>scripts/lib.sh</code>) and only we hold those keys, so
+the six must first be replaced with keys you create, which is why this path builds from source (<a href="https://github.com/edycutjong/whogoes#-getting-started">README, Getting Started</a>;
 no key bootstrap ships yet, and this has not been tried on a second machine). Every knock goes to clones on your own chain.
-Other platforms: the <a href="https://github.com/edycutjong/whogoes/releases/tag/v1.0.4">release</a>, SHA-256 each.</p>
+The <a href="https://github.com/edycutjong/whogoes/releases/tag/v1.0.4">v1.0.4 release</a> binaries (SHA-256 each) carry our addresses and predate the review hardening listed under Freeze in the README.</p>
 <button class="copybtn" type="button" data-copy="c-real">Copy</button></div></div>
 <div class="tcol ci"><h3>The deterministic replay<small>not the product · no chain</small></h3>
 <code hidden id="c-ci">git clone https://github.com/edycutjong/whogoes &amp;&amp; cd whogoes
@@ -472,7 +472,7 @@ evidence is consistent, not that the product works.</p>
 <li><span class="no">LIMIT 4</span><p><b>Self-filed so far.</b> Every registry filing was made by our own keys; no outside address has filed an audit yet.</p><cite>README · limit 10</cite></li>
 <li><span class="no">LIMIT 5</span><p><b>MsgRun is closed on <span class="o1">onyx-1</span>.</b> Its <code>run_submitters</code> list holds one address, so that column is grey <code>msgrun-closed</code> there; its results are local-lane.</p><cite>README · limit 5</cite></li>
   </ol>
-  <p class="lims-all"><a href="https://github.com/edycutjong/whogoes#honest-limits-11">All eleven limits, in the README</a></p>
+  <p class="lims-all"><a href="https://github.com/edycutjong/whogoes#honest-limits-12">All twelve limits, in the README</a></p>
 </div></section>
 
 <section class="crit" id="criteria" aria-labelledby="h-crit"><div class="wrap">
@@ -505,7 +505,7 @@ evidence is consistent, not that the product works.</p>
 <footer><div class="wrap">
   <span>Who Goes There · MIT · built for the Gnome Tavern hackathon</span>
   <span><a href="../">Landing</a> · <a href="../deck/">Deck</a> · <a href="../architecture/">Architecture</a> · <a href="https://github.com/edycutjong/whogoes/blob/main/JUDGE.md">JUDGE.md</a> · <a href="https://github.com/edycutjong/whogoes/tree/main/evidence">Evidence</a></span>
-  <span>page figures from evidence at <code>6aca5ad</code> · release v1.0.4</span>
+  <span>page figures from evidence at <code>b44ddf9</code> · release v1.0.4</span>
 </div></footer>
 <script>
 (()=>{
