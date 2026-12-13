@@ -38,6 +38,18 @@ type State struct {
 	Getters map[string]string `json:"getters"`
 }
 
+// PkgIDHex is the hex PkgID the VM prints inside object ids, ref(<hex>:<n>),
+// for a realm path: sha256(path)[:20] with the first nibble cleared
+// (gnovm/pkg/gnolang/realm.go derivePkgID at the Onyx commit; the flag bits it
+// sets are for stdlib, p/ and test paths, never a clone or helper realm). Each
+// clone is its own package, so an effect that prints a heap object differs
+// between two clones by this hex alone unless it is normalised (a2a r08).
+func PkgIDHex(path string) string {
+	h := sha256.Sum256([]byte(path))
+	h[0] &= 0x0F
+	return hex.EncodeToString(h[:20])
+}
+
 func (s Spec) normalize(v string) string {
 	keys := make([]string, 0, len(s.Norm))
 	for k := range s.Norm {

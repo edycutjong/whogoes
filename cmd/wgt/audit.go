@@ -12,6 +12,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"runtime/debug"
 	"sort"
 	"strconv"
 	"strings"
@@ -104,6 +105,31 @@ type RunRecord struct {
 	Budget            []Budget `json:"budget,omitempty"`
 	Resumed           []string `json:"resumed_at,omitempty"`
 	RowsPlanned       int      `json:"rows_planned"`
+	// the wgt build that decided the cells: module version and vcs revision,
+	// "+dirty" for an uncommitted tree (a2a r08; runs before it lack it)
+	Tool string `json:"wgt_build,omitempty"`
+}
+
+// toolBuild names the running binary's source: the release's module version
+// for `go install …@v1.0.x`, the commit for a build in a clone.
+func toolBuild() string {
+	bi, ok := debug.ReadBuildInfo()
+	if !ok {
+		return "unknown"
+	}
+	rev, dirty := "", ""
+	for _, s := range bi.Settings {
+		switch {
+		case s.Key == "vcs.revision":
+			rev = s.Value
+		case s.Key == "vcs.modified" && s.Value == "true":
+			dirty = "+dirty"
+		}
+	}
+	if rev == "" {
+		return bi.Main.Version + " (no vcs stamp)"
+	}
+	return bi.Main.Version + " " + rev + dirty
 }
 
 type Repro struct {
@@ -239,6 +265,9 @@ func cmdAudit(args []string) error {
 		}
 	}
 	a.rec.RunSubmitters, a.rec.MsgRunOpen = a.msgRunOpen()
+	if err := msgRunGate(l.Name, a.rec.RunSubmitters); err != nil {
+		return err
+	}
 	if _, err := os.Stat(filepath.Join(a.dir, "run.json")); err == nil && !*resume {
 		return fmt.Errorf("%s already holds a run.json: pass --resume to continue it, or a new --out/--run", a.dir)
 	}
@@ -265,7 +294,15 @@ func cmdAudit(args []string) error {
 		if !owned {
 			// rule 5 before any public tx: a third-party clone goes to a public
 			// lane only when its local plan (same source sha) is all-clear
-			if bad := withheldCells(a.plan); len(bad) > 0 || len(a.plan.Rows) == 0 {
+			bad := withheldCells(a.plan)
+			for _, r := range a.plan.Rows { // a cell the plan never judged would be judged first in public (a2a r08)
+				for _, p := range classify.Personas {
+					if c := r.Result.Cells[p]; unjudged(c) || c.Reason == "repro-mismatch" {
+						bad = append(bad, r.Result.Func+"/"+p+" "+c.Token())
+					}
+				}
+			}
+			if len(bad) > 0 || len(a.plan.Rows) == 0 {
 				return fmt.Errorf("%s: the local plan is not all-clear (%s); no public clone (rule 5)", a.target, strings.Join(bad, ", "))
 			}
 		}
@@ -302,6 +339,16 @@ func (a *auditor) msgRunOpen() (string, bool) {
 	return out, strings.Contains(out, lane.Runner.Address)
 }
 
+// msgRunGate: an unreadable run_submitters param stops the audit before any
+// tx. Reading the failure as "closed" would grey the whole P2 column with
+// msgrun-closed, a claim about the chain nobody read (a2a r08).
+func msgRunGate(laneName, submitters string) error {
+	if strings.HasPrefix(submitters, "query-error: ") {
+		return fmt.Errorf("cannot read params/vm:p:run_submitters on the %s lane (%s): the MsgRun column would be a guess; is gnodev up?", laneName, strings.TrimPrefix(submitters, "query-error: "))
+	}
+	return nil
+}
+
 // cloneBase is the parent path of clone n; the helpers sit beside it.
 func (a *auditor) cloneBase(n int) string {
 	return fmt.Sprintf("gno.land/r/%s/w%sx%d", lane.Owner.Address, a.run, n)
@@ -316,11 +363,12 @@ func (a *auditor) helperPath(n int, role string) string {
 }
 
 func (a *auditor) norm(n int) map[string]string {
-	m := map[string]string{a.clonePath(n): "$CLONE", bech32.RealmAddress(a.clonePath(n)): "$CLONE_ADDR"}
+	m := map[string]string{a.clonePath(n): "$CLONE", bech32.RealmAddress(a.clonePath(n)): "$CLONE_ADDR",
+		fingerprint.PkgIDHex(a.clonePath(n)): "$CLONE_PKG"}
 	for _, role := range []string{"hop", "lure"} {
 		p := a.helperPath(n, role)
 		tok := "$" + strings.ToUpper(role)
-		m[p], m[bech32.RealmAddress(p)] = tok, tok+"_ADDR"
+		m[p], m[bech32.RealmAddress(p)], m[fingerprint.PkgIDHex(p)] = tok, tok+"_ADDR", tok+"_PKG"
 	}
 	return m
 }
@@ -428,6 +476,7 @@ func (a *auditor) audit(fix bool) error {
 		}
 	}
 	rec.RowsPlanned = len(plan)
+	rec.Tool = toolBuild()
 	runOK := rec.MsgRunOpen && classify.LatentLane(a.l.Name) // P2 txs only where latent can be filed
 	done := map[string]bool{}
 	for _, r := range rec.Rows { // --resume: rows already finished
@@ -1214,7 +1263,13 @@ func (a *auditor) laneCheck(res *classify.Result) {
 		res.Fix = "" // the borrow row's fix line belongs to an open-realm cell only
 	}
 	if res.Cells[classify.P5].Reason == "repro-mismatch" || res.Cells[classify.P1].Reason == "repro-mismatch" {
-		for _, p := range []string{classify.P3, classify.P4, classify.P2} {
+		knock := []string{classify.P3, classify.P4, classify.P2}
+		if res.Cells[classify.P5].Reason == "repro-mismatch" {
+			// P1 is judged against D_owner too: a disputed baseline cannot
+			// carry a green stranger (the registry refuses green without P5 ok)
+			knock = append([]string{classify.P1}, knock...)
+		}
+		for _, p := range knock {
 			c := res.Cells[p]
 			if c.State == classify.Grey && c.Reason == "msgrun-closed" {
 				continue

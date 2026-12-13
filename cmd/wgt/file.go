@@ -63,6 +63,10 @@ func Encode(rec *RunRecord, kind, commit string) (string, error) {
 	if rec.Status != "complete" {
 		return "", fmt.Errorf("run status is %q: only complete runs are filed", rec.Status)
 	}
+	if !classify.LatentLane(rec.Lane) && rec.MsgRunOpen {
+		// classify greys P2 msgrun-closed on such a lane whatever the param said
+		return "", fmt.Errorf("MsgRun is open to wgt-runner on %s: its P2 cells would claim msgrun-closed", rec.ChainID)
+	}
 	if kind != "seeded" && kind != "self" && kind != "third-party" {
 		return "", fmt.Errorf("kind must be seeded, self or third-party")
 	}
@@ -202,6 +206,14 @@ func Encode(rec *RunRecord, kind, commit string) (string, error) {
 			fmt.Fprintf(&b, "X|%s|%s|%s|%s|%s|%s|%s|%s|%s\n", p, c.State, b64(clip(reason)), c.Refuser, lanef,
 				strings.Join(c.Hashes, ","), strings.Join(paths, ","), class, b64(fix))
 		}
+		// the deployed registry's closeRow, checked before any simulate
+		judged := false
+		for _, c := range res.Cells {
+			judged = judged || c.State == classify.Red || c.State == classify.Green || c.State == classify.Blocked || c.State == classify.Latent
+		}
+		if judged && (res.Cells[classify.P5].State != classify.OK || res.Cells[classify.P1].State == classify.Open || res.Cells[classify.P3].State == classify.OpenRealm) {
+			return "", fmt.Errorf("%s: a red, green, blocked or latent cell without the owner baseline (P5 ok), or on an open row: the registry refuses it", res.Func)
+		}
 		if o := res.Cells[classify.P5]; o.State == classify.OK {
 			for i, e := range o.Effect {
 				if i == 8 {
@@ -253,6 +265,7 @@ type FileRecord struct {
 func withheldCells(rec *RunRecord) []string {
 	var bad []string
 	for _, row := range rec.Rows {
+		fn := row.Result.Func
 		for _, p := range personaOrder {
 			if p == classify.P5 {
 				continue
@@ -260,11 +273,26 @@ func withheldCells(rec *RunRecord) []string {
 			c := row.Result.Cells[p]
 			switch {
 			case c.State == classify.Red, c.State == classify.Latent, c.State == classify.Open, c.State == classify.OpenRealm:
-				bad = append(bad, row.Result.Func+"/"+p+" "+c.State)
+				bad = append(bad, fn+"/"+p+" "+c.State)
+				continue
 			case c.State == classify.Grey && strings.HasPrefix(c.Reason, "effect-differs"):
-				bad = append(bad, row.Result.Func+"/"+p+" grey effect-differs")
+				bad = append(bad, fn+"/"+p+" grey effect-differs")
+				continue
+			}
+			// a state is not enough: a grey repro-mismatch or infra-failure
+			// knock keeps the hash of a first try that got the owner's effect
+			// (a2a r08)
+			for _, o := range row.Row.Obs[p] {
+				if o != nil && o.OK && o.Changed && (o.EqOwner || p == classify.P1 && o.EqOwnerAsCaller) {
+					bad = append(bad, fn+"/"+p+" "+c.Token()+": tx "+o.Hash+" got the owner's effect")
+					break
+				}
 			}
 		}
+	}
+	// a red the two lanes disagreed on is demoted to grey with both hashes
+	for _, d := range rec.LaneDisagreements {
+		bad = append(bad, "lane disagreement: "+d)
 	}
 	return bad
 }

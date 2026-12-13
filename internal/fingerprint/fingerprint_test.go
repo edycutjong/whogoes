@@ -190,3 +190,16 @@ func TestAsCallerBoundaries(t *testing.T) {
 		t.Fatal("a stranger effect naming the owner must not merge identities")
 	}
 }
+
+// PkgIDHex matches the VM's object ids: the vector is sha256 of the path with
+// the first nibble cleared, computed outside Go (a2a r08).
+func TestPkgIDHex(t *testing.T) {
+	path := "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtestx1/tabtoken"
+	if got := PkgIDHex(path); got != "094b57052b0471a98767af474b0965258d279129" {
+		t.Fatalf("PkgIDHex = %s", got)
+	}
+	s := Spec{Norm: map[string]string{PkgIDHex(path): "$CLONE_PKG"}}
+	if got := s.normalize("(ref(" + PkgIDHex(path) + ":35) map[int]bool)"); got != "(ref($CLONE_PKG:35) map[int]bool)" {
+		t.Fatalf("normalize = %s", got)
+	}
+}

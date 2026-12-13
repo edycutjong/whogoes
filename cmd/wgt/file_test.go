@@ -272,3 +272,111 @@ func TestResumeReRunsALaneFaultInAFixProof(t *testing.T) {
 		}
 	}
 }
+
+// TestRule5ReadsObservations: a grey cell whose first knock got the owner's
+// effect (the reproduction failed) and a lane disagreement both keep a
+// third-party run private; the committed audit-6 runs stay publishable
+// (Opus r08: rule 5 read cell states only).
+func TestRule5ReadsObservations(t *testing.T) {
+	hit := &classify.Obs{Sent: true, OK: true, Changed: true, EqOwner: true, Hash: "h1"}
+	row := RowRec{Row: classify.Row{Func: "F", Obs: map[string][]*classify.Obs{classify.P4: {hit, {Sent: true}}}},
+		Result: classify.Result{Func: "F", Cells: map[string]classify.Cell{classify.P5: {State: classify.OK},
+			classify.P1: {State: classify.Green}, classify.P3: {State: classify.Green},
+			classify.P4: {State: classify.Grey, Reason: "repro-mismatch"}, classify.P2: {State: classify.Grey, Reason: "msgrun-closed"}}}}
+	if bad := withheldCells(&RunRecord{Rows: []RowRec{row}}); len(bad) != 1 || !strings.Contains(bad[0], "h1") {
+		t.Fatalf("a grey P4 whose first knock got D_owner was publishable: %v", bad)
+	}
+	row.Row.Obs = nil
+	if bad := withheldCells(&RunRecord{Rows: []RowRec{row}}); len(bad) != 0 {
+		t.Fatalf("all-clear row withheld: %v", bad)
+	}
+	if bad := withheldCells(&RunRecord{Rows: []RowRec{row}, LaneDisagreements: []string{"F P4: onyx red, local green"}}); len(bad) != 1 {
+		t.Fatalf("a demoted red was publishable: %v", bad)
+	}
+	runs, _ := filepath.Glob(filepath.Join("..", "..", "evidence", "runs", "*-a14", "oracle", "run.json"))
+	if len(runs) == 0 {
+		t.Fatal("no committed audit-6 runs")
+	}
+	for _, p := range runs {
+		b, err := os.ReadFile(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var rec RunRecord
+		if err := json.Unmarshal(b, &rec); err != nil {
+			t.Fatal(err)
+		}
+		if bad := withheldCells(&rec); len(bad) != 0 {
+			t.Fatalf("%s: %v", p, bad)
+		}
+	}
+}
+
+// TestLaneCheckDisputedBaselineGreysP1: when the onyx owner baseline's effect
+// differs from the local plan's, the stranger's green cannot stand on it
+// either (Opus r08: P1 stayed green beside a grey P5, a row the registry
+// refuses), and Encode refuses such a row before any simulate.
+func TestLaneCheckDisputedBaselineGreysP1(t *testing.T) {
+	l, err := lane.ByName("onyx")
+	if err != nil {
+		t.Fatal(err)
+	}
+	cells := func(effect string) map[string]classify.Cell {
+		return map[string]classify.Cell{
+			classify.P5: {State: classify.OK, Hashes: []string{"a", "b"}, Effect: []string{effect}},
+			classify.P1: {State: classify.Green, Refuser: "tok.F", Hashes: []string{"c"}},
+			classify.P3: {State: classify.Green, Refuser: "tok.F", Hashes: []string{"d"}},
+			classify.P4: {State: classify.Green, Refuser: "tok.F", Hashes: []string{"e"}},
+			classify.P2: {State: classify.Grey, Reason: "msgrun-closed"},
+		}
+	}
+	a := &auditor{l: l, rec: &RunRecord{}, plan: &RunRecord{Lane: "local",
+		Rows: []RowRec{{Result: classify.Result{Func: "F", Kind: classify.KindCrossing, Cells: cells("~ x: 1 -> 2")}}}}}
+	res := classify.Result{Func: "F", Kind: classify.KindCrossing, Cells: cells("~ x: 1 -> 3")}
+	a.laneCheck(&res)
+	for _, p := range []string{classify.P5, classify.P1, classify.P3, classify.P4} {
+		if res.Cells[p].Token() != "grey:repro-mismatch" {
+			t.Fatalf("%s: %s, want grey:repro-mismatch", p, res.Cells[p].Token())
+		}
+	}
+	b, err := os.ReadFile(filepath.Join("..", "..", "evidence", "runs", "onyx-tpwmt6", "tabtoken", "run.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var rec RunRecord
+	if err := json.Unmarshal(b, &rec); err != nil {
+		t.Fatal(err)
+	}
+	n := 0
+	for i, row := range rec.Rows {
+		for _, c := range row.Result.Cells {
+			if c.State == classify.Green {
+				rec.Rows[i].Result.Cells[classify.P5] = classify.Cell{State: classify.Grey, Reason: "repro-mismatch"}
+				n++
+				break
+			}
+		}
+	}
+	if n == 0 {
+		t.Fatal("the onyx tabtoken run has no green cell")
+	}
+	if _, err := Encode(&rec, "seeded", OnyxCommit); err == nil || !strings.Contains(err.Error(), "registry refuses") {
+		t.Fatalf("a green beside a grey baseline was encoded: %v", err)
+	}
+}
+
+// An unreadable run_submitters param stops a local audit; on onyx-1 the P2
+// column is msgrun-closed whatever it says (Opus r08).
+func TestMsgRunGate(t *testing.T) {
+	if msgRunGate("local", "query-error: connection refused") == nil {
+		t.Fatal("a local audit went on with an unread MsgRun allowlist")
+	}
+	if msgRunGate("onyx", "query-error: timeout") == nil {
+		t.Fatal("an onyx audit went on with an unread MsgRun allowlist")
+	}
+	for _, c := range [][2]string{{"local", "[]"}, {"local", "null"}, {"onyx", `["g1aeddlftlfk27ret5rf750d7w5dume3kcsm8r8m"]`}} {
+		if err := msgRunGate(c[0], c[1]); err != nil {
+			t.Fatalf("%v: %v", c, err)
+		}
+	}
+}

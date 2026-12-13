@@ -69,7 +69,8 @@ func TestLaneCheck(t *testing.T) {
 			"ok grey:repro-mismatch grey:repro-mismatch grey:repro-mismatch grey:msgrun-closed", "", 1},
 		{"owner baseline differs: every attack cell falls", []classify.Result{localRow()},
 			func(r *classify.Result) { r.Cells["P5"] = cellOf("ok", "", "", []string{"~ Admin(): owner -> other"}) },
-			"grey:repro-mismatch green grey:repro-mismatch grey:repro-mismatch grey:msgrun-closed", "", 1},
+			// P1 too: a green needs P5 ok (the registry's closeRow; Opus a2a r08)
+			"grey:repro-mismatch grey:repro-mismatch grey:repro-mismatch grey:repro-mismatch grey:msgrun-closed", "", 1},
 		{"one red's effect differs: only that red falls, class follows", []classify.Result{localRow()},
 			func(r *classify.Result) { r.Cells["P4"] = cellOf("red", "", "", []string{"~ other"}) },
 			"ok green red grey:repro-mismatch grey:msgrun-closed", "realm-trust (stranger path)", 1},
