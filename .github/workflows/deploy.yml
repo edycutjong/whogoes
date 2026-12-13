@@ -9,8 +9,10 @@ name: deploy
 #               served byte-identical (plus the pretty URLs /, /deck/, /judge/,
 #               /architecture/), and the live /judge/ must carry the claim sentence.
 #   onyx-1      the registry realm on the Onyx testnet. Nothing is deployed here:
-#               realms are immutable once added (a new version is a new path, made by
-#               scripts/freeze.sh with a human-held key). The job re-reads the registry
+#               realms are immutable once added, so a new version needs a new path.
+#               scripts/deploy.sh (run by scripts/freeze.sh with a human-held key)
+#               sends the registry to one fixed path and skips it when it is already
+#               live, which is why onyx-1 still runs v1.0.3. The job re-reads the registry
 #               home, audits 1-4, the SetAdmin row page and :rules through gnoweb
 #               (plain GETs, no key, no transaction) and checks they still show what
 #               the README says. A testnet that does not answer is a warning, never a

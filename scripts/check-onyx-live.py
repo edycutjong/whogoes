@@ -29,7 +29,9 @@ UA = "whogoes-onyx-check/1.0 (+https://github.com/edycutjong/whogoes)"
 
 # page suffix -> strings that must appear (after HTML unescaping); each is backed by a committed file
 PAGES = [
-    ("", ["registry v1.0.3 · 4 audits filed", "JVaH640J"]),                    # evidence/deploy/onyx-20261211T232950Z
+    # FileAudit is open to any address, so the total in the footer can grow without us; the curator
+    # count cannot (a2a r07). Check the version and the curator count, never the total.
+    ("", ["registry v1.0.3 · ", " · 4 by the curator", "JVaH640J"]),          # evidence/deploy/onyx-20261211T232950Z
     (":a/1", ["Audit 1", "tabtoken", "LET IN", "height 1806827"]),             # runs/onyx-tpwmt6/tabtoken/filed-onyx.json
     (":a/1/f/SetAdmin", ["JVaH640J", "PkLfgYlt"]),                             # runs/onyx-tpwmt6/tabtoken/run.json
     (":a/2", ["Audit 2", "strongbox", "height 1806830"]),
