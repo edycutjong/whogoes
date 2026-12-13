@@ -8,7 +8,7 @@
   "target_gno_sha256": "d3ef71fcef7ba00afe12d18cbb15ae985968698ba125b789cec20437ea97195f",
   "package": "taproom",
   "started": "2026-12-12T00:15:04Z",
-  "finished": "2026-12-12T11:50:45Z",
+  "finished": "2026-12-12T23:46:27Z",
   "status": "complete",
   "msgrun_open": false,
   "run_submitters": "[\"g1aeddlftlfk27ret5rf750d7w5dume3kcsm8r8m\"]",
@@ -871,6 +871,214 @@
       "gas_used": 4141429,
       "live_after_s": 301.743568708,
       "source_sha256": "e6a2e8b7222bac5d7d9eef5fd66e593adfc03890d4f9836f32bb0464be428c17"
+    },
+    {
+      "n": 215,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x215/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "dP6N9QWLLqLGhGQ5o/Dj2KlU38ZGenI0h5L89FG5FKA=",
+      "height": 1806840,
+      "gas_used": 4141429,
+      "live_after_s": 323.3114775,
+      "source_sha256": "2fa78952554b228a5e2facb05500836d515e7d13b9305690f8c7ae9024189c20"
+    },
+    {
+      "n": 226,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x226/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "v02yMEUZ2E4NiEKk41GcRxS9q4oPqEIcSj4fRFfQmy4=",
+      "height": 1807188,
+      "gas_used": 4141429,
+      "live_after_s": 302.597636917,
+      "source_sha256": "c0625d01a47197631f092f6859e136636ce1488eef300c8dca281e6bbffb611a"
+    },
+    {
+      "n": 237,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x237/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "source_sha256": "70f937d63528a04ac9e340724bbd0d21b4e04bb178cd4dfe5a574f2482dffe32"
+    },
+    {
+      "n": 248,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x248/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "hAZP0Sh4RsQnAKsfDMmqQJ3Mp0SujXoa6RrAfVYP2DI=",
+      "height": 1808641,
+      "gas_used": 4141429,
+      "live_after_s": 301.915216542,
+      "source_sha256": "e10340fe1bf3d72a03e3b00ce2685902bbd6c1f8c85b82e21558fe75c17e1f90"
+    },
+    {
+      "n": 259,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x259/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "pOOCdTC9IHiINrAU5u9bS5k8wOB1Cb3rXpJQ7Tu9Iqc=",
+      "height": 1809495,
+      "gas_used": 4141429,
+      "live_after_s": 431.578262583,
+      "source_sha256": "2e2f2cffbd7398b934d9bd87f80fa39737ee53c61be103d74f41006388df35f7"
+    },
+    {
+      "n": 270,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x270/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "7cbX+P3BkSm4Oys4hNNvD3kWbI5tkbO2HXfzzX3CCos=",
+      "height": 1809877,
+      "gas_used": 4141429,
+      "live_after_s": 301.217190459,
+      "source_sha256": "66282851b6476a23cac0464c2512bca5f1ac5ee93bc12c8693a66aba35078a91"
+    },
+    {
+      "n": 281,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x281/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "3KTY7axWzSk8dCmknggljtinBPfHCdilwtmIXEi5Fzk=",
+      "height": 1810477,
+      "gas_used": 4141429,
+      "live_after_s": 300.056672333,
+      "source_sha256": "142b721d07aa4933f6c427da58ca722622cc60bc13802efa7b58158330324ac3"
+    },
+    {
+      "n": 292,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x292/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "F6yqqHN3czZxa+QnsGCOXwpsh3gstgAnF1AQeoU4gNM=",
+      "height": 1810822,
+      "gas_used": 4141429,
+      "live_after_s": 301.292197083,
+      "source_sha256": "e19008878641f4aaab806bd7460ac03510f71dca1aa56ab10d38b5411ec759f3"
+    },
+    {
+      "n": 303,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x303/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "BYxLvTIc3fS6vOLNQH5hmdmebcd1RtIqeA568JFs4Ck=",
+      "height": 1811970,
+      "gas_used": 4141429,
+      "live_after_s": 302.244353375,
+      "source_sha256": "3529ac56856927a776dc8802f8c3db423c13793ec5e2c64341afa763155f5aff"
+    },
+    {
+      "n": 314,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x314/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "wUGtiLTXp2R9YZo04iORUEaqhA5aC16aoRa+WpjM+kE=",
+      "height": 1812311,
+      "gas_used": 4141429,
+      "live_after_s": 300.218863875,
+      "source_sha256": "0f4c0b2334349a6ff3c65972c99b733fdd3e8af3262a18952f441f3ed252cabc"
+    },
+    {
+      "n": 325,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x325/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "00Q1JMRAMxfH9hhz/knfcAG8xmU6NdrX2SIe+NNI0ik=",
+      "height": 1813490,
+      "gas_used": 4141429,
+      "live_after_s": 311.446174459,
+      "source_sha256": "e7ee42c6efeb08cb5fb06d079fefbdbc2a06c2d9edcea1a38d4cd923a89fa3c5"
+    },
+    {
+      "n": 336,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x336/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "vn4qt7pzSa+iHH4H2NIe85o5iRz63eOBlGIHtMtGThA=",
+      "height": 1813836,
+      "gas_used": 4141429,
+      "live_after_s": 300.163801083,
+      "source_sha256": "d1d5cfcd65b33beb55c711e115d7e612ebb5db30cd61154dc886a723d01ddaf5"
+    },
+    {
+      "n": 347,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x347/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "OwVueKSKEZ9oEPgg1gug8rB468SLpoNVlJ76Z5athL0=",
+      "height": 1814179,
+      "gas_used": 4141429,
+      "live_after_s": 300.248931459,
+      "source_sha256": "a6fc742283c143c1765a148a93c4ca92fec195b95d91e8e942be553534cef19e"
+    },
+    {
+      "n": 358,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x358/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "Ce1RsgTE1hMAhnskW7OxBOghEQuN1WwoJcZMneGhkas=",
+      "height": 1815258,
+      "gas_used": 4141429,
+      "live_after_s": 317.996743417,
+      "source_sha256": "9cdda701a49b185751b5d47f352f100d77238cf486544a6bfb292723ab1a8b90"
+    },
+    {
+      "n": 369,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x369/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "0ZhwtNWCVPQizA0CAVrvaltxFUtWEkEf+zhiBikB7rI=",
+      "height": 1815621,
+      "gas_used": 4141429,
+      "live_after_s": 300.403188083,
+      "source_sha256": "ba4b7f035865abb24e9c6429aa6e03bbe4e2b0f30c43dcae8f4446365bfaeea1"
+    },
+    {
+      "n": 380,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x380/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "source_sha256": "7c2057fc07927e0972022a2c320d633a6ea997d53cb90865e520804bc0f4995b"
+    },
+    {
+      "n": 391,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x391/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "9Gac2z7fQWlzYtPRhcSsyZDCkSVwXqmoN12QwqW9TmU=",
+      "height": 1817123,
+      "gas_used": 4141429,
+      "live_after_s": 356.46670075,
+      "source_sha256": "05231a17e30d6a89bf330b24dad052a5f252733e00c1058d3ff5b7ae0c2723a7"
+    },
+    {
+      "n": 402,
+      "path": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x402/taproom",
+      "role": "clone",
+      "for": "SetBarkeep P5 #1",
+      "signer": "wgt-owner",
+      "tx_hash": "DIRYdSE8VmndFiKy8KKIv0Ef4VaykIY2GOxzpnejtyk=",
+      "height": 1817483,
+      "gas_used": 4141429,
+      "live_after_s": 300.138285833,
+      "source_sha256": "13828c78aa04548123e118390c8c802f92c53bf43e16277a22ba21a89ed93121"
     }
   ],
   "txs": [
@@ -1529,10 +1737,10 @@
             {
               "sent": false,
               "ok": false,
-              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x204/taproom",
+              "clone": "gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x402/taproom",
               "changed": false,
               "eq_owner": false,
-              "infra": "clone-failed: gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x204/taproom not live after 302s (last status inert)"
+              "infra": "clone-failed: gno.land/r/g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug/wtpwmt6x402/taproom not live after 300s (last status inert)"
             }
           ]
         },
@@ -1596,7 +1804,7 @@
       "lane": "onyx",
       "key": "wgt-owner",
       "estimate_ugnot": 6754656,
-      "balance_ugnot": 224777900,
+      "balance_ugnot": 224656556,
       "holds_1_5x": true
     },
     {
@@ -1639,7 +1847,25 @@
     "2026-12-12T10:16:31Z",
     "2026-12-12T11:06:46Z",
     "2026-12-12T11:25:13Z",
-    "2026-12-12T11:45:36Z"
+    "2026-12-12T11:45:36Z",
+    "2026-12-12T13:12:12Z",
+    "2026-12-12T13:32:58Z",
+    "2026-12-12T14:41:29Z",
+    "2026-12-12T14:58:47Z",
+    "2026-12-12T15:49:21Z",
+    "2026-12-12T16:11:51Z",
+    "2026-12-12T16:47:24Z",
+    "2026-12-12T17:07:45Z",
+    "2026-12-12T18:15:29Z",
+    "2026-12-12T18:35:52Z",
+    "2026-12-12T19:45:21Z",
+    "2026-12-12T20:05:51Z",
+    "2026-12-12T20:26:09Z",
+    "2026-12-12T21:29:55Z",
+    "2026-12-12T21:51:20Z",
+    "2026-12-12T22:12:42Z",
+    "2026-12-12T23:19:01Z",
+    "2026-12-12T23:41:18Z"
   ],
   "rows_planned": 2
 }
