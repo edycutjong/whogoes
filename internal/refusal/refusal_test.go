@@ -496,3 +496,48 @@ func TestOverwrittenCallerBoolIsNeutral(t *testing.T) {
 		t.Fatalf("got %+v, want one unclassified site", s)
 	}
 }
+
+// Opus r08 (G): a package var the function assigns from the caller is not a
+// caller value at a check that runs before the assignment, and a Has that the
+// package declares on its own type is not proven identity (an imported
+// avl.Tree's is: TestHasOnUntypeableReceiver's A5 case).
+func TestOpusWalkerShapes(t *testing.T) {
+	cases := []struct{ name, src string }{
+		{"claim-once package var", `package x
+
+var admin address
+
+func Claim(cur realm) {
+	if admin != "" {
+		panic("already claimed")
+	}
+	admin = cur.Previous().Address()
+}
+`},
+		{"Has on a package-declared type", `package x
+
+type book struct{ m map[address]int }
+
+func (b *book) Has(a address) bool { return b.m[a] > 0 }
+
+var accounts = &book{}
+
+func F(cur realm) {
+	if !accounts.Has(cur.Previous().Address()) {
+		panic("no account")
+	}
+}
+`},
+	}
+	for _, c := range cases {
+		var got []Site
+		for _, s := range one(t, c.src) {
+			if s.Message != "" && s.Kind != "" {
+				got = append(got, s)
+			}
+		}
+		if len(got) != 1 || got[0].Kind != Unclassified {
+			t.Errorf("%s: got %+v, want one unclassified site", c.name, got)
+		}
+	}
+}

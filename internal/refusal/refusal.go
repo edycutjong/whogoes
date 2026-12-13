@@ -81,6 +81,7 @@ func Sites(files map[string]string) ([]Site, error) {
 		}
 	}
 	containers := containerKinds(parsed)
+	ownHas := ownMembership(parsed)
 	var out []Site
 	for _, name := range sortedFiles(parsed) {
 		f := parsed[name]
@@ -93,7 +94,7 @@ func Sites(files map[string]string) ([]Site, error) {
 			w := &walker{fset: fset, consts: consts, pkgs: aliases, fn: fd, file: name,
 				realmVars: map[string]bool{}, callerVals: map[string]bool{}, addrParams: map[string]bool{}, flags: map[string]bool{},
 				txArgs: map[string]bool{}, boolKind: map[string]string{}, containers: containers, flagSrc: map[string]string{},
-				imports: importNames(f)}
+				imports: importNames(f), ownHas: ownHas}
 			w.params(fd.Type.Params)
 			w.rebound = reboundNames(fd)
 			w.collectLocals(fd.Body)
@@ -249,7 +250,69 @@ type walker struct {
 	imports    []string          // the walked file's import names (last path element or alias)
 	rebound    map[string]bool   // names bound twice, or assigned with = / op= / ++, in this function
 	plain      map[string]bool   // parameters of a non-crossing function (its caller's code chose them)
+	ownHas     map[string]bool   // package vars whose type is declared here with its own Has-like method
 	sites      []Site
+}
+
+// ownMembership lists the package-level vars whose type is declared in this
+// package and carries a method named like a membership test (book.Has). What
+// such a method checks is the package's own code, which the walk does not
+// read: it may be a balance, not a list (Opus a2a r08). An imported container
+// (avl.Tree, the A5 allowlist) keeps its meaning.
+func ownMembership(parsed map[string]*ast.File) map[string]bool {
+	typeName := func(e ast.Expr) string {
+		e = unparen(e)
+		if u, ok := e.(*ast.UnaryExpr); ok && u.Op == token.AND {
+			e = unparen(u.X)
+		}
+		if st, ok := e.(*ast.StarExpr); ok {
+			e = unparen(st.X)
+		}
+		if cl, ok := e.(*ast.CompositeLit); ok {
+			e = cl.Type
+		}
+		if id, ok := e.(*ast.Ident); ok {
+			return id.Name
+		}
+		return ""
+	}
+	types := map[string]bool{}
+	for _, f := range parsed {
+		for _, d := range f.Decls {
+			if fd, ok := d.(*ast.FuncDecl); ok && fd.Recv != nil && len(fd.Recv.List) == 1 && membership[fd.Name.Name] {
+				if t := typeName(fd.Recv.List[0].Type); t != "" {
+					types[t] = true
+				}
+			}
+		}
+	}
+	out := map[string]bool{}
+	if len(types) == 0 {
+		return out
+	}
+	for _, f := range parsed {
+		for _, d := range f.Decls {
+			gd, ok := d.(*ast.GenDecl)
+			if !ok || gd.Tok != token.VAR {
+				continue
+			}
+			for _, sp := range gd.Specs {
+				vs := sp.(*ast.ValueSpec)
+				for i, n := range vs.Names {
+					t := ""
+					if vs.Type != nil {
+						t = typeName(vs.Type)
+					} else if i < len(vs.Values) {
+						t = typeName(vs.Values[i])
+					}
+					if types[t] {
+						out[n.Name] = true
+					}
+				}
+			}
+		}
+	}
+	return out
 }
 
 // localName: name is declared inside the function being walked (a parameter,
@@ -472,7 +535,7 @@ func (w *walker) leafKind(e ast.Expr) (string, string) {
 	// if ok := n <= max; x := caller; x = fee) may not mean here what it meant
 	// where it was tracked, so its condition is never stamped (a2a r08)
 	if n := w.reboundTracked(e); n != "" {
-		return Unclassified, "local " + n + " is re-bound or reassigned in this function (the walk is not flow-sensitive)"
+		return Unclassified, n + " is re-bound or reassigned in this function (the walk is not flow-sensitive)"
 	}
 	switch x := e.(type) {
 	case *ast.BinaryExpr:
@@ -522,6 +585,9 @@ func (w *walker) leafKind(e ast.Expr) (string, string) {
 				c, ok := unparen(sel.X).(*ast.Ident)
 				if !ok || w.localName(c.Name) || w.imported(c.Name) {
 					return Unclassified, "caller membership " + sel.Sel.Name + "() on a value the walk cannot type (not a package-level container)"
+				}
+				if w.ownHas[c.Name] {
+					return Unclassified, "caller membership " + c.Name + "." + sel.Sel.Name + "() is this package's own method: the walk does not read what it checks"
 				}
 				if w.containers[c.Name] == "record" {
 					return Precondition, "caller has no entry (" + c.Name + "." + sel.Sel.Name + "() on a record container)"
