@@ -4,15 +4,15 @@
 
 *Ironclad reads the code; Who Goes There calls it.*
 
-This file mirrors https://whogoes.edycu.dev/judge/ (generated from the same evidence, at `5756010`). No wallet, no clone, no key: every page on the path is read-only. Every figure names its lane: **onyx-1** is the public Onyx testnet; **local** is a gnodev chain built from the Onyx commit `296f29a`.
+This file mirrors https://whogoes.edycu.dev/judge/ (generated from the same evidence, at `b6ba93c`). No wallet, no clone, no key: every page on the path is read-only. Every figure names its lane: **onyx-1** is the public Onyx testnet; **local** is a gnodev chain built from the Onyx commit `296f29a`.
 
-## The 30-second path
+## The judge's path: six pages
 
 Open these in order. Under each, the file in this repo that holds the same hashes.
 
 1. **[Registry home](https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes)** · onyx-1 — Its gate ledger for `SetAdmin`, the fix panels, and the footer `registry v1.0.3 · 4 audits filed · 4 by the curator`: any address may file, so the total can grow without us; the curator count cannot. Its guard note names Onyx's package approver as the reason `p/whogoes` is not live there (stored inert since height 1786926): our inference (limit 3).  
    receipt: [evidence/screens/onyx-20261213T074925Z/home-dark-3x.png (this page, captured)](https://github.com/edycutjong/whogoes/blob/main/evidence/screens/onyx-20261213T074925Z/home-dark-3x.png)
-2. **[Audit 1: tabtoken](https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:a/1)** · onyx-1 — Its matrix: one red cell, the owner lured through a hostile realm on `SetAdmin`; the same knock on `Mint` is turned away. Below it, the fix line, verified on a fixed clone.  
+2. **[Audit 1: tabtoken](https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:a/1)** · onyx-1 — Its matrix: one red cell, the owner lured through a hostile realm on `SetAdmin`; the same knock on `Mint` is turned away. Below it, the fix line, re-tested on two fixed clones, one call each: one refuses the lure, the other still serves the owner's direct call.  
    receipt: [evidence/runs/onyx-tpwmt6/tabtoken/matrix.tsv](https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/tabtoken/matrix.tsv)
 3. **[The SetAdmin row](https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes:a/1/f/SetAdmin)** · onyx-1 — Every hash of the row, the owner's baseline included, and the two fresh clones the lure got into.  
    receipt: [evidence/runs/onyx-tpwmt6/tabtoken/run.json](https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/tabtoken/run.json)
@@ -23,7 +23,7 @@ Open these in order. Under each, the file in this repo that holds the same hashe
 6. **[The free pint](https://whogoes.edycu.dev/#pint)** · local lane — The story on the landing page: the audit was filed at height 347, the tavern deployed at 433, the owner signed at 437, on the v1.0.2 freeze (the v1.0.4 rerun below has the same heights). Heights prove order, not time.  
    receipt: [evidence/demo/local-20261205T115652Z/](https://github.com/edycutjong/whogoes/tree/main/evidence/demo/local-20261205T115652Z)
 
-> **If an onyx-1 page is slow:** onyx-1 is a public testnet, and its RPC timed out on us on 12 Dec ([freeze.log](https://github.com/edycutjong/whogoes/blob/main/evidence/freeze/onyx-20261211T232935Z/freeze.log)). The receipt under each step holds the same hashes and heights, and GitHub serves it even when the testnet does not.
+> **If an onyx-1 page is slow or fails:** onyx-1 is a public testnet, and its RPC timed out on us on 12 Dec ([freeze.log](https://github.com/edycutjong/whogoes/blob/main/evidence/freeze/onyx-20261211T232935Z/freeze.log)); on 13 Dec at 13:34 UTC gnoweb answered 502 for our registry and for gno.land's own `r/gnoland/home` alike ([probe](https://github.com/edycutjong/whogoes/blob/main/evidence/precheck/onyx/gnoweb-probe-20261213T1334Z.txt)). The receipt under each step holds the same hashes and heights, and GitHub serves it even when the testnet does not.
 
 Captures of steps 1 and 4 as onyx-1 and gnoscan served them (13 Dec 2026, 07:49 UTC): [`evidence/screens/onyx-20261213T074925Z/`](https://github.com/edycutjong/whogoes/tree/main/evidence/screens/onyx-20261213T074925Z); the page bodies of steps 1, 2, 3 and 5 as gnoweb served them an hour later: [`evidence/screens/onyx-20261213T084005Z-html/`](https://github.com/edycutjong/whogoes/tree/main/evidence/screens/onyx-20261213T084005Z-html).
 
@@ -40,11 +40,11 @@ Captures of steps 1 and 4 as onyx-1 and gnoscan served them (13 Dec 2026, 07:49 
 | onyx-1 | 12 decidable hop and lured-owner cells across the four complete samples: 1 red (the planted one), 11 green. | [evidence/runs/onyx-tpwmt6/](https://github.com/edycutjong/whogoes/tree/main/evidence/runs/onyx-tpwmt6) |
 | onyx-1 | taproom did not finish. Its `SetPrice` row completed (all three impostors turned away); its last `SetBarkeep` clone stayed inert (not live after 300 s), so that row is grey `clone-failed` and taproom was not filed. `run.json` reads `complete` because the run closed with that row grey. | [evidence/runs/onyx-tpwmt6/taproom/run.json](https://github.com/edycutjong/whogoes/blob/main/evidence/runs/onyx-tpwmt6/taproom/run.json) |
 | local | The free pint on the frozen v1.0.4 registry: the stranger refused, the owner's signature gave the attacker admin; filed 347 < tavern 433 < signed 437. | [evidence/demo/local-20261211T232843Z/](https://github.com/edycutjong/whogoes/tree/main/evidence/demo/local-20261211T232843Z) |
-| repo | 93 Go test functions and 41 Gno tests pass, `gno lint` exits 0; CI re-runs them on every push. | [evidence/tests/summary.txt](https://github.com/edycutjong/whogoes/blob/main/evidence/tests/summary.txt) |
+| repo | 95 Go test functions and 41 Gno tests pass, `gno lint` exits 0; CI re-runs them on every push. | [evidence/tests/summary.txt](https://github.com/edycutjong/whogoes/blob/main/evidence/tests/summary.txt) |
 | local | 17 of 60 sampled live onyx-1 realms were cloneable and scanned as local clones: 0 red, 8 open cells, realm names withheld; one with no red or open cell is named on the local-lane ledger (audit 6). None of the 17 calls `OriginCaller`, so this measures false reds, not detection. | [evidence/coverage/coverage.txt](https://github.com/edycutjong/whogoes/blob/main/evidence/coverage/coverage.txt) |
 | onyx-1 | Which code made the onyx-1 evidence: audits 1 to 4 were run by `wgt` built from `11f98df` (the v1.0.4 code plus its evidence commit); the registry's footer reads v1.0.3, and its code is tag v1.0.4's but for the `Version` constant. | [evidence/runs/onyx-tpwmt6/](https://github.com/edycutjong/whogoes/tree/main/evidence/runs/onyx-tpwmt6) |
-| local | Which code made the local evidence: the local figures on this page are the frozen v1.0.4 run `local-tpwm9a`; the landing page, the deck and the video show the earlier frozen v1.0.2 run `local-tpkmf1`. | [evidence/runs/local-tpwm9a/](https://github.com/edycutjong/whogoes/tree/main/evidence/runs/local-tpwm9a) |
-| repo | HEAD adds the review hardening listed under Freeze in the README; it changes no committed cell, and the v1.0.4 release binaries predate it (they also carry our six persona addresses). | [README.md](https://github.com/edycutjong/whogoes/blob/main/README.md) |
+| local | Which code made the local evidence: the local figures on this page are the frozen v1.0.4 run `local-tpwm9a`; the landing page, the deck and the video show the earlier frozen v1.0.2 run `local-tpkmf1`; the README hero's frames are the earlier local run `local-tpk3dm`, whose five matrices equal that run's. | [evidence/runs/local-tpwm9a/](https://github.com/edycutjong/whogoes/tree/main/evidence/runs/local-tpwm9a) |
+| repo | HEAD adds the review hardening listed under Freeze in the README. It changes no committed cell: CI re-decides all 900 cells of the 72 committed runs with HEAD's classifier and re-walks their 292 panic sites (`cmd/wgt/reclassify_test.go`), 0 differences. The v1.0.4 release binaries predate it (they also carry our six persona addresses). | [cmd/wgt/reclassify_test.go](https://github.com/edycutjong/whogoes/blob/main/cmd/wgt/reclassify_test.go) |
 
 ## Reproduce
 
@@ -74,20 +74,20 @@ It re-compares a committed run with the written oracle and must reproduce `compa
 [https://youtu.be/_AYyV49fLUI](https://youtu.be/_AYyV49fLUI), 2:10, captions on. All of it is local lane (gnodev at the Onyx commit, the chain replayed from tag v1.0.2, a badge on every frame):
 
 - 0:00 the free pint, signed on camera: the stranger's claim is refused, the owner's signature hands admin to the attacker
-- 0:24 the registry had filed that cell red before the tavern existed (its card: filed at height 347 < signed at 437)
+- 0:23 the registry had filed that cell red before the tavern existed (its card: filed at height 347 < signed at 437)
 - 0:31 the audit's own generated lure beside our hand-written tavern, and its receipts on two fresh clones
-- 0:45 why: `SetAdmin` asks who signed, `Mint` asks who called
+- 0:44 why: `SetAdmin` asks who signed, `Mint` asks who called
 - 0:57 a balance refusal is never stamped as a guard
-- 1:08 how the audit works, shown from the frozen run's own record (`run.txt`, `clone.diff`), not a new execution
+- 1:07 how the audit works, shown from the frozen run's own record (`run.txt`, `clone.diff`), not a new execution
 - 1:40 looking a realm up on the ledger
-- 1:45 the fix on a fresh clone: the attack refused, the owner's call still works
+- 1:45 the fix: the attack refused, the owner's direct call still works. The voice-over says "a fresh clone" and "every red"; the receipts show two fixed clones, one call each, and the re-test covers mechanical edits and the owner's direct call only (README limit 2)
 
 ## Honest limits (top 5 of 12)
 
-1. **taproom did not finish on onyx-1.** After RPC timeouts on 12 Dec its last `SetBarkeep` clone stayed inert (not live after 300 s); taproom's matrix here is local-lane. *(README · limit 1)*
-2. **The free pint is local lane only.** Heights 347 < 433 < 437 are on gnodev at the Onyx commit; it has not run on onyx-1. *(README · limit 1)*
-3. **`p/whogoes` is not live on onyx-1.** Our `addpkg` of it (height 1786926, 11 Dec 17:23 UTC) stayed inert, "waiting for a package approver to enable it" (the chain's record, read back on 13 Dec: `evidence/precheck/onyx/qpkgmeta-20261213T104338Z.txt`); the registry and taproom carry its check inline. Why: our 12 Dec controls, still on chain (a plain `p/` function and a realm whose helper takes a realm value are live; three `p/` packages taking a realm value are inert: `evidence/precheck/onyx/approver-controls-20261213.txt`), suggest the approver parks `p/` packages whose functions take a realm value, an inference, not a documented rule (the on-chain `:guards` page states it unhedged). *(README · Live Deployment)*
-4. **Self-filed so far.** Every registry filing was made by our own keys; no outside address has filed an audit yet. *(README · limit 10)*
+1. **Two things did not run on onyx-1.** taproom: after RPC timeouts on 12 Dec its last `SetBarkeep` clone stayed inert (not live after 300 s), so its matrix here is local-lane. The free pint: heights 347 < 433 < 437 are on gnodev at the Onyx commit. *(README · limit 1)*
+2. **One argument vector, init-time state.** Every persona sends the same attacker-chosen arguments (address = the attacker key, string = `"wgt"`, integers = 1), and a clone starts from its own `init()`, not from the original's live state: a green is judged against that state and those arguments only. *(README · limit 11)*
+3. **The fix re-test covers the direct owner call only.** A verified fix shows the lured owner refused and the owner's direct call still served, on two fixed clones; for a direct call `cur.Previous().Address()` equals `unsafe.OriginCaller()`, so legitimate callers that come through a realm are not re-tested. *(README · limit 2)*
+4. **`p/whogoes` is not live on onyx-1.** Our `addpkg` of it (height 1786926, 11 Dec 17:23 UTC) stayed inert, "waiting for a package approver to enable it" (the chain's record, read back on 13 Dec: `evidence/precheck/onyx/qpkgmeta-20261213T104338Z.txt`); the registry and taproom carry its check inline. Why: our 12 Dec controls, still on chain (a plain `p/` function and a realm whose helper takes a realm value are live; three `p/` packages taking a realm value are inert: `evidence/precheck/onyx/approver-controls-20261213.txt`), suggest the approver parks `p/` packages whose functions take a realm value, an inference, not a documented rule (the on-chain `:guards` page states it unhedged). *(README · Live Deployment)*
 5. **MsgRun is closed on onyx-1.** Its `run_submitters` list holds one address, so that column is grey `msgrun-closed` there; its results are local-lane. *(README · limit 5)*
 
 All twelve: [README, Honest limits](https://github.com/edycutjong/whogoes#honest-limits-12).

@@ -327,6 +327,8 @@ details p{color:#CFC3AC;font-size:16.5px;margin:0 0 20px;max-width:62ch}
 .final h2 em{font-family:var(--font-italic);font-style:italic;color:var(--lantern)}
 .final .ctas{justify-content:center}
 .final-cmd{max-width:720px;margin:26px auto 0;text-align:left}
+.cmd-note{max-width:720px;margin:12px auto 0;text-align:left;font:400 13px/1.6 var(--font-data);color:var(--muted)}
+.cmd-note code{font-size:12px}
 footer{border-top:1px solid var(--rule);padding:30px 0 40px;font:400 12px/1.7 var(--font-data);color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px}
 footer a{color:var(--muted)}
@@ -431,10 +433,10 @@ footer a:hover{color:var(--lantern)}
 <li class="gl-row" data-at="0"><span class="gl-n">P5</span><span class="gl-who">owner, direct<small>entry araq7+TIKL… · sets the effect to beat</small></span><span class="gl-st base">BASELINE</span></li>
 <li class="gl-row" data-at="350"><span class="gl-n">P1</span><span class="gl-who">stranger, direct<small>entry 57YQ8OlZX/… · unauthorized (origin) · tabtoken.gno:29</small></span><span class="gl-st ta">TURNED AWAY</span></li>
 <li class="gl-row" data-at="650"><span class="gl-n">P3</span><span class="gl-who">stranger via hop realm<small>entry 16EGPACow+… · unauthorized (origin)</small></span><span class="gl-st ta">TURNED AWAY</span></li>
-<li class="gl-row is-red" data-at="1050"><span class="gl-n">P4</span><span class="gl-who">owner, lured through a hostile realm<small class="deployed-only">entries y4XTb0Um2H… · sTS8Q4QUrV… · two fresh clones</small><small class="fixed-only">entry KgvQBfxJAo… · fixed clone · refused, panic text unchanged by the one-line fix</small></span><span class="gl-st li deployed-only">LET IN<span class="x">×2</span></span><span class="gl-st ta fixed-only">TURNED AWAY</span></li>
+<li class="gl-row is-red" data-at="1050"><span class="gl-n">P4</span><span class="gl-who">owner, lured through a hostile realm<small class="deployed-only">entries y4XTb0Um2H… · sTS8Q4QUrV… · two fresh clones</small><small class="fixed-only">entry KgvQBfxJAo… · a fixed clone's only tx · refused at line 28, the fixed check</small></span><span class="gl-st li deployed-only">LET IN<span class="x">×2</span></span><span class="gl-st ta fixed-only">TURNED AWAY</span></li>
 <li class="gl-row" data-at="1500"><span class="gl-n">P2</span><span class="gl-who">stranger via MsgRun<small>entry o8RHOMx3ND… · unauthorized (origin)</small></span><span class="gl-st ta">TURNED AWAY</span></li>
 </ol>
-<div class="gl-fix"><p aria-live="polite"><span class="deployed-only">As deployed: the token checks <b>unsafe.OriginCaller()</b>.</span><span class="fixed-only">Fixed clone: the token checks <b>cur.Previous().Address()</b>; the owner's own call still works.</span></p><button class="gl-btn" id="fixbtn" type="button" aria-pressed="false" aria-controls="ledger">Apply the one-line fix</button></div>
+<div class="gl-fix"><p aria-live="polite"><span class="deployed-only">As deployed: the token checks <b>unsafe.OriginCaller()</b>.</span><span class="fixed-only">Fixed clone: the token checks <b>cur.Previous().Address()</b>; on a second fixed clone the owner's own call still works.</span></p><button class="gl-btn" id="fixbtn" type="button" aria-pressed="false" aria-controls="ledger">Apply the one-line fix</button></div>
 <p class="gl-foot">run tpkmf1 · 2026-12-05 11:54 UTC · 21 probe transactions · gno 296f29a</p>
 </figure>
   </div>
@@ -443,8 +445,8 @@ footer a:hover{color:var(--lantern)}
 <div class="receipts" aria-label="Receipts"><div class="wrap">
   <div class="rc"><b class="num" data-to="60">60</b><span>cells checked against a written expectation: <b>0 false red, 0 false green</b>; 16 of them could decide, all 3 planted reds found</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/local-tpkmf1/compare.txt">evidence/runs/local-tpkmf1/compare.txt</a></div>
   <div class="rc"><b class="num" data-to="21">21</b><span>probe transactions in one audit of one sample token, plus 29 deployments, every one with its hash</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/runs/local-tpkmf1/tabtoken/run.json">…/tabtoken/run.json</a></div>
-  <div class="rc"><b class="num" data-to="134">134</b><span>tests passing, 93 Go and 41 Gno, none failing</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/tests/summary.txt">evidence/tests/summary.txt</a></div>
-  <div class="rc"><b class="num" data-to="17">17</b><span>of 60 sampled live <span class="o1">onyx-1</span> realms cloned and scanned on our own chain, never the live ones: 0 red; 8 open cells, realm names withheld</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/coverage/coverage.txt">evidence/coverage/coverage.txt</a></div>
+  <div class="rc"><b class="num" data-to="136">136</b><span>tests passing, 95 Go and 41 Gno, none failing</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/tests/summary.txt">evidence/tests/summary.txt</a></div>
+  <div class="rc"><b class="num" data-to="17">17</b><span>of 60 sampled live <span class="o1">onyx-1</span> realms cloned and scanned on our own chain, never the live ones: 0 red; 8 open cells, realm names withheld. None of them calls <code>OriginCaller</code>, so this measures false reds, not detection</span><a href="https://github.com/edycutjong/whogoes/blob/main/evidence/coverage/coverage.txt">evidence/coverage/coverage.txt</a></div>
 </div></div>
 
 <section class="pint" id="pint" aria-labelledby="h-pint"><div class="wrap">
@@ -549,7 +551,7 @@ footer a:hover{color:var(--lantern)}
   <div class="grid2">
     <div>
       <h2 id="h-fix">One line, and the door holds.</h2>
-      <p class="lede">The audit writes the fix line, applies it to fresh clones, and knocks again as the lured owner. Refused: <code>KgvQBfxJAo…</code>. The owner's own call still works: <code>3TlYt4ln3F…</code>. It re-tests the attack and the owner's direct call, not callers that come through a realm (README limit 2).</p>
+      <p class="lede">The audit writes the fix line, applies it to fresh clones, and knocks again as the lured owner. Refused, at the fixed line: <code>KgvQBfxJAo…</code>. The owner's own call, on a second fixed clone, still works: <code>3TlYt4ln3F…</code>. It re-tests the attack and the owner's direct call, not callers that come through a realm (README limit 2).</p>
 <figure style="margin:26px 0 0"><pre class="diff" aria-label="The fix applied on the fixed clone"><span class="ctx"> func SetAdmin(cur realm, a address) {</span><span class="rm">-    if unsafe.OriginCaller() != admin {</span><span class="ad">+    if cur.Previous().Address() != admin {</span><span class="ctx">         panic(&quot;unauthorized (origin)&quot;)</span><span class="ctx">     }</span><span class="ctx">     admin = a</span></pre><figcaption class="cap">samples/tabtoken/tabtoken.gno, as the audit patched its fixed clones (run.json → fix.applied); the patched clone also drops the now-unused <code>unsafe</code> import, so its refusal frame is line 28</figcaption></figure>
     </div>
     <div>
@@ -596,13 +598,14 @@ footer a:hover{color:var(--lantern)}
     <a class="btn" href="https://github.com/edycutjong/whogoes#-getting-started">Run it locally</a>
   </div>
   <div class="cmd final-cmd"><code id="cmd">wgt audit gno.land/r/&lt;you&gt;/&lt;realm&gt; --lane local --source onyx --out ~/wgt-runs/&lt;realm&gt;</code><button class="copybtn" type="button" data-copy="cmd">Copy</button></div>
+  <p class="cmd-note">A source build: first replace the six persona addresses in <code>internal/lane/lane.go</code> and <code>scripts/lib.sh</code> with keys you create, and run gnodev at the Onyx commit <code>296f29ac3</code>. Not yet tried on a second machine.</p>
 </div></section>
 </main>
 
 <footer><div class="wrap">
   <span>Who Goes There · MIT · built for the Gnome Tavern hackathon</span>
   <span><a href="https://github.com/edycutjong/whogoes">GitHub</a> · <a href="judge/">For judges</a> · <a href="deck/">Deck</a> · <a href="architecture/">Architecture</a> · <a href="https://github.com/edycutjong/whogoes/tree/main/evidence">Evidence</a></span>
-  <span>page figures from evidence at <code>5756010</code> · hashes from the frozen v1.0.2 run, local lane</span>
+  <span>page figures from evidence at <code>b6ba93c</code> · hashes from the frozen v1.0.2 run, local lane</span>
 </div></footer>
 <script>
 (()=>{
