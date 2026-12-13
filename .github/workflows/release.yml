@@ -1,0 +1,97 @@
+name: release
+
+# Automatic semantic versioning. release-please reads Conventional Commit
+# messages on main (feat: → minor, fix: → patch, feat!/BREAKING CHANGE → major)
+# and keeps one open "chore(main): release X.Y.Z" pull request with the
+# CHANGELOG. Merging that PR tags vX.Y.Z and publishes a GitHub Release; the
+# binaries job then attaches wgt builds and their SHA-256 sums.
+#
+# The registry's on-chain `Version` const (gno/r/whogoes/home.gno) is NOT bumped
+# here: it changes only when the realm is redeployed (scripts/freeze.sh).
+#
+# workflow_dispatch builds binaries for an existing tag (e.g. to backfill v1.0.4).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: existing tag to build binaries for (e.g. v1.0.4)
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: release-please (semver from Conventional Commits)
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.rp.outputs.release_created }}
+      tag_name: ${{ steps.rp.outputs.tag_name }}
+    steps:
+      - id: rp
+        uses: googleapis/release-please-action@v5
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  binaries:
+    name: wgt binaries (${{ matrix.goos }}/${{ matrix.goarch }})
+    needs: [release-please]
+    if: >-
+      always() &&
+      ((github.event_name == 'push' && needs.release-please.outputs.release_created == 'true') ||
+       github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { goos: linux, goarch: amd64 }
+          - { goos: linux, goarch: arm64 }
+          - { goos: darwin, goarch: amd64 }
+          - { goos: darwin, goarch: arm64 }
+          - { goos: windows, goarch: amd64 }
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || needs.release-please.outputs.tag_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: build
+        env:
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+          CGO_ENABLED: "0"
+        run: |
+          set -euo pipefail
+          ext=""; [ "$GOOS" = windows ] && ext=".exe"
+          name="wgt_${TAG}_${GOOS}_${GOARCH}"
+          mkdir -p dist/"$name"
+          go build -trimpath -ldflags "-s -w" -o dist/"$name"/wgt"$ext" ./cmd/wgt
+          cp LICENSE README.md dist/"$name"/
+          cd dist
+          if [ "$GOOS" = windows ]; then zip -qr "$name.zip" "$name"; f="$name.zip"; else tar -czf "$name.tar.gz" "$name"; f="$name.tar.gz"; fi
+          sha256sum "$f" > "$f.sha256"
+      - name: upload to the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "$TAG" --notes "wgt binaries for $TAG. See the README for what this release contains."
+          gh release upload "$TAG" dist/*.tar.gz dist/*.zip dist/*.sha256 --clobber 2>/dev/null || gh release upload "$TAG" dist/*.tar.gz dist/*.sha256 --clobber

@@ -21,4 +21,10 @@ gno lint ./gno/... ./samples/...
 gitleaks detect --no-banner
 ```
 
-`scripts/test-all.sh` runs the first four and writes counts to `evidence/tests/summary.txt`. Keep commits small. By contributing you agree your work is licensed under the MIT license in `LICENSE`.
+`scripts/test-all.sh` runs the first four and writes counts to `evidence/tests/summary.txt`. Keep commits small.
+
+## Commit messages and versions
+
+Pull request titles (and so squash-merge commits) follow [Conventional Commits](https://www.conventionalcommits.org/): `fix: …`, `feat: …`, `docs: …`, `ci: …`, `chore: …`; add `!` (`feat!: …`) for a breaking change. The `pr-title` check enforces it. The `release` workflow reads these messages: `fix` bumps the patch version, `feat` the minor, a breaking change the major. It keeps an open release PR with the CHANGELOG; merging that PR tags the version and publishes the release with `wgt` binaries.
+
+By contributing you agree your work is licensed under the MIT license in `LICENSE`.

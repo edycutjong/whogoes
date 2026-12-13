@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/icon.svg" alt="Who Goes There icon" width="144">
+  <img src="docs/assets/icon-animated.svg" alt="Who Goes There icon" width="144">
   <h1>Who Goes There 🕯️</h1>
   <p><em>Ironclad reads the code; Who Goes There calls it.</em></p>
   <img src="docs/assets/readme-hero.png" alt="Who Goes There — a function × persona matrix where the cell that lets a lured owner in is red, with the transaction hashes that prove it (frames from the earlier run local-tpk3dm, the same matrix as the frozen run)" width="100%">
@@ -13,6 +13,10 @@
   <br/>
 
   [![CI](https://github.com/edycutjong/whogoes/actions/workflows/ci.yml/badge.svg)](https://github.com/edycutjong/whogoes/actions/workflows/ci.yml)
+  [![evidence](https://github.com/edycutjong/whogoes/actions/workflows/evidence.yml/badge.svg)](https://github.com/edycutjong/whogoes/actions/workflows/evidence.yml)
+  [![codeql](https://github.com/edycutjong/whogoes/actions/workflows/codeql.yml/badge.svg)](https://github.com/edycutjong/whogoes/actions/workflows/codeql.yml)
+  [![security](https://github.com/edycutjong/whogoes/actions/workflows/security.yml/badge.svg)](https://github.com/edycutjong/whogoes/actions/workflows/security.yml)
+  [![Release](https://img.shields.io/github/v/release/edycutjong/whogoes?sort=semver)](https://github.com/edycutjong/whogoes/releases)
   ![License](https://img.shields.io/badge/license-MIT-blue?style=flat)
   ![Go](https://img.shields.io/badge/Go_1.25-00ADD8?style=flat&logo=go&logoColor=white)
   ![Gno](https://img.shields.io/badge/Gno.land-Onyx_296f29ac3-1f2937?style=flat)
@@ -246,7 +250,18 @@ gno test -v ./gno/p/whogoes/ ./gno/r/whogoes/   # guards (16 filetests) + regist
 scripts/check-architecture.sh             # every box in docs/architecture.html greps to a code line
 ```
 
-CI (`.github/workflows/ci.yml`) runs three jobs on every push and pull request: `go vet` + `gofmt` + `go test ./...`; `gno test` + `gno lint` on `p/whogoes`, `r/whogoes` and the samples with the Gno toolchain built from the pinned Onyx commit `296f29ac3`; and `gitleaks` over the full history. The audit demo itself needs a running chain and is not part of CI. Dependabot watches Go modules and the workflow actions.
+Six GitHub Actions pipelines (`.github/workflows/`):
+
+| Pipeline | Runs on | What it checks or ships |
+|---|---|---|
+| `ci` | push, PR | `gofmt` + `go vet` + `go test ./...`; `gno test` + `gno lint` on `p/whogoes`, `r/whogoes` and the samples, with the Gno toolchain built from the pinned Onyx commit `296f29ac3`; `gitleaks` over the full history |
+| `evidence` | push, PR, daily | rebuilds `wgt` with no chain and re-compares the frozen runs to the oracle: the v1.0.4 local run must match 12/12, and both runs must reproduce their committed `compare.txt` byte for byte; `check-architecture.sh` re-greps every box of the architecture diagram |
+| `codeql` | push, PR, weekly | CodeQL static analysis of the Go code and of the workflows themselves |
+| `security` | push, PR, weekly | `govulncheck` (reachable Go vulnerabilities); dependency review on every PR |
+| `pr-title` | PR | the title is a Conventional Commit (`feat:`, `fix:`, `docs:` …), since it becomes the squash-merge message that versioning reads |
+| `release` | push to `main` | automatic semantic versioning with release-please: `fix:` → patch, `feat:` → minor, `feat!:` → major. It keeps a release PR with the CHANGELOG; merging it tags `vX.Y.Z`, publishes a GitHub Release and attaches `wgt` binaries for linux, macOS and Windows with SHA-256 sums |
+
+The registry's on-chain `Version` const is not bumped by the release pipeline: it changes only when the realm is redeployed (`scripts/freeze.sh`). The audit demo itself needs a running chain and is not part of CI. Dependabot watches Go modules and the workflow actions.
 
 ## 📁 Project Structure
 
@@ -273,7 +288,7 @@ docs/               architecture.html / .png, README and BUIDL assets
 - [ ] taproom's audit and the free-pint demo on onyx-1 (taproom interrupted by RPC outages); `p/whogoes` enabled by an onyx-1 approver
 - [ ] An audit filed by an address that is not ours
 - [ ] Disclose real-realm findings to their authors, then publish them
-- [x] CI workflow, LICENSE, SECURITY and CONTRIBUTING
+- [x] Six CI/CD pipelines (CI, evidence, CodeQL, security, PR title, release), automatic semantic versioning, LICENSE, SECURITY and CONTRIBUTING
 - [ ] `gnomcp` tool `audit_realm` (cut line)
 
 ## 📽️ Demo Materials

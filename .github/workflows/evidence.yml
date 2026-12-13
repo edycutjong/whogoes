@@ -1,0 +1,49 @@
+name: evidence
+
+# The README's numbers come from committed evidence. This pipeline re-derives
+# them from the files, with no chain: it rebuilds wgt, re-compares the frozen
+# matrices against the written oracle (samples/expected.tsv) and checks that the
+# result is byte-identical to the committed compare.txt, then re-greps every box
+# of docs/architecture.html against the code it cites.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "5 4 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  oracle:
+    name: frozen runs re-compare to the oracle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go build -o "$RUNNER_TEMP/wgt" ./cmd/wgt
+      - name: local freeze run (v1.0.4) must match the oracle 12/12
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/wgt" expect --lane local evidence/runs/local-tpwm9a > "$RUNNER_TEMP/local.txt"
+          diff -u evidence/runs/local-tpwm9a/compare.txt "$RUNNER_TEMP/local.txt"
+          tail -1 "$RUNNER_TEMP/local.txt"
+      - name: onyx-1 run re-compares exactly as committed
+        run: |
+          set -uo pipefail
+          # Exits 1 by design while taproom SetBarkeep is grey; the check is that
+          # the committed compare.txt is exactly what the evidence produces.
+          "$RUNNER_TEMP/wgt" expect --lane onyx evidence/runs/onyx-tpwmt6 > "$RUNNER_TEMP/onyx.txt" 2>/dev/null || true
+          diff -u evidence/runs/onyx-tpwmt6/compare.txt "$RUNNER_TEMP/onyx.txt"
+          tail -1 "$RUNNER_TEMP/onyx.txt"
+
+  architecture:
+    name: architecture diagram greps to the code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/check-architecture.sh
