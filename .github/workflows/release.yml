@@ -9,7 +9,8 @@ name: release
 # The registry's on-chain `Version` const (gno/r/whogoes/home.gno) is NOT bumped
 # here: it changes only when the realm is redeployed (scripts/freeze.sh).
 #
-# workflow_dispatch builds binaries for an existing tag (e.g. to backfill v1.0.4).
+# workflow_dispatch builds binaries for an existing tag that has none yet (e.g. to backfill v1.0.4);
+# it never replaces published ones.
 
 on:
   push:
@@ -94,8 +95,12 @@ jobs:
           ref: ${{ env.TAG }}
       - uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
+          # pinned, not go.mod's floating "go 1.25": go1.25.14 built the published v1.0.4 archives
+          go-version: "1.25.14"
           cache: false
+      - name: test the tagged commit before publishing anything built from it
+        if: matrix.goos == 'linux' && matrix.goarch == 'amd64'
+        run: go test -count=1 ./...
       - name: build
         env:
           GOOS: ${{ matrix.goos }}
@@ -115,4 +120,6 @@ jobs:
       - name: upload to the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$TAG" "$ASSET" "$ASSET.sha256" --clobber
+        # no --clobber: a published archive and its .sha256 are never replaced under
+        # the same tag (a re-run for a tag that has them fails here instead)
+        run: gh release upload "$TAG" "$ASSET" "$ASSET.sha256"
