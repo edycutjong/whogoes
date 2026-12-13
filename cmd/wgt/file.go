@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/edycutjong/whogoes/internal/analyze"
 	"github.com/edycutjong/whogoes/internal/classify"
 	"github.com/edycutjong/whogoes/internal/gnokey"
 	"github.com/edycutjong/whogoes/internal/lane"
@@ -123,7 +124,9 @@ func Encode(rec *RunRecord, kind, commit string) (string, error) {
 	}
 	sigs := map[string]string{}
 	if rec.Analysis != nil {
-		for _, r := range rec.Analysis.Rows {
+		// crossing rows and the non-crossing exports that become borrow rows
+		// (a2a r08: borrow rows were filed as "F(…)")
+		for _, r := range append(append([]analyze.Func{}, rec.Analysis.Rows...), rec.Analysis.OtherExport...) {
 			var ps []string
 			for _, p := range r.Params {
 				ps = append(ps, strings.TrimSpace(p.Name+" "+p.Type))
@@ -157,6 +160,9 @@ func Encode(rec *RunRecord, kind, commit string) (string, error) {
 			switch c.State {
 			case classify.Green:
 				reason = c.Panic
+				if reason == "" { // panic(""): the registry needs a reason, and the text was empty
+					reason = "(empty panic text)"
+				}
 			case classify.Blocked:
 				reason = c.Reason
 				if c.Panic != "" {
@@ -170,6 +176,13 @@ func Encode(rec *RunRecord, kind, commit string) (string, error) {
 					return "", fmt.Errorf("%s %s: hash %s not in the run's txs", res.Func, p, h)
 				}
 				paths = append(paths, path)
+			}
+			if c.State == classify.Red || c.State == classify.Latent {
+				// the deployed v1.0.3 registry counts two entries but does not
+				// check they differ; our own filings never lean on that (a2a r08)
+				if len(c.Hashes) != 2 || c.Hashes[0] == c.Hashes[1] || len(c.Clones) != 2 || c.Clones[0] == c.Clones[1] || c.Clones[0] == "" {
+					return "", fmt.Errorf("%s %s: %s needs two different txs on two different fresh clones, got %v on %v", res.Func, p, c.State, c.Hashes, c.Clones)
+				}
 			}
 			lanef := ""
 			if len(c.Hashes) > 0 {
@@ -256,11 +269,33 @@ func withheldCells(rec *RunRecord) []string {
 	return bad
 }
 
-var uintData = regexp.MustCompile(`\((\d+) uint64\)`)
+// uintData is FileAudit's return line, "(<id> uint64)" on a line of its own
+// (gnokey prints the call's results before OK!); the payload in the echoed
+// command line is base64 and charset-checked, so it never holds one.
+var uintData = regexp.MustCompile(`(?m)^\((\d+) uint64\)\s*$`)
+
+// fileKind is the ledger tag of a filing. The target decides it: the registry
+// is "self", a realm under our own namespaces "seeded", anything else
+// "third-party". The registry cannot tell whose realm it is, so --kind may only
+// restate that answer: a third-party realm filed as "seeded" would be listed
+// as our own sample (a2a r08).
+func fileKind(target, flagKind string) (string, error) {
+	k := "third-party"
+	switch {
+	case target == RegistryPath:
+		k = "self"
+	case lane.Owned(target):
+		k = "seeded"
+	}
+	if flagKind != "" && flagKind != k {
+		return "", fmt.Errorf("--kind %s does not match %s, which is %s", flagKind, target, k)
+	}
+	return k, nil
+}
 
 func cmdFile(args []string) error {
 	fs := flag.NewFlagSet("file", flag.ExitOnError)
-	kind := fs.String("kind", "", "seeded | self | third-party (default: seeded for our samples, self for the registry)")
+	kind := fs.String("kind", "", "seeded | self | third-party: optional, must match the target (seeded = our namespaces, self = the registry)")
 	laneName := fs.String("lane", "local", "local | onyx | mirror — must be the run's lane")
 	keyName := fs.String("key", lane.Deployer.Name, "signing key (wgt-deployer = curator)")
 	only := fs.Bool("payload-only", false, "write payload.wgt1 and stop")
@@ -291,16 +326,9 @@ func cmdFile(args []string) error {
 	if rec.ChainID != l.ChainID {
 		return fmt.Errorf("run chain %q ≠ lane %s chain %q: re-audit on %s; the registry rejects a payload from another chain", rec.ChainID, l.Name, l.ChainID, l.ChainID)
 	}
-	k := *kind
-	if k == "" {
-		switch {
-		case rec.Target == RegistryPath:
-			k = "self"
-		case lane.Owned(rec.Target):
-			k = "seeded"
-		default:
-			k = "third-party"
-		}
+	k, err := fileKind(rec.Target, *kind)
+	if err != nil {
+		return err
 	}
 	// Rule 5: a third-party realm's audit is filed only once A14 clears it, and
 	// only while this run is still all-clear (no red, latent, open, open-realm or
@@ -353,16 +381,24 @@ func cmdFile(args []string) error {
 	}
 	fr := FileRecord{Schema: "wgt.file/1", Registry: RegistryPath, Lane: l.Name, ChainID: l.ChainID, Kind: k,
 		Bytes: len(payload), Receipt: &r, At: time.Now().UTC().Format(time.RFC3339)}
-	if m := uintData.FindStringSubmatch(r.Raw); m != nil {
-		fr.AuditID, _ = strconv.ParseUint(m[1], 10, 64)
+	// filed-<lane> is written only for a filing that landed; a broadcast that
+	// failed in the block keeps its receipt as file-failed-<lane> (a2a r08)
+	name := "filed-"
+	if err != nil || !r.OK {
+		name = "file-failed-"
+	} else if m := uintData.FindAllStringSubmatch(r.Raw, -1); len(m) == 1 {
+		fr.AuditID, _ = strconv.ParseUint(m[0][1], 10, 64)
 	}
-	out := filepath.Join(dir, "filed-"+l.Name+".json")
+	out := filepath.Join(dir, name+l.Name+".json")
 	if werr := writeJSON(out, fr); werr != nil {
 		return werr
 	}
-	_ = os.WriteFile(filepath.Join(dir, "filed-"+l.Name+".txt"), []byte(r.Raw), 0o644)
+	_ = os.WriteFile(filepath.Join(dir, name+l.Name+".txt"), []byte(r.Raw), 0o644)
 	if err != nil || !r.OK {
-		return fmt.Errorf("FileAudit failed: %v %s %s", err, r.PanicMsg, r.ErrorData)
+		return fmt.Errorf("FileAudit failed (receipt kept as %s): %v %s %s", out, err, r.PanicMsg, r.ErrorData)
+	}
+	if fr.AuditID == 0 {
+		return fmt.Errorf("FileAudit landed (%s at %d) but its receipt has no single \"(<id> uint64)\" line: read the id from the registry", r.Hash, r.Height)
 	}
 	fmt.Printf("filed audit %d · %s · height %d · gas %d\n", fr.AuditID, r.Hash, r.Height, r.GasUsed)
 	return nil

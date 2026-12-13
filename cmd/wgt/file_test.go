@@ -4,10 +4,12 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
 	"github.com/edycutjong/whogoes/internal/classify"
+	"github.com/edycutjong/whogoes/internal/lane"
 )
 
 func rowWith(fn string, cells map[string]classify.Cell) RowRec {
@@ -99,5 +101,122 @@ func TestEncodeFilesGnoSHA(t *testing.T) {
 	rec.TargetGnoSHA = ""
 	if _, err := Encode(&rec, "seeded", "296f29a"); err == nil {
 		t.Fatal("a run without target_gno_sha256 must not be filed under the .gno label")
+	}
+}
+
+// TestFileKindFollowsTarget: the registry cannot tell whose realm it is, so the
+// CLI never lets --kind relabel one (a third-party realm as "seeded").
+func TestFileKindFollowsTarget(t *testing.T) {
+	own := "gno.land/r/" + lane.Owner.Address + "/wtx1/tabtoken"
+	other := "gno.land/r/g1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq/someone"
+	for _, c := range []struct{ target, flag, want string }{
+		{RegistryPath, "", "self"}, {own, "", "seeded"}, {other, "", "third-party"},
+		{own, "seeded", "seeded"}, {other, "third-party", "third-party"},
+	} {
+		if got, err := fileKind(c.target, c.flag); err != nil || got != c.want {
+			t.Fatalf("%s --kind %q: %q %v, want %q", c.target, c.flag, got, err, c.want)
+		}
+	}
+	for _, c := range []struct{ target, flag string }{
+		{other, "seeded"}, {other, "self"}, {own, "third-party"}, {own, "self"}, {RegistryPath, "seeded"},
+	} {
+		if _, err := fileKind(c.target, c.flag); err == nil {
+			t.Fatalf("%s --kind %s accepted", c.target, c.flag)
+		}
+	}
+}
+
+// TestAuditIDFromFiledReceipts: every committed onyx-1 filing receipt yields its
+// audit id from the one "(<id> uint64)" line, never from the echoed payload.
+func TestAuditIDFromFiledReceipts(t *testing.T) {
+	want := map[string]uint64{"tabtoken": 1, "strongbox": 2, "ledgerbridge": 3, "noticeboard": 4}
+	for s, id := range want {
+		b, err := os.ReadFile(filepath.Join("..", "..", "evidence", "runs", "onyx-tpwmt6", s, "filed-onyx.txt"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		m := uintData.FindAllStringSubmatch(string(b), -1)
+		if len(m) != 1 || m[0][1] != strconv.FormatUint(id, 10) {
+			t.Fatalf("%s: %v, want one line with %d", s, m, id)
+		}
+	}
+	if m := uintData.FindAllStringSubmatch("# cmd -args W|(9 uint64)\n(3 uint64)\n\nOK!\n", -1); len(m) != 1 || m[0][1] != "3" {
+		t.Fatalf("an id inside a longer line counted: %v", m)
+	}
+}
+
+// TestResumeNeedsTheSameObservation: a checkpoint from another chain or
+// another target path is never continued, even with identical source bytes
+// (a2a r08: only run, lane and source were compared).
+func TestResumeNeedsTheSameObservation(t *testing.T) {
+	src := filepath.Join("..", "..", "evidence", "runs", "onyx-tpwmt6", "tabtoken", "run.json")
+	b, err := os.ReadFile(src)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var prev RunRecord
+	if err := json.Unmarshal(b, &prev); err != nil {
+		t.Fatal(err)
+	}
+	l, err := lane.ByName("onyx")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		name          string
+		chain, target string
+		ok            bool
+	}{
+		{"same observation", prev.ChainID, prev.Target, true},
+		{"chain reset under the same lane", "onyx-2", prev.Target, false},
+		{"another realm with the same bytes", prev.ChainID, prev.Target + "2", false},
+	} {
+		dir := t.TempDir()
+		os.WriteFile(filepath.Join(dir, "run.json"), b, 0o644)
+		a := &auditor{dir: dir, run: prev.Run, l: l,
+			rec: &RunRecord{Lane: prev.Lane, ChainID: c.chain, Target: c.target, TargetGnoSHA: prev.TargetGnoSHA}}
+		if err := a.resume(); (err == nil) != c.ok {
+			t.Fatalf("%s: resume error %v, want ok=%v", c.name, err, c.ok)
+		}
+		if c.ok && a.prevRewrite == nil {
+			t.Fatalf("%s: the checkpoint's rewrite was not kept for comparison", c.name)
+		}
+	}
+}
+
+// TestEncodeBorrowSignatureAndRedProofs: a borrow row is filed with its real
+// signature, and a red cell whose two proofs are one tx or one clone is never
+// encoded (the deployed registry counts two entries without comparing them).
+func TestEncodeBorrowSignatureAndRedProofs(t *testing.T) {
+	load := func(s string) RunRecord {
+		b, err := os.ReadFile(filepath.Join("..", "..", "evidence", "runs", "onyx-tpwmt6", s, "run.json"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var r RunRecord
+		if err := json.Unmarshal(b, &r); err != nil {
+			t.Fatal(err)
+		}
+		return r
+	}
+	nb := load("noticeboard")
+	p, err := Encode(&nb, "seeded", OnyxCommit)
+	if err != nil || !strings.Contains(p, "R|SetNotice|"+b64("SetNotice(s string)")+"\n") {
+		t.Fatalf("borrow row signature: %v\n%s", err, p)
+	}
+	tt := load("tabtoken")
+	if _, err := Encode(&tt, "seeded", OnyxCommit); err != nil {
+		t.Fatalf("the filed red row no longer encodes: %v", err)
+	}
+	for i, row := range tt.Rows {
+		for pp, c := range row.Result.Cells {
+			if c.State == classify.Red {
+				c.Hashes = []string{c.Hashes[0], c.Hashes[0]}
+				tt.Rows[i].Result.Cells[pp] = c
+			}
+		}
+	}
+	if _, err := Encode(&tt, "seeded", OnyxCommit); err == nil || !strings.Contains(err.Error(), "two different txs") {
+		t.Fatalf("a red cell with one tx twice was encoded: %v", err)
 	}
 }
