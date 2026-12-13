@@ -133,7 +133,7 @@ The classifier is built on what the Onyx commit does, measured rather than assum
 
 ## ⛓️ Live Deployment
 
-**No wallet needed anywhere: every registry page is a read-only gnoweb render.** For judges, https://whogoes.edycu.dev/judge/ (mirrored in [JUDGE.md](JUDGE.md)) is the 30-second path: the live onyx-1 pages in order, each with the GitHub receipt behind it, which loads even when the testnet is slow.
+**No wallet needed anywhere: every registry page is a read-only gnoweb render.** For judges, https://whogoes.edycu.dev/judge/ (mirrored in [JUDGE.md](JUDGE.md)) is the judge's path: six read-only pages in order, each with the GitHub receipt behind it, which loads even when the testnet is slow or down.
 
 **Registry on the Onyx testnet (onyx-1):** https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes (realm `gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes`), with the five sample originals beside it under `…/wgt/` (`evidence/deploy/onyx-20261211T232950Z/deploy.tsv`: all six `live`; that run found them already deployed, so it holds no addpkg receipts). The deployed registry is the v1.0.3 build, and its page footer reads `registry v1.0.3`: v1.0.4 changed only the `Version` constant on the Gno side (`git diff v1.0.3 v1.0.4 -- gno/`) plus the CLI's Onyx RPC retries, so the v1.0.4 freeze found the registry and the samples already live and did not re-send them (`evidence/freeze/onyx-20261211T232935Z/freeze.log`, "already live: not re-sent").
 
@@ -156,7 +156,7 @@ The four are filed on the onyx-1 registry, signed by the curator key: audits 1 t
 
 **onyx-1 parks new code until it is enabled.** Its `params/vm:p:code_submission_policy` is `inert` and its `pkg_approvers` param lists 7 addresses (`evidence/precheck/onyx/onyx-readonly-20261205.txt`, read-only): any key may `addpkg`, but the package is stored inert until an approver sends `MsgEnablePackage`; core's reference approver, [`contribs/gpao`](https://github.com/gnolang/gno/blob/296f29ac3a70e2110bdc84c0975aa43625b31132/contribs/gpao/README.md), typechecks the package off-chain and enables it automatically. `scripts/deploy.sh` runs `gno lint` + `gno test` before any Onyx send and polls `vm/qpkgmeta_json` until each package is `live`. On onyx-1 the registry, the five samples and the audit clones went live, but `p/whogoes` stayed inert: the chain's own record, read back with `vm/qpkgmeta_json` on 13 Dec (`evidence/precheck/onyx/qpkgmeta-20261213T104338Z.txt`, no key, no transaction), has it sent by the deployer at height 1786926, `inert`, "waiting for a package approver to enable it", beside the registry and taproom, `live` (so the `:guards` page's "Not deployed on onyx-1" means not live: the code is stored there, inert). Our 12 Dec deploy probes are still on chain and read back the same way (`evidence/precheck/onyx/approver-controls-20261213.txt`): `p/…/wgtping`, a plain function, and `r/…/wgtpingc`, a realm whose helper takes a realm value, are `live`; `p/…/wgtpinga`, `p/…/wgtpingb` and `p/…/whogoes/v1`, packages whose functions take a realm value, are `inert`. That points at onyx-1's approver leaving such a `p/` package parked: an inference, not a documented rule (an inert package's source cannot be read back, so what the three hold rests on our deploy log). So since v1.0.3 the registry and taproom carry the same caller check inline (`mustBeCaller`, same panic texts), `scripts/deploy.sh` skips `p/whogoes` on Onyx, and the registry's `:guards` page says so. That page, the home page's guard note and the comment above `mustBeCaller` in `gno/r/whogoes/registry.gno` state the approver cause without this hedge; a deployed realm's code cannot be edited in place and `gno/` is frozen at the tag, so the hedge lives here.
 
-**Freeze (versioned deploy).** The registry carries `const Version = "1.0.4"` (`gno/r/whogoes/home.gno`); the git tag `v1.0.4` marks the frozen code. `scripts/freeze.sh` deploys only from a clean tree whose on-chain and cell-deciding code (`gno/`, `samples/`, `cmd/`, `internal/`, `go.mod`, `go.sum`) is identical to that tag (`--rehearsal`, local lane only, is the untagged pre-tag mode). It seeds the audits by script, reads `Version` back from the chain and writes `evidence/freeze/<lane>-<timestamp>/MANIFEST.md`. Commits after `v1.0.4` change `cmd/` and `internal/` (review hardening: the panic frame is read only from the VM's own stack block and panic text alone is never matched to a site, each RPC read is killed after 30 s, the fixer binds the variable the function's own check compares, a red needs two different clones, no green comes from a re-bound local, an untypeable `Has(caller)` or a helper handed the sender's own argument, the lure is still sent on caller-keyed writers and on refusals at a site the walk cannot name, rule 5 reads every observation, a disputed owner baseline greys the stranger's cell too, object ids are normalised per clone, an unreadable MsgRun allowlist stops the audit, and `run.json` records the wgt build in `wgt_build`): none of it is in the v1.0.4 release binaries or the frozen runs, it changes no cell of either committed run (the `evidence` workflow re-derives both `compare.txt` files byte for byte from HEAD), and `freeze.sh` refuses to deploy until `Version` is bumped and tagged again.
+**Freeze (versioned deploy).** The registry carries `const Version = "1.0.4"` (`gno/r/whogoes/home.gno`); the git tag `v1.0.4` marks the frozen code. `scripts/freeze.sh` deploys only from a clean tree whose on-chain and cell-deciding code (`gno/`, `samples/`, `cmd/`, `internal/`, `go.mod`, `go.sum`) is identical to that tag (`--rehearsal`, local lane only, is the untagged pre-tag mode). It seeds the audits by script, reads `Version` back from the chain and writes `evidence/freeze/<lane>-<timestamp>/MANIFEST.md`. Commits after `v1.0.4` change `cmd/` and `internal/` (review hardening: the panic frame is read only from the VM's own stack block and panic text alone is never matched to a site, each RPC read is killed after 30 s, the fixer binds the variable the function's own check compares, a red needs two different clones, no green comes from a re-bound local, an untypeable `Has(caller)` or a helper handed the sender's own argument, the lure is still sent on caller-keyed writers and on refusals at a site the walk cannot name, rule 5 reads every observation, a disputed owner baseline greys the stranger's cell too, object ids are normalised per clone, an unreadable MsgRun allowlist stops the audit, and `run.json` records the wgt build in `wgt_build`): none of it is in the v1.0.4 release binaries or the frozen runs, and it changes no committed cell: `cmd/wgt/reclassify_test.go`, run by CI, re-decides all 900 cells of the 72 committed runs with HEAD's classifier and cross-lane check, and re-walks their clone sources with HEAD's refusal walk (292 recorded panic sites, same kinds), 0 differences. It re-decides the recorded observations; it does not re-send the knocks. And `freeze.sh` refuses to deploy until `Version` is bumped and tagged again.
 
 | Tagged v1.0.4 freeze, local lane | Result | Evidence |
 |---|---|---|
@@ -171,7 +171,7 @@ The local run is only the Onyx cell plan (which rows to send, which to skip): ev
 
 | Metric | Value | Where |
 |---|---|---|
-| Go tests (functions passed / failed) | 93 / 0 | `evidence/tests/summary.txt` |
+| Go tests (functions passed / failed) | 95 / 0 | `evidence/tests/summary.txt` |
 | Gno tests, `p/` + `r/` unit and filetests | 41 / 0 | `evidence/tests/summary.txt` |
 | `gno lint` | exit 0 | `evidence/tests/summary.txt` |
 | Sample matrix vs written oracle | 12 / 12 rows, 60 cells (12 rows × 5 personas) as written; of the 24 hop and lured-owner cells (the only columns that can turn red) 16 were decidable: the 3 expected reds and 13 greens, **0 false red, 0 false green** | `evidence/runs/local-tpwm9a/compare.txt` (the frozen v1.0.4 run; the same at v1.0.2, `local-tpkmf1`), `wgt expect` |
@@ -185,7 +185,7 @@ The sample matrix is committed in git before the first audit run and changed onl
 
 ### Attacks defeated
 
-Some of these controls came from reviews after tag v1.0.4 (listed under Freeze): they are in HEAD, not in the v1.0.4 binaries or the runs that filed audits 1 to 4, and none changes a committed cell.
+Some of these controls came from reviews after tag v1.0.4 (listed under Freeze): they are in HEAD, not in the v1.0.4 binaries or the runs that filed audits 1 to 4, and none changes a committed cell (`cmd/wgt/reclassify_test.go` re-decides all 900 with HEAD's code).
 
 | Control | Why it is load-bearing | Test |
 |---|---|---|
@@ -307,7 +307,7 @@ scripts/            local and Onyx lanes, deploy, audit, demo, tests, live-site 
 evidence/           receipts, run JSON, screenshots, test logs — every number here greps to this folder
 docs/               architecture.html / .png, README and BUIDL assets
 site/               the landing, deck, judge's page and architecture page, as deployed (static)
-JUDGE.md            the judge's page as Markdown: claim, 30-second path, receipts, limits
+JUDGE.md            the judge's page as Markdown: claim, the judge's path, receipts, limits
 ```
 
 ## 🗺️ Roadmap
@@ -329,15 +329,15 @@ JUDGE.md            the judge's page as Markdown: claim, 30-second path, receipt
 - Free-pint evidence (local lane): `evidence/demo/local-20261211T232843Z/`
 - Registry screenshots at 1280 px and 390 px: `evidence/freeze/local-20261211T232212Z/screens/` (frozen v1.0.4, local lane)
 - Architecture: `docs/architecture.html`, `docs/architecture.png`, `docs/architecture-pipeline.png`
-- For judges (the 30-second path, no wallet, no clone): https://whogoes.edycu.dev/judge/, mirrored in [JUDGE.md](JUDGE.md)
+- For judges (six read-only pages, no wallet, no clone): https://whogoes.edycu.dev/judge/, mirrored in [JUDGE.md](JUDGE.md)
 - Landing page: https://whogoes.edycu.dev · pitch deck: https://whogoes.edycu.dev/deck/
 - Demo video (2:10, captions on): https://youtu.be/_AYyV49fLUI. All of it is local lane (gnodev at the Onyx commit, the chain replayed from tag v1.0.2, a badge on every frame):
   - 0:00 the free pint, signed on camera: the stranger's claim is refused, the owner's signature hands admin to the attacker;
-  - 0:24 the registry had filed that cell red before the tavern existed (its card: filed at height 347 < signed at 437);
+  - 0:23 the registry had filed that cell red before the tavern existed (its card: filed at height 347 < signed at 437);
   - 0:31 the audit's own generated lure beside our hand-written tavern, and its receipts on two fresh clones;
-  - 0:45 why: `SetAdmin` asks who signed, `Mint` asks who called;
+  - 0:44 why: `SetAdmin` asks who signed, `Mint` asks who called;
   - 0:57 a balance refusal is never stamped as a guard;
-  - 1:08 how the audit works, shown from the frozen run's own record (`run.txt`, `clone.diff`), not a new execution;
+  - 1:07 how the audit works, shown from the frozen run's own record (`run.txt`, `clone.diff`), not a new execution;
   - 1:40 looking a realm up on the ledger;
   - 1:45 the fix: the attack refused, the owner's direct call still works. The voice-over says "a fresh clone" and "every red"; the receipts show two fixed clones, one call each, and the re-test covers mechanical edits and the owner's direct call only (limit 2).
 - Release with `wgt` binaries and SHA-256 sums: https://github.com/edycutjong/whogoes/releases/latest (they carry our six persona addresses and predate the review hardening; to audit your own realm, build from source with your own keys, Getting Started)
