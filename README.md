@@ -2,9 +2,9 @@
   <img src="docs/assets/icon-animated.svg" alt="Who Goes There icon" width="144">
   <h1>Who Goes There 🕯️</h1>
   <p><em>Ironclad reads the code; Who Goes There calls it.</em></p>
-  <img src="docs/assets/readme-hero.png" alt="Who Goes There — a function × persona matrix where the cell that lets a lured owner in is red, with the transaction hashes that prove it (frames from the earlier run local-tpk3dm, the same matrix as the frozen run)" width="100%">
+  <img src="docs/assets/readme-hero.png" alt="Who Goes There — a function × persona matrix where the cell that lets a lured owner in is red, with the hashes of its two reproduced knocks (frames from the earlier local run local-tpk3dm, whose five matrices equal the frozen v1.0.2 run's)" width="100%">
 
-  <p><strong>A Gno realm that authorises on <code>unsafe.OriginCaller()</code> can be called as its admin by any realm its admin calls in a signed transaction.</strong> Core's own doc for <code>OriginCaller</code> says so ("A malicious realm called by the EOA can act AS the EOA"); grep finds the call, not whether the guard holds. <code>wgt audit</code> clones the realm's code into a sandbox and sends real transactions at each exported crossing function it can reproduce on the clone, as the owner (the baseline) and up to four impostors (a function that gives a stranger calling it directly the owner's own effect is marked open and gets no further attack cells). <code>wgt file</code> files the matrix in a registry realm whose <code>Render()</code> shows every red cell with the two transaction hashes that prove it and a one-line fix, re-tested on fixed clones where the edit is mechanical. The registry realm is live on the Onyx testnet (onyx-1), and four of the five seeded sample audits completed there with onyx-1 transaction hashes. The fifth sample (taproom), the free-pint demo and the screenshots below come from a local gnodev chain built from the Onyx commit, and say so (see <a href="#%EF%B8%8F-live-deployment">Live Deployment</a>).</p>
+  <p><strong>A Gno realm that authorises on <code>unsafe.OriginCaller()</code> can be called as its admin by any realm its admin calls in a signed transaction.</strong> Core's own doc for <code>OriginCaller</code> says so ("A malicious realm called by the EOA can act AS the EOA"); grep finds the call, not whether the guard holds. <code>wgt audit</code> clones the realm's code into a sandbox and sends real transactions at each exported crossing function it can reproduce on the clone, as the owner (the baseline) and up to four impostors (a function that gives a stranger calling it directly the owner's own effect is marked open and gets no further attack cells). <code>wgt file</code> files the matrix in a registry realm whose <code>Render()</code> shows every red cell with the hashes of its two reproduced knocks and a one-line fix, re-tested on fixed clones where the edit is mechanical. The registry realm is live on the Onyx testnet (onyx-1), and four of the five seeded sample audits completed there with onyx-1 transaction hashes. The fifth sample (taproom), the free-pint demo and the screenshots below come from a local gnodev chain built from the Onyx commit, and say so (see <a href="#%EF%B8%8F-live-deployment">Live Deployment</a>).</p>
 
   <br/>
 
@@ -59,7 +59,7 @@ The free-pint lure, then the audit that already flagged it. Real gnoweb pages of
 Gno gives a realm several ways to ask "who is calling me?"; four of them decide admin rights: `unsafe.OriginCaller()` (the transaction signer, Gno's `tx.origin`), `cur.Previous().Address()` (the immediate caller), `cur.Previous().IsUser()` (any user-controlled caller, **MsgRun scripts included**) and `cur.Previous().IsUserCall()` (a direct MsgCall from a user key). When only the direct caller may hold admin rights, the immediate-caller check is the one that holds:
 
 - A realm that authorises on `OriginCaller` can be called as its admin by **any realm its admin calls in a signed transaction** (the free pint above is one).
-- A realm that only checks "is it a user?" and waves realm callers through is reachable by any stranger through a one-line hop realm.
+- A realm that checks the caller's address only when the caller is a user, and lets realm callers through unchecked, is reachable by any stranger through a one-line hop realm.
 - `IsUser()` admits MsgRun scripts.
 
 Core named the first class itself: at the Onyx commit, [`chain/runtime/unsafe`](https://github.com/gnolang/gno/blob/296f29ac3a70e2110bdc84c0975aa43625b31132/gnovm/stdlibs/chain/runtime/unsafe/unsafe.gno) quarantines `OriginCaller`, because forcing call sites to name the package "makes the bug class greppable", and its doc warns that "A malicious realm called by the EOA can act AS the EOA against any other realm relying on OriginCaller as auth". But grep cannot tell an intended use from an exploitable one. Of 60 live user realms sampled read-only on onyx-1, 20 reference `unsafe`, and core realms use `OriginCaller` on purpose, with written reasoning (for example the operator-slot squat guard in [`r/gnops/valopers`](https://github.com/gnolang/gno/blob/296f29ac3a70e2110bdc84c0975aa43625b31132/examples/gno.land/r/gnops/valopers/valopers.gno#L160-L167)). A realm author about to deploy has nothing to *see* whether the guard holds against a real impostor.
@@ -143,7 +143,7 @@ The classifier is built on what the Onyx commit does, measured rather than assum
 
 | Sample | onyx-1 result (`evidence/runs/onyx-tpwmt6/<sample>/`) | Probe txs + clone, hop and lure deploys in `run.json` |
 |---|---|---|
-| tabtoken | 1 let in (red) · 5 turned away · 3 blocked · 3 grey. The red is `SetAdmin`, owner lured through a hostile realm, reproduced on two fresh clones (`JVaH640J…` at height 1793220, `PkLfgYlt…` at 1793248); the fix (`unsafe.OriginCaller()` → `cur.Previous().Address()`) was verified on two further fixed clones, one call each: the same attack refused (`eBHvQJWW…`, its clone's only tx), the owner's call still served (`PhN4S+6J…`) | 18 + 16 |
+| tabtoken | 1 let in (red) · 5 turned away · 3 blocked · 3 grey. The red is `SetAdmin`, owner lured through a hostile realm, reproduced on two fresh clones (`JVaH640J…` at height 1793220, `PkLfgYlt…` at 1793248); the fix (`unsafe.OriginCaller()` → `cur.Previous().Address()`) was verified on two further fixed clones, one call each: the same attack refused (`eBHvQJWW…`, its clone's only tx; the VM's stack frame puts the refusal at `tabtoken.gno:28`, the fixed line), the owner's direct call still served (`PhN4S+6J…`) | 18 + 16 |
 | strongbox | 0 let in (red) · 9 turned away · 0 blocked · 3 grey | 15 + 9 |
 | ledgerbridge | 0 let in (red) · 3 turned away · 0 blocked · 6 grey (`Settle` reaches another realm: `external-realm`, no tx) | 7 + 8 |
 | noticeboard | `Post` open to anyone, `SetNotice` open to any realm (non-crossing writer) · 0 let in (red) | 10 + 28 |
@@ -190,7 +190,7 @@ Some of these controls came from reviews after tag v1.0.4 (listed under Freeze):
 | Control | Why it is load-bearing | Test |
 |---|---|---|
 | `MustBeCaller` checks `cur.Previous()`, not the origin | an owner lured through a hostile realm must be refused | `gno/p/whogoes/filetests/z05_owner_lured_caller_filetest.gno`, contrast `z06_…origin_contrast…` |
-| `MustBeCaller` refuses a stranger's hop realm | the "users only, realms waved through" bug | `z03_stranger_hop_caller_filetest.gno` |
+| `MustBeCaller` refuses a stranger's hop realm | the "check users, trust realms" bug | `z03_stranger_hop_caller_filetest.gno` |
 | `MustBeRealm` compares the exact path | a prefix-squatting realm (`…/helper2`) must not pass as `…/helper` | `z08_prefix_squat_realm_filetest.gno` |
 | `MustBeRealm` rejects an empty path | users have an empty package path and must never match | `z15_empty_realm_path_filetest.gno` |
 | `MustBeDirectUser` refuses a MsgRun script | `IsUser()` alone would admit the ephemeral run realm | `z11`–`z13` filetests |
@@ -234,6 +234,7 @@ Kept as regressions after an outside review panel's claims were checked against 
 
 ```bash
 git clone https://github.com/edycutjong/whogoes && cd whogoes
+$EDITOR internal/lane/lane.go scripts/lib.sh   # your six keys' addresses (Prerequisites)
 go build -o /tmp/wgtbin/wgt ./cmd/wgt           # the CLI
 go install ./cmd/wgt                            # or: put wgt on your $GOBIN
 scripts/registry-local.sh                       # clean chain → deploy → audit 5 samples → file → demo
@@ -338,7 +339,7 @@ JUDGE.md            the judge's page as Markdown: claim, 30-second path, receipt
   - 0:57 a balance refusal is never stamped as a guard;
   - 1:08 how the audit works, shown from the frozen run's own record (`run.txt`, `clone.diff`), not a new execution;
   - 1:40 looking a realm up on the ledger;
-  - 1:45 the fix on a fresh clone: the attack refused, the owner's call still works.
+  - 1:45 the fix: the attack refused, the owner's direct call still works. The voice-over says "a fresh clone" and "every red"; the receipts show two fixed clones, one call each, and the re-test covers mechanical edits and the owner's direct call only (limit 2).
 - Release with `wgt` binaries and SHA-256 sums: https://github.com/edycutjong/whogoes/releases/latest (they carry our six persona addresses and predate the review hardening; to audit your own realm, build from source with your own keys, Getting Started)
 
 ## 📄 License

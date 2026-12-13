@@ -1,0 +1,7 @@
+# onyx-1 gnoweb + RPC probe · 2026-12-13T13:34:36Z · curl, read-only (no transaction)
+# Why: onyx-1 failed chain-wide while we checked; gno.land's own r/gnoland/home failed the same way as our registry.
+# Columns: URL, HTTP status, bytes, seconds, gnoweb's error text (- = none: a 122-byte gateway page)
+https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes  502 122B 60.726168s  error-text: -
+https://onyx.testnets.gno.land/r/gnoland/home  502 122B 60.711140s  error-text: -
+https://onyx.testnets.gno.land/r/gnoland/blog  400 57453B 1.646242s  error-text: bad request
+rpc https://rpc.onyx.testnets.gno.land:443/status  000 (curl 28: timed out after 30 s)
