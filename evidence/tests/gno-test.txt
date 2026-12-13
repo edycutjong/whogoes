@@ -35,7 +35,7 @@ hop realm as the wanted caller: 8 0 0 g1dq0tr32ck7cyxl73fyav9lh0reccj2nlypdjug
 --- PASS: ./gno/p/whogoes/z15_empty_realm_path_filetest.gno (gas: 596990)
 === RUN   ./gno/p/whogoes/z16_realm_address_caller_filetest.gno
 --- PASS: ./gno/p/whogoes/z16_realm_address_caller_filetest.gno (gas: 707012, storage: gno.land/r/wgttest/guarded:+10b)
-ok      ./gno/p/whogoes 	15.70s
+ok      ./gno/p/whogoes 	0.79s
 1 1 1
 red green
 true true false
@@ -50,55 +50,55 @@ true true
 1 true true
 true true
 === RUN   TestWallTallies
---- PASS: TestWallTallies (5.86s)
---- GAS:  1053083123
+--- PASS: TestWallTallies (0.16s)
+--- GAS:  1053071584
 === RUN   TestWallCap
---- PASS: TestWallCap (16.91s)
---- GAS:  2708978346
+--- PASS: TestWallCap (0.44s)
+--- GAS:  2708965772
 === RUN   TestHomeSections
---- PASS: TestHomeSections (12.24s)
---- GAS:  5057782429
+--- PASS: TestHomeSections (0.72s)
+--- GAS:  5057769855
 === RUN   TestFindLookup
---- PASS: TestFindLookup (0.64s)
+--- PASS: TestFindLookup (0.10s)
 --- GAS:  602922341
 === RUN   TestGasProbeSeedOnly
---- PASS: TestGasProbeSeedOnly (1.52s)
---- GAS:  922644859
+--- PASS: TestGasProbeSeedOnly (0.15s)
+--- GAS:  922633320
 === RUN   TestGasProbeSeedAndHome
---- PASS: TestGasProbeSeedAndHome (2.43s)
---- GAS:  1975520451
+--- PASS: TestGasProbeSeedAndHome (0.32s)
+--- GAS:  1975508912
 === RUN   TestFixFlip
---- PASS: TestFixFlip (0.83s)
+--- PASS: TestFixFlip (0.11s)
 --- GAS:  831077340
 === RUN   TestNamedLine
---- PASS: TestNamedLine (0.01s)
+--- PASS: TestNamedLine (0.00s)
 --- GAS:  1245226
 === RUN   TestParseRealPayloads
---- PASS: TestParseRealPayloads (1.04s)
---- GAS:  858752782
+--- PASS: TestParseRealPayloads (0.14s)
+--- GAS:  858741243
 === RUN   TestFreeTextRoundTrip
---- PASS: TestFreeTextRoundTrip (0.06s)
+--- PASS: TestFreeTextRoundTrip (0.00s)
 --- GAS:  12192021
 === RUN   TestParseRejects
---- PASS: TestParseRejects (4.96s)
---- GAS:  4170199640
+--- PASS: TestParseRejects (0.59s)
+--- GAS:  4170188101
 === RUN   TestStampsOnlyCuratedRedGreen
---- PASS: TestStampsOnlyCuratedRedGreen (0.61s)
---- GAS:  538485273
+--- PASS: TestStampsOnlyCuratedRedGreen (0.07s)
+--- GAS:  538484795
 === RUN   TestVerdictLine
---- PASS: TestVerdictLine (0.42s)
---- GAS:  354512079
+--- PASS: TestVerdictLine (0.05s)
+--- GAS:  354511601
 === RUN   TestThirtyTwoRows
---- PASS: TestThirtyTwoRows (5.78s)
---- GAS:  3754988676
+--- PASS: TestThirtyTwoRows (0.59s)
+--- GAS:  3754977137
 === RUN   TestReasonIsNotMarkdown
---- PASS: TestReasonIsNotMarkdown (0.42s)
---- GAS:  293848271
+--- PASS: TestReasonIsNotMarkdown (0.04s)
+--- GAS:  293847793
 === RUN   TestRedRowMatchesRedCount
---- PASS: TestRedRowMatchesRedCount (0.80s)
---- GAS:  555361954
+--- PASS: TestRedRowMatchesRedCount (0.08s)
+--- GAS:  555361476
 === RUN   TestRulesNameEveryState
---- PASS: TestRulesNameEveryState (0.02s)
+--- PASS: TestRulesNameEveryState (0.00s)
 --- GAS:  31005349
 === RUN   TestDemoLaneAndHeight
 --- PASS: TestDemoLaneAndHeight (0.00s)
@@ -117,4 +117,4 @@ true true
 --- PASS: ./gno/r/whogoes/z06_lane_mismatch_filetest.gno (gas: 21025765)
 === RUN   ./gno/r/whogoes/z07_note_community_filetest.gno
 --- PASS: ./gno/r/whogoes/z07_note_community_filetest.gno (gas: 54501060)
-ok      ./gno/r/whogoes 	90.57s
+ok      ./gno/r/whogoes 	5.56s
