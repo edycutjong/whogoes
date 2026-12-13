@@ -350,3 +350,19 @@ func TestLaneFault(t *testing.T) {
 		}
 	}
 }
+
+// A borrow row's hop that the target itself crashed on (no panic(…) site: the
+// VM refusing the write) is non-crossing-guarded, not infra-failure; a hop
+// that never landed still is (Opus r08).
+func TestBorrowHopRuntimeErrorIsGuarded(t *testing.T) {
+	borrow := func(p3 *Obs) Result {
+		return Classify(Row{Func: "Set", Kind: KindBorrow, Lane: "local", Obs: map[string][]*Obs{P1: {refusedBy("identity")}, P3: {p3}}})
+	}
+	crash := &Obs{Sent: true, Hash: "h", Infra: InfraRuntimeError + "gno.land/r/x at x.gno:9 (no panic(…) site)"}
+	if r := borrow(crash); r.Cells[P3].Token() != "grey:non-crossing-guarded" {
+		t.Fatalf("target crash on the hop: %s", r.Cells[P3].Token())
+	}
+	if r := borrow(&Obs{Infra: "not broadcast: timeout"}); r.Cells[P3].Token() != "grey:infra-failure" {
+		t.Fatalf("a hop that never landed: %s", r.Cells[P3].Token())
+	}
+}

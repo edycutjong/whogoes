@@ -342,7 +342,10 @@ func classify(r Row) Result {
 		set(P1, p1)
 		o := first(r.Obs[P3])
 		switch {
-		case o == nil || !o.Sent || o.Infra != "":
+		case o == nil || !o.Sent || LaneFault(o):
+			// a landed hop the target itself panicked on (the VM refusing the
+			// write at an assignment, a runtime error) is the target's answer:
+			// non-crossing-guarded below, not our infrastructure (a2a r08)
 			set(P3, grey("infra-failure", o))
 		case o.Unstable:
 			set(P3, grey("unstable-render", o))
