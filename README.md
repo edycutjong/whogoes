@@ -15,6 +15,13 @@
 
   <br/>
 
+  [![Gnome Tavern Hackathon](https://img.shields.io/badge/🍺_Gnome_Tavern-Hackathon-8b5cf6?style=for-the-badge)](https://dorahacks.io/hackathon/gnome-tavern/detail)
+  [![DoraHacks BUIDL](https://img.shields.io/badge/🏗️_DoraHacks-BUIDL-ff7a00?style=for-the-badge)](https://dorahacks.io/build/54354)
+  [![dev.to write-up](https://img.shields.io/badge/dev.to-Write--up-0a0a0a?style=for-the-badge&logo=devdotto&logoColor=white)](https://dev.to/edycutjong/grep-found-origincaller-twice-only-one-was-a-hole-1kg5)
+  [![Post on X](https://img.shields.io/badge/X-Launch_post-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/edycutjong/status/2132230307319599582)
+
+  <br/>
+
   [![Release](https://img.shields.io/github/v/release/edycutjong/whogoes?sort=semver&style=flat)](https://github.com/edycutjong/whogoes/releases/latest)
   [![CI](https://github.com/edycutjong/whogoes/actions/workflows/ci.yml/badge.svg)](https://github.com/edycutjong/whogoes/actions/workflows/ci.yml)
   [![evidence](https://github.com/edycutjong/whogoes/actions/workflows/evidence.yml/badge.svg)](https://github.com/edycutjong/whogoes/actions/workflows/evidence.yml)
@@ -24,9 +31,8 @@
   ![License](https://img.shields.io/badge/license-MIT-blue?style=flat)
   ![Go](https://img.shields.io/badge/Go_1.25-00ADD8?style=flat&logo=go&logoColor=white)
   ![Gno](https://img.shields.io/badge/Gno.land-Onyx_296f29ac3-1f2937?style=flat)
-  ![Tests](https://img.shields.io/badge/tests-93_go_·_41_gno-brightgreen?style=flat)
+  ![Tests](https://img.shields.io/badge/tests-95_go_·_41_gno-brightgreen?style=flat)
   ![Seeded oracle](https://img.shields.io/badge/seeded_oracle_(local)-3%2F3_reds_·_0_false_red_·_16_decidable_of_60_cells-brightgreen?style=flat)
-  [![Built for Gnome Tavern](https://img.shields.io/badge/DoraHacks-Gnome_Tavern-8b5cf6?style=flat)](https://dorahacks.io/hackathon/gnome-tavern/detail)
 
 </div>
 
