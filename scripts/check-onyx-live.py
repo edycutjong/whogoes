@@ -38,6 +38,7 @@ PAGES = [
     (":rules", ["How a cell is decided"]),
 ]
 DELAYS = [0, 15, 45, 90]  # seconds before each attempt
+BUDGET = 15 * 60          # whole-run budget in seconds: a dead testnet must end in warnings, not a job timeout
 
 
 def probe(url, markers, timeout):
@@ -60,22 +61,29 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--registry", default=REGISTRY)
     ap.add_argument("--timeout", type=int, default=45)
+    ap.add_argument("--budget", type=int, default=BUDGET)
     a = ap.parse_args()
     rows, fails, warns = [], 0, 0
+    start, unanswered = time.monotonic(), 0
     for suffix, markers in PAGES:
         url = a.registry + suffix
-        outcome, detail = "infra", "not tried"
-        for i, d in enumerate(DELAYS, 1):
+        outcome, detail = "infra", "not tried: time budget spent on a testnet that did not answer"
+        # once two pages in a row got no answer, give the rest one attempt each
+        delays = DELAYS if unanswered < 2 else DELAYS[:1]
+        for i, d in enumerate(delays, 1):
+            if time.monotonic() - start + d + a.timeout > a.budget:
+                break
             time.sleep(d)
             outcome, detail = probe(url, markers, a.timeout)
             print(f"{suffix or 'home'} attempt {i}: {outcome} ({detail})", flush=True)
             if outcome == "ok":
                 break
+        unanswered = unanswered + 1 if outcome == "infra" else 0
         if outcome == "ok":
             verdict = "ok"
         elif outcome == "infra":
             verdict, warns = "warning", warns + 1
-            print(f"::warning title=onyx-1 did not answer::{url} - {detail} after {len(DELAYS)} attempts")
+            print(f"::warning title=onyx-1 did not answer::{url} - {detail}")
         else:
             verdict, fails = "FAIL", fails + 1
             print(f"::error title=onyx-1 page contradicts the evidence::{url} - {detail}")
