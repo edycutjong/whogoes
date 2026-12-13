@@ -10,6 +10,10 @@
 --- PASS: TestAttributeRuntimeErrorIsInfra (0.00s)
 === RUN   TestAttributeForgedFrameIsUnattributed
 --- PASS: TestAttributeForgedFrameIsUnattributed (0.00s)
+=== RUN   TestSiteOnLine
+--- PASS: TestSiteOnLine (0.00s)
+=== RUN   TestHelperParamGuardFedBySender
+--- PASS: TestHelperParamGuardFedBySender (0.00s)
 === RUN   TestWithheldCells
 --- PASS: TestWithheldCells (0.00s)
 === RUN   TestFileRefusesChainMismatch
@@ -18,6 +22,14 @@
 --- PASS: TestA14GateFailsClosedOutsideRepo (0.00s)
 === RUN   TestEncodeFilesGnoSHA
 --- PASS: TestEncodeFilesGnoSHA (0.00s)
+=== RUN   TestFileKindFollowsTarget
+--- PASS: TestFileKindFollowsTarget (0.00s)
+=== RUN   TestAuditIDFromFiledReceipts
+--- PASS: TestAuditIDFromFiledReceipts (0.00s)
+=== RUN   TestResumeNeedsTheSameObservation
+--- PASS: TestResumeNeedsTheSameObservation (0.00s)
+=== RUN   TestEncodeBorrowSignatureAndRedProofs
+--- PASS: TestEncodeBorrowSignatureAndRedProofs (0.00s)
 === RUN   TestLaneCheck
 --- PASS: TestLaneCheck (0.00s)
 === RUN   TestPreflightRow
@@ -25,7 +37,7 @@
 === RUN   TestResumeRerunsUnjudgedRows
 --- PASS: TestResumeRerunsUnjudgedRows (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/cmd/wgt	0.018s
+ok  	github.com/edycutjong/whogoes/cmd/wgt	0.023s
 === RUN   TestSamples
 --- PASS: TestSamples (0.00s)
 === RUN   TestTransitiveExternal
@@ -40,7 +52,7 @@ ok  	github.com/edycutjong/whogoes/cmd/wgt	0.018s
 === RUN   TestDotImportedRealmIsOpaque
 --- PASS: TestDotImportedRealmIsOpaque (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/analyze	0.014s
+ok  	github.com/edycutjong/whogoes/internal/analyze	0.015s
 === RUN   TestKnownAddresses
 --- PASS: TestKnownAddresses (0.00s)
 === RUN   TestRejects
@@ -53,14 +65,24 @@ ok  	github.com/edycutjong/whogoes/internal/bech32	0.009s
 --- PASS: TestClassifyTable (0.00s)
 === RUN   TestRedNeedsTwoCandidates
 --- PASS: TestRedNeedsTwoCandidates (0.00s)
+=== RUN   TestRedNeedsTwoDistinctClones
+--- PASS: TestRedNeedsTwoDistinctClones (0.00s)
 === RUN   TestRound2Reasons
 --- PASS: TestRound2Reasons (0.00s)
 === RUN   TestBaselineReproInfra
 --- PASS: TestBaselineReproInfra (0.00s)
+=== RUN   TestImpostorsKnockMatchesClassify
+--- PASS: TestImpostorsKnockMatchesClassify (0.00s)
+=== RUN   TestPerCallerRowLureRed
+--- PASS: TestPerCallerRowLureRed (0.00s)
+=== RUN   TestTargetPanickedStillJudgesImpostors
+--- PASS: TestTargetPanickedStillJudgesImpostors (0.00s)
+=== RUN   TestLaneFault
+--- PASS: TestLaneFault (0.00s)
 === RUN   TestFixLinesAndGreyReasonsMatchRegistry
 --- PASS: TestFixLinesAndGreyReasonsMatchRegistry (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/classify	0.013s
+ok  	github.com/edycutjong/whogoes/internal/classify	0.014s
 ?   	github.com/edycutjong/whogoes/internal/fetch	[no test files]
 === RUN   TestReadNormalizeDiff
 --- PASS: TestReadNormalizeDiff (0.00s)
@@ -95,7 +117,7 @@ ok  	github.com/edycutjong/whogoes/internal/fingerprint	0.011s
 === RUN   TestReadBoundedAndNoTrailingWait
 --- PASS: TestReadBoundedAndNoTrailingWait (2.63s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/gnokey	4.259s
+ok  	github.com/edycutjong/whogoes/internal/gnokey	4.262s
 === RUN   TestOwned
 --- PASS: TestOwned (0.00s)
 === RUN   TestFee
@@ -103,7 +125,7 @@ ok  	github.com/edycutjong/whogoes/internal/gnokey	4.259s
 === RUN   TestFeeRoundsUp
 --- PASS: TestFeeRoundsUp (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/lane	0.007s
+ok  	github.com/edycutjong/whogoes/internal/lane	0.011s
 === RUN   TestArgPolicy
 --- PASS: TestArgPolicy (0.00s)
 === RUN   TestHelperAndRunScript
@@ -131,7 +153,7 @@ ok  	github.com/edycutjong/whogoes/internal/lane	0.007s
 === RUN   TestFixDropsCommentedImport
 --- PASS: TestFixDropsCommentedImport (0.00s)
 PASS
-ok  	github.com/edycutjong/whogoes/internal/probe	0.009s
+ok  	github.com/edycutjong/whogoes/internal/probe	0.013s
 === RUN   TestA5Locked
 --- PASS: TestA5Locked (0.00s)
 === RUN   TestMoreShapes
@@ -146,6 +168,16 @@ ok  	github.com/edycutjong/whogoes/internal/probe	0.009s
 --- PASS: TestSetVersusRecordLookup (0.00s)
 === RUN   TestEarlyReturnGuard
 --- PASS: TestEarlyReturnGuard (0.00s)
+=== RUN   TestHasOnUntypeableReceiver
+--- PASS: TestHasOnUntypeableReceiver (0.00s)
+=== RUN   TestReboundLocalsAreNeutral
+--- PASS: TestReboundLocalsAreNeutral (0.00s)
+=== RUN   TestReboundTxArgKeepsPrecondition
+--- PASS: TestReboundTxArgKeepsPrecondition (0.00s)
+=== RUN   TestSenderFed
+--- PASS: TestSenderFed (0.00s)
+=== RUN   TestOverwrittenCallerBoolIsNeutral
+--- PASS: TestOverwrittenCallerBoolIsNeutral (0.00s)
 PASS
 ok  	github.com/edycutjong/whogoes/internal/refusal	0.009s
 === RUN   TestSingleLiteral
