@@ -29,6 +29,10 @@
 
 ## 📸 See it in Action
 
+<img src="docs/broll.gif" alt="12-second loop filmed on the live onyx-1 registry home (gnoweb, 13 Dec 2026). The SetAdmin gate ledger of our seeded sample tabtoken: its three real stamps are pressed in one by one, TURNED AWAY for the stranger and the hop realm, LET IN for the owner lured through a hostile realm, on two fresh clones (JVaH640J…, PkLfgYlt…). The gnoscan receipt of the first of those transactions: Success, onyx-1, block 1793220. The as-deployed card turns over to the fixed-clone card, where the same attack is TURNED AWAY (eBHvQJWW…), and an arrow runs from the struck unsafe.OriginCaller() to cur.Previous().Address(). It ends on the command wgt audit gno.land/r/&lt;you&gt;/realm --lane local." width="100%">
+
+<sub>Filmed on the live onyx-1 registry home and the <a href="https://gnoscan.io/transactions/details?txhash=JVaH640JZmdgyv%2Fz3eLQEIjcxZuOcSqCYboxL5LP2pY%3D&chainId=onyx-1">gnoscan receipt</a> of its first LET IN hash, 13 Dec 2026, on our own seeded sample. Every card, stamp, hash and block number is a real capture and nothing is sped up. Added: camera moves, lamp light, the stamp presses (each real stamp is hidden until its press lands), the card turn, underlines, one arrow, captions, and masking of out-of-focus page text.</sub>
+
 **▶ Demo video (2:10, captions on):** https://youtu.be/_AYyV49fLUI
 
 The free-pint lure, then the audit that already flagged it. Real gnoweb pages of the frozen v1.0.4 registry on the local lane (`evidence/freeze/local-20261211T232212Z/screens/`: 16 registry and demo pages plus the lookup form at 1280 px and 390 px, 34/34 checks, HTTP 200, 0 horizontal overflow, 0 broken images). The same registry code is live on onyx-1: https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes
