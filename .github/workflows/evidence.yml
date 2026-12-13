@@ -4,7 +4,8 @@ name: evidence
 # them from the files, with no chain: it rebuilds wgt, re-compares the frozen
 # matrices against the written oracle (samples/expected.tsv) and checks that the
 # result is byte-identical to the committed compare.txt, then re-greps every box
-# of docs/architecture.html against the code it cites.
+# of docs/architecture.html against the code it cites, and checks that the judge
+# page (site/judge/) and JUDGE.md still open with the one-sentence claim.
 
 on:
   push:
@@ -47,3 +48,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash scripts/check-architecture.sh
+
+  judge:
+    name: judge page and JUDGE.md carry the claim
+    runs-on: ubuntu-latest
+    env:
+      CLAIM: "Knocks on each crossing function of your Gno realm as up to four impostors, and stamps who got in with the tx hashes that prove it."
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          grep -F "<h1 class=\"claim\" id=\"claim\">$CLAIM</h1>" site/judge/index.html > /dev/null
+          grep -F "**$CLAIM**" JUDGE.md > /dev/null
+          grep -F "https://whogoes.edycu.dev/judge/" README.md > /dev/null
+          echo "claim is the h1 of site/judge/index.html and the lead of JUDGE.md; README links the judge page"

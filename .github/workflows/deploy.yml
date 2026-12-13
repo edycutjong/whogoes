@@ -1,0 +1,109 @@
+name: deploy
+
+# Two GitHub deployment environments, so the repo's Deployments list says where
+# Who Goes There lives and when each place was last checked.
+#
+#   production  site/ (landing, deck, judge page, architecture) to Vercel production,
+#               served at https://whogoes.edycu.dev. Runs when site/ changes on main,
+#               or by hand. After the deploy, every committed file under site/ must be
+#               served byte-identical (plus the pretty URLs /, /deck/, /judge/,
+#               /architecture/), and the live /judge/ must carry the claim sentence.
+#   onyx-1      the registry realm on the Onyx testnet. Nothing is deployed here:
+#               realms are immutable once added (a new version is a new path, made by
+#               scripts/freeze.sh with a human-held key). The job re-reads the registry
+#               home, audits 1-4, the SetAdmin row page and :rules through gnoweb
+#               (plain GETs, no key, no transaction) and checks they still show what
+#               the README says. A testnet that does not answer is a warning, never a
+#               failure; a 404 or wrong content fails. Daily, on every published
+#               release, and by hand.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/deploy.yml"
+      - "scripts/check-site-live.py"
+  release:
+    types: [published]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+    inputs:
+      target:
+        description: which environment to run
+        type: choice
+        options: [both, production, onyx-1]
+        default: both
+
+permissions:
+  contents: read
+
+env:
+  SITE_URL: https://whogoes.edycu.dev
+  REGISTRY: https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes
+  CLAIM: "Knocks on each crossing function of your Gno realm as up to four impostors, and stamps who got in with the tx hashes that prove it."
+
+jobs:
+  production:
+    name: site to Vercel production
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.target != 'onyx-1')
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://whogoes.edycu.dev
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: judge page and JUDGE.md carry the claim (before shipping)
+        run: |
+          set -euo pipefail
+          grep -qF "$CLAIM" site/judge/index.html
+          grep -qF "$CLAIM" JUDGE.md
+          echo "claim present in site/judge/index.html and JUDGE.md"
+      - name: deploy site/ to Vercel production
+        id: vercel
+        working-directory: site
+        run: |
+          set -euo pipefail
+          # Static files, no build step: the project has no framework and no build
+          # command, so what is committed in site/ is what is served.
+          url=$(npx --yes vercel@53.2.0 deploy --prod --yes --token "$VERCEL_TOKEN")
+          echo "deployment=$url" >> "$GITHUB_OUTPUT"
+          echo "deployed $url, aliased to $SITE_URL"
+      - name: live site is byte-identical to site/ and the judge page carries the claim
+        run: python3 scripts/check-site-live.py --url "$SITE_URL" --dir site --claim "$CLAIM"
+      - name: summary
+        run: |
+          {
+            echo "### production"
+            echo ""
+            echo "- live: $SITE_URL (landing), $SITE_URL/deck/, $SITE_URL/judge/, $SITE_URL/architecture/"
+            echo "- deployment: ${{ steps.vercel.outputs.deployment }}"
+            echo "- commit: \`${GITHUB_SHA::7}\` · every file under site/ served byte-identical"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  onyx-1:
+    name: registry on onyx-1, read-only liveness
+    if: github.event_name == 'schedule' || github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.target != 'production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: onyx-1
+      url: https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes
+    concurrency:
+      group: deploy-onyx-1
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: registry pages still show the filed audits (no key, no transaction)
+        run: python3 scripts/check-onyx-live.py --registry "$REGISTRY"

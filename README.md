@@ -15,11 +15,12 @@
 
   <br/>
 
+  [![Release](https://img.shields.io/github/v/release/edycutjong/whogoes?sort=semver&style=flat)](https://github.com/edycutjong/whogoes/releases/latest)
   [![CI](https://github.com/edycutjong/whogoes/actions/workflows/ci.yml/badge.svg)](https://github.com/edycutjong/whogoes/actions/workflows/ci.yml)
   [![evidence](https://github.com/edycutjong/whogoes/actions/workflows/evidence.yml/badge.svg)](https://github.com/edycutjong/whogoes/actions/workflows/evidence.yml)
   [![codeql](https://github.com/edycutjong/whogoes/actions/workflows/codeql.yml/badge.svg)](https://github.com/edycutjong/whogoes/actions/workflows/codeql.yml)
   [![security](https://github.com/edycutjong/whogoes/actions/workflows/security.yml/badge.svg)](https://github.com/edycutjong/whogoes/actions/workflows/security.yml)
-  [![Release](https://img.shields.io/github/v/release/edycutjong/whogoes?sort=semver)](https://github.com/edycutjong/whogoes/releases)
+  [![deploy](https://github.com/edycutjong/whogoes/actions/workflows/deploy.yml/badge.svg)](https://github.com/edycutjong/whogoes/actions/workflows/deploy.yml)
   ![License](https://img.shields.io/badge/license-MIT-blue?style=flat)
   ![Go](https://img.shields.io/badge/Go_1.25-00ADD8?style=flat&logo=go&logoColor=white)
   ![Gno](https://img.shields.io/badge/Gno.land-Onyx_296f29ac3-1f2937?style=flat)
@@ -134,7 +135,7 @@ The classifier is built on what the Onyx commit does, measured rather than assum
 
 **Registry on the Onyx testnet (onyx-1):** https://onyx.testnets.gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes (realm `gno.land/r/g1uc47a3gfylqc5kphys0tpha9njqpf9936a5u94/whogoes`), with the five sample originals beside it under `…/wgt/` (`evidence/deploy/onyx-20261211T232950Z/deploy.tsv`: all six `live`; that run found them already deployed, so it holds no addpkg receipts). The deployed registry is the v1.0.3 build, and its page footer reads `registry v1.0.3`: v1.0.4 changed only the `Version` constant on the Gno side (`git diff v1.0.3 v1.0.4 -- gno/`) plus the CLI's Onyx RPC retries, so the v1.0.4 freeze found the registry and the samples already live and did not re-send them (`evidence/freeze/onyx-20261211T232935Z/freeze.log`, "already live: not re-sent").
 
-**Landing page + pitch deck:** https://whogoes-ledger.vercel.app (static, on Vercel; the deck is at `/deck/`). The pages are in `site/`; their numbers and hashes come from `evidence/` and are local-lane hashes from the frozen v1.0.2 run `local-tpkmf1`.
+**Landing page, pitch deck and judge's page:** https://whogoes.edycu.dev (static, on Vercel; the deck is at `/deck/`, the judge's page at `/judge/`; `whogoes-ledger.vercel.app` is an alias of the same deployment). The pages are in `site/` and go to production through `.github/workflows/deploy.yml` (GitHub environment `production`) on every push that touches `site/`. Their numbers and hashes come from `evidence/`: the landing and the deck show local-lane hashes from the frozen v1.0.2 run `local-tpkmf1`; the judge's page shows the onyx-1 receipts of run `onyx-tpwmt6`, each labelled with its lane.
 
 **Sample audits on onyx-1** (run `onyx-tpwmt6`, sent by `wgt` built from `11f98df`, the v1.0.4 code plus its evidence commit; planned from the local run `local-tpwm9a`). For the four complete samples every planned probe was re-sent on onyx-1 against fresh clones under the sandbox namespace (taproom's `SetBarkeep` row never reached a verdict; see below); each `run.json` lists every transaction with its onyx-1 hash and height, and each `matrix.tsv` holds the resulting matrix.
 
@@ -258,18 +259,20 @@ scripts/test-all.sh                       # go test + gno test + gno lint; count
 go test ./...                             # CLI: classifier table, refusal fixtures, rewriter, receipt parser
 gno test -v ./gno/p/whogoes/ ./gno/r/whogoes/   # guards (16 filetests) + registry
 scripts/check-architecture.sh             # every box in docs/architecture.html greps to a code line
+python3 scripts/check-onyx-live.py        # read-only: the onyx-1 registry pages still show the filed audits
 ```
 
-Six GitHub Actions pipelines (`.github/workflows/`):
+Seven GitHub Actions pipelines (`.github/workflows/`):
 
 | Pipeline | Runs on | What it checks or ships |
 |---|---|---|
 | `ci` | push, PR | `gofmt` + `go vet` + `go test ./...`; `gno test` + `gno lint` on `p/whogoes`, `r/whogoes` and the samples, with the Gno toolchain built from the pinned Onyx commit `296f29ac3`; `gitleaks` over the full history |
-| `evidence` | push, PR, daily | rebuilds `wgt` with no chain and re-compares the frozen runs to the oracle: the v1.0.4 local run must match 12/12, and both runs must reproduce their committed `compare.txt` byte for byte; `check-architecture.sh` re-greps every box of the architecture diagram |
+| `evidence` | push, PR, daily | rebuilds `wgt` with no chain and re-compares the frozen runs to the oracle: the v1.0.4 local run must match 12/12, and both runs must reproduce their committed `compare.txt` byte for byte; `check-architecture.sh` re-greps every box of the architecture diagram; the judge page and `JUDGE.md` must open with the claim sentence |
 | `codeql` | push, PR, weekly | CodeQL static analysis of the Go code and of the workflows themselves |
 | `security` | push, PR, weekly | `govulncheck` (reachable Go vulnerabilities); dependency review on every PR |
 | `pr-title` | PR | the title is a Conventional Commit (`feat:`, `fix:`, `docs:` …), since it becomes the squash-merge message that versioning reads |
 | `release` | push to `main` | automatic semantic versioning with release-please: `fix:` → patch, `feat:` → minor, `feat!:` → major. It keeps a release PR with the CHANGELOG; merging it tags `vX.Y.Z`, publishes a GitHub Release and attaches `wgt` binaries for linux, macOS and Windows with SHA-256 sums |
+| `deploy` | push to `main` touching `site/`, release, daily, manual | two GitHub environments. `production`: deploys `site/` to Vercel (https://whogoes.edycu.dev), then checks that every file is served byte-identical to `site/` (`scripts/check-site-live.py`) and that `/judge/` carries the claim sentence. `onyx-1`: a read-only liveness check of the registry (home, `:a/1` to `:a/4`, the `SetAdmin` row, `:rules`; `scripts/check-onyx-live.py`) with retries and backoff; a testnet timeout is reported as a warning, only a definite 404 or wrong content fails it. It sends no transaction |
 
 The registry's on-chain `Version` const is not bumped by the release pipeline: it changes only when the realm is redeployed (`scripts/freeze.sh`). The audit demo itself needs a running chain and is not part of CI. Dependabot watches Go modules and the workflow actions.
 
@@ -283,7 +286,7 @@ gno/r/whogoes/      registry realm (Render, SVG matrix, stamps) + tests
 gno/demo/freepint/  the Crooked Latch lure realm
 gno/testrealms/     hop, lure, relay and guarded helper realms used by the tests
 samples/            five seeded realms, expected.tsv (the oracle), oracle-blind.tsv
-scripts/            local and Onyx lanes, deploy, audit, demo, tests
+scripts/            local and Onyx lanes, deploy, audit, demo, tests, live-site and onyx-1 checks
 evidence/           receipts, run JSON, screenshots, test logs — every number here greps to this folder
 docs/               architecture.html / .png, README and BUIDL assets
 site/               the landing, deck, judge's page and architecture page, as deployed (static)
@@ -300,7 +303,7 @@ JUDGE.md            the judge's page as Markdown: claim, 30-second path, receipt
 - [ ] taproom's audit and the free-pint demo on onyx-1 (taproom's last `SetBarkeep` clone stayed inert there); `p/whogoes` enabled by an onyx-1 approver
 - [ ] An audit filed by an address that is not ours
 - [ ] Disclose real-realm findings to their authors, then publish them
-- [x] Six CI/CD pipelines (CI, evidence, CodeQL, security, PR title, release), automatic semantic versioning, LICENSE, SECURITY and CONTRIBUTING
+- [x] Seven CI/CD pipelines (CI, evidence, CodeQL, security, PR title, release, deploy), automatic semantic versioning, GitHub deployments for `production` and `onyx-1`, LICENSE, SECURITY and CONTRIBUTING
 - [ ] `gnomcp` tool `audit_realm` (cut line)
 
 ## 📽️ Demo Materials
