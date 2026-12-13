@@ -14,10 +14,12 @@ import (
 
 // adminName is how a variable that holds the admin reads (as in rewrite);
 // adminExact is the whole name of one that is nothing else (admin, ownerAddr),
-// never a fee sink or a share that merely contains the word (feeOwner).
+// never a fee sink or a share that merely contains the word (feeOwner). Neither
+// names a sample's role: taproom's guard binds admin because SetBarkeep
+// compares it, not because of its name.
 var (
-	adminName  = regexp.MustCompile(`(?i)admin|owner|keeper|barkeep`)
-	adminExact = regexp.MustCompile(`(?i)^(admin|owner|keeper|barkeep)(addr|address)?$`)
+	adminName  = regexp.MustCompile(`(?i)admin|owner|keeper`)
+	adminExact = regexp.MustCompile(`(?i)^(admin|owner|keeper)(addr|address)?$`)
 )
 
 // Fix applies a red row's fix line to a clone's (already rewritten) sources:

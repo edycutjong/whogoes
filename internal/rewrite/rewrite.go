@@ -45,7 +45,7 @@ type Result struct {
 	OriginalCreator string `json:"original_creator,omitempty"`
 }
 
-var adminName = regexp.MustCompile(`(?i)admin|owner|keeper|barkeep`)
+var adminName = regexp.MustCompile(`(?i)admin|owner|keeper`)
 var moduleLine = regexp.MustCompile(`(?m)^module\s*=\s*"([^"]*)"\s*$`)
 
 // Bystander returns a deterministic, key-less address standing in for a
